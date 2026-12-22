@@ -1,121 +1,128 @@
-# Пайплайн пошуку й валідації джерел та карта методів
+# Source search and validation pipeline and method map
 
-Оглядова стаття «Гібридні методи екстремальної мультиміткової класифікації з ієрархічною структурою міток» (Полос С. С., ЗНУ). У репозиторії зібрано:
-- код і дані, якими знайдено, верифіковано й закодовано джерела огляду;
-- опис алгоритму пошуку й відбору джерел: [`docs/vidbir-dzherel.md`](docs/vidbir-dzherel.md);
-- вебзастосунок, що групує всі джерела за класифікаційною схемою статті ⟨P, G, R, W, M⟩ і дає перейти до кожного джерела за посиланням.
+Companion repository of the survey article "Hybrid methods for extreme multi-label classification with a hierarchical label structure" (S. S. Polos, Zaporizhzhia National University). It contains:
+- the code and data used to find, verify and code the sources of the survey;
+- a description of the source search and selection algorithm: [`docs/vidbir-dzherel.md`](docs/vidbir-dzherel.md);
+- a web application that groups all sources by the classification scheme of the article, ⟨P, G, R, W, M⟩, and links to every source.
 
-## Швидкий старт
+The documents in `docs/` are in Ukrainian, as are the source descriptions and coding notes in `lit/` and the console messages of most scripts. The web application is entirely in English.
+
+## Quick start
 
 ```bash
-uv sync                                  # середовище: Python, matplotlib, numpy, ruff, black, mypy
-uv run python webapp/build_data.py       # зібрати дані застосунку й перевірити контрольні числа
-open webapp/index.html                   # відкрити застосунок (працює без сервера й без інтернету)
-uv run python scripts/selection_flow.py  # кількості на кожному кроці пошуку й відбору: 386 → 314 → 164 → 137
+uv sync                                  # environment: Python, matplotlib, numpy, ruff, black, mypy
+uv run python webapp/build_data.py       # build the application data and check the control numbers
+open webapp/index.html                   # open the application (no server or internet connection needed)
+uv run python scripts/selection_flow.py  # counts at every search and selection step: 386 → 314 → 164 → 137
 ```
 
-Потрібен [uv](https://docs.astral.sh/uv/). Без нього: Python ≥ 3.10 і `pip install -r requirements.txt`, далі ті самі команди без `uv run`.
+[uv](https://docs.astral.sh/uv/) is required. Without it: Python ≥ 3.10 and `pip install -r requirements.txt`, then the same commands without `uv run`.
 
-`build_data.py` наприкінці друкує контрольні числа. Вони мають збігатися зі статтею: 137 методів, 52 методи з функціями втрат чи обмеженнями з урахуванням ієрархії, 5 методів із трьома з чотирьох умов, 0 — з усіма чотирма.
+`build_data.py` ends by printing the control numbers. They must match the article: 137 methods, 52 methods with hierarchy-aware losses or hierarchy constraints, 5 methods that meet three of the four conditions, and none that meets all four.
 
-## Вебзастосунок (`webapp/`)
+## Web application (`webapp/`)
 
-Статичний застосунок без залежностей: `index.html`, `app.js`, `style.css` і згенерований `data.js`. Інтерфейс і всі тексти застосунку — англійською. Вкладки:
+A static application without dependencies: `index.html`, `app.js`, `style.css` and the generated `data.js`. The interface and all texts of the application are in English. Tabs:
 
-| Вкладка | Що показує |
+| Tab | What it shows |
 |---|---|
-| Clusters by scheme | джерела, згруповані за двома обраними осями (P, G, R, W, M, напрям пошуку, релевантність, верифікація, тип джерела) |
-| Projections | п'ять попарних проєкцій схеми, як у статті: P×R, G×R, R×M, G×P, G×W (85 клітинок); клітинка відкриває список методів |
-| Profile similarity | ієрархічна кластеризація методів (середній зв'язок, відстань Геммінга за п'ятьма осями й чотирма умовами); кількість кластерів задає повзунок |
-| Target cell | методи за кількістю виконаних умов: мультиміткова постановка, конвеєр із покриттям, L ≥ 100 000, штраф за d_T |
-| L map | рік і найбільша кількість міток L (логарифмічна шкала), колір за обраною віссю |
-| All sources | таблиця всіх 314 джерел із сортуванням |
+| Clusters by scheme | sources grouped by two chosen axes (P, G, R, W, M, search direction, relevance, verification, source type) |
+| Projections | the five pairwise projections of the scheme, as in the article: P×R, G×R, R×M, G×P, G×W (85 cells); a cell opens the list of its methods |
+| Profile similarity | hierarchical clustering of the methods (average linkage, Hamming distance over the five axes and the four conditions); a slider sets the number of clusters |
+| Target cell | methods by the number of conditions met: multi-label setting, pipeline with label partitioning, L ≥ 100,000, penalty depends on d_T |
+| L map | year and the largest number of labels L (logarithmic scale), coloured by the chosen axis |
+| All sources | a sortable table of all 314 sources |
 
-Фільтри ліворуч діють на всі вкладки. Картка джерела містить посилання (DOI, arXiv, сторінка, PDF), статус верифікації, опис, кодування з обґрунтуванням за кожною віссю, L_max з адресою в тексті, набори даних і короткі цитати. Кнопка «CSV: 137 methods» завантажує `webapp/methods.csv`.
+The filters on the left apply to every tab. A source card holds the links (DOI, arXiv, web page, PDF), the verification status, a description, the coding with a justification for each axis, L_max with its location in the text, the datasets and short quotations. The "CSV: 137 methods" button downloads `webapp/methods.csv`.
 
-**Англійські тексти.** Дані пайплайну (`lit/`) лишаються українською: описи джерел, частина приміток до кодування, назви й автори українських джерел. Їхній англійський текст зберігається у `webapp/en.json` (628 рядків: ключ джерела → поле → хеш українського рядка й англійський текст), і `build_data.py` підставляє його під час збирання. Якщо для рядка з кирилицею немає англійського тексту або український рядок змінився після перекладу, збирач зупиняється й нічого не записує: тоді треба оновити відповідний запис у `en.json`. Для українськомовних джерел назву подано в перекладі з позначкою «(in Ukrainian)», авторів транслітеровано; оригінальну назву й оригінальний текст цитат видно у спливній підказці. Термінологія — як в англійській анотації статті (label partitioning, origin of the structure, role of the structure, tail-handling algorithm, hierarchical distance).
+**English texts.** The pipeline data (`lit/`) stay in Ukrainian: the source descriptions, some of the coding notes, and the titles and authors of the Ukrainian-language sources. Their English text is stored in `webapp/en.json` (628 strings: source key → field → hash of the Ukrainian string and the English text), and `build_data.py` substitutes it during the build. If a string with Cyrillic letters has no English text, or the Ukrainian string has changed since it was translated, the builder stops and writes nothing; the matching entry of `en.json` must then be updated. For Ukrainian-language sources the title is given in translation with the mark "(in Ukrainian)" and the authors are transliterated; the original title and the original text of the quotations are shown in a tooltip. The terminology follows the English abstract of the article (label partitioning, origin of the structure, role of the structure, tail-handling algorithm, hierarchical distance).
 
-## Алгоритм пошуку й відбору джерел
+## Source search and selection algorithm
 
-Шість кроків: пошук за 13 напрямами й додатковий пошук (386 записів) → вилучення дублікатів (314 джерел) → звіряння метаданих з arXiv, Crossref, DBLP або сторінкою видавця → відбір за релевантністю (164 джерела, для 144 є повний текст) → кодування за схемою ⟨P, G, R, W, M⟩ (137 методів і 27 інших джерел) → контрольний пошук перед кожним висновком про відсутність публікацій. Канали пошуку, часове вікно, критерії включення й виключення, правила кодування, контрольні роботи та обмеження описано в [`docs/vidbir-dzherel.md`](docs/vidbir-dzherel.md). Усі кількості перераховує `scripts/selection_flow.py`.
+Six steps: a search in 13 directions and an additional search (386 records) → removal of duplicates (314 sources) → check of the metadata against arXiv, Crossref, DBLP or the publisher's page → selection by relevance (164 sources, full text available for 144) → coding by the scheme ⟨P, G, R, W, M⟩ (137 methods and 27 other sources) → a control search before every conclusion that no publications exist. The search channels, the time window, the inclusion and exclusion criteria, the coding rules, the control papers and the limitations are described in [`docs/vidbir-dzherel.md`](docs/vidbir-dzherel.md). All counts are recomputed by `scripts/selection_flow.py`.
 
-## Пайплайн
+## Pipeline
 
-Етапи описано в [`docs/plan-execution.md`](docs/plan-execution.md), контракт (структура запису, правила доброчесності) — у [`docs/spec-oglyad-article.md`](docs/spec-oglyad-article.md).
+The stages are described in [`docs/plan-execution.md`](docs/plan-execution.md); the contract (record structure, integrity rules) is in [`docs/spec-oglyad-article.md`](docs/spec-oglyad-article.md).
 
-| Етап | Вхід → вихід | Код |
+| Stage | Input → output | Code |
 |---|---|---|
-| 1. Пошук за напрямами | агенти Claude з вебпошуком → `lit/search/<напрям>.json` (13 напрямів фази 1 + раунд 2 `r2-*`) | промпти агентів не збереглися; схема запису — §6 спеку |
-| 1a. Виправлення з доказами | агенти раунду 2 → `lit/corrections/*.json`, журнали пошуку `lit/facts/*.json` | — |
-| 2. Консолідація й верифікація (гейт 1) | `lit/search` + `lit/overrides.json` + `lit/corrections` → `lit/index.json`, `bib/master.bib`; arXiv API + Crossref, кеш `lit/.verify-cache.json` | `scripts/consolidate_lit.py [--no-network]` |
-| 3. Повні тексти | `lit/index.json` + хвилі `lit/waves/*.json` → `lit/pdf`, `lit/text` (не в репозиторії), маніфест `lit/text/_manifest.json` | `scripts/fetch_texts.py --wave …`, `scripts/fetch_url.py` |
-| 4. Картки й кодування | повний текст → `lit/cards/<key>.md` + `<key>.json` (⟨P,G,R,W,M⟩, L_max з адресою, ознаки, цитати ≤ 15 слів); правила — [`docs/codebook-adjudications.md`](docs/codebook-adjudications.md) | агенти; разові виправлення `scripts/patch_r_axis.py`, `scripts/patch_card_fixes_20260915.py` |
-| 5. Валідація карток і таблиці (гейт 2) | картки → перевірка переліків значень, адрес, довжини цитат; таблиці T6–T10 | `scripts/build_tables.py` |
-| 6. Рисунки | картки, `lit/facts`, `lit/index.json` → рисунки статті | `scripts/figures/fig01.py` … `fig10.py` (matplotlib); рисунки журнальної версії: `FIG_VARIANT=bmj … fig01.py` (дерево ДК 021:2015), `fig06_bmj.py` (кількість методів у клітинках проєкцій схеми) |
-| 7. Перевірка цитувань у тексті (гейт 3–4) | розділи статті + індекс | `scripts/check_sections.py` (потребує `article/sections`, їх тут немає) |
+| 1. Search by direction | Claude agents with web search → `lit/search/<direction>.json` (13 directions of phase 1 + round 2, `r2-*`) | the agent prompts were not preserved; the record schema is §6 of the specification |
+| 1a. Corrections with evidence | round 2 agents → `lit/corrections/*.json`, search logs `lit/facts/*.json` | — |
+| 2. Consolidation and verification (gate 1) | `lit/search` + `lit/overrides.json` + `lit/corrections` → `lit/index.json`, `bib/master.bib`; arXiv API + Crossref, cache `lit/.verify-cache.json` | `scripts/consolidate_lit.py [--no-network]` |
+| 3. Full texts | `lit/index.json` + waves `lit/waves/*.json` → `lit/pdf`, `lit/text` (not in the repository), manifest `lit/text/_manifest.json` | `scripts/fetch_texts.py --wave …`, `scripts/fetch_url.py` |
+| 4. Reading cards and coding | full text → `lit/cards/<key>.md` + `<key>.json` (⟨P,G,R,W,M⟩, L_max with its location, flags, quotations of at most 15 words); the rules are in [`docs/codebook-adjudications.md`](docs/codebook-adjudications.md) | agents; one-off corrections `scripts/patch_r_axis.py`, `scripts/patch_card_fixes_20260915.py` |
+| 5. Card validation and tables (gate 2) | cards → check of the allowed values, locations and quotation length; tables T6–T10 | `scripts/build_tables.py` |
+| 6. Figures | cards, `lit/facts`, `lit/index.json` → figures of the article | `scripts/figures/fig01.py` … `fig10.py` (matplotlib); figures of the journal version: `FIG_VARIANT=bmj … fig01.py` (tree of the classifier DK 021:2015), `fig06_bmj.py` (number of methods in the cells of the scheme projections) |
+| 7. Check of the citations in the text (gates 3–4) | article sections + index | `scripts/check_sections.py` (needs `article/sections`, which are not here) |
 
-Скрипти пайплайну скопійовано з робочого каталогу статті; окремо для цього репозиторію написано `scripts/selection_flow.py` і `webapp/build_data.py`. Скриптам потрібна та сама структура тек (`lit/`, `bib/`, `scripts/`), тому запускайте їх з кореня репозиторію.
+The pipeline scripts were copied from the working directory of the article; `scripts/selection_flow.py` and `webapp/build_data.py` were written for this repository. The scripts need the same folder layout (`lit/`, `bib/`, `scripts/`), so run them from the repository root.
 
-Скрипти, що звертаються до arXiv, Crossref, OpenAlex і сайтів видавців (`consolidate_lit.py` без `--no-network`, `fetch_texts.py`, `fetch_url.py`), беруть контактну адресу для заголовка User-Agent зі змінної середовища `XMC_CONTACT_EMAIL`:
+The scripts that contact arXiv, Crossref, OpenAlex and publisher sites (`consolidate_lit.py` without `--no-network`, `fetch_texts.py`, `fetch_url.py`) take the contact address for the User-Agent header from the environment variable `XMC_CONTACT_EMAIL`:
 
 ```bash
 XMC_CONTACT_EMAIL=you@example.org uv run python scripts/consolidate_lit.py
 ```
 
-### Відтворюваність (перевірено 2026-12-22)
+### Reproducibility (checked on 2026-12-22)
 
-Перевірку виконано в копії репозиторію (Python 3.12, matplotlib 3.11, numpy 2.5) зі змінними `SOURCE_DATE_EPOCH=0` і `PYTHONHASHSEED=0`.
+The check was run in a copy of the repository (Python 3.12, matplotlib 3.11, numpy 2.5) with the variables `SOURCE_DATE_EPOCH=0` and `PYTHONHASHSEED=0`.
 
-- `uv run python scripts/consolidate_lit.py --no-network` дає `lit/index.json` і `bib/master.bib`, що побайтово збігаються з поточними.
-- `uv run python scripts/build_tables.py`: 164 картки, 0 проблем валідації; T6 = 137, T8 = 52, T9 = 52. Розподіл за осями збігається з табл. 1 статті.
-- Усі 11 скриптів рисунків відпрацьовують без помилок, а два запуски поспіль дають побайтово однакові файли. Рисунки читають таблиці з `article/tables/preview/`, тому спершу запустіть `build_tables.py`.
-- `fig10.py` додатково читає дві таблиці повної версії статті (`article/tables/T1_notation.md` і `T12_metrics_assumptions.md`). Їх у репозиторії немає, тож із чистої копії цей скрипт не запуститься.
+- `uv run python scripts/consolidate_lit.py --no-network` produces `lit/index.json` and `bib/master.bib` that are byte-identical to the current files.
+- `uv run python scripts/build_tables.py`: 164 cards, 0 validation problems; T6 = 137, T8 = 52, T9 = 52. The distribution over the axes matches Table 1 of the article.
+- All 11 figure scripts finish without errors, and two runs in a row produce byte-identical files. The figures read the tables in `article/tables/preview/`, so run `build_tables.py` first.
+- `fig10.py` also reads two tables of the full version of the article (`article/tables/T1_notation.md` and `T12_metrics_assumptions.md`). They are not in the repository, so this script does not run from a clean copy.
 
-### Якість коду
+### Code quality
 
-Код оформлено за [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html) і [PEP 8](https://peps.python.org/pep-0008/): рядок до 80 символів, анотації типів, документаційні рядки в стилі Google, коментарі й назви англійською. Повідомлення скриптів, підписи рисунків і примітки, які скрипти записують у картки, лишаються українською: це дані, а не коментарі. Перевірки:
+The code follows the [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html) and [PEP 8](https://peps.python.org/pep-0008/): lines of at most 80 characters, type annotations, Google-style docstrings, comments and names in English. The console messages of most scripts, the figure labels and the notes that the scripts write into the cards stay in Ukrainian: they are data, not comments. Checks:
 
 ```bash
-uv run ruff check .       # лінтер; правила й винятки — у pyproject.toml
-uv run black --check .    # форматування
-uv run mypy               # типи, режим strict
+uv run ruff check .       # linter; the rules and exceptions are in pyproject.toml
+uv run black --check .    # formatting
+uv run mypy               # types, strict mode
 ```
 
-### Чого в репозиторії немає
+### What is not in the repository
 
-- `lit/pdf/` і `lit/text/` — повні тексти статей. Вони захищені авторським правом, тому лишаються лише в робочому каталозі (255 МБ і 15 МБ).
-- Промпти агентів фаз 1–2 і рядки запитів із датами. Записи пошуку збереглися (`lit/search`), а самі запити — ні.
-- Перелік обрізань цитат для `patch_card_fixes_20260915.py`. Це був разовий робочий файл, і він не зберігся; самі обрізання записано в полі `_adjustments` карток (тип `quote_trim_15w`). Скрипт приймає такий перелік через `--trims` і лишений як запис уже застосованого виправлення.
-- Скрипти збирання статті (`build_bmj.py`, `build_acm_pdf.py`, `make_submission_bmj.sh`). Вони працюють із джерелами статті, яких тут немає.
+- `lit/pdf/` and `lit/text/`: the full texts of the papers. They are protected by copyright, so they stay only in the working directory (255 MB and 15 MB).
+- The agent prompts of phases 1–2 and the query strings with their dates. The search records were preserved (`lit/search`), the queries themselves were not.
+- The list of quotation trims for `patch_card_fixes_20260915.py`. It was a one-off working file and was not preserved; the trims themselves are recorded in the `_adjustments` field of the cards (type `quote_trim_15w`). The script accepts such a list through `--trims` and is kept as a record of a correction that has already been applied.
+- The scripts that build the article (`build_bmj.py`, `build_acm_pdf.py`, `make_submission_bmj.sh`). They work with the article sources, which are not here.
 
-## Структура
+## Structure
 
 ```
-scripts/            код пайплайну
-  selection_flow.py кількості на кожному кроці пошуку й відбору
-  figures/          рисунки статті
+scripts/            pipeline code
+  selection_flow.py counts at every search and selection step
+  figures/          figures of the article
 lit/
-  search/           виходи пошуку за напрямами (незмінні)
-  corrections/      виправлення раунду 2 з доказами
-  facts/            журнали пошуку раунду 2
-  waves/            пакети завантаження повних текстів
-  cards/            картки джерел: .md (текст) і .json (кодування)
-  index.json        зведений індекс 314 записів зі статусом верифікації
-  overrides.json    ручна курація
-  .verify-cache.json  кеш відповідей arXiv/Crossref (для --no-network)
-  text/_manifest.json  маніфест завантажених повних текстів
-bib/master.bib      бібліографія повної версії статті
-docs/               опис алгоритму пошуку й відбору, план, спек-контракт, правила кодування
-webapp/             вебзастосунок (англійською), його збирач і англійські тексти даних (en.json)
-pyproject.toml      залежності й налаштування ruff, black і mypy; uv.lock фіксує версії
+  search/           search outputs by direction (immutable)
+  corrections/      round 2 corrections with evidence
+  facts/            round 2 search logs
+  waves/            batches for downloading the full texts
+  cards/            reading cards: .md (text) and .json (coding)
+  index.json        consolidated index of 314 records with the verification status
+  overrides.json    manual curation
+  .verify-cache.json  cache of the arXiv/Crossref responses (for --no-network)
+  text/_manifest.json  manifest of the downloaded full texts
+bib/master.bib      bibliography of the full version of the article
+docs/               search and selection algorithm, plan, specification, coding rules (in Ukrainian)
+webapp/             web application (in English), its builder and the English texts of the data (en.json)
+pyproject.toml      dependencies and the settings of ruff, black and mypy; uv.lock pins the versions
+LICENSE             MIT licence
 ```
 
-## Публікація
+## Publication
 
-Репозиторій: <https://github.com/kizhonorium/hybrid-xmc-methods>. На нього посилається стаття (розділ 5).
+Repository: <https://github.com/kizhonorium/hybrid-xmc-methods>. The article refers to it in section 5.
 
-Для архіву з DOI (Zenodo) достатньо знімка репозиторію:
+For an archive with a DOI (Zenodo) a snapshot of the repository is enough:
 
 ```bash
 git archive --format=zip -o online-appendix.zip HEAD
 ```
+
+## License
+
+[MIT](LICENSE). The licence covers the code and the data compiled by the author. The short quotations from the reviewed papers in `lit/cards/` (at most 15 words each) belong to their authors and are given for citation.
