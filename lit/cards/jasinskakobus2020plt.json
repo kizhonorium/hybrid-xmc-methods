@@ -1,0 +1,284 @@
+{
+ "key": "jasinskakobus2020plt",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Within a tree each label is exactly one leaf (§3, p. 6); overlap only across the T=3 ensemble trees built from different k-means initialisations (§6.6, p. 33; §7.5, p. 46).",
+  "G": "Main napkinXC configuration: 'Trees are built with hierarchical k-means clustering' (§7.1, p. 35) on label profile vectors (average of training vectors tagged by the label, §6.5, p. 33); random / frequency / Huffman trees discussed as alternatives and Table 8 (p. 40) shows k-means wins; no external taxonomy.",
+  "R": "The tree fixes the factorisation η_j(x) = Π P(z_v=1|z_pa(v)=1,x) (Prop. 1, §3, p. 7) and each node's training target z_v (AssignToNodes); regret of the PLT is bounded by node-classifier regrets weighted by P(z_pa(v)=1) (Theorems 2–7) — PLT/hierarchical-softmax family = rubric R=2. Secondary R=1: O(log m) inference by pruning / priority queue (Theorem 1, Remark 2, p. 12). Index hint R=1 flagged.",
+  "W": "No reweighting or propensity; propensity mentioned only when describing PfastreXML (§7.5, p. 46); no PSP metrics reported.",
+  "M": "Eight TF-IDF text benchmarks from the XMC repository (Table 4, p. 35); AttentionXML excluded because it 'runs over raw textual data' (p. 35)."
+ },
+ "conflict_resolution": "Index hint (xmc-tree-hybrid) P=disjoint/G=learned/R=1: P, G confirmed; R re-coded to 2 (tree defines the probabilistic factorisation and per-node targets; regret bounds are structural) with R=1 as the secondary index role — same reasoning as prabhu2018parabel, flagged for the coding pass. max_L: index null → text 2,812,281 (Table 4, p. 35). Source discrepancy NOT smoothed: this paper says the original PLT (Jasinska 2016) used complete trees with labels assigned by frequency (§6.5, p. 33), whereas jasinska2016plt §6 (p. 7) states random complete b-ary trees.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 4, p. 35 (Amazon-3M: m=2,812,281; L_unit: leaves = labels)",
+ "datasets": [
+  {
+   "name": "EurLex-4K",
+   "L": 3993,
+   "N": 15539,
+   "source": "Table 4, p. 35 (dim X 5,000; test 3,809; avg |L_x| 5.31)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 4, p. 35 (dim X 203,882; test 306,782; avg 5.04)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Wiki10-30K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 4, p. 35 (dim X 101,938; test 6,616; avg 18.64)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "DeliciousLarge-200K",
+   "L": 205443,
+   "N": 196606,
+   "source": "Table 4, p. 35 (dim X 782,585; test 100,095; avg 75.54)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 4, p. 35 (dim X 1,617,899; test 587,084; avg 3.19)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "WikipediaLarge-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 4, p. 35 (dim X 2,381,304; test 783,743; avg 4.77)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 4, p. 35 (dim X 135,909; test 153,025; avg 5.45)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 4, p. 35 (dim X 337,067; test 742,507; avg 36.17)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel-T=3 47.52; DiSMEC 47.77; FastXML 45.26; PfastreXML 32.62)",
+   "value": 47.83,
+   "dataset": "Amazon-3M",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "P@5 napkinXC-T=3 (Parabel-T=3 42.57; DiSMEC 42.80)",
+   "value": 42.98,
+   "dataset": "Amazon-3M",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "training time (h) napkinXC-T=3 (Parabel-T=3 5.20; DiSMEC ≈18,800; FastXML 18.19)",
+   "value": 25.43,
+   "dataset": "Amazon-3M",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "prediction time per example (ms) napkinXC-T=3 (Parabel-T=3 1.53; DiSMEC ≈2,050)",
+   "value": 4.93,
+   "dataset": "Amazon-3M",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "model size (GB) napkinXC-T=3 (Parabel-T=3 31.43; DiSMEC 39.70)",
+   "value": 28.08,
+   "dataset": "Amazon-3M",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel 44.70; DiSMEC 45.37; PPDSparse 45.32; FastXML 36.90; PfastreXML 36.97)",
+   "value": 45.1,
+   "dataset": "Amazon-670K",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "training time (h) napkinXC-T=3 (Parabel 0.39; DiSMEC ≈1,830; FastXML 2.80)",
+   "value": 2.17,
+   "dataset": "Amazon-670K",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel 64.95; DiSMEC 64.94; PPDSparse 64.13; FastXML 49.85; PfastreXML 58.50)",
+   "value": 65.57,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "training time (h) napkinXC-T=3 (Parabel 0.81; DiSMEC ≈2,320)",
+   "value": 7.1,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel 68.66; DiSMEC 70.20; PPDSparse 70.16)",
+   "value": 69.24,
+   "dataset": "WikipediaLarge-500K",
+   "source": "Table 15, p. 48"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel 46.62; DiSMEC 45.50; FastXML 43.17; PfastreXML 17.44)",
+   "value": 49.65,
+   "dataset": "DeliciousLarge-200K",
+   "source": "Table 15, p. 47"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (DiSMEC 85.20; Parabel 84.49; FastXML 82.97)",
+   "value": 85.9,
+   "dataset": "Wiki10-30K",
+   "source": "Table 15, p. 47"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (Parabel 93.24; FastXML 93.03; DiSMEC 92.72)",
+   "value": 93.37,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 15, p. 47"
+  },
+  {
+   "metric": "P@1 napkinXC-T=3 (PPDSparse 83.83; DiSMEC 83.67; Parabel 81.80)",
+   "value": 81.94,
+   "dataset": "EurLex-4K",
+   "source": "Table 15, p. 47"
+  },
+  {
+   "metric": "P@1 k-means tree (random tree 44.04)",
+   "value": 61.96,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 8, p. 40"
+  },
+  {
+   "metric": "P@1 k-means tree (random tree 33.76)",
+   "value": 43.54,
+   "dataset": "Amazon-670K",
+   "source": "Table 8, p. 40"
+  },
+  {
+   "metric": "P@1 k-means tree (random tree 37.77)",
+   "value": 46.09,
+   "dataset": "Amazon-3M",
+   "source": "Table 8, p. 40"
+  },
+  {
+   "metric": "training time (h) k-means tree (random tree 48.09)",
+   "value": 7.07,
+   "dataset": "Amazon-3M",
+   "source": "Table 8, p. 40"
+  }
+ ],
+ "complexity": {
+  "train": "cost per example c(T,y) = 1 + Σ_v z_pa(v) (eq. 11, p. 11); Prop. 2: c(T,y) ≤ 1 + ‖y‖₁·depth_T·deg_T (p. 11); Remark 1: balanced tree of degree λ, depth log_λ m, k-sparse labels → O(k log m) (p. 12); optimal-cost tree NP-hard, balanced trees give a logarithmic approximation (p. 12); node classifiers LIBLINEAR (batch) or AdaGrad (incremental), Table 5 p. 36",
+  "inference": "threshold search: c_τ(T,x) ≤ 1 + ⌊P̂/τ⌋·depth_T·deg_T (Theorem 1, eq. 12, p. 12) → O(log m) for constant-degree balanced trees (Remark 2, p. 12); top-k via uniform-cost search with priority queue, O(log m) per queue operation (p. 12); vs beam search (Parabel) Table 7",
+  "memory": "≤ 2m − 1 node models → O(m) (§3.3, p. 12); measured 28.08 GB napkinXC-T=3 on Amazon-3M (Table 15, p. 48)",
+  "source": "§3.3 pp. 11–12; Tables 5, 8, 15 pp. 36, 40, 47–48"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none within a tree; ensemble of T=3 trees from different random k-means initialisations (§6.6, p. 33)",
+  "similarity_source": "label profile vectors (average of training feature vectors tagged by the label) clustered by top-down balanced k-means (§6.5, p. 33); alternatives: complete tree by frequency (XMLC-PLT), Huffman (HSM), random",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced k-means (clusters of approximately equal size), pre-leaves of degree ~100; napkinXC-T=3 uses arity 16 (§7.5, p. 47)",
+  "overlap_degree_m": "1 per tree (T=3 ensemble)",
+  "build_cost": "not given as a formula; k-means tree reduces total training time vs random (Amazon-3M 48.09 h → 7.07 h, Table 8, p. 40)",
+  "tail_effect": "not measured (no PSP); k-means vs random tree gives up to +18 pp P@1 on WikiLSHTC-325K (Table 8, p. 40)"
+ },
+ "quotes": [
+  {
+   "text": "a generalization of hierarchical softmax for multi-label problems",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the training cost is c(T, y) = O(k log m)",
+   "loc": "Remark 1, p. 12"
+  },
+  {
+   "text": "finding the optimal tree structure in terms of the training cost is NP-hard",
+   "loc": "§3.3, p. 12"
+  },
+  {
+   "text": "Trees are built with hierarchical k-means clustering",
+   "loc": "§7.1, p. 35"
+  },
+  {
+   "text": "achieving the best precision@1 on 5 from 8 data sets",
+   "loc": "§7.5, p. 47"
+  },
+  {
+   "text": "can be even a thousand times faster in training and prediction than 1-vs-All",
+   "loc": "§7.5, p. 47"
+  },
+  {
+   "text": "is not consistent in terms of L1 estimation error and precision@k",
+   "loc": "§1.1.2, p. 3 (on the pick-one-label heuristic)"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "7.3",
+  "7.8",
+  "8.3",
+  "8.4",
+  "8.5",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T9",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Definitive PLT theory: model (Prop. 1), training/inference cost bounds (Prop. 2, Theorem 1 → O(k log m) / O(log m)), space O(m), L1-estimation and regret bounds for Hamming, micro/macro-F, precision@k via node-classifier regrets, reduction to HSM for multi-class, inconsistency of the pick-one-label heuristic for P@k (consistent for recall@k), fully online OPLT (Theorem 8). Unifies XMLC-PLT, PLT-vw, Parabel, Bonsai, extremeText, AttentionXML, napkinXC as instances (Table 3, p. 30). Table 15 (pp. 47–48) is a T13 source: simultaneous P@k / train h / ms per test point / GB for FastXML, PfastreXML, PPDSparse, DiSMEC, Parabel-T=3, napkinXC-T=3 on 8 collections — but DiSMEC/PPDSparse accuracies are taken from the literature and their times approximated. Discrepancy vs jasinska2016plt on the original tree type (frequency-ordered here vs random there) recorded, not smoothed. Deep methods excluded; authors concede AttentionXML is the best PLT instance. L_unit: leaves = labels. Code: github.com/mwydmuch/napkinXC.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "the problem of finding the optimal tree structure in terms of the training cost is NP-hard",
+   "new": "finding the optimal tree structure in terms of the training cost is NP-hard"
+  }
+ ]
+}

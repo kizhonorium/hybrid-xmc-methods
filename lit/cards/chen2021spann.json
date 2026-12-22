@@ -1,0 +1,169 @@
+{
+ "key": "chen2021spann",
+ "is_method": true,
+ "full_text": "full",
+ "P": "overlapping",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Closure multi-cluster assignment: a boundary vector x is stored in every posting list X_ij with Dist(x, c_ij) ≤ (1+ε1)·Dist(x, c_i1) (eq. 2, §3.2.2, pp. 4–5), diversified by an RNG rule, at most 8 replicas per vector (§4.2, p. 6); vectors near a centroid keep one copy.",
+  "G": "Hierarchical multi-constraint balanced clustering of the vectors themselves (eq. 1, §3.2.1, p. 4); no external structure of the items is used (SIFT/DEEP/SPACEV have no taxonomy; ablation compares only random / HC / HBC centroids, §4.2.3, p. 8).",
+  "R": "Speed index only (K nearest posting lists, pruned by ε2); no training loss.",
+  "W": "No notion of item frequency or tail.",
+  "M": "Modality-agnostic; SPACEV1B is a 'deep natural language encoding' from a commercial search engine (§4.1, p. 6), i.e. text embeddings; the other sets are image descriptors."
+ },
+ "conflict_resolution": "Index hint ⟨overlapping, learned, 1, none⟩ matches. Speed-up claims differ by recall threshold across the paper (Abstract: 2× to 90%; §4.2.1: >2× to 95% on SIFT1B) — kept as printed. Text is arXiv v1 (14 pp.); pages follow the manuscript, not NeurIPS 5199–5212.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed sets N = 1,000,000,000 (SIFT1B, DEEP1B, SPACEV1B; §4.1, p. 6); Bing deployment claimed at 'hundreds of billions scale' without numbers (§1, p. 2)",
+ "datasets": [
+  {
+   "name": "SIFT1M",
+   "L": null,
+   "N": 1000000,
+   "source": "§4.1, p. 6 (128-d float, 10,000 queries)"
+  },
+  {
+   "name": "SIFT1B",
+   "L": null,
+   "N": 1000000000,
+   "source": "§4.1, p. 6 (128-d byte, 10,000 queries)"
+  },
+  {
+   "name": "DEEP1B",
+   "L": null,
+   "N": 1000000000,
+   "source": "§4.1, p. 6 (96-d float, 10,000 queries)"
+  },
+  {
+   "name": "SPACEV1B (search-engine NL encoding)",
+   "L": null,
+   "N": 1000000000,
+   "source": "§4.1, p. 6 (100-d byte, 29,316 queries)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Speed-up over DiskANN to reach 95% recall@1 and recall@10 (same memory ≈32 GB)",
+   "value": ">2×",
+   "dataset": "SIFT1B",
+   "source": "§4.2.1, p. 7; Fig. 6(a)"
+  },
+  {
+   "metric": "Latency to 90% recall (DiskANN cannot reach 90% under 4 ms)",
+   "value": "≈1 ms",
+   "dataset": "SPACEV1B",
+   "source": "§4.2.1, p. 7; Fig. 6(b)"
+  },
+  {
+   "metric": "Speed-up over DiskANN to reach 90% recall (memory 60 GB)",
+   "value": ">2×",
+   "dataset": "DEEP1B",
+   "source": "§4.2.1, p. 7; Fig. 6(c)"
+  },
+  {
+   "metric": "Memory cost relative to all-in-memory index",
+   "value": "10%",
+   "dataset": "—",
+   "source": "§1, p. 2"
+  },
+  {
+   "metric": "Centroid fraction (posting lists / vectors)",
+   "value": "10–12% (experiments); saturates at 16% (ablation)",
+   "dataset": "1B sets / SIFT1M",
+   "source": "§4.2.1, pp. 6–7; §4.2.3, p. 8"
+  },
+  {
+   "metric": "Closure replicas: performance saturates at",
+   "value": 8,
+   "dataset": "SIFT1M",
+   "source": "§4.2.3, p. 8; Fig. 11"
+  },
+  {
+   "metric": "Queries needing ≤6 / ≤114 posting lists for top-1",
+   "value": "80% / 99%",
+   "dataset": "SIFT1M",
+   "source": "§2, p. 3"
+  },
+  {
+   "metric": "VQ capacity vs NSG/HNSW/SCANN/NGT/N2",
+   "value": "best at almost all recall levels",
+   "dataset": "SIFT1M",
+   "source": "§4.2.2, p. 7; Figs. 7–8"
+  }
+ ],
+ "complexity": {
+  "train": "hierarchical multi-constraint balanced clustering O(|X|·m·k·log_k N) instead of O(|X|·m·N) for direct N-way balanced clustering (m = vector dimension, N = number of posting lists, k small) (§3.2.1, p. 4); plus SPTAG index over centroid representatives",
+  "inference": "SPTAG (trees + RNG) search over centroids (10–16% of vectors) in sub-millisecond, then load ≤K posting lists pruned by Dist(q,c_ij) ≤ (1+ε2)·Dist(q,c_i1), each list ≤12 KB (byte) / 48 KB (float) → few disk reads (§3.2.1–3.2.3, pp. 4–6; §4.2, p. 6); measured ≈1 ms to 90% recall on SPACEV1B (§4.2.1, p. 7)",
+  "memory": "RAM: centroid representatives + SPTAG index ≈ 32 GB for SIFT1B/SPACEV1B, 60 GB for DEEP1B (§4.2.1, pp. 6–7), '10% of original memory cost' (§1, p. 2); posting lists on SSD with ≤8× replication of boundary vectors only",
+  "source": "§3.2.1–3.2.3, pp. 4–6; §4.2–4.2.1, pp. 6–7"
+ },
+ "index_scheme": {
+  "index_type": "partition (inverted file on SSD) with boundary replication + graph/tree index (SPTAG) over centroids in RAM",
+  "disjoint": false,
+  "overlap_mechanism": "closure assignment eq. (2): boundary vector stored in all lists within (1+ε1) of its nearest centroid distance, diversified by RNG rule (skip c_ij if Dist(c_ij, x) > Dist(c_ij−1, c_ij)), ≤8 replicas (§3.2.2, pp. 4–5; §4.2, p. 6)",
+  "similarity_source": "Euclidean distance to hierarchical balanced-clustering centroids, each replaced by its closest real vector (§3.2.1, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "explicit: penalty λ·Σ_i(|X_i| − |X|/N)^2 in the clustering objective (eq. 1, p. 4), applied hierarchically; max posting size 12 KB / 48 KB (§4.2, p. 6)",
+  "overlap_degree_m": "≤8 (boundary vectors only; ε1 = 10.0)",
+  "build_cost": "O(|X|·m·k·log_k N) clustering (§3.2.1, p. 4)",
+  "tail_effect": "not studied; ablations: balanced centroids (HBC) > hierarchical k-means (HC) > random (Fig. 10, p. 8); >1 replica 'improves the performance significantly', saturating at 8 (Fig. 11, p. 8)"
+ },
+ "quotes": [
+  {
+   "text": "augment the posting list by adding the points in the closure of the corresponding clusters",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "This means we only duplicate the boundary vectors",
+   "loc": "§3.2.2, p. 5"
+  },
+  {
+   "text": "it is better to be represented by posting lists located in different directions",
+   "loc": "§3.2.2, p. 5"
+  },
+  {
+   "text": "balance posting length is very important for inverted index based",
+   "loc": "§4.2.3, p. 8"
+  },
+  {
+   "text": "when the number of replicas is larger than 8, the performance cannot be improved",
+   "loc": "§4.2.3, p. 8"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "6",
+  "7.6",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Infrastructure paper (memory–SSD hybrid inverted index), not an XMC method: multilabel=false, max_L=null. Canonical index-level OVERLAPPING partition: explicit balance penalty (eq. 1) + closure replication of boundary vectors (eq. 2, ≤8 replicas, RNG-diversified) + query-aware pruning (eq. 3). Uses NO given structure of the items (clusters learned from vectors; ablation only random/HC/HBC). Ablations supply the T9 argument: balance and overlap each matter, overlap saturates at 8. Max scale 1e9 × 3 datasets (incl. SPACEV1B text embeddings); Bing 'hundreds of billions' claimed without numbers. No tables in the paper; clustering complexity O(|X|·m·k·log_k N) is the only closed form. hybrid=true in the infrastructure sense (SPTAG trees+RNG graph over centroids + inverted lists). Text = arXiv v1; pages are manuscript pages.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "when the number of replicas is larger than 8, the performance cannot be improved any more",
+   "new": "when the number of replicas is larger than 8, the performance cannot be improved"
+  }
+ ]
+}

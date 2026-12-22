@@ -1,0 +1,473 @@
+[
+  {
+    "key": "selyutin2021frahmentarni",
+    "type": "misc",
+    "title": "Фрагментарні моделі в задачах оптимальної класифікації",
+    "authors": [
+      "Сєлютін, Євген Кирилович"
+    ],
+    "year": 2021,
+    "venue": "Дисертація на здобуття ступеня доктора філософії, спец. 113 Прикладна математика, Запорізький національний університет",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://phd.znu.edu.ua/page/1367.ukr.html",
+    "pdf_url": "https://phd.znu.edu.ua/page//PhD/selyutin/Dis_17_06.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "PhD thesis (ZNU, applied mathematics) that develops fragmentary combinatorial structures and metaheuristic search for optimal-classification problems on discrete sets, linking them to graph covering by stars and facility-location formulations; experiments use randomly generated graphs with 50 vertices in sparse (50 edges) and dense (500 edges) variants.",
+    "description_uk": "Дисертація PhD ЗНУ (113 Прикладна математика, науковий керівник — Козін І. В.), захищена у 2021 р. Побудовано фрагментарні моделі та метаевристичні алгоритми для задачі оптимальної класифікації на дискретних множинах (покриття графу зірками, задача розміщення виробництва). Для огляду це методичний орієнтир: структура, обсяг і формат дисертації зі спец. 113 у ЗНУ; предметно «класифікація» тут — комбінаторне розбиття, а не навчання з учителем на 10^4–10^6 міток.",
+    "relevance": "positioning",
+    "axes": [],
+    "sections": [
+      2,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Title, author, specialty, supervisor (Козін Ігор Вікторович, not Кудін) and year read directly from the dissertation PDF and the ZNU defence listing (rector's order №429 від 29.09.2021). 'Optimal classification' here is a combinatorial-optimisation notion (partition of a discrete set), so the work is NOT a multi-label / XMC predecessor; include only as the format reference requested by the task. Annotation PDF: https://phd.znu.edu.ua/page//PhD/selyutin/anotats__ya.pdf; defence video linked from the listing."
+  },
+  {
+    "key": "chaplynskyi2023ubertext",
+    "type": "inproceedings",
+    "title": "Introducing UberText 2.0: A Corpus of Modern Ukrainian at Scale",
+    "authors": [
+      "Chaplynskyi, Dmytro"
+    ],
+    "year": 2023,
+    "venue": "Proceedings of the Second Ukrainian Natural Language Processing Workshop (UNLP 2023), ACL",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2023.unlp-1.1",
+    "url": "https://aclanthology.org/2023.unlp-1.1/",
+    "pdf_url": "https://aclanthology.org/2023.unlp-1.1.pdf",
+    "verified_how": "crossref",
+    "abstract": "Presents UberText 2.0, a large deduplicated corpus of modern Ukrainian (about 3.27 billion tokens across roughly 8.6 million texts) intended as pre-training and benchmarking material for Ukrainian language models.",
+    "description_uk": "Корпус UberText 2.0 — базовий ресурс для попереднього навчання україномовних енкодерів (ukr-RoBERTa, ukr-ELECTRA тощо), на яких будуються трансформерні класифікатори для української. Для огляду важливий як відповідь на питання, чи існує достатній текстовий ресурс для нейронного енкодера в гібридній XMC-архітектурі для тендерів українською; це також точка відліку для секції про дані та номенклатури.",
+    "relevance": "supporting",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11.3,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record confirms title, single author, venue and year; token/text counts (3.274 B tokens, 8.59 M texts) taken from the ACL Anthology volume page abstract."
+  },
+  {
+    "key": "syvokon2023uagec",
+    "type": "inproceedings",
+    "title": "UA-GEC: Grammatical Error Correction and Fluency Corpus for the Ukrainian Language",
+    "authors": [
+      "Syvokon, Oleksiy",
+      "Nahorna, Olena",
+      "Kuchmiichuk, Pavlo",
+      "Osidach, Nastasiia"
+    ],
+    "year": 2023,
+    "venue": "Proceedings of the Second Ukrainian Natural Language Processing Workshop (UNLP 2023), ACL",
+    "arxiv_id": "2103.16997",
+    "doi": "10.18653/v1/2023.unlp-1.12",
+    "url": "https://aclanthology.org/2023.unlp-1.12/",
+    "pdf_url": "https://aclanthology.org/2023.unlp-1.12.pdf",
+    "verified_how": "crossref",
+    "abstract": "Introduces the first professionally annotated grammatical-error-correction and fluency corpus for Ukrainian, collected from native and non-native contributors across writing domains and released publicly; positioned as a resource for low-resource, morphologically rich NLP.",
+    "description_uk": "Перший професійно анотований корпус виправлення граматичних помилок для української мови (Grammarly). Для огляду — не метод класифікації, а маркер зрілості україномовної NLP-інфраструктури: наявність еталонних корпусів, на яких перевіряються україномовні енкодери, що потім використовуються як текстова гілка гібридних XMC-моделей.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11.3
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref lists four authors for the UNLP 2023 version; the arXiv API record (2103.16997v2) lists only Syvokon and Nahorna — author lists differ between versions. Sentence counts also differ: 20,715 in the arXiv v2 abstract vs 33,735 on the ACL Anthology page (corpus version 2). Not a classification resource; included because the task named it explicitly as a Ukrainian-NLP anchor."
+  },
+  {
+    "key": "daniiel2026benchmark",
+    "type": "article",
+    "title": "Набір даних українських новин як бенчмарк для класифікації текстів",
+    "authors": [
+      "Данієль, Я.",
+      "Максименко, Д.",
+      "Панченко, Д.",
+      "Калиниченко, О.",
+      "Турута, О."
+    ],
+    "year": 2026,
+    "venue": "Біоніка інтелекту, 1(104), 75–80",
+    "arxiv_id": null,
+    "doi": "10.30837/bi.2026.1(104).09",
+    "url": "https://bionics.nure.ua/article/view/360927",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Addresses the lack of benchmark datasets for Ukrainian text classification by proposing a low-annotation-effort dataset-construction framework and a Ukrainian news corpus, then benchmarks mBERT, Slavic BERT, ukr-RoBERTa, ukr-ELECTRA and XLM-R against an NB-SVM baseline; ukr-RoBERTa, ukr-ELECTRA and XLM-R perform best, with XLM-R stronger on long texts and ukr-RoBERTa on short ones.",
+    "description_uk": "Україномовний бенчмарк класифікації новин (ХНУРЕ) з порівнянням трансформерних енкодерів для української. Для огляду — єдина знайдена вітчизняна робота, що систематично оцінює україномовні енкодери саме в задачі класифікації текстів; показує, який енкодер брати за текстову гілку гібридної XMC-системи для тендерів. Задача плоска, багатокласова, малий простір міток — тобто не XMC.",
+    "relevance": "supporting",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11.3,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "English title per Crossref: 'Text Classification Benchmark of Ukrainian News Dataset'. Author initials as printed on the journal page; full first names not given there. Number of classes and dataset size not stated in the abstract — left null. Flat multi-class, not multi-label / hierarchical."
+  },
+  {
+    "key": "melnychuk2025multilabel",
+    "type": "inproceedings",
+    "title": "Comparing Methods for Multi-Label Classification of Manipulation Techniques in Ukrainian Telegram Content",
+    "authors": [
+      "Melnychuk, Oleh"
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025), ACL, pp. 45–48",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2025.unlp-1.5",
+    "url": "https://aclanthology.org/2025.unlp-1.5/",
+    "pdf_url": "https://aclanthology.org/2025.unlp-1.5.pdf",
+    "verified_how": "crossref",
+    "abstract": "Compares approaches to multi-label classification of manipulation techniques (ten technique labels) in Ukrainian Telegram posts within the UNLP 2025 shared task; a fine-tuned XLM-RoBERTa gives the best results among the compared methods.",
+    "description_uk": "Багатоміткова класифікація україномовних текстів (10 технік маніпуляції) у межах спільного завдання UNLP 2025; найкращий результат — донавчений XLM-RoBERTa. Для огляду це найближчий україномовний приклад саме мультиміткової постановки з нейронним енкодером; простір міток крихітний (L = 10), тож робота ілюструє режим «малий L», від якого відштовхується таксономія масштабу.",
+    "relevance": "supporting",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11.3,
+      1.1
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 10,
+    "max_L_source": "abstract",
+    "notes": "Crossref confirms title/author/venue/pages; the '10 techniques' and 'XLM-RoBERTa best' facts come from the ACL Anthology volume listing, not from a full-text read."
+  },
+  {
+    "key": "kyslyi2025sharedtask",
+    "type": "inproceedings",
+    "title": "The UNLP 2025 Shared Task on Detecting Social Media Manipulation",
+    "authors": [
+      "Kyslyi, Roman",
+      "Romanyshyn, Nataliia",
+      "Sydorskyi, Volodymyr"
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025), ACL, pp. 105–111",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2025.unlp-1.12",
+    "url": "https://aclanthology.org/2025.unlp-1.12/",
+    "pdf_url": "https://aclanthology.org/2025.unlp-1.12.pdf",
+    "verified_how": "crossref",
+    "abstract": "Overview of a shared task on manipulation in Ukrainian social media with two subtasks — multi-label technique classification and span identification — built on 9,557 expert-annotated Telegram posts; 22 of 51 registered teams submitted 595 runs, evaluated by macro-F1 (classification) and token-level F1 (spans).",
+    "description_uk": "Організаційна стаття спільного завдання UNLP 2025: 9 557 анотованих постів з українських Telegram-каналів, підзадачі — багатоміткова класифікація технік маніпуляції та виділення спанів; метрики — macro-F1 і token-F1. Для огляду це єдиний знайдений україномовний мультимітковий бенчмарк з відкритим лідербордом, корисний у секціях про дані й методологію оцінювання як контраст до XMC-бенчмарків з 10^4–10^6 міток.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      11.3,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref-verified record; dataset size, team counts and metrics read from the ACL Anthology abstract page. Number of technique labels not stated on that page (Melnychuk 2025 reports ten)."
+  },
+  {
+    "key": "haltiuk2025kobza",
+    "type": "inproceedings",
+    "title": "On the Path to Make Ukrainian a High-Resource Language",
+    "authors": [
+      "Haltiuk, Mykola",
+      "Smywiński-Pohl, Aleksander"
+    ],
+    "year": 2025,
+    "venue": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025), ACL, pp. 120–130",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2025.unlp-1.14",
+    "url": "https://aclanthology.org/2025.unlp-1.14/",
+    "pdf_url": "https://aclanthology.org/2025.unlp-1.14.pdf",
+    "verified_how": "crossref",
+    "abstract": "Releases Kobza, a deduplicated Ukrainian corpus of nearly 60 billion tokens, and Modern-LiBERTa, described as the first Ukrainian transformer encoder supporting contexts up to 8,192 tokens, reporting competitive results on standard Ukrainian NLP benchmarks, especially those needing broad context.",
+    "description_uk": "Корпус Kobza (~60 млрд токенів) і довгоконтекстний енкодер Modern-LiBERTa (8 192 токени) для української. Для огляду — актуальний стан україномовних енкодерів, що можуть слугувати текстовою гілкою гібридних XMC-моделей для довгих тендерних описів; довгий контекст важливий, бо тендерна документація значно довша за заголовок закупівлі.",
+    "relevance": "supporting",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11.3,
+      7.4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref-verified; corpus size and context length from the ACL Anthology abstract page. No classification experiments named in the abstract; benchmark names not listed there."
+  },
+  {
+    "key": "dulishkovych2026hierarchical",
+    "type": "article",
+    "title": "Ієрархічна класифікація українських діалектизмів за географічним походженням на основі нейронних мереж",
+    "authors": [
+      "Дулішкович, Г. І.",
+      "Міца, О. В."
+    ],
+    "year": 2026,
+    "venue": "Наукові записки (Українська академія друкарства), 1(72), 170–180",
+    "arxiv_id": null,
+    "doi": "10.32403/1998-6912-2026-1-72-170-180",
+    "url": "https://doi.org/10.32403/1998-6912-2026-1-72-170-180",
+    "pdf_url": "https://nz.uad.lviv.ua/static/media/1-72/18.pdf",
+    "verified_how": "crossref",
+    "abstract": "Builds a three-level (oblast → raion → settlement) geographic classifier for 46,905 Ukrainian dialect words from a crowdsourced dialect map: a hybrid CharBiLSTM with two parallel character encoders (orthographic and phonetic) classifies among 15 oblasts (Top-3 97.36%, Top-5 99.76% on a 5,000-word test set), while the finer levels are resolved by cascaded filtering of a search index plus cosine k-NN in a 512-dimensional latent space (51.18% at raion, 62.51% at settlement), with accuracy limited by the skewed data distribution.",
+    "description_uk": "Ужгородська робота, де ієрархію адміністративно-територіального поділу використано як каскад: нейронний енкодер розв'язує верхній рівень (15 областей), а нижні рівні — через фільтрацію пошукового індексу та k-NN у 512-вимірному латентному просторі. Це вітчизняний приклад саме гібридної схеми «енкодер + індекс/пошук + ієрархічне обмеження», тобто малорозмірний аналог архітектур, що є предметом огляду; автори також фіксують падіння точності на дрібних рівнях через нерівномірний (довгохвостий) розподіл даних.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      8,
+      7.3,
+      1.1
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref gives the English title 'Hierarchical classification of Ukrainian dialect words by geographic origin using neural networks'; Ukrainian title, affiliations (Uzhhorod National University) and all numbers read from the journal PDF. Top-level L = 15; counts of raion/settlement classes are not given in the abstract, so max_L is left null. Taxonomy hint is provisional (R=2 because the hierarchy is enforced by cascade filtering, not by a loss term)."
+  },
+  {
+    "key": "anisimov2025comparative",
+    "type": "article",
+    "title": "Comparative Analysis of Neural Network Models for Text Classification Problems",
+    "authors": [
+      "Anisimov, A. V.",
+      "Marchenko, O. O.",
+      "Nasirov, E. M.",
+      "Taranukha, V. Y."
+    ],
+    "year": 2025,
+    "venue": "Cybernetics and Systems Analysis, 61(3), 339–346",
+    "arxiv_id": null,
+    "doi": "10.1007/s10559-025-00772-0",
+    "url": "https://doi.org/10.1007/s10559-025-00772-0",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A comparative study of neural-network models for text classification published in the English edition of the Ukrainian journal Kibernetyka ta Systemnyi Analiz; the abstract could not be retrieved (Springer page gated, Semantic Scholar record has no abstract), so the compared architectures and datasets are not characterised here.",
+    "description_uk": "Стаття київської групи (Анісімов, Марченко, Насіров, Тарануха) у «Кібернетиці та системному аналізі» 2025 р. з порівняльним аналізом нейромережевих моделей для класифікації текстів. Для огляду — свідчення присутності теми в провідному вітчизняному журналі, названому в переліку фахових видань; конкретні архітектури, набори даних і чи є постановка мультимітковою — не підтверджено, бо анотацію не вдалося відкрити.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      1.1,
+      7.4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Bibliographic record verified via Crossref (title, four authors, journal, volume/issue/pages, May 2025). Ukrainian-language original title in «Кібернетика та системний аналіз» NOT verified. Abstract inaccessible: link.springer.com redirected to an IdP cookie gate; api.semanticscholar.org returned the record with abstract=null. Author affiliations not verified. Must be read before citing for any specific claim."
+  },
+  {
+    "key": "kryvokhata2019iot",
+    "type": "article",
+    "title": "Використання генетичних алгоритмів при розробці IoT систем класифікації звуку",
+    "authors": [
+      "Кривохата, А. Г.",
+      "Кудін, О. В.",
+      "Горбенко, В. І."
+    ],
+    "year": 2019,
+    "venue": "Computer Science and Applied Mathematics (Запорізький національний університет), № 2, 69–74",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://journalsofznu.zp.ua/index.php/comp-science/article/view/239",
+    "pdf_url": "https://journalsofznu.zp.ua/index.php/comp-science/article/download/239/207",
+    "verified_how": "publisher-page",
+    "abstract": "Discusses machine-learning models for classifying sounds of different origin (speech, music, environmental) in resource-constrained IoT settings such as Smart City / Smart Farming, decomposing the pipeline into representation, feature, classifier and deployment stages and using genetic algorithms to search for an efficient classifier configuration.",
+    "description_uk": "Стаття наукового керівника (Кудін О. В.) з класифікації акустичних даних у IoT-системах з обмеженими ресурсами, де генетичні алгоритми використано для добору конфігурації класифікатора. Для огляду — не XMC і не текст, але це верифікована публікація керівника з тематики класифікації в журналі ЗНУ; фіксує вихідний контекст дисертації (класифікація за обмежених обчислювальних ресурсів).",
+    "relevance": "positioning",
+    "axes": [],
+    "sections": [
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Metadata (English title 'Design sound classification IoT system with genetic algorithms', three authors, issue 2 (2019), pp. 69–74, published online 2020-03-03) read from the journal's citation meta tags. No DOI on the article page. Closely related Crossref-verified item by the same group: Kudin O., Kryvokhata A., Gorbenko V. I., 'Developing a Deep Learning Sound Classification System for a Smart Farming', ECS Meeting Abstracts MA2020-01(26), 1853, DOI 10.1149/MA2020-01261853mtgabs (not listed separately — a meeting abstract). Also found, not included: Кривохата, Кудін, Давидовський, Лісняк, 'Застосування ансамблевого навчання в задачах класифікації акустичних даних', same journal, № 1 (2018), pp. 48–60, no DOI."
+  },
+  {
+    "key": "nosenko2026slm",
+    "type": "article",
+    "title": "Ефективність малих LLM у системах периферійного штучного інтелекту",
+    "authors": [
+      "Носенко, М. І.",
+      "Кудін, О. В."
+    ],
+    "year": 2026,
+    "venue": "Computer Science and Applied Mathematics (Запорізький національний університет), № 1, 80–86",
+    "arxiv_id": null,
+    "doi": "10.26661/2786-6254-2026-1-08",
+    "url": "https://journalsofznu.zp.ua/index.php/comp-science/article/view/5026",
+    "pdf_url": "https://journalsofznu.zp.ua/index.php/comp-science/article/download/5026/4790",
+    "verified_how": "crossref",
+    "abstract": "Fine-tunes a small language model (Qwen2.5-3B-Instruct) with LoRA via Unsloth to act as an on-device English-grammar tutor for Ukrainian speakers, using GPT-4o-generated training data filtered by an LLM-as-a-judge (GPT-5.1) on custom quality metrics, and reports a clear gain over the base model in producing structured JSON tasks.",
+    "description_uk": "Найновіша публікація керівника (Кудін О. В.) про донавчання малих LLM для периферійних пристроїв: LoRA, синтетичні дані від GPT-4o, фільтрація «LLM-як-суддя». Для огляду — дотична до секції про генеративні/LLM-підходи (7.7) і до питання обчислювальної економності, яке в XMC є наскрізним; безпосередньо класифікації не стосується.",
+    "relevance": "positioning",
+    "axes": [],
+    "sections": [
+      7.7,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record (issued 2026-04-24) and journal meta tags agree on title, two authors, issue, pages and DOI. Kudin's ORCID 0000-0002-5917-9127 (Zaporizhzhia National University) lists 14 works, mostly FEM/composite mechanics, neural PDE solvers and the sound-classification line; no XMC / text-classification work found."
+  },
+  {
+    "key": "memetova2017cpv",
+    "type": "techreport",
+    "title": "Використання Єдиного закупівельного словника (CPV) в Україні",
+    "authors": [
+      "Меметова, Інна",
+      "Шаповал, Наталя"
+    ],
+    "year": 2017,
+    "venue": "Policy Brief, Центр вдосконалення закупівель Київської школи економіки (KSE CEP); проєкт «Прозорість та підзвітність у державному управлінні та послугах» (USAID/UKAID)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://cep.kse.ua/article/cpv/CPV.pdf",
+    "pdf_url": "https://cep.kse.ua/article/cpv/CPV.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Policy brief on how Ukrainian contracting authorities use the ДК 021:2015 classifier (the Ukrainian CPV translation): traces its lineage (ДК 016-97, ДК 016:2010, CPA/CPC/ISIC, CPV 1993–2008), analyses a survey of buyers and suppliers, shows that only 5,434 of the 9,458 main-vocabulary codes had been used in Prozorro as of mid-2017 and that most notices stop at the 4th digit, and recommends coding at the deepest hierarchy level.",
+    "description_uk": "Аналітична записка КШЕ про практику застосування ДК 021:2015 (український переклад CPV) у Prozorro: історія класифікатора, опитування замовників і постачальників, статистика глибини кодів. Ключове для огляду: із 9 458 кодів основного словника станом на 17.06.2017 використано лише 5 434, а більшість закупівель кодуються на 4-му знаку — тобто прикладна номенклатура має ієрархію глибиною до 9 знаків і різко довгохвостий розподіл використання кодів, що є двома з чотирьох осей огляду.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      11.3,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": 9458,
+    "max_L_source": "text (statistics section: '5434 з 9458 кодів станом на 17.06.2017')",
+    "notes": "Year 2017 inferred from the PDF creation date (2017-07-05) and the latest data cut in the text (17.06.2017); the document itself carries no printed date. Grey literature (policy brief), not peer-reviewed. Author affiliations as printed: KSE Centre of Excellence in Procurement."
+  },
+  {
+    "key": "hrybanovskyi2020cpv4",
+    "type": "techreport",
+    "title": "Оцінка впливу зміни правил визначення предмету закупівлі («4 знак CPV-коду») на конкуренцію в Prozorro",
+    "authors": [
+      "Грибановський, Олексій"
+    ],
+    "year": 2020,
+    "venue": "Policy Brief, Центр вдосконалення закупівель Київської школи економіки (KSE CEP); проєкт «Прозорість та підзвітність у державному управлінні та послугах» (USAID/UKAID)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://cep.kse.ua/article/policy_brief/CPV4.pdf",
+    "pdf_url": "https://cep.kse.ua/article/policy_brief/CPV4.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Estimates, on 2019 Prozorro data (competitive procurement worth about 390 bn UAH), what would change if the procurement subject were defined at the deepest ДК 021:2015 code instead of the customary 4th digit (class): the shift of above-threshold procurement is bounded at 8.9–12.5 bn UAH (2.3–3.2%), and the brief documents the 9-digit hierarchical structure (9,458 main-vocabulary codes) and cases where one class (e.g., 33600000-6 pharmaceuticals) fans out into ~100 finer codes.",
+    "description_uk": "Записка КШЕ (дата-аналітик О. Грибановський) з моделюванням наслідків переходу від 4-го знаку до найглибшого коду ДК 021:2015 при визначенні предмета закупівлі; описано ієрархію 9-значного коду (розділ–група–клас–категорія–підкатегорія + контрольна цифра) та розподіл закупівель 2019 р. за глибиною коду. Для огляду це джерело формальних параметрів прикладної номенклатури (рівні ієрархії, 9 458 кодів, регуляторний «рівень класу»), тобто визначає, на якому рівні ієрархії фактично формулюється цільова мітка тендерної класифікації.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      11.3,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": 9458,
+    "max_L_source": "section 'Поточне використання ДК 021:2015 в Prozorro' (9457 + code 'Невизначено')",
+    "notes": "The PDF carries no printed date; year 2020 inferred from the text, which discusses Мінекономіки order №708 of 15.04.2020 and order №1082 of 11.06.2020 (in force 17.07.2020) and uses 2019 as the latest full data year. Data source cited in the brief: bipro.prozorro.org. Grey literature."
+  },
+  {
+    "key": "minekonomrozvytku2015dk021",
+    "type": "legal",
+    "title": "Про затвердження національного класифікатора України ДК 021:2015 та скасування національного класифікатора України ДК 021:2007",
+    "authors": [
+      "Міністерство економічного розвитку і торгівлі України"
+    ],
+    "year": 2015,
+    "venue": "Наказ № 1749 від 23.12.2015 (чинна редакція від 24.04.2020), zakon.rada.gov.ua",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/rada/show/v1749731-15",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The ministerial order that approves the national classifier ДК 021:2015 «Єдиний закупівельний словник» (the Ukrainian adaptation of the EU Common Procurement Vocabulary) and repeals ДК 021:2007; it is the normative source of the label taxonomy used in Prozorro.",
+    "description_uk": "Нормативний акт, яким затверджено ДК 021:2015 — національну версію CPV, обов'язкову для визначення предмета закупівлі в Prozorro з 01.01.2016. Для огляду — первинне джерело самої номенклатури міток (ієрархічний 9-значний код), на якій формулюється прикладна інстанція дисертації; має цитуватися разом із Порядком визначення предмета закупівлі, що фіксує рівень агрегації (4-й знак).",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      11.3,
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Title, issuing body, number, date and current revision (24.04.2020) confirmed on the zakon.rada.gov.ua page; the classifier's body text (code list) was not loaded. Companion act, title/number/date also confirmed on zakon.rada.gov.ua but text not loaded: Наказ Мінекономіки № 708 від 15.04.2020 «Про затвердження Порядку визначення предмета закупівлі» (https://zakon.rada.gov.ua/laws/show/z0500-20) — the rule that goods/services are defined at the 4th digit (клас) is described in the KSE briefs, not verified in the act's text here. Harmonisation with EU Regulation 2195/2002 as amended by 213/2008 is stated in the KSE 2017 brief."
+  },
+  {
+    "key": "oecd2025governing",
+    "type": "book",
+    "title": "Governing with Artificial Intelligence",
+    "authors": [
+      "OECD"
+    ],
+    "year": 2025,
+    "venue": "OECD Publishing, Paris (monograph); chapter «AI in public procurement»",
+    "arxiv_id": null,
+    "doi": "10.1787/795de142-en",
+    "url": "https://doi.org/10.1787/795de142-en",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "OECD monograph on the use of AI across core government functions; its public-procurement chapter surveys AI applications in e-procurement systems, and search-engine excerpts of that chapter state that Ukraine's Prozorro uses a machine-learning solution to predict the correct CPV/ДК 021 code for goods and services.",
+    "description_uk": "Монографія ОЕСР 2025 р. про ШІ в державному управлінні з розділом про публічні закупівлі. Значуща для огляду тим, що (за пошуковим витягом з розділу) фіксує наявність у Prozorro ML-рішення для передбачення коду CPV/ДК 021 — тобто прикладна інстанція дисертації вже має індустріальний прототип, що вмотивовує огляд саме гібридних XMC-методів з ієрархією. Це єдине знайдене джерело, що прямо пов'язує Prozorro з автоматичною класифікацією за ДК 021.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      1.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Bibliographic record (monograph, 2025, DOI 10.1787/795de142-en) verified via Crossref. The ProZorro/CPV-prediction sentence was seen ONLY in a search-engine digest of the chapter page https://www.oecd.org/en/publications/2025/06/governing-with-artificial-intelligence_398fa287/full-report/ai-in-public-procurement_2e095543.html — every direct fetch (WebFetch, curl via DOI resolver) returned HTTP 403 (Cloudflare). Read the chapter PDF and locate the exact sentence/box before citing. A related non-Ukrainian industry source (Haskoning blog 'Predicting CPV codes from tender texts', per-level models, ~76% top-level accuracy) was found but not included. No Ukrainian peer-reviewed paper on ML classification of Prozorro tenders by ДК 021 was found (see caveats)."
+  }
+]

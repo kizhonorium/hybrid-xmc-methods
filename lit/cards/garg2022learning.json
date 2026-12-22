@@ -1,0 +1,173 @@
+{
+ "key": "garg2022learning",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partition: full softmax over all leaf classes (eq. 1, p. 5) plus a full softmax head per hierarchy level; no candidate narrowing or index.",
+  "G": "'Label hierarchies are often available apriori' (Abstract); taxonomies taken from [16] for CIFAR-100 and from Bertinetto et al. [4] for iNaturalist-19 and tieredImageNet-H/WordNet (§4.1, p. 8).",
+  "R": "Structure enters as explicit extra loss terms weighted by parent–child relations on top of leaf CE: L_shc = JSD between coarse-head predictions and targets marginalised over child classes (eq. 2–3, p. 6), margin loss on coarse levels (eq. 4, p. 7), geometric consistency of super-class weight vs sum of sub-class weights (eq. 5, p. 7). No hard factorisation or constrained decoding (inference = flat argmax of the fine head), so not R=2; CRM (R=4) is only used as an external add-on in evaluation.",
+  "W": "No reweighting, propensity or augmentation; long-tailed iNaturalist-19 used exactly as in [4] without any tail mechanism.",
+  "M": "Image datasets CIFAR-100, iNaturalist-19, tieredImageNet-H (Table 1, p. 8); WideResNet-28-2 / ResNet-18 backbones (§4.2, p. 8)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed by the text; no conflict. max_L: index 1010 = Table 1, p. 8 (L_unit: leaves).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 1010,
+ "max_L_source": "Table 1, p. 8 (iNaturalist-19: 1010 classes, 8 levels; tieredImageNet-H: 608 classes, 13 levels; CIFAR-100: 100, 6 levels). L_unit: leaves.",
+ "datasets": [
+  {
+   "name": "CIFAR-100",
+   "L": 100,
+   "N": 45000,
+   "source": "Table 1, p. 8",
+   "depth": 6
+  },
+  {
+   "name": "iNaturalist-19",
+   "L": 1010,
+   "N": 187385,
+   "source": "Table 1, p. 8",
+   "depth": 8
+  },
+  {
+   "name": "tieredImageNet-H",
+   "L": 608,
+   "N": 425600,
+   "source": "Table 1, p. 8",
+   "depth": 13
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 error (%) HAF (CE 22.27)",
+   "value": 22.27,
+   "dataset": "CIFAR-100",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "Mistake severity (avg LCA dist on errors) HAF (CE 2.35)",
+   "value": 2.24,
+   "dataset": "CIFAR-100",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "Hier dist@5 HAF (CE 2.24)",
+   "value": 1.41,
+   "dataset": "CIFAR-100",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "Top-1 error (%) HAF (CE 36.44)",
+   "value": 36.4,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10"
+  },
+  {
+   "metric": "Mistake severity HAF (CE 2.39)",
+   "value": 2.28,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10"
+  },
+  {
+   "metric": "Hier dist@1 HAF (CE 0.87)",
+   "value": 0.83,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10"
+  },
+  {
+   "metric": "Hier dist@5 HAF (CE 1.97)",
+   "value": 1.62,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10"
+  },
+  {
+   "metric": "Top-1 error (%) Soft-labels beta=4 (cost of hierarchical loss; CE 36.44)",
+   "value": 74.7,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10"
+  },
+  {
+   "metric": "Top-1 error (%) HAF (CE 30.60)",
+   "value": 30.5,
+   "dataset": "tieredImageNet-H",
+   "source": "Table 4, p. 11"
+  },
+  {
+   "metric": "Mistake severity HAF (CE 7.05)",
+   "value": 7.03,
+   "dataset": "tieredImageNet-H",
+   "source": "Table 4, p. 11"
+  },
+  {
+   "metric": "Mistake severity HAF + CRM (CE + CRM 2.33)",
+   "value": 2.25,
+   "dataset": "iNaturalist-19",
+   "source": "Table 3, p. 10 (With CRM block)"
+  },
+  {
+   "metric": "Ablation mistake severity: CE-only 2.39 -> full HAF",
+   "value": 2.27,
+   "dataset": "iNaturalist-19",
+   "source": "Table 5, p. 12"
+  }
+ ],
+ "complexity": null,
+ "hier_loss": {
+  "penalty_source": "parent–child consistency: JSD between coarse-head prediction and child-marginalised fine prediction (eq. 2–3); JSD margin between differently-labelled pairs on coarse levels (eq. 4); cosine alignment of super-class weight with normalised sum of sub-class weights (eq. 5)",
+  "uses_tree_distance_in_loss": false,
+  "uses_label_frequency": false,
+  "label_setting": "single-label",
+  "max_L": 1010,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "mistake severity (avg LCA distance on errors), hierarchical distance @1/@5/@20 at unchanged top-1 error (§4.1, p. 8)"
+ },
+ "quotes": [
+  {
+   "text": "Conventional classifiers trained with the cross-entropy loss treat all misclassifications equally",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "HAF is a training time approach that improves the mistakes while maintaining top-1 error",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the feature vector partitioning limits its scalability to larger hierarchies",
+   "loc": "§1, p. 3 (on Chang et al.)"
+  },
+  {
+   "text": "We use the ground truth labels only at the finest level of the hierarchy",
+   "loc": "§3.1, p. 5"
+  },
+  {
+   "text": "HAF scales well with large label hierarchies",
+   "loc": "§1 contributions, p. 3"
+  }
+ ],
+ "sections": [
+  "8",
+  "8.1",
+  "8.4",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T12"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Single-label image classification with a given taxonomy. LCA distance appears only in the evaluation metrics (§4.1, p. 8); all structural loss terms use parent–child membership, no numeric d_T (authors explicitly contrast with LCA-based soft labels of Bertinetto, p. 6). Not a partition pipeline. Minor inconsistency: HAF on CIFAR-100 is 22.27/2.24 in Table 2 (p. 10) but 22.25/2.22 in the ablation Table 5 (p. 12); CE 22.27 vs 22.11 — different runs, not reconciled. Gain on the deepest hierarchy (tieredImageNet-H, 13 levels) is marginal (7.03 vs 7.05 severity, Table 4, p. 11). Direct comparison against HXE, soft-labels, CRM and Chang et al.; same datasets/protocol later reused by liang2023inducing. Code: github.com/07Agarg/HAF."
+}

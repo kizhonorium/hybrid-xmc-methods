@@ -1,0 +1,192 @@
+[
+ {
+  "ref": "key:amigo2022evaluating",
+  "field": "notes_add",
+  "value": "metric_sees=both. ICM (Information Contrast Model) є example-based set-based метрикою, яка «unlike HF, takes into account the statistical specificity of categories» (інформаційний зміст IC = −log P(c), тобто рідкісність) І водночас використовує ієрархію через IC спільних предків/ontological similarity; властивості 2-3 (True/Wrong Category Specificity) вимагають, щоб влучання/помилка в рідкісній категорії важили більше, властивість 1 - монотонність за ієрархічною відстанню.",
+  "evidence": "lit/text/amigo2022evaluating.txt lines 205-225 ('ICM is an example-based metric ... Just like HF, ICM is a set-based multi-label metric ... Unlike HF, ICM takes into account the statistical specificity of categories'; IC-based similarities Jiang-Conrath/Lin) and lines 266-300 (Properties 2-3: P(c1)<P(c2) => Eff(s∪{(i,c1)}) > Eff(s∪{(i,c2)})); ACL Anthology 10.18653/v1/2022.acl-long.399",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:kiritchenko2006learning",
+  "field": "notes_add",
+  "value": "metric_sees=tree-distance. hP/hR/hF розширюють істинну і передбачену множини міток усіма предками (крім кореня) і рахують мікро-усереднені precision/recall на розширених множинах: помилка карається тим слабше, чим більше спільних предків (глибина/близькість у дереві); частота класу в метриці відсутня - рідкісність не бачить.",
+  "evidence": "lit/text/kiritchenko2006learning.txt lines 427-445 ('each example belongs not only to its class, but also to all ancestors of the class in a hierarchical graph, except the root ... hP (hierarchical precision) and hR (hierarchical recall)'; Ĉi = ∪ Ancestors(ck), micro-averaged hP = |Ĉi∩Ĉ'i|/|Ĉ'i|); Springer 10.1007/11766247_34",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:kosmopoulos2015evaluation",
+  "field": "notes_add",
+  "value": "metric_sees=tree-distance. LCA-P/R/F (P_LCA, R_LCA, F_LCA) доповнюють Y і Ŷ вузлами на найкоротших шляхах до найнижчих спільних предків (LCA) і рахують set-based precision/recall на доповнених множинах; введено, щоб не перекарати вузли з багатьма предками. Жодного члена, що залежить від частоти класу, - рідкісність не бачить.",
+  "evidence": "lit/text/kosmopoulos2015evaluation.txt lines 782-800 ('Adding all the ancestors has the undesirable effect of over-penalizing errors that happen to nodes with many ancestors ... we propose the Lowest Common Ancestor Precision, Recall and F1') and 905-925 (P_LCA = |Ŷaug∩Yaug|/|Ŷaug|, R_LCA = |Ŷaug∩Yaug|/|Yaug|, F_LCA harmonic); Springer 10.1007/s10618-014-0382-x",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:jain2016extreme",
+  "field": "notes_add",
+  "value": "metric_sees=rarity. PSP@k/PSnDCG@k зважують кожну релевантну мітку 1/p_l, де propensity p_l = сигмоїдальна функція від кількості позитивів N_l (A, B - параметри датасету), отже рідкісні мітки отримують більшу вагу. Ієрархія в метриці відсутня: у статті вона згадується лише як спосіб оцінити повні лічильники N_l* для Вікіпедії (предки вважаються релевантними) при калібруванні моделі propensity.",
+  "evidence": "lit/text/jain2016extreme.txt lines 160-176 ('Section 5 develops a propensity model that naturally promotes the accurate prediction of infrequent labels with high ranks'; p_il = P(y_il=1 | y*_il=1)) and 318-336 ('Estimates of N_l* can be obtained for Wikipedia by leveraging its hierarchy. It is assumed that if a label is relevant to a Wikipedia article then so are all its ancestor labels'); ACM 10.1145/2939672.2939756",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "notes_add",
+  "value": "metric_sees=neither. ECE@k (calibration@k) обмежує ECE масою ймовірності top-k передбачень на приклад; обмеження мотивоване довгим хвостом (наївний ECE на XMC вироджується, бо для більшості хвостових міток φ_j(X) ≪ 1), але сама метрика не зважує мітки за частотою і не використовує структуру міток; калібрування на рівні окремих міток автори відкладають як майбутню роботу.",
+  "evidence": "lit/text/ullah2024labels.txt lines 44-56 ('As naive application of Expected Calibration Error (ECE) leads to meaningless results in long-tailed XMC datasets, we instead introduce the notion of calibration@k (e.g., ECE@k), which focusses on the top-k probability mass'), 170-182 ('As most labels are tail labels, and thus φ_j(X) ≪ 1 for much of the probability mass ... for Eurlex with Renee classifier, the resulting ECE would be 0.05') and 562-570 ('we aim to study the calibration properties at the level of individual labels' as future work); arXiv 2411.04276",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:schultheis2023generalized",
+  "field": "notes_add",
+  "value": "metric_sees=rarity (неявно). Бюджетовані «at-k» макро-міри (macro-P/R/F1@k, coverage@k) дають кожній мітці однакову вагу m^-1 (ψ_j = m^-1 ψ) без явного зважування за частотою, тому мітки з малою кількістю позитивів не можна ігнорувати: при відкиданні >90 % простору міток AmazonCat-13K макро-міри й coverage падають на 60-90 %, тоді як P@k майже не змінюється, а PSP@k - лише на 1-20 %. Структуру міток/відстань у дереві метрика не бачить.",
+  "evidence": "lit/text/schultheis2023generalized.txt lines 77-90 ('propensity-scored precision ... decreases by just 1%-20% despite discarding over 90% of the label space. In contrast, macro measures and coverage decrease between 60% and 90% if tail labels are ignored ... Macro-averaging treats all the labels equally important') and 231-246 (Eq. 9: Ψ = m^-1 Σ_j ψ(C(y_:j, ŷ_:j)); macro-precision/recall/F_β and coverage ψ_cov = 1[c11>0]); NeurIPS 2023 10.52202/075280-0978",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:lin2024space",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація від seed: усі експерименти (K-means центроїди дерева) повторено п'ять разів з різними seed на всіх наборах даних (§6.1; деталі в Appendix D).",
+  "evidence": "lit/text/lin2024space.txt lines 499-501 ('we conduct the experiments five times on all data sets using different seeds. More details of our experimental settings are in Appendix D')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:lin2024space",
+  "field": "sections_add",
+  "value": [
+   "12.5"
+  ],
+  "evidence": "same passage: multi-seed protocol is reporting-practice evidence for section 12.5",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:schultheis2023generalized",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація від seed: greedy/BCA-процедури виводу запущено 5 разів з різними seed, наведено mean ± std; std для макро-мір здебільшого < 0.25 (Appendix E.2, Tables 6-7); у §E.4 середні за 5 прогонів.",
+  "evidence": "lit/text/schultheis2023generalized.txt lines 1686-1690 ('We ran the procedures 5 times with different seeds and presented both mean and standard deviation, which is mostly less than 0.25 for the macro measures'), 1938-1939, 2410",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:schultheis2023generalized",
+  "field": "sections_add",
+  "value": [
+   "12.5"
+  ],
+  "evidence": "same passages (multi-seed reporting with std)",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:schultheis2024consistent",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: результати виводу усереднено за 10 прогонів рандомізованого класифікатора, наведено std (Tables 3, 5).",
+  "evidence": "lit/text/schultheis2024consistent.txt lines 597 ('we repeat the inference on the ...'), 1786 ('calculated based on 10 runs of the algorithm'), 2006 ('mean values over 10 runs of the inference')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:kim2024hierarchyaware",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація від seed: власні реалізації оцінено як середнє за 10 прогонів з випадковою ініціалізацією ваг зі std (Table 2; абляції Table 3 також 10 прогонів; дослідження гіперпараметрів Fig. 5 - 5 прогонів). Приклад std на EURLEX57K: BCE macro-F1 25.34±0.59 проти HBM 28.70±0.22.",
+  "evidence": "lit/text/kim2024hierarchyaware.txt lines 280-283 ('Values are derived by averaging results from ten runs with random weight initialization'), 349, 673; rows 274-279",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:kim2024hierarchyaware",
+  "field": "sections_add",
+  "value": [
+   "12.5"
+  ],
+  "evidence": "same passages",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:plaud2024revisiting",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація від seed: результати усереднено за чотирма окремими навчальними прогонами з різними seed (Table with ± values).",
+  "evidence": "lit/text/plaud2024revisiting.txt lines 366-368 ('Our results are derived from averaging over four separate training runs, each initialized with distinct random seeds'); rows 426-432",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:plaud2024revisiting",
+  "field": "sections_add",
+  "value": [
+   "12.5"
+  ],
+  "evidence": "same passage",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:xu2026improving",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Прийняття до TMLR підтверджено OpenReview (forum hf4zEWWIvE, venue 'Accepted by TMLR', cdate 2025-10-03) і коментарем arXiv v2 'Accepted for publication in TMLR, 2026'. Результати подано як mean ± σ; автори зазначають, що втрата precision при зростанні recall «often within two standard deviations».",
+  "evidence": "lit/text/xu2026improving.txt lines 510-512, 563-573 (± tables); OpenReview API v2 notes/search term 'rare nodes hierarchical multi-label' -> id hf4zEWWIvE; arXiv API id_list=2602.08986 (comment field)",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:singh2026graphconstrained",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Один seed: усі експерименти на одному GPU L40S із random seed 3407; дисперсія між прогонами не наведена.",
+  "evidence": "lit/text/singh2026graphconstrained.txt lines 792-793 ('All experiments use a single NVIDIA L40S (46 GB) GPU and random seed 3407')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:gupta2024dexml",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація від seed: автори вважають багатократні прогони на XMC-бенчмарках занадто дорогими і наводять 95 % довірчі інтервали лише для EURLex-4K і LF-AmazonTitles-131K (Appendix C.4, Table 14): напр. P@1 86.50±0.24 і 42.37±0.13.",
+  "evidence": "lit/text/gupta2024dexml.txt lines 1601-1603 ('Since XMC datasets are fairly big benchmarks so running multiple experiments with different seeds is very expensive ... mean and 95% confidence intervals ... for the smaller EURLex-4K and LF-AmazonTitles-131K'), 1626",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:gupta2022elias",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Без error bars: у чеклісті NeurIPS автори відповідають 'No' на питання про error bars щодо random seed.",
+  "evidence": "lit/text/gupta2022elias.txt lines 783-784 ('Did you report error bars (e.g., with respect to the random seed after running experiments multiple times)? [No]')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:mehta2024astra",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: Table 19 наводить 95 % довірчі інтервали для LF-AmazonTitles-131K (P@1 46.15±0.037) і LF-Wikipedia-500K (P@1 84.88±0.093).",
+  "evidence": "lit/text/mehta2024astra.txt lines 1271-1274 ('Table 19: Results with 95% confidence intervals ...')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:kharbanda2022cascadexml",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Практика seed-ансамблів: для більших наборів - ансамбль трьох BERT з різними seed ініціалізації; AttentionXML - 3 моделі, X-Transformer - 9 (BERT/RoBERTa/XLNet); дисперсія окремих прогонів не наводиться.",
+  "evidence": "lit/text/kharbanda2022cascadexml.txt lines 413-415 ('we make an ensemble of three BERT models with different seeds for random initialization ... AttentionXML uses ensemble of 3 models and X-Transformer uses 9 model ensemble')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:yu2022pecos",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Ансамблі в XMR: у літературі використовують лише однорідні моделі, отримані зміною random seed на етапах навчання (K-Means ініціалізація або початкові параметри).",
+  "evidence": "lit/text/yu2022pecos.txt lines 751-753",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:wydmuch2018extremetext",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: Table 2 - середні та std за 50 прогонів кожного експерименту з p-значеннями значущості (HSM vs PLT).",
+  "evidence": "lit/text/wydmuch2018extremetext.txt lines 1145-1146 ('Means and standard deviations of 50 runs of each experiment. The p-values ... indicate the significance')",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:jasinskakobus2020plt",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: за потреби експерименти повторено 5 разів (mean + standard errors); окремі порівняння - середні за 50 прогонів зі стандартними похибками, win/tie/loss і p-value.",
+  "evidence": "lit/text/jasinskakobus2020plt.txt lines 1795-1797 ('we repeated an experiment 5 times to eliminate the impact of the randomness of algorithms ... mean performance along with standard errors'), 2236, 2278-2290",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:wydmuch2021propensity",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: через випадковість побудови дерева всі PLT-експерименти повторено п'ять разів; наведено середнє та standard errors (напр. EurLex-4K PSP@1 PLT 36.00±0.07 vs PS-PLT 44.73±0.06).",
+  "evidence": "lit/text/wydmuch2021propensity.txt lines 261-263 ('the tree-building procedure involves randomness, we repeat all PLTs experiments five times and report the mean performance ... standard errors'), 426-431",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:galke2022progress",
+  "field": "notes_add",
+  "value": "[r2-longtail-hierarchy] Варіація: нейронні методи - mean і SD за п'ять прогонів; для чисел з літератури перевіряється, чи повідомлено кілька прогонів (переважно 5, інколи 10); Table 7 - ієрархічна мульти-міткова класифікація з SD де доступно.",
+  "evidence": "lit/text/galke2022progress.txt lines 866-875, 1142",
+  "confidence": "high"
+ }
+]

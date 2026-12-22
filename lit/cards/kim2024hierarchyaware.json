@@ -1,0 +1,78 @@
+{
+ "key": "kim2024hierarchyaware",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Units are fragments of the given taxonomy (a level in HPT, the children of one parent in HiDEC), not a built label index (§3.1, §3.3).",
+  "G": "Given hierarchies of RCV1-v2, NYT, EURLEX57K (Table 1, p. 7674); the unit set W is derived from the tree.",
+  "R": "Primary R=2: the loss is factorised over structural units, L = (1/|W|) sum_U [log-sum-exp over positives + log-sum-exp over negatives within U] (eq. 3, p. 7675), on top of the level-wise (HPT) / parent-to-children (HiDEC) factorisation of the base models; no term weighted by level, path or distance beyond that factorisation. Secondary R=3: the learnable bound t_U and biases are computed per unit from r_U (text + hierarchy), i.e. structure parameterises the loss. Index hint R=3 not adopted as primary.",
+  "W": "Confidence-based re-weighting of the loss: biases b_pos/b_neg = alpha*std(logits) raise the bound for positives / lower it for negatives 'to promote training on the low-confidence labels' (p. 7675) and the margin removes high-confidence labels from the loss (p. 7675) — 'mitigate label imbalance' (Abstract). Label frequency n_l is never used.",
+  "M": "Text: RCV1-v2, NYT news; EURLEX57K legal (Table 1)."
+ },
+ "conflict_resolution": "Index hint R=3 -> coded R=2 (R=3 secondary): eq. 3 is a per-unit factorised log-sum-exp (ZLPR generalisation) without a separate structure-weighted term; flagged for the coding pass. EURLEX57K depth printed as level 6 here vs depth 5 in im2023hidec Table 1 — not reconciled. Reproduction gap: official HiDEC RCV1-v2 87.96/69.97 vs authors' BCE re-implementation 87.70/70.82 (Table 2).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 4271,
+ "max_L_source": "Table 1, p. 7674 (EURLEX57K |V| = 4,271, level 6; L_unit: all labels of the hierarchy)",
+ "datasets": [
+  {"name": "RCV1-v2", "L": 103, "N": 20833, "N_dev": 2316, "N_test": 781265, "depth": 4, "units_HPT_HiDEC": "4 / 22", "avg_labels": 3.24, "tail_share": null, "source": "Table 1, p. 7674"},
+  {"name": "NYT", "L": 166, "N": 23345, "N_dev": 5834, "N_test": 7292, "depth": 8, "units_HPT_HiDEC": "8 / 52", "avg_labels": 7.60, "tail_share": null, "source": "Table 1, p. 7674"},
+  {"name": "EURLEX57K", "L": 4271, "N": 45000, "N_dev": 6000, "N_test": 6000, "depth": 6, "units_HPT_HiDEC": "6 / 1,168", "avg_labels": 5.00, "tail_share": "83% of labels occur fewer than 50 times in training (§4.5, p. 7678); few-shot = <50, zero-shot = 0 (Appendix A.1), zero-shot labels excluded", "source": "Table 1, p. 7674; §4.5, p. 7678"}
+ ],
+ "metrics": [
+  {"metric": "Macro-F1 (HPT+BCE, mean of 10 runs, ±0.59)", "value": 25.34, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HPT+ZLPR, ±0.26)", "value": 28.46, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HPT+HBM, ±0.22)", "value": 28.70, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Micro-F1 (HPT+HBM; BCE 71.57; ZLPR 75.54)", "value": 75.78, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HiDEC+BCE)", "value": 27.91, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HiDEC+ZLPR)", "value": 28.68, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HiDEC+HBM)", "value": 28.77, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Micro-F1 (HiDEC+HBM; BCE 75.14; ZLPR 76.16)", "value": 76.48, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HiDEC+HBM; BCE 70.82; ZLPR 70.61)", "value": 71.47, "dataset": "RCV1-v2", "source": "Table 2, p. 7676"},
+  {"metric": "Micro-F1 (HiDEC+HBM; BCE 87.70)", "value": 87.81, "dataset": "RCV1-v2", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HiDEC+HBM; BCE 69.80; ZLPR 70.14)", "value": 70.69, "dataset": "NYT", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 (HPT+HBM; BCE 68.66; ZLPR 69.69)", "value": 70.23, "dataset": "NYT", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 gain HBM over BCE, HPT (computed)", "value": 3.36, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 gain HBM over ZLPR, HPT (computed)", "value": 0.24, "dataset": "EURLEX57K", "source": "Table 2, p. 7676"},
+  {"metric": "Macro-F1 ablation HPT bounds only (base ZLPR 70.23; full HBM 70.55)", "value": 70.56, "dataset": "RCV1-v2", "source": "Table 3, p. 7677"}
+ ],
+ "complexity": {
+  "train": "same as base models (HPT / HiDEC) plus one single-hidden-layer FFN per model to predict unit bounds ('only a modest number of additional parameters', §3.3, p. 7676); biases computed with detached gradients",
+  "inference": "same as base model; per-unit dynamic threshold t_U replaces the fixed 0.5",
+  "memory": "not reported beyond 'modest' extra parameters",
+  "source": "§3.3, p. 7676"
+ },
+ "loss": {
+  "form": "margin / ranking: per-unit log-sum-exp over positives and negatives (ZLPR generalisation) with learnable unit bound t_U, biases b_pos/b_neg = alpha*std(logits), and margin m excluding high-confidence labels (eq. 3, p. 7675); reduces to ZLPR when t_U=0, no biases, no margin",
+  "penalty_source": "unit of the hierarchy (level in HPT, children-of-parent in HiDEC); bound and biases are per unit; no path or distance term",
+  "tree_distance_in_loss": "no",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro/Macro-F1, mean of 10 runs with std (Table 2); Macro-F1 over BCE on EURLEX57K +3.36 (HPT) / +0.86 (HiDEC), over ZLPR +0.24 / +0.09; frequency-quantile analysis (Fig. 4, p. 7678, no numbers): low-frequency clusters gain more on RCV1-v2, but on EURLEX57K gains concentrate in high-frequency clusters and diminish toward the tail"
+ },
+ "quotes": [
+  {"text": "still face static thresholding and label imbalance challenges", "loc": "Abstract, p. 7672"},
+  {"text": "to promote training on the low-confidence labels", "loc": "§3.2, p. 7675"},
+  {"text": "low-frequency clusters have more benefits than the high-frequency clusters", "loc": "§4.5, p. 7678 (RCV1-v2)"},
+  {"text": "83% of labels occurring fewer than 50 times", "loc": "§4.5, p. 7678 (EURLEX57K)"}
+ ],
+ "sections": ["8", "8.4", "9", "11", "12.5"],
+ "tables": ["T6", "T8", "T10", "T12"],
+ "year": 2024,
+ "code_available": true,
+ "notes": "HBM = ZLPR-style within-unit log-sum-exp loss with learnable per-unit bounds (dynamic thresholds at inference), std-based biases favouring low-confidence labels, and a margin that drops high-confidence labels; applied to HPT (unit = level) and HiDEC (unit = parent's children). Frequency n_l is NOT used — imbalance handled via confidence. Key tail evidence for §9 is double-edged: on RCV1-v2 (L=103) low-frequency quantiles gain most, on EURLEX57K (L=4,271; 83% of labels <50 examples) gains sit in the head and shrink toward the tail (Fig. 4, qualitative only); most of the EURLEX Macro-F1 gain over BCE is already delivered by ZLPR (HBM adds 0.09-0.24). All own numbers are 10-run means with std. Zero-shot labels excluded from evaluation. EURLEX57K depth printed as 6 (HiDEC paper prints 5). Code github.com/whitepurple/HBM-loss-for-HTC."
+}

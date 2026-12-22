@@ -1,0 +1,74 @@
+{
+ "key": "bhatia2015sleec",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Instance-partition: Algorithm 1 step 1 'Partition X into Q1..QC using k-means' clusters training points, not labels; per rubric instance clustering is P=none.",
+  "G": "Learned: k-means clusters over instances and a kNN graph Ω over label vectors are estimated from data; no taxonomy ('such hierarchies are unavailable', §1).",
+  "R": "Stated as 'Clustering based speedup' (§1): kNN restricted to the test point's cluster; secondary R=2 flavour — each point is hard-routed to one local embedding.",
+  "W": "Tail handled by design (kNN decoding, nearest-neighbour-preserving embeddings) without reweighting/propensity/augmentation/label-features/transfer; no listed W mechanism applies.",
+  "M": "Large datasets are text (Wikipedia, Amazon, Delicious, Ads); small set includes MediaMill (video features) and BibTeX (§5)."
+ },
+ "conflict_resolution": "Hint P=disjoint (xmc-classic) rejected: text shows the partition is over instances (Algorithm 1, §1), so P=none with instance-partition flag; G=learned and R=1 confirmed.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "embedding"
+ ],
+ "instance_partition": true,
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 1000000,
+ "max_L_source": "§5 'Data sets': 'Ads1M [15] (1M labels)' (proprietary); Table 1a row 'Ads-1m'; Abstract 'data sets with a million labels'",
+ "datasets": [
+  {"name": "Ads1M (proprietary)", "L": 1000000, "N": null, "source": "§5 Data sets; Table 1a"},
+  {"name": "Amazon (Amazon-670K)", "L": 670000, "N": null, "source": "§5 Data sets ('670K labels')"},
+  {"name": "WikiLSHTC", "L": 325000, "N": 1770000, "source": "Fig. 2 caption 'L= 325K, d = 1.61M, n = 1.77M'; §5 says '320K labels'"},
+  {"name": "DeliciousLarge", "L": 200000, "N": null, "source": "§5 Data sets ('200K labels')"},
+  {"name": "Wiki10", "L": 30000, "N": 14000, "source": "Fig. 2 caption 'L= 30K, d = 101K, n = 14K'"},
+  {"name": "BibTeX / MediaMill / Delicious / EURLex", "L": null, "N": null, "source": "§5; statistics in appendix Table 2 (not in text file)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (SLEEC)", "value": 55.57, "dataset": "WikiLSHTC", "source": "Table 1a"},
+  {"metric": "P@1 (LEML)", "value": 19.82, "dataset": "WikiLSHTC", "source": "Table 1a"},
+  {"metric": "P@1 (FastXML)", "value": 49.35, "dataset": "WikiLSHTC", "source": "Table 1a"},
+  {"metric": "P@1 (SLEEC)", "value": 35.05, "dataset": "Amazon", "source": "Table 1a"},
+  {"metric": "P@1 (LEML)", "value": 8.13, "dataset": "Amazon", "source": "Table 1a"},
+  {"metric": "P@1 (FastXML)", "value": 33.36, "dataset": "Amazon", "source": "Table 1a"},
+  {"metric": "P@1 (SLEEC)", "value": 21.84, "dataset": "Ads-1m", "source": "Table 1a"},
+  {"metric": "P@1 (FastXML)", "value": 23.11, "dataset": "Ads-1m", "source": "Table 1a"},
+  {"metric": "P@1 (SLEEC)", "value": 47.03, "dataset": "Delicious-Large", "source": "Table 1a"},
+  {"metric": "P@1 (SLEEC)", "value": 85.54, "dataset": "Wiki10", "source": "Table 1a"},
+  {"metric": "P@1 (SLEEC)", "value": 80.17, "dataset": "EURLex", "source": "Table 1b"},
+  {"metric": "P@1 (OneVsAll)", "value": 74.96, "dataset": "EURLex", "source": "Table 1b"},
+  {"metric": "Training time per learner, 1 core (h)", "value": 4, "dataset": "WikiLSHTC", "source": "§5"},
+  {"metric": "Training time per learner, 1 core (h)", "value": 6, "dataset": "Ads1M", "source": "§5"},
+  {"metric": "Prediction time per test point (ms) SLEEC / LEML / FastXML", "value": "8 / 279 / 0.5", "dataset": "WikiLSHTC", "source": "§5"},
+  {"metric": "Label-matrix approximation error at L̂=500 (global SVD)", "value": "90 %", "dataset": "WikiLSHTC", "source": "Fig. 1a, §1"}
+ ],
+ "complexity": {
+  "train": "Per SVP iteration O(n·L̂² + n·L̂·n̄), linear in n (§2.2); per learner 4 h on 1 core (WikiLSHTC), 6 h (Ads1M); ensemble of 15 learners, C=⌊N/6000⌋ clusters (§5)",
+  "inference": "Assign to nearest cluster, embed, kNN within cluster; 8 ms per test point on WikiLSHTC vs LEML 279 ms, FastXML 0.5 ms (§5)",
+  "memory": "Not stated in main text (model-size vs accuracy plot in appendix); DiSMEC §1.3 reports SLEEC ensemble model 10 GB on WikiLSHTC-325K",
+  "source": "§2.2, §5"
+ },
+ "quotes": [
+  {"text": "learning embeddings which preserve pairwise distances between only the nearest label vectors", "loc": "Abstract"},
+  {"text": "kNN outperforms discriminative methods in acutely low training data regimes", "loc": "§1"},
+  {"text": "such hierarchies are unavailable in many applications", "loc": "§1"},
+  {"text": "even with a 500-dimensional subspace the label matrix still has 90% approximation error", "loc": "§1"}
+ ],
+ "sections": ["5", "7.2", "7.3", "7.8", "8.1", "8.5", "9"],
+ "tables": ["T6", "T7", "T10", "T13"],
+ "year": 2015,
+ "code_available": false,
+ "notes": "First recognised 'partition + embedding' hybrid, but the partition is over instances (k-means on X) — coded P=none/instance_partition=true, contradicting the index hint P=disjoint. Tail-by-design (kNN decoding) with no listed W mechanism. WikiLSHTC L printed as 320K (§5) and 325K (Fig. 2) — T13. Appendix tables (2–6) absent from text file. FastXML beats SLEEC on Ads1M. No code link in text."
+}

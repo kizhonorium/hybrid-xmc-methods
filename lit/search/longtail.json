@@ -1,0 +1,810 @@
+[
+  {
+    "key": "jain2016extreme",
+    "type": "inproceedings",
+    "title": "Extreme Multi-label Loss Functions for Recommendation, Tagging, Ranking & Other Missing Label Applications",
+    "authors": [
+      "Jain, Himanshu",
+      "Prabhu, Yashoteja",
+      "Varma, Manik"
+    ],
+    "year": 2016,
+    "venue": "KDD 2016 (Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining), pp. 935–944",
+    "arxiv_id": null,
+    "doi": "10.1145/2939672.2939756",
+    "url": "https://doi.org/10.1145/2939672.2939756",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Introduces propensity-scored loss functions and metrics (PSP@k, PSnDCG@k) for XMC that remain unbiased when ground-truth labels are missing under a probabilistic noise model and explicitly reward the prediction of rare tail labels. Also gives scalable tree-based algorithms (PfastreXML) that train on datasets with up to 9 million labels.",
+    "description_uk": "Засаднича робота для всієї лінії «пропущені мітки ↔ довгий хвіст»: уводить модель схильності (propensity) p_l, за якою мітки випадають із розмітки тим частіше, чим вони рідкісніші, і виводить незміщені propensity-зважені втрати та метрики PSP@k/PSnDCG@k, що стали стандартом оцінювання хвоста в XMC. Механізм хвоста W=propensity: перезважування за оберненою схильністю. Деревну структуру (ансамбль FastXML-дерев із ре-ранкером) використано лише як індекс швидкості (R=1), а не як джерело інформації про ієрархію міток — це типовий приклад того, що механізм хвоста і структура простору міток у літературі живуть окремо.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "metrics",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      3.3,
+      9,
+      12.2,
+      7.3
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping (ensemble of random trees)",
+      "G": "learned",
+      "R": 1,
+      "W": "propensity",
+      "M": "text"
+    },
+    "max_L": 9000000,
+    "max_L_source": "abstract",
+    "notes": "Crossref record confirms title/authors/pages. Abstract text obtained via OpenAlex (same DOI). '9 million labels, 70 million points, 2 million dimensions' quoted from the abstract. Structure use: tree only as index (no hierarchy semantics). dl.acm.org PDF not fetched (403 policy)."
+  },
+  {
+    "key": "schultheis2022missing",
+    "type": "inproceedings",
+    "title": "On Missing Labels, Long-tails and Propensities in Extreme Multi-label Classification",
+    "authors": [
+      "Schultheis, Erik",
+      "Wydmuch, Marek",
+      "Babbar, Rohit",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2022,
+    "venue": "KDD 2022 (Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining), pp. 1547–1557",
+    "arxiv_id": "2207.13186",
+    "doi": "10.1145/3534678.3539466",
+    "url": "https://doi.org/10.1145/3534678.3539466",
+    "pdf_url": "https://arxiv.org/pdf/2207.13186",
+    "verified_how": "crossref",
+    "abstract": "A critical re-examination of the propensity model of Jain et al. (2016): the authors argue that, although theoretically sound, the way it is applied in current XMC practice conflates two distinct problems (missing labels and long-tail labels) and rests on unverifiable assumptions. They catalogue the flaws and outline alternative recipes borrowed from search and recommender systems.",
+    "description_uk": "Позиційно-аналітична робота, яка розводить два явища, що в XMC зазвичай змішують: пропущені мітки (артефакт розмітки) і довгий хвіст (властивість розподілу). Показано, що propensity-зважені метрики з одним і тим самим коефіцієнтом «лікують» обидва, а тому оцінка хвоста стає нечіткою; запропоновано альтернативні рецепти (експозиційні моделі, макро-усереднення). Для огляду — ключове джерело для секції 3.3 (формальна постановка: пропуск vs хвіст) і 12.2 (методологія оцінювання); структуру міток не використовує і не обговорює.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "metrics"
+    ],
+    "sections": [
+      3.3,
+      9,
+      12.2
+    ],
+    "taxonomy_hint": {
+      "P": "n/a (analysis paper)",
+      "G": "none",
+      "R": 0,
+      "W": "propensity (critique)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Task asked to establish venue: confirmed KDD 2022 via Crossref DOI 10.1145/3534678.3539466, arXiv API (comment 'accepted at KDD 22') and Semantic Scholar (publicationVenue KDD). Authors per Crossref/arXiv."
+  },
+  {
+    "key": "schultheis2023generalized",
+    "type": "inproceedings",
+    "title": "Generalized test utilities for long-tail performance in extreme multi-label classification",
+    "authors": [
+      "Schultheis, Erik",
+      "Wydmuch, Marek",
+      "Kotłowski, Wojciech",
+      "Babbar, Rohit",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2023,
+    "venue": "NeurIPS 2023 (Advances in Neural Information Processing Systems 36)",
+    "arxiv_id": "2311.05081",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2023/hash/46994b3d6dd0fd5fca5f780af6259db5-Abstract-Conference.html",
+    "pdf_url": "https://arxiv.org/pdf/2311.05081",
+    "verified_how": "publisher-page",
+    "abstract": "Argues that precision@k lets a classifier ignore tail labels and that propensity-scored metrics confound long-tail with missing labels; proposes instead generalized 'at-k' utilities (e.g. macro-averaged, coverage-type measures) optimized in the expected test utility (ETU) framework. Derives optimal prediction rules, efficient block-coordinate-ascent approximations with regret guarantees, and shows they scale to XMC.",
+    "description_uk": "Пропонує принципову альтернативу PSP@k для вимірювання якості на хвості: узагальнені корисності «at-k» (макро-усереднені, покриття), для яких виводяться оптимальні правила виводу у рамках очікуваної тестової корисності (ETU). Механізм хвоста реалізовано не в навчанні, а в правилі рішення при виводі (пост-хок перерозподіл бюджету k між мітками), що робить його ортогональним до будь-якої архітектури — зокрема гібридних деревних. Структура міток не використовується; для огляду це основа секції 12.2 та аргумент про розрив між механізмами хвоста і структурою.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "metrics"
+    ],
+    "sections": [
+      12.2,
+      9,
+      3.3
+    ],
+    "taxonomy_hint": {
+      "P": "n/a (inference-time decision rule)",
+      "G": "none",
+      "R": 0,
+      "W": "none (post-hoc decision rule optimising at-k utilities)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Venue confirmed by the NeurIPS 2023 proceedings listing (papers.nips.cc) containing this exact title; metadata from arXiv API (comment: accepted to NeurIPS 2023). OpenAlex also lists an ACM DL DOI 10.5555/3666122.3667100 for the proceedings copy, but it is not resolvable via Crossref, so doi left null."
+  },
+  {
+    "key": "schultheis2024consistent",
+    "type": "inproceedings",
+    "title": "Consistent algorithms for multi-label classification with macro-at-k metrics",
+    "authors": [
+      "Schultheis, Erik",
+      "Kotłowski, Wojciech",
+      "Wydmuch, Marek",
+      "Babbar, Rohit",
+      "Borman, Strom",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2024,
+    "venue": "ICLR 2024 (poster)",
+    "arxiv_id": "2401.16594",
+    "doi": null,
+    "url": "https://openreview.net/forum?id=XOnya9gSdF",
+    "pdf_url": "https://arxiv.org/pdf/2401.16594",
+    "verified_how": "publisher-page",
+    "abstract": "Studies macro-at-k metrics (sums of per-label binary utilities under the constraint that exactly k labels are predicted per instance), which are attractive for long-tail XMC but couple the otherwise independent per-label problems. Proves the form of the optimal classifier under the population-utility framework and gives a consistent Frank-Wolfe-based learning algorithm.",
+    "description_uk": "Теоретичне продовження лінії «які метрики справді вимірюють хвіст»: макро-усереднені метрики з обмеженням «рівно k міток на об’єкт» описано в популяційно-корисній постановці, доведено існування й вигляд оптимального класифікатора та наведено консистентний алгоритм на основі Франка–Вульфа. Для огляду — джерело для 12.2 (означення macro@k, coverage@k) і для формальної частини 3.3; механізм хвоста — вибір цільової метрики, а не архітектурний; структура міток не задіяна.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "metrics"
+    ],
+    "sections": [
+      12.2,
+      3.3
+    ],
+    "taxonomy_hint": {
+      "P": "n/a",
+      "G": "none",
+      "R": 0,
+      "W": "none (metric-level; macro-at-k objective)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "OpenReview API search returned the ICLR 2024 poster record (id XOnya9gSdF) with matching authors; arXiv API gives v3 with comment 'accepted to ICLR 2024'. Title on arXiv uses 'macro-at-$k$'."
+  },
+  {
+    "key": "wydmuch2021propensity",
+    "type": "inproceedings",
+    "title": "Propensity-scored Probabilistic Label Trees",
+    "authors": [
+      "Wydmuch, Marek",
+      "Jasinska-Kobus, Kalina",
+      "Babbar, Rohit",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2021,
+    "venue": "SIGIR 2021 (Proceedings of the 44th International ACM SIGIR Conference), short paper, pp. 2252–2256",
+    "arxiv_id": "2110.10803",
+    "doi": "10.1145/3404835.3463084",
+    "url": "https://doi.org/10.1145/3404835.3463084",
+    "pdf_url": "https://arxiv.org/pdf/2110.10803",
+    "verified_how": "crossref",
+    "abstract": "Addresses optimal prediction under the propensity model for probabilistic label trees (PLTs): given tree-estimated marginals and label propensities, an A*-search inference procedure finds the k labels that maximise propensity-scored utility exactly, instead of the usual top-k by plain probability. Evaluated on standard XMC benchmarks.",
+    "description_uk": "Рідкісний випадок, коли механізм хвоста (propensity-зважування) поєднано зі структурою простору міток: вивід виконується A*-пошуком по імовірнісному дереву міток (PLT), і дерево слугує індексом, який дозволяє точно максимізувати PSP@k за відомих схильностей. Структура тут — навчене ієрархічне розбиття (G=learned), роль у навчанні R=1 (індекс), але роль у виводі — істотна. Для огляду це ключовий «позитивний» приклад для секції 7.3/8: показує, що деревні гібриди можна зробити хвостово-обізнаними на рівні виводу без зміни навчання.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "hybrid",
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      7.3,
+      8,
+      9,
+      12.2
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (tree)",
+      "G": "learned",
+      "R": 1,
+      "W": "propensity",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "USES LABEL STRUCTURE (learned PLT) together with the tail mechanism — highlight. Crossref confirms SIGIR '21 pages 2252–2256; arXiv 2110.10803 is the extended version (comment on arXiv)."
+  },
+  {
+    "key": "qaraei2021convex",
+    "type": "inproceedings",
+    "title": "Convex Surrogates for Unbiased Loss Functions in Extreme Classification With Missing Labels",
+    "authors": [
+      "Qaraei, Mohammadreza",
+      "Schultheis, Erik",
+      "Gupta, Priyanshu",
+      "Babbar, Rohit"
+    ],
+    "year": 2021,
+    "venue": "WWW 2021 (Proceedings of the Web Conference 2021), pp. 3711–3720",
+    "arxiv_id": "2007.00237",
+    "doi": "10.1145/3442381.3450139",
+    "url": "https://doi.org/10.1145/3442381.3450139",
+    "pdf_url": "https://arxiv.org/pdf/2007.00237",
+    "verified_how": "crossref",
+    "abstract": "Derives unbiased estimators for label-decomposable losses (hinge, squared hinge, BCE) under a missing-label model and shows they reduce to per-label weighting factors that plug into existing OvA-style extreme classifiers. Empirically a variant that puts extra weight on tail labels works even better, which the authors attribute to label imbalance not captured by the unbiasedness argument.",
+    "description_uk": "Переносить propensity-ідею з рівня метрик на рівень навчання: для розкладних по мітках втрат виведено незміщені (за моделі пропусків) оцінки, які зводяться до вагових множників у OvA-класифікаторах масштабу сотень тисяч міток (W=propensity/reweighting). Важливе спостереження — теоретично незміщена вага працює гірше за емпірично посилену вагу хвоста, тобто пропуск і дисбаланс потребують різних коригувань. Структуру міток не використовує (чистий OvA), що для огляду ілюструє відокремленість механізмів хвоста від розбиття простору міток.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      3.3,
+      9,
+      7.1
+    ],
+    "taxonomy_hint": {
+      "P": "none (OvA)",
+      "G": "none",
+      "R": 0,
+      "W": "propensity",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv preprint 2007.00237 carries a different title ('Unbiased Loss Functions for Extreme Classification With Missing Labels') and author order (Schultheis, Qaraei, Gupta, Babbar); the WWW 2021 version (Crossref) is the one cited here. Abstract says 'hundreds of thousand labels' without a number, so max_L=null."
+  },
+  {
+    "key": "babbar2019data",
+    "type": "article",
+    "title": "Data scarcity, robustness and extreme multi-label classification",
+    "authors": [
+      "Babbar, Rohit",
+      "Schölkopf, Bernhard"
+    ],
+    "year": 2019,
+    "venue": "Machine Learning, 108(8–9), pp. 1329–1351",
+    "arxiv_id": null,
+    "doi": "10.1007/s10994-019-05791-5",
+    "url": "https://doi.org/10.1007/s10994-019-05791-5",
+    "pdf_url": "https://link.springer.com/content/pdf/10.1007/s10994-019-05791-5.pdf",
+    "verified_how": "crossref",
+    "abstract": "Frames tail-label detection in XMC as robust learning under worst-case perturbations, motivated by the observed shift in feature composition of tail-label instances between training and test. For linear classifiers this yields l1-regularised one-vs-rest training, and the authors show that a properly regularised (convex surrogate of) Hamming loss beats many tree- and embedding-based methods on propensity-scored metrics.",
+    "description_uk": "Пояснює, чому хвостові мітки складні: їхні нечисленні навчальні приклади погано репрезентують розподіл ознак на тесті, і пропонує дивитися на це як на робастну оптимізацію, еквівалентну ℓ1-регуляризації OvA-класифікаторів. Спростовує усталену думку, що Hamming-подібні втрати непридатні для хвоста. Механізм — регуляризація (у нашій п’ятірці W найближче до «none»), структура міток не задіяна; для огляду — джерело формулювання «дефіцит даних» у 3.3 і розділу 9 про природу хвоста в XMC.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      3.3,
+      9,
+      7.1
+    ],
+    "taxonomy_hint": {
+      "P": "none (OvA)",
+      "G": "none",
+      "R": 0,
+      "W": "none (robustness-motivated l1 regularisation)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref confirms journal, volume 108, issue 8-9, pages 1329-1351. An earlier arXiv preprint by the same authors, 1803.01570 'Adversarial Extreme Multi-label Classification' (2018), has near-identical abstract content and is likely the preprint, but no API links the two records, so arxiv_id left null. W mechanism does not fit the five-way list (regularisation); flagged for the taxonomy."
+  },
+  {
+    "key": "wei2019does",
+    "type": "article",
+    "title": "Does Tail Label Help for Large-Scale Multi-Label Learning?",
+    "authors": [
+      "Wei, Tong",
+      "Li, Yu-Feng"
+    ],
+    "year": 2019,
+    "venue": "IEEE Transactions on Neural Networks and Learning Systems (early access 2019)",
+    "arxiv_id": null,
+    "doi": "10.1109/TNNLS.2019.2935143",
+    "url": "https://doi.org/10.1109/TNNLS.2019.2935143",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Quantifies how much tail labels actually contribute to propensity-scored metrics and finds that, whether labels are missing or misclassified, their impact scales with the product of label weight and label frequency, so under equal weights tail labels matter far less than common ones. Uses this to build compact, fast models that restrain low-impact labels while preserving dominant parameters.",
+    "description_uk": "Контрапункт до «хвіст — це головне»: аналітично показано, що внесок мітки в PSP@k/PSnDCG@k пропорційний добутку її ваги на частоту, тож за рівних ваг хвостові мітки майже не впливають на метрику; звідси — методи стиснення моделі через обмеження малозначущих міток. Для огляду це важливий аргумент секції 12.2 (метрики визначають, чи «видно» хвіст) і 9 (ціна хвоста vs компактність моделі). Структуру міток не використовує; механізм — прунінг, а не посилення хвоста.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "metrics",
+      "scale"
+    ],
+    "sections": [
+      9,
+      12.2,
+      3.3
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none (tail-label pruning for compact models)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref returns the early-access record (2019, pp. 1–10) without print volume/issue; the task's 'TNNLS 2019/2020' ambiguity therefore remains — final print vol/issue unverified. Conference precursor: IJCAI 2018, pp. 2847–2853, DOI 10.24963/ijcai.2018/395 (Crossref). Abstract text via OpenAlex."
+  },
+  {
+    "key": "xu2016robust",
+    "type": "inproceedings",
+    "title": "Robust Extreme Multi-label Learning",
+    "authors": [
+      "Xu, Chang",
+      "Tao, Dacheng",
+      "Xu, Chao"
+    ],
+    "year": 2016,
+    "venue": "KDD 2016 (Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining), pp. 1275–1284",
+    "arxiv_id": null,
+    "doi": "10.1145/2939672.2939798",
+    "url": "https://doi.org/10.1145/2939672.2939798",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Observes that tail labels break the low-rank assumption behind embedding-based multi-label methods and models them as sparse outliers: the label matrix is decomposed into a low-rank part (label correlations) plus a sparse part (tail labels), optimised with a divide-and-conquer scheme and supported by a generalisation analysis.",
+    "description_uk": "Ранній «вбудовувальний» погляд на хвіст: хвостові мітки трактуються як розріджені викиди, що псують низькорангову структуру матриці міток, тому пропонується розклад «низький ранг + розріджений залишок» із divide-and-conquer оптимізацією. Для огляду — історична точка в еволюції поколінь (5) та секції 7.2, що показує, чому чисті вбудовування програють на хвості і чому наступні покоління перейшли до гібридів. Структуру міток (ієрархію) не використовує.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.2,
+      9,
+      5
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none (low-rank + sparse decomposition; tail labels as outliers)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref confirms KDD '16 pages 1275–1284; abstract via OpenAlex. No arXiv version found."
+  },
+  {
+    "key": "menon2021longtail",
+    "type": "inproceedings",
+    "title": "Long-tail learning via logit adjustment",
+    "authors": [
+      "Menon, Aditya Krishna",
+      "Jayasumana, Sadeep",
+      "Rawat, Ankit Singh",
+      "Jain, Himanshu",
+      "Veit, Andreas",
+      "Kumar, Sanjiv"
+    ],
+    "year": 2021,
+    "venue": "ICLR 2021",
+    "arxiv_id": "2007.07314",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2007.07314",
+    "pdf_url": "https://arxiv.org/pdf/2007.07314",
+    "verified_how": "arxiv-api",
+    "abstract": "Proposes logit adjustment based on label frequencies, applied either post-hoc to a trained softmax model or inside the training loss, to enlarge the relative margin between rare and frequent classes; shows that this unifies several earlier re-weighting/margin proposals with a statistically grounded (Fisher-consistent for balanced error) justification.",
+    "description_uk": "Джерело механізму для одноміткового довгого хвоста: корекція логітів на log-частоту класу (пост-хок або в лосі) забезпечує консистентність щодо збалансованої похибки і узагальнює низку евристик перезважування. У XMC ця ідея переноситься як зсув порогів/логітів за частотою мітки або за схильністю; для огляду — базовий «reweighting»-механізм (W) у секції 9, що дозволяє пов’язати XMC-літературу зі спільнотою long-tailed recognition. Структуру міток не використовує; постановка одномітокова.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "modality"
+    ],
+    "sections": [
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "reweighting (logit adjustment)",
+      "M": "image (single-label; mechanism source)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Venue ICLR 2021 taken from the arXiv record's author comment ('Published as a conference paper in ICLR 2021'); OpenReview API search did not surface the ICLR record and ICLR is not in Crossref, so the venue rests on the arXiv comment. Included as mechanism source only (single-label)."
+  },
+  {
+    "key": "zhang2023deep",
+    "type": "article",
+    "title": "Deep Long-Tailed Learning: A Survey",
+    "authors": [
+      "Zhang, Yifan",
+      "Kang, Bingyi",
+      "Hooi, Bryan",
+      "Yan, Shuicheng",
+      "Feng, Jiashi"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(9), pp. 10795–10816",
+    "arxiv_id": "2110.04596",
+    "doi": "10.1109/TPAMI.2023.3268118",
+    "url": "https://doi.org/10.1109/TPAMI.2023.3268118",
+    "pdf_url": "https://arxiv.org/pdf/2110.04596",
+    "verified_how": "crossref",
+    "abstract": "A survey of deep long-tailed learning in visual recognition that organises methods into class re-balancing, information augmentation and module improvement, empirically compares representative methods with a new 'relative accuracy' metric, and discusses applications and open directions.",
+    "description_uk": "Опорний огляд одноміткового довгого хвоста у комп’ютерному зорі з тривимірною таксономією (перебалансування класів, інформаційна аугментація, поліпшення модулів) і власною метрикою «відносної точності». Для нашого огляду — джерело словника механізмів W (reweighting/augmentation/transfer) і матеріал для матриці покриття (секція 4): XMC, мультиміткові й ієрархічні постановки в цьому огляді не розглядаються, що обґрунтовує потребу в нашій роботі.",
+    "relevance": "positioning",
+    "axes": [
+      "longtail",
+      "method-review",
+      "modality"
+    ],
+    "sections": [
+      4,
+      9
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref confirms TPAMI 45(9):10795–10816, 2023; arXiv 2110.04596 v2 comment 'Published in IEEE TPAMI'. Claim 'no XMC/hierarchy coverage' is based on the abstract only — verify against the full text before asserting in the coverage matrix."
+  },
+  {
+    "key": "zhang2025systematic",
+    "type": "article",
+    "title": "A Systematic Review on Long-Tailed Learning",
+    "authors": [
+      "Zhang, Chongsheng",
+      "Almpanidis, George",
+      "Fan, Gaojuan",
+      "Deng, Binquan",
+      "Zhang, Yanbo",
+      "Liu, Ji",
+      "Kamel, Aouaidjia",
+      "Soda, Paolo",
+      "Gama, João"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Neural Networks and Learning Systems, 36(8), pp. 13670–13690",
+    "arxiv_id": null,
+    "doi": "10.1109/TNNLS.2025.3539314",
+    "url": "https://doi.org/10.1109/TNNLS.2025.3539314",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A systematic review of long-tailed (visual) learning that proposes an eight-dimension taxonomy (data balancing, architecture, feature enrichment, logit adjustment, loss functions, 'bells and whistles', optimisation, post-hoc processing), contrasts long-tailed learning with classical imbalance learning, and outlines future directions.",
+    "description_uk": "Найновіший систематичний огляд довгого хвоста з восьмивимірною таксономією механізмів і явним розмежуванням «imbalance learning» vs «long-tailed learning». Для нашого огляду — другий стовпець у матриці покриття (секція 4) і джерело для уточнення осі W: наша п’ятірка механізмів має відображатися на ці вісім вимірів. Мультимітковий/екстремальний та ієрархічний контексти, судячи з анотації, поза його фокусом.",
+    "relevance": "positioning",
+    "axes": [
+      "longtail",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      9
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref confirms DOI, TNNLS vol 36 no 8 pp. 13670–13690 (2025); abstract via OpenAlex. Coverage claims about XMC/hierarchy are abstract-based only."
+  },
+  {
+    "key": "dahiya2025prototypical",
+    "type": "inproceedings",
+    "title": "Prototypical Extreme Multi-label Classification with a Dynamic Margin Loss",
+    "authors": [
+      "Dahiya, Kunal",
+      "Ortego, Diego",
+      "Jimenez-Cabello, David"
+    ],
+    "year": 2025,
+    "venue": "NAACL 2025 (Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the ACL: Human Language Technologies, Volume 1: Long Papers), pp. 10709–10727",
+    "arxiv_id": "2410.20401",
+    "doi": "10.18653/v1/2025.naacl-long.537",
+    "url": "https://doi.org/10.18653/v1/2025.naacl-long.537",
+    "pdf_url": "https://aclanthology.org/2025.naacl-long.537.pdf",
+    "verified_how": "crossref",
+    "abstract": "PRIME casts XMC as data-to-prototype prediction: a shallow transformer 'Label Prototype Network' builds each label's prototype from its text embedding, the centroid of its training queries and learnable free vectors, and is trained jointly with a deep encoder under an adaptive-margin triplet loss. It reports state-of-the-art results while avoiding brute-force OvA scoring.",
+    "description_uk": "Двоенкодерний метод із прототипами міток: подання мітки збагачується агрегацією текстових ознак, центроїда запитів і вільних векторів, а динамічний відступ у triplet-лосі адаптується до гранулярності й неоднозначності екстремального простору міток. Механізм хвоста — ознаки міток (W=label-features): прототип дає рідкісній мітці інформативне подання навіть за 1–2 прикладів. Ієрархію чи розбиття простору міток не використовує; для огляду — приклад того, як лінія 7.5/7.6 (ознаки міток, щільний пошук) вирішує хвіст без структури.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      7.6,
+      7.5,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features (prototypes)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Task listed PRIME as arXiv:2410.20401 (authors on arXiv: Kunal Dahiya, Diego Ortego, David Jiménez); Crossref shows the peer-reviewed version at NAACL 2025 (third author rendered 'Jimenez-Cabello, David'). The abstract does not explicitly claim tail-label gains — tail relevance must be checked against PSP@k tables in the paper."
+  },
+  {
+    "key": "kharbanda2024gandalf",
+    "type": "inproceedings",
+    "title": "Gandalf: Learning Label-label Correlations in Extreme Multi-label Classification via Label Features",
+    "authors": [
+      "Kharbanda, Siddhant",
+      "Gupta, Devaansh",
+      "Schultheis, Erik",
+      "Banerjee, Atmadeep",
+      "Hsieh, Cho-Jui",
+      "Babbar, Rohit"
+    ],
+    "year": 2024,
+    "venue": "KDD 2024 (Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining), pp. 1360–1371",
+    "arxiv_id": "2405.04545",
+    "doi": "10.1145/3637528.3672063",
+    "url": "https://doi.org/10.1145/3637528.3672063",
+    "pdf_url": "https://arxiv.org/pdf/2405.04545",
+    "verified_how": "crossref",
+    "abstract": "For short-text XMC with label features, Gandalf turns label texts into additional training instances and uses a label co-occurrence graph to generate soft targets for them, thereby injecting label-label correlations into training. Models trained on these synthetic instances alone can beat the original data, especially on PSP@k, and adding them to six existing XMC methods yields ~5% average relative gains on benchmarks with up to 1.3M labels.",
+    "description_uk": "Плагін-аугментація для хвоста: тексти міток стають додатковими навчальними прикладами, а м’які цілі для них породжує граф спів-входження міток, тобто модель навчається кореляцій «мітка–мітка», яких бракує рідкісним міткам. Це ВИКОРИСТОВУЄ структуру простору міток — але навчену (граф спів-входження, G=learned), як доданок до цілей навчання (R=3), а не задану таксономію. Для огляду — важливий місток між секціями 9 (W=augmentation+label-features) і 8.4 (імпліцитна ієрархія): показує, що структурна інформація допомагає хвосту, навіть коли явної ієрархії немає.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "hierarchy",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      7.5,
+      9,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none (plug-in for existing XMC methods)",
+      "G": "learned (label co-occurrence graph)",
+      "R": 3,
+      "W": "augmentation + label-features",
+      "M": "text"
+    },
+    "max_L": 1300000,
+    "max_L_source": "abstract",
+    "notes": "USES (learned) LABEL STRUCTURE for the tail — highlight. Crossref confirms KDD '24 pp. 1360–1371. The arXiv record 2405.04545 carries a shorter title without the 'Gandalf:' prefix and lists the same six authors. '1.3M labels' is quoted from the arXiv abstract."
+  },
+  {
+    "key": "zhang2023longtailed",
+    "type": "inproceedings",
+    "title": "Long-tailed Extreme Multi-label Text Classification by the Retrieval of Generated Pseudo Label Descriptions",
+    "authors": [
+      "Zhang, Ruohong",
+      "Wang, Yau-Shian",
+      "Yang, Yiming",
+      "Yu, Donghan",
+      "Vu, Tom",
+      "Lei, Likun"
+    ],
+    "year": 2023,
+    "venue": "Findings of the Association for Computational Linguistics: EACL 2023, pp. 1092–1106",
+    "arxiv_id": "2204.00958",
+    "doi": "10.18653/v1/2023.findings-eacl.81",
+    "url": "https://aclanthology.org/2023.findings-eacl.81",
+    "pdf_url": "https://aclanthology.org/2023.findings-eacl.81.pdf",
+    "verified_how": "crossref",
+    "abstract": "Targets tail labels in XMTC by combining a bag-of-words classifier, which is used to generate informative pseudo descriptions for labels that lack good text, with a dense neural retriever that maps documents (as queries) to label descriptions. The hybrid achieves state-of-the-art overall results and particularly strong tail-label performance, with a theoretical bound relating BoW and neural models.",
+    "description_uk": "Гібрид «розріджений BoW-класифікатор + щільний пошук»: BoW-модель, стійка до дефіциту даних, генерує псевдоописи міток, а нейронний ретривер зіставляє документ-запит із цими описами; саме так рідкісні мітки отримують багате подання (W=label-features, згенеровані). Для огляду це один із найчистіших прикладів гібридизації заради хвоста в секціях 7.5–7.6 і 9; ієрархію або розбиття простору міток не використовує.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      7.6,
+      7.5,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features (generated pseudo descriptions) + dense retrieval",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv preprint 2204.00958 (2022) has a slightly different title ('...with Generated Pseudo Label Descriptions'); the EACL 2023 Findings version (Crossref, ACL Anthology) is cited. Benchmark sizes not stated in the abstract."
+  },
+  {
+    "key": "zhang2020data",
+    "type": "misc",
+    "title": "On Data Augmentation for Extreme Multi-label Classification",
+    "authors": [
+      "Zhang, Danqing",
+      "Li, Tao",
+      "Zhang, Haiyang",
+      "Yin, Bing"
+    ],
+    "year": 2020,
+    "venue": "arXiv",
+    "arxiv_id": "2009.10778",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2009.10778",
+    "pdf_url": "https://arxiv.org/pdf/2009.10778",
+    "verified_how": "arxiv-api",
+    "abstract": "Studies data augmentation as a remedy for the long-tail label bias in XMC: a GPT-2-based framework generates label-invariant perturbations of input texts to enlarge the training set, paired with a RoBERTa classifier with label attention, and the paper surveys how different augmentation methods fare on XMC benchmarks.",
+    "description_uk": "Одна з небагатьох робіт, що системно перевіряє аугментацію даних (W=augmentation) саме в XMC: генеративна модель породжує варіації текстів без зміни міток, що частково компенсує брак прикладів для хвоста; додатково — класифікатор із увагою до міток на базі RoBERTa. Для огляду — представник механізму «аугментація» у секції 9 і матеріал для 7.4; структуру міток не використовує. Лише препринт, без рецензованої версії.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail"
+    ],
+    "sections": [
+      9,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "augmentation",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv-only: OpenAlex lists only the arXiv record, no peer-reviewed version found. Gains are claimed in the abstract without numbers."
+  },
+  {
+    "key": "huang2021balancing",
+    "type": "inproceedings",
+    "title": "Balancing Methods for Multi-label Text Classification with Long-Tailed Class Distribution",
+    "authors": [
+      "Huang, Yi",
+      "Giledereli, Buse",
+      "Köksal, Abdullatif",
+      "Özgür, Arzucan",
+      "Ozkirimli, Elif"
+    ],
+    "year": 2021,
+    "venue": "EMNLP 2021 (Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing), pp. 8153–8161",
+    "arxiv_id": "2109.04712",
+    "doi": "10.18653/v1/2021.emnlp-main.643",
+    "url": "https://aclanthology.org/2021.emnlp-main.643",
+    "pdf_url": "https://aclanthology.org/2021.emnlp-main.643.pdf",
+    "verified_how": "crossref",
+    "abstract": "Brings balancing loss functions from long-tailed image recognition (focal, class-balanced, distribution-balanced) to multi-label text classification, arguing that resampling/re-weighting oversample common labels when labels co-occur. On Reuters-21578 (90 labels) and a PubMed dataset with 18,211 labels the distribution-balanced loss, which handles both imbalance and label linkage, works best.",
+    "description_uk": "Перенесення механізмів перезважування (W=reweighting) із зорового довгого хвоста в мультимітковий текст: показано, що звичайне перезважування/ресемплінг у мультимітковому режимі переоцінює часті мітки через спів-входження, а distribution-balanced loss (Wu et al., ECCV 2020) це компенсує. Масштаб — до 18 211 міток (PubMed), тобто нижня межа «екстремального» режиму. Ієрархію міток не використовує, хоча біомедичні рубрики PubMed ієрархічні — типовий приклад невикористаної структури для розділу 9.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "modality"
+    ],
+    "sections": [
+      9,
+      3.3
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "reweighting (distribution-balanced loss)",
+      "M": "text"
+    },
+    "max_L": 18211,
+    "max_L_source": "abstract",
+    "notes": "Crossref confirms EMNLP 2021 pp. 8153–8161; arXiv 2109.04712 v2 comment 'EMNLP 2021'. Source mechanism: Wu et al., 'Distribution-Balanced Loss for Multi-Label Classification in Long-Tailed Datasets', ECCV 2020, DOI 10.1007/978-3-030-58548-8_10, arXiv 2007.09654 (verified via Crossref + arXiv API but not given a separate entry). Whether the 18,211 PubMed labels are MeSH terms is not stated in the abstract."
+  },
+  {
+    "key": "xiao2021does",
+    "type": "inproceedings",
+    "title": "Does Head Label Help for Long-Tailed Multi-Label Text Classification",
+    "authors": [
+      "Xiao, Lin",
+      "Zhang, Xiangliang",
+      "Jing, Liping",
+      "Huang, Chi",
+      "Song, Mingyang"
+    ],
+    "year": 2021,
+    "venue": "AAAI 2021 (Proceedings of the AAAI Conference on Artificial Intelligence, 35(16)), pp. 14103–14111",
+    "arxiv_id": null,
+    "doi": "10.1609/aaai.v35i16.17660",
+    "url": "https://doi.org/10.1609/aaai.v35i16.17660",
+    "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/17660/17467",
+    "verified_how": "crossref",
+    "abstract": "Proposes a Head-to-Tail Network (HTTN) that transfers meta-knowledge from data-rich head labels to data-poor tail labels in multi-label text classification; the meta-knowledge is a learned mapping from few-shot classifier parameters to many-shot ones, which improves tail classifiers on three benchmark datasets.",
+    "description_uk": "Механізм перенесення (W=transfer) для мультиміткового тексту: мета-мережа вчиться відображати параметри класифікатора, навчені на кількох прикладах, у параметри «багатопримірникового» класифікатора на головних мітках, а потім застосовує це відображення до хвостових. Для огляду — представник transfer-механізму в секції 9, комплементарний до propensity/reweighting; структуру міток (ієрархію) не використовує, а масштаб датасетів — мультимітковий, не екстремальний.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail"
+    ],
+    "sections": [
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "transfer (head-to-tail meta-knowledge)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record includes the abstract (used above). arXiv version not checked (none surfaced in searches). Dataset sizes not in the abstract."
+  },
+  {
+    "key": "buvanesh2024enhancing",
+    "type": "inproceedings",
+    "title": "Enhancing Tail Performance in Extreme Classifiers by Label Variance Reduction",
+    "authors": [
+      "Buvanesh, Anirudh",
+      "Chand, Rahul",
+      "Prakash, Jatin",
+      "Paliwal, Bhawna",
+      "Dhawan, Mudit",
+      "Madan, Neelabh",
+      "Hada, Deepesh",
+      "Jain, Vidit",
+      "Mehta, Sonu",
+      "Prabhu, Yashoteja",
+      "Gupta, Manish",
+      "Ramjee, Ramachandran",
+      "Varma, Manik"
+    ],
+    "year": 2024,
+    "venue": "ICLR 2024 (poster)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://openreview.net/forum?id=6ARlSgun7J",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Identifies label variance (noise in which of several plausible labels get annotated) as a previously unexamined cause of poor tail performance in one-vs-all extreme classifiers and proposes LEVER, a knowledge-distillation framework that transfers knowledge from a tail-robust teacher (a Siamese-style model) into the OvA layer with generalisation guarantees; reports ~5–6 point gains in PSP and coverage, a new state of the art on top of Renée, and two new, harder XC datasets.",
+    "description_uk": "Новий погляд на причину слабкості хвоста в OvA-екстремальних класифікаторах — не лише перенавчання і пропуски, а й дисперсія розмітки; ліки — дистиляція від хвостостійкого вчителя (W=transfer), сумісна з провідними XC-архітектурами. Також випущено два нові, складніші датасети для XC (цінно для секції 11). Ієрархію або розбиття міток не використовує; для огляду — сучасний (2024) представник transfer-механізму та підтвердження, що хвіст лікують на рівні OvA-шару, а не структури.",
+    "relevance": "core",
+    "axes": [
+      "longtail",
+      "scale",
+      "data"
+    ],
+    "sections": [
+      9,
+      7.1,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none (OvA classifier layer)",
+      "G": "none",
+      "R": 0,
+      "W": "transfer (distillation from tail-robust teacher)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified via the OpenReview API search (note id 6ARlSgun7J, 'ICLR 2024 poster', 13 authors) and the ICLR 2024 proceedings abstract page (proceedings.iclr.cc hash 7c818dd4...). Not found on arXiv; Crossref/S2 lookups failed (S2 rate-limited). Gains quoted from the abstract ('around 5% and 6% points in PSP and coverage')."
+  },
+  {
+    "key": "mahajan2026merit",
+    "type": "misc",
+    "title": "MERIT: Mitigating Exposure Bias in Generative XMC for User-Interest Propensity Modeling",
+    "authors": [
+      "Mahajan, Abhinav",
+      "Sarkar, Arindam",
+      "Comar, Prakash Mandayam"
+    ],
+    "year": 2026,
+    "venue": "arXiv (author comment: accepted to EMNLP 2026)",
+    "arxiv_id": "2608.28931",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2608.28931",
+    "pdf_url": "https://arxiv.org/pdf/2608.28931",
+    "verified_how": "arxiv-api",
+    "abstract": "Addresses generative (autoregressive LLM) XMC for matching users to a sparse, long-tailed and evolving space of 250k+ interest categories, where teacher-forced training causes exposure bias: early decoding errors pull later outputs toward co-occurring labels. MERIT adds a self-correction objective with a permutation-invariant multi-target loss over shuffled gold and mined hard-negative labels, yielding large recall gains offline and a conversion lift in production A/B tests.",
+    "description_uk": "Найновіша (2026) робота про хвіст у генеративному XMC: показано, що при авторегресійному декодуванні рання помилка тягне модель до спів-входних міток і «губить» рідкісні, неспоріднені; запропоновано пермутаційно-інваріантний багатоцільовий лосс із важкими негативами як самокорекцію. Для огляду — свідчення, що у поколінні 7.7 (генеративні/LLM) хвіст знову вирішують на рівні лосу, без структури міток. Увага: «propensity» тут означає схильність користувача до інтересів, а не модель пропусків Jain et al. — термінологічна колізія для секції 3.3.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.7,
+      9,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none (autoregressive generation)",
+      "G": "none",
+      "R": 0,
+      "W": "none (loss-level exposure-bias correction with hard negatives)",
+      "M": "text"
+    },
+    "max_L": 250000,
+    "max_L_source": "abstract",
+    "notes": "Verified by arXiv API listing (submitted 2026-08-28, comment 'Accepted to EMNLP 2026'); no proceedings record yet. Dataset is proprietary ('250k+ interest categories'). Terminology: 'propensity' = user-interest propensity, NOT the missing-label propensity model."
+  }
+]

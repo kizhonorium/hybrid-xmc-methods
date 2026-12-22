@@ -1,0 +1,179 @@
+{
+ "key": "you2019attentionxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Кожна мітка — рівно один листок PLT: збалансований 2-means по BOW-профілях міток зі стисканням у мілке K-арне дерево (§2.2, p. 3); ансамбль із 3 дерев = 3 незалежні диз'юнктні розбиття.",
+  "G": "Дерево виведене з даних (BOW-профілі міток + k-means); зовнішня таксономія не використовується (§2.2, p. 3).",
+  "R": "1 головна: дерево скорочує вихідний простір (L/K^H для рівня 1, C×K кандидатів для d>1, §2.6, p. 5) і не входить у loss рівня (BCE над вузлами). Побічні: chain rule + beam search обмежують шляхи (елемент R=2); цілі рівнів індуковані деревом (зародок R=3).",
+  "W": "Явного механізму хвоста немає; аргумент архітектурний (мілке широке дерево + поміткова увага), перевірено PSP@k (§3.5, p. 8).",
+  "M": "Сирий токенізований текст, GloVe + BiLSTM (§2.4, p. 4)."
+ },
+ "conflict_resolution": "Індексних конфліктів немає. Рубрика відносить «PLT, top-down» до R=2; обрано R=1 за підказкою, бо дерево навчене (без семантики) і слугує лише масштабуванню; примітка в T6.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 1, p. 5",
+ "datasets": [
+  {
+   "name": "EUR-Lex",
+   "L": 3956,
+   "N": 15449,
+   "source": "Table 1, p. 5"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1, p. 5"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 1, p. 5"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1, p. 5"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 501008,
+   "N": 1779881,
+   "source": "Table 1, p. 5"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 1, p. 5"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1",
+   "value": 50.86,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 7 (ensemble of 3 trees)"
+  },
+  {
+   "metric": "P@1",
+   "value": 49.08,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 7 (AttentionXML-1, single tree)"
+  },
+  {
+   "metric": "P@5",
+   "value": 45.83,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 76.95,
+   "dataset": "Wiki-500K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 47.58,
+   "dataset": "Amazon-670K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "train_hours",
+   "value": 31.67,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 6 (8×GTX 1080Ti)"
+  },
+  {
+   "metric": "test_ms_per_sample",
+   "value": 5.92,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "model_size_GB",
+   "value": 16.14,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "train_hours",
+   "value": 19.55,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "model_size_GB",
+   "value": 3.11,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 6"
+  }
+ ],
+ "complexity": {
+  "train": "Без PLT: O(B·L·N̂·T̂) на батч; з PLT: H+1 моделей, рівень 1 має L/K^H виходів, рівні d>1 — C×K кандидатів; практично 31.67 год на Amazon-3M (8 GPU)",
+  "inference": "Beam search по top-C вузлах кожного рівня, chain rule; 5.92 мс/зразок на Amazon-3M",
+  "memory": "Без PLT O(B·L·(N̂+T̂)) на батч (не вміщується в GPU при L>100K); модель 16.14 GB на Amazon-3M",
+  "source": "§2.6, p. 5; Table 2, p. 6"
+ },
+ "quotes": [
+  {
+   "text": "a shallow and wide probabilistic label tree (PLT), which allows to handle millions of labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "many tail labels are combined with other dissimilar labels and grouped into one cluster",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "AttentionXML trains a single deep model for each level of a given PLT",
+   "loc": "§2.3, p. 4"
+  },
+  {
+   "text": "the predicted score ŷij for j-th label can be computed easily based on the probability",
+   "loc": "§2.3, p. 4 (обрізано до 15 слів)"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.4",
+  "8.3",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T13"
+ ],
+ "year": 2019,
+ "code_available": true,
+ "notes": "Перший глибокий PLT-гібрид на Amazon-3M. Окрема модель на кожен рівень дерева (на відміну від XR-Transformer/CascadeXML). Wiki-500K тут L=501,008 проти 501,070 в XR-Transformer/PECOS/CascadeXML/MatchXML — фіксувати в T13. Дерево: Parabel-подібний 2-means + компресія до H=3,K=8 (Amazon) або H=1,K=64 (Wiki-500K). PSP числа лише у Fig. 2/Appendix (не в текстовому шарі).",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R"
+   ]
+  }
+ ]
+}

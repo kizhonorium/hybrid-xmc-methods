@@ -1,0 +1,180 @@
+{
+ "key": "johnson2021faiss",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "IVFADC: each database vector in exactly one of |C1| inverted lists of the coarse quantizer, multi-probe τ only on the query side (§2, p. 2); the flat/brute-force mode is P=none — coded by the non-exhaustive index that yields billion scale.",
+  "G": "Coarse quantizer and PQ codebooks are k-means-learned (inherited from IVFADC, §2, pp. 2–3); no given structure of the items exists or is used (image descriptor datasets).",
+  "R": "Speed index only; no training loss.",
+  "W": "No notion of item frequency or tail.",
+  "M": "Modality-agnostic vector search; experiments on Sift1M/Sift1B/Deep1B/Yfcc100M image descriptors (§6.4–6.5, pp. 9–10); coded 'text' per batch convention."
+ },
+ "conflict_resolution": "Index hint P='disjoint (IVF) / none (flat)' → coded disjoint (non-exhaustive IVFADC), flat noted as P=none. Text is arXiv v1 (2017, 13 pp.); pages follow the manuscript, not IEEE TBD 535–547.",
+ "hybrid": false,
+ "hybrid_components": [
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed set N = 1,000,000,000 (Sift1B, Deep1B, §6.4, p. 9; k-NN graph over 1B vectors in <12 h, Abstract, p. 1)",
+ "datasets": [
+  {
+   "name": "Sift1M",
+   "L": null,
+   "N": 1000000,
+   "source": "§6.3–6.4, pp. 8–9 (d=128)"
+  },
+  {
+   "name": "Sift1B",
+   "L": null,
+   "N": 1000000000,
+   "source": "§6.4, p. 9 (d=128)"
+  },
+  {
+   "name": "Deep1B",
+   "L": null,
+   "N": 1000000000,
+   "source": "§6.4–6.5, p. 9 (d=96, OPQ to 80/120)"
+  },
+  {
+   "name": "Yfcc100M (95M images, ResNet+PCA)",
+   "L": null,
+   "N": 95000000,
+   "source": "§6.5, p. 9 (d=128)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "k-selection fraction of theoretical peak",
+   "value": "up to 55%",
+   "dataset": "—",
+   "source": "Abstract, p. 1"
+  },
+  {
+   "metric": "Speedup over prior GPU state of the art",
+   "value": 8.5,
+   "dataset": "Sift1B",
+   "source": "Abstract, p. 1; §6.4, p. 9"
+  },
+  {
+   "metric": "R@1 / R@100 at 0.02 ms/query (Wieschollek et al.: 0.51 / 0.86)",
+   "value": "0.80 / 0.95",
+   "dataset": "Sift1M",
+   "source": "§6.4, p. 9"
+  },
+  {
+   "metric": "R@10 at 17.7 µs/query, m=8 bytes, 1 GPU (prior: 0.35 at 150 µs)",
+   "value": 0.376,
+   "dataset": "Sift1B",
+   "source": "§6.4, p. 9"
+  },
+  {
+   "metric": "R@1 at 0.0133 ms/query, m=20, OPQ d=80, |C1|=2^18, 4 GPUs S=2 R=2, 20 GB (CPU 1 thread: 0.45 at 20 ms)",
+   "value": 0.4517,
+   "dataset": "Deep1B",
+   "source": "§6.4, p. 9"
+  },
+  {
+   "metric": "10-NN graph, accuracy > 0.8, build+search time (min), S=1 R=4",
+   "value": 35,
+   "dataset": "Yfcc100M",
+   "source": "Abstract, p. 1; §6.5, p. 10"
+  },
+  {
+   "metric": "10-NN graph, lower / higher quality (hours)",
+   "value": "6 / ≈12 (half a day)",
+   "dataset": "Deep1B",
+   "source": "§6.5, p. 10; Abstract"
+  },
+  {
+   "metric": "Speedup with 8 M40 GPUs (double replica set), m=20 / m=40",
+   "value": "≈1.6× / ≈1.7×",
+   "dataset": "Deep1B",
+   "source": "§6.5, p. 10"
+  },
+  {
+   "metric": "Graph storage / full vectors (GB)",
+   "value": "80 / 384",
+   "dataset": "Deep1B",
+   "source": "§6.5, p. 10"
+  },
+  {
+   "metric": "NN-Descent reference: 36.5M × 384-d on 128 CPU servers (hours)",
+   "value": 108.7,
+   "dataset": "— (ref. [45])",
+   "source": "§6.5, p. 10"
+  }
+ ],
+ "complexity": {
+  "train": "index: k-means coarse quantizer + PQ codebooks (as IVFADC, §2, pp. 2–3); end-to-end k-NN graph (index + all-vs-all search): 35 min for 95M (4 GPUs) and <12 h for 1B (§6.5, p. 10; Abstract)",
+  "inference": "exact: GEMM for −2⟨x,y⟩ over tiles + fused k-selection; WarpSelect per 32 inputs: C1 read/compare N1=ℓ/32 times, C2=O(t) insertion N2=O(k log ℓ) times, C3=O(t log(32t)^2 + k log(max(k,32t))) N3=O(k log(ℓ)/t) times, k ≤ 1024 (§4.3, p. 6); IVFADC: linear scan of τ inverted lists with PQ lookup-adds (§2, p. 2; §5.2, p. 6); measured 17.7 µs/query on Sift1B (§6.4, p. 9)",
+  "memory": "GPU global memory 4–32 GB per device (§3.1, p. 3); tiled distance matrix O(2·ℓ·t_q) (§5.1, p. 7); Deep1B at 20 GB needs sharding S=2 across GPUs (§6.4, p. 9); replication R / sharding S composable (§5.4, p. 7)",
+  "source": "§2, pp. 2–3; §4.3, p. 6; §5.1–5.4, pp. 6–7; §6.4–6.5, pp. 9–10"
+ },
+ "index_scheme": {
+  "index_type": "partition + quantization (IVFADC on GPU) or flat brute force; k-NN graph as application",
+  "disjoint": true,
+  "overlap_mechanism": "query-side multi-probe τ ∈ [1, 256] (§6.5, p. 9); database vectors in one list",
+  "similarity_source": "k-means coarse centroids (|C1| = 2^16 / 2^18) in the (OPQ-rotated) vector space",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none; list sizes unequal (max_i |I_i| governs kernel tiling, §5.2, p. 7)",
+  "overlap_degree_m": "1 (database); τ on the query side",
+  "build_cost": "k-means + PQ encoding; 1B-vector k-NN graph in <12 h on 4 GPUs (Abstract)",
+  "tail_effect": "not studied"
+ },
+ "quotes": [
+  {
+   "text": "a design for k-selection that operates at up to 55% of theoretical peak performance",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "a graph connecting 1 billion vectors in less than 12 hours",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "boils down to linearly scanning τ inverted lists",
+   "loc": "§2, p. 2"
+  },
+  {
+   "text": "Replication has near linear speedup",
+   "loc": "§5.4, p. 7"
+  },
+  {
+   "text": "our implementation is more accurate at a speed 8.5× faster",
+   "loc": "§6.4, p. 9"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "7.5",
+  "7.6",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Infrastructure paper (GPU similarity search library), not an XMC method: multilabel=false, max_L=null. Index type: disjoint IVF (k-means) + PQ, or flat; contribution is the in-register k-selection (WarpSelect) with formal per-block complexity (§4.3, p. 6). Max scale 1e9 (Sift1B, Deep1B); k-NN graph over 1B in <12 h on 4 GPUs. Uses NO given structure of the items. Multi-GPU replication/sharding (§5.4) distributes the index, not a taxonomy. Text = arXiv v1 (2017); pages are manuscript pages; journal version IEEE TBD 7(3) 2021.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "a graph connecting 1 billion vectors in less than 12 hours on 4 Maxwell Titan X GPUs",
+   "new": "a graph connecting 1 billion vectors in less than 12 hours"
+  }
+ ]
+}

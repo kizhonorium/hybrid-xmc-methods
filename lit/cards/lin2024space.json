@@ -1,0 +1,163 @@
+{
+ "key": "lin2024space",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Аналізована модель — збалансоване K-арне дерево міток (K=100, d_max=6, LibMultiLabel), кожна мітка в одному листку (§2.2, Fig. 1–2; §6.1).",
+  "G": "Дерево будується K-means по репрезентаціях міток (LibMultiLabel; §6.1); таксономії немає.",
+  "R": "1: дерево лише декомпозує задачу на менші бінарні підзадачі й скорочує кандидатів; у втратах не фігурує (§2.2).",
+  "W": "Механізму хвоста немає.",
+  "M": "Текст із bag-of-words TF-IDF (припущення розрідженості, Abstract)."
+ },
+ "conflict_resolution": "Індексних конфліктів немає. Стаття — аналіз, не новий метод; коди описують аналізовану деревну лінійну модель (для T7).",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 5, §6",
+ "datasets": [
+  {
+   "name": "EUR-Lex",
+   "L": 3956,
+   "N": 15449,
+   "source": "Table 5, §6"
+  },
+  {
+   "name": "AmazonCat-13k",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 5, §6"
+  },
+  {
+   "name": "Wiki10-31k",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 5, §6"
+  },
+  {
+   "name": "Wiki-500k",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table 5, §6"
+  },
+  {
+   "name": "Amazon-670k",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 5, §6"
+  },
+  {
+   "name": "Amazon-3m",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 5, §6"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "tree_to_OVR_size_ratio_large_datasets",
+   "value": 0.1,
+   "dataset": "large (Wiki-500k, Amazon-670k, Amazon-3m, AmazonCat-13k)",
+   "source": "§6.3 ('lower than 10%'); §7; Abstract ('less than 10%')"
+  },
+  {
+   "metric": "tree_to_OVR_size_ratio_small_datasets_range",
+   "value": "0.20–0.40",
+   "dataset": "small (EUR-Lex, Wiki10-31k)",
+   "source": "§6.3"
+  },
+  {
+   "metric": "P@1_no_pruning",
+   "value": 44.11,
+   "dataset": "Amazon-670k",
+   "source": "Table 3, §4"
+  },
+  {
+   "metric": "P@1_pruning_0.1",
+   "value": 43.75,
+   "dataset": "Amazon-670k",
+   "source": "Table 3, §4"
+  },
+  {
+   "metric": "P@5_no_pruning",
+   "value": 35.09,
+   "dataset": "Amazon-670k",
+   "source": "Table 3, §4"
+  },
+  {
+   "metric": "P@5_pruning_0.1",
+   "value": 34.64,
+   "dataset": "Amazon-670k",
+   "source": "Table 3, §4"
+  },
+  {
+   "metric": "P@1_no_pruning",
+   "value": 82.12,
+   "dataset": "EUR-Lex",
+   "source": "Table 3, §4"
+  },
+  {
+   "metric": "OVR_model_size_TB_cited",
+   "value": 5,
+   "dataset": "Wiki-500K",
+   "source": "§4 (citing Yu et al. 2022)"
+  }
+ ],
+ "complexity": {
+  "train": "OvR O(Lℓn̄) (Eq. 4); дерево O(ℓn̄ log L·(K(d−1) + L/K^{d−1})) (Eq. 5) → O(Kℓn̄ log² L) при d=⌈log_K L⌉ (Eq. 6)",
+  "inference": "Не аналізується окремо (беруть O(log L) за Prabhu et al. 2018, §1)",
+  "memory": "OvR: L вагових векторів, nL×8 байт (Eq. 9, 17); дерево: L + (K^d−K)/(K−1) векторів (Eq. 10–11), але зберігаються лише nnz ×12 байт (Eq. 19); відношення (15)/(20) <1 за Theorem 1 (α<max{2/K,α*}), спадає з глибиною за Theorem 2 (α<1−1/(2K)); емпірично <10% для великих, 20–40% для малих наборів (§6.3)",
+  "source": "§3.1–3.2, Table 2; §5.1 Theorem 1–2; §6.2–6.3"
+ },
+ "quotes": [
+  {
+   "text": "tree models can require less than 10% of the size of the standard one-vs-rest method",
+   "loc": "Abstract"
+  },
+  {
+   "text": "some features may be unused when training binary classifiers in a tree method",
+   "loc": "Abstract"
+  },
+  {
+   "text": "one should not impose the pruning procedure without checking the model size",
+   "loc": "§1"
+  },
+  {
+   "text": "for large data sets, the ratio is lower than 10%",
+   "loc": "§6.3"
+  }
+ ],
+ "sections": [
+  "7.1",
+  "7.3",
+  "7.8"
+ ],
+ "tables": [
+  "T7",
+  "T6",
+  "T13"
+ ],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Аналіз, не новий класифікатор (is_method=true лише щоб коди описували аналізовану деревну лінійну модель для T7). Точні GB дерева/OvR — лише всередині Fig. 4 (не в текстовому шарі); у тексті лише відношення (<10% великі, 20–40% малі). Індексне 'до 95% менше' — не дослівно з тексту. Механізм: 'inherent pruning' — невикористані ознаки у вузлах дають нулі у вагах (Eq. 8). Налаштування: LibMultiLabel, K=100, d_max=6 (fixed-K) або K=⌈L^{1/d_max}⌉ (varied-K), squared hinge + ℓ2. code_available=true через відкритий LibMultiLabel; окремого релізу коду статті не заявлено.",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R"
+   ]
+  }
+ ]
+}

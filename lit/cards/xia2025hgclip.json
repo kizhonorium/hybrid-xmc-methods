@@ -1,0 +1,258 @@
+{
+ "key": "xia2025hgclip",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "label-features",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "All classes of all levels are scored by one logit matrix product (eq. 12, p. 5); no label-space partition or index.",
+  "G": "Datasets marked * have an available class hierarchy (CIFAR-100, FGVC-Aircraft, StanfordCars, SUN397, ETHEC, ImageNet/BREEDS; Table 1 caption p. 7, Table 5 p. 12); for datasets without one the hierarchy is approximated by ChatGPT (§4.1, p. 4; † levels in Table 5) — an LLM-generated, not data-learned, taxonomy.",
+  "R": "The taxonomy graph is inside the forward pass: text label features and image prototypes are propagated by a 3-layer GAT over parent-child edges (eq. 6, 8; pp. 4-5), and the loss is a level-weighted sum of per-level cross-entropies L = Σ_i w_i CE (eq. 13, p. 6; w_h = 2, App. B p. 13) — the per-level-loss family the rubric codes as 3. No tree factorisation (R=2), no d_T, no path-consistency at inference; secondary reading R=0 + W=label-features (structure as representation only).",
+  "W": "Classifier weights are CLIP text features of class names enriched by the graph encoder (label features); no tail mechanism.",
+  "M": "One taxonomy with both textual class-name nodes and visual prototype nodes in the same graph (§4.3, pp. 4-5): CLIP image + text."
+ },
+ "conflict_resolution": "Index hints: hier-htc M=cross-modal-in-domain vs multimodal M=image → cross-modal-in-domain (graph has text and image nodes under one taxonomy). Both hints R=3; index warns the role is 'representation' — kept R=3 (per-level weighted loss + graph-propagated features), flagged R=0/label-features as alternative. max_L: index 397 (SUN397 l3) → text 561 (ETHEC l4, Table 5 p. 12).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder",
+  "graph-over-given-taxonomy",
+  "llm-for-taxonomy-generation"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 561,
+ "max_L_source": "Table 5, p. 12 (ETHEC level l4 = 561 classes; L_unit: classes at the finest level; all-node graph size for ETHEC = 6+21+135+561 = 723); hierarchies 2-4 levels (§5.1, p. 6)",
+ "datasets": [
+  {
+   "name": "CIFAR-100",
+   "L": 100,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "Caltech-101",
+   "L": 101,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 3
+  },
+  {
+   "name": "FGVC-Aircraft",
+   "L": 100,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 3
+  },
+  {
+   "name": "StanfordCars",
+   "L": 196,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "Food-101",
+   "L": 101,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "Fruits-360",
+   "L": 113,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 3
+  },
+  {
+   "name": "OxfordPets-37",
+   "L": 37,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "SUN397",
+   "L": 397,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 3
+  },
+  {
+   "name": "DTD",
+   "L": 10,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "EuroSAT",
+   "L": 47,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 2
+  },
+  {
+   "name": "ETHEC",
+   "L": 561,
+   "N": null,
+   "source": "Table 5, p. 12",
+   "depth": 4
+  },
+  {
+   "name": "ImageNet* (BREEDS subset)",
+   "L": 314,
+   "N": null,
+   "source": "Table 5, p. 12 (l1 328 / l2 314 as printed)",
+   "depth": 2
+  },
+  {
+   "name": "Living17 / Nonliving26 / Entity13 / Entity30 (BREEDS)",
+   "L": 130,
+   "N": null,
+   "source": "Table 5, p. 12 (l2: 34 / 52 / 130 / 120)",
+   "depth": 2
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 acc l1 (MaPLe 90.67)",
+   "value": 91.87,
+   "dataset": "CIFAR-100",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l2 (MaPLe 85.81)",
+   "value": 86.55,
+   "dataset": "CIFAR-100",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l1 (MaPLe 70.79)",
+   "value": 79.24,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l3 (MaPLe 52.58)",
+   "value": 61.33,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l1 (MaPLe 92.17)",
+   "value": 95.76,
+   "dataset": "ETHEC",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l4 (MaPLe 55.73; zero-shot CLIP 1.52)",
+   "value": 60.39,
+   "dataset": "ETHEC",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Top-1 acc l3 (MaPLe 81.37)",
+   "value": 83.41,
+   "dataset": "SUN397",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "Mean absolute gain over MaPLe (%)",
+   "value": 2.2,
+   "dataset": "11 datasets",
+   "source": "§5.2, p. 7"
+  },
+  {
+   "metric": "Mean absolute gain over PromptSRC (%)",
+   "value": 5.7,
+   "dataset": "11 datasets",
+   "source": "§5.2, p. 7"
+  },
+  {
+   "metric": "Ablation: prompts only (TP+VP, no graph encoders) l1",
+   "value": 70.79,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "Ablation: full model (TP+TG+VP+VG) l1",
+   "value": 79.24,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "Domain shift: source acc (MaPLe 91.22, CLIP 86.11)",
+   "value": 92.19,
+   "dataset": "ImageNet",
+   "source": "Table 7, p. 14"
+  },
+  {
+   "metric": "Domain shift: ImageNet-Sketch acc (MaPLe 74.19)",
+   "value": 77.4,
+   "dataset": "ImageNet-Sketch",
+   "source": "Table 7, p. 14"
+  }
+ ],
+ "complexity": {
+  "train": "50 epochs, batch 64, SGD 3e-4, 4× RTX 4090; deep prompts v=t=4 in first 9 layers; graph encoder = 3-layer GAT (§5.1 p. 6; App. B p. 13; §5.5 p. 8)",
+  "inference": "one CLIP forward + GAT over K class nodes + attention over K prototypes; logits over all-level classes at once (eq. 9-12, p. 5)",
+  "memory": "HGCLIP† 2.15M trainable params (Table 8, p. 16, as printed)",
+  "source": "§5.1 p. 6; App. B p. 13; Table 8 p. 16"
+ },
+ "quotes": [
+  {
+   "text": "the class hierarchy into a graph, with its nodes representing the textual or image features",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "we turn to LLMs, i.e., ChatGPT, to approximate the hierarchy diagram",
+   "loc": "§4.1, p. 4"
+  },
+  {
+   "text": "the model is required to simultaneously predict several labels at different granularities",
+   "loc": "§4.3, p. 6"
+  },
+  {
+   "text": "* denotes that the dataset is with available class hierarchy",
+   "loc": "Table 1 caption, p. 7"
+  },
+  {
+   "text": "Since the classification of coarse-grained categories is noticeably less challenging",
+   "loc": "App. B, p. 13"
+  }
+ ],
+ "sections": [
+  "7.5",
+  "8",
+  "8.1",
+  "8.2",
+  "8.4",
+  "8.6",
+  "10",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10"
+ ],
+ "year": 2025,
+ "code_available": true,
+ "notes": "CLIP ViT-B/16 + MaPLe-style deep prompts + GAT over the given class hierarchy; nodes = CLIP text features of class names (text graph) and per-class image prototypes (visual graph); attention between patch features and graph-enriched prototypes. Loss = level-weighted per-level CE (eq. 13), w_finest = 2; parent-child consistency at inference NOT enforced (independent per-level softmax; only per-level top-1 reported, no HCA). Hierarchy source: given (WordNet-like) for * datasets, ChatGPT-generated for the rest (§4.1); robustness to noisy LLM hierarchies shown (§5.5). Single-label per level. No cross-taxonomy transfer claimed; domain-shift tests (ImageNet-V2/Sketch/A/R, BREEDS) stay inside one taxonomy. Baselines: CoOp, CoCoOp, VPT, MaPLe, KgCoOp, PromptSRC, CHiLS, Hierarchy-CLIP. Ablation Table 4: graph encoders add +8.45 l1 on FGVC-Aircraft over prompts alone. max_L index 397 corrected to 561 (ETHEC l4).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "constructing the class hierarchy into a graph, with its nodes representing the textual or image features",
+   "new": "the class hierarchy into a graph, with its nodes representing the textual or image features"
+  }
+ ]
+}

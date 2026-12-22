@@ -1,0 +1,135 @@
+{
+ "key": "liu2005support",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "The given taxonomy itself partitions the category space: each node classifier sees only its subtree's data ('The hierarchy is only used to partition the training data', gopal2013recursive §1, p. 1, on pachinko models incl. [22]); each category has exactly one parent in the tree (cross-links unverified). || [2026-09-15 verify] Перекодовано disjoint->none: задана таксономія використана ЛИШЕ для top-down маршрутизації (pachinko-подібно), метод НЕ будує власного розбиття міток — корпусна конвенція для ВСІХ given-taxonomy-only методів у вибірці (zhou2020hiagm, chen2021himatch, zhu2023hitin, mao2019hilap, peng2021hierarchical, gopal2013recursive, cesabianchi2006incremental, kiritchenko2005/2006, cai2004hierarchical, xue2008deep) — P=none. Аргумент 'each category has exactly one parent' застосовний до кожного given-taxonomy дерева і не є підставою для P=disjoint (сам silla2011survey: 'framework has no axis for label-space partitioning because the hierarchy is always given').",
+  "G": "Full Yahoo! Directory taxonomy (index.json abstract).",
+  "R": "Top-down (pachinko-machine) hierarchical SVMs: decision factorises over the tree, node classifiers trained independently on local data (gopal2013recursive §1, p. 1; mao2019hilap §5, p. 9: 'train a set of local classifiers and make predictions in a top-down manner') — rubric codes top-down hard constraint as R=2. No structural loss term, no learned index.",
+  "W": "Threshold-tuning strategies (index.json abstract) calibrate decisions under a skewed distribution; no training-time reweighting.",
+  "M": "Web pages of Yahoo! Directory (index.json abstract)."
+ },
+ "conflict_resolution": "Primary text unavailable (ACM 403); no facts files. Index hint ⟨disjoint, given-taxonomy, 2, none, text⟩ adopted; coding_source=inferred. The '~132K categories' figure suggested by the batch brief is NOT supported by any available source (index: 'Exact category count not seen in the abstract') → max_L=null, flagged for verification against the primary PDF. multilabel unknown → null.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": null,
+ "partition_pipeline": true,
+ "max_L": null,
+ "max_L_source": "not printed in available sources; index abstract: 'hundreds of thousands of categories'; batch-brief figure ~132K unverified",
+ "datasets": [
+  {
+   "name": "Yahoo! Directory (full taxonomy)",
+   "L": null,
+   "N": null,
+   "source": "index.json abstract ('hundreds of thousands of categories, deep hierarchy, skewed distribution')",
+   "depth": null,
+   "tail_share": "76% of class-labels have <5 positive instances (gopal2013recursive §1, p. 1, citing [22])"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Share of classes with <5 positive instances (%)",
+   "value": 76,
+   "dataset": "Yahoo! Directory",
+   "source": "secondary: gopal2013recursive §1, p. 1 (citing [22])"
+  },
+  {
+   "metric": "Micro-F1 (TD-SVM = Liu et al. 2005 method, re-implemented; HiLAP 83.3)",
+   "value": 80.1,
+   "dataset": "RCV1",
+   "source": "secondary: mao2019hilap Table 2, p. 6"
+  },
+  {
+   "metric": "Macro-F1 (TD-SVM; HiLAP 60.1)",
+   "value": 50.7,
+   "dataset": "RCV1",
+   "source": "secondary: mao2019hilap Table 2, p. 6"
+  },
+  {
+   "metric": "Macro-F1 (TD-SVM)",
+   "value": 43.7,
+   "dataset": "NYT",
+   "source": "secondary: mao2019hilap Table 3, p. 6"
+  },
+  {
+   "metric": "Macro-F1 (TD-SVM)",
+   "value": 40.5,
+   "dataset": "Yelp",
+   "source": "secondary: mao2019hilap Table 3, p. 6"
+  },
+  {
+   "metric": "Macro-F1 (TD top-down pachinko SVM; HR-SVM 28.94)",
+   "value": 20.01,
+   "dataset": "LSHTC-small",
+   "source": "secondary: gopal2013recursive Table 3, p. 8"
+  },
+  {
+   "metric": "Macro-F1 (TD; HR-SVM 25.69)",
+   "value": 21.07,
+   "dataset": "DMOZ-2011",
+   "source": "secondary: gopal2013recursive Table 3, p. 8"
+  },
+  {
+   "metric": "Training time TD (min; fastest of all methods)",
+   "value": 16.39,
+   "dataset": "DMOZ-2011",
+   "source": "secondary: gopal2013recursive Table 4, p. 9"
+  }
+ ],
+ "complexity": {
+  "train": "primary numbers unavailable; abstract: hierarchical SVMs 'efficient enough' at Yahoo!-scale; threshold-tuning strategies analysed for time complexity (index.json abstract); as TD baseline in Gopal 2013 it is the fastest method on every dataset (Table 4, p. 9)",
+  "inference": "top-down traversal (secondary characterisation)",
+  "memory": "not available",
+  "source": "index.json abstract; secondary gopal2013recursive Table 4, p. 9"
+ },
+ "quotes": [
+  {
+   "text": "76% of the class-labels in the Yahoo! Directory have less than 5 positive instances",
+   "loc": "secondary: gopal2013recursive §1, p. 1 (citing [22])"
+  },
+  {
+   "text": "The hierarchy is only used to partition the training data",
+   "loc": "secondary: gopal2013recursive §1, p. 1 (on pachinko models incl. [22])"
+  },
+  {
+   "text": "train a set of local classifiers and make predictions in a top-down manner",
+   "loc": "secondary: mao2019hilap §5, p. 9 (on Liu et al. 2005)"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.3",
+  "5",
+  "8.1",
+  "8.2",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2005,
+ "code_available": false,
+ "notes": "Historical ceiling of classical top-down HTC: first SVM evaluation on the full Yahoo! Directory (hundreds of thousands of categories, deep, skewed) — time-scalable but 'far from satisfactory' effectiveness. Earliest quantitative long-tail evidence for a web taxonomy (76% of classes <5 examples, via Gopal 2013). Exact L/N/depth NOT verifiable from available sources; the ~132K figure in the batch brief is unsupported — verify against the primary PDF before use in T10/T13. TD-SVM numbers in Mao 2019 and TD in Gopal 2013 are third-party re-implementations on other collections.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "codebook_consistency_fix",
+   "field": "P",
+   "old": "disjoint",
+   "new": "none"
+  }
+ ]
+}

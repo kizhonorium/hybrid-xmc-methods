@@ -1,0 +1,186 @@
+{
+ "key": "zhang2021xrtransformer",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Збалансований k-means (k=B) зверху вниз; індексні матриці C(t) призначають кожну мітку одному кластеру на кожному рівні (§3, p. 4).",
+  "G": "HLT будується з PIFA/векторизованого тексту міток кластеризацією; задана таксономія не використовується (§3, p. 4).",
+  "R": "3 головна: матриці релевантності R(t)=R(t+1)C(t+1) 'recursively induced by the HLT structure' входять у ціль Eq. 9 (p. 5); абляція Table 6 (p. 10): P@1 Amazon-3M 50.2→52.6. Побічно 1: шортлист top-k батьків + beam search, O(B log_B L) кандидатів (p. 4), вивід O(T_dnn + k d log L) (p. 7).",
+  "W": "Механізму хвоста немає; PSP@k лише звітується (Table 11, p. 17).",
+  "M": "Текст (трансформерний енкодер + TF-IDF)."
+ },
+ "conflict_resolution": "Індекс: R=1 (xmc-dense-llm) vs R=3 (xmc-tree-hybrid). Розв'язано R=3: Eq. 6 (ваги релевантності з дерева) та Eq. 9 (зважена ціль) + абляція Table 6; R=1 — побічна роль індексу.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 1, p. 7",
+ "datasets": [
+  {
+   "name": "Eurlex-4K",
+   "L": 3956,
+   "N": 15449,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 1, p. 7"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1",
+   "value": 54.2,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8 (ensemble of 3)"
+  },
+  {
+   "metric": "P@5",
+   "value": 48.26,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1",
+   "value": 79.4,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1",
+   "value": 50.11,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "train_hours",
+   "value": 29.3,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 8 (XR-Transformer-3; X-Transformer-9: 542.0)"
+  },
+  {
+   "metric": "train_hours",
+   "value": 38.0,
+   "dataset": "Wiki-500K",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "train_hours",
+   "value": 10.5,
+   "dataset": "Amazon-670K",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "P@1_single_noCS",
+   "value": 50.2,
+   "dataset": "Amazon-3M",
+   "source": "Table 6, p. 10"
+  },
+  {
+   "metric": "P@1_single_CS",
+   "value": 52.6,
+   "dataset": "Amazon-3M",
+   "source": "Table 6, p. 10"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 20.52,
+   "dataset": "Amazon-3M",
+   "source": "Table 11, p. 17"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 35.76,
+   "dataset": "Wiki-500K",
+   "source": "Table 11, p. 17"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 36.16,
+   "dataset": "Amazon-670K",
+   "source": "Table 11, p. 17"
+  }
+ ],
+ "complexity": {
+  "train": "Рекурсивно: O(B) кандидатів на рівень, разом O(B log_B L) міток на вхід (p. 4); пряме дотренування лінійне в L; практично 29.3 год на Amazon-3M (3 моделі, 8 V100) vs 542 год X-Transformer",
+  "inference": "O(T_dnn + k·d·log L), k — beam, d — розмірність конкатенованих ознак; енкодер обчислюється один раз на вхід (p. 7)",
+  "memory": "Пряме дотренування: пам'ять лінійна в L (§1, p. 2); рекурсивне — пропорційна K_t поточного рівня; явних GB не наведено",
+  "source": "§1, p. 2; §3, p. 4; §3, p. 7; Table 3, p. 8"
+ },
+ "quotes": [
+  {
+   "text": "recursively fine-tuning transformer models on a series of multi-resolution objectives",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the relevance matrices are recursively induced by the HLT structure",
+   "loc": "§3, p. 5"
+  },
+  {
+   "text": "the total number of considered labels is O(B log_B (L))",
+   "loc": "§3, p. 4"
+  },
+  {
+   "text": "XR-Transformer trains the same transformer encoder progressively on all layers of the tree",
+   "loc": "§3, p. 7"
+  }
+ ],
+ "sections": [
+  "5",
+  "6",
+  "7.3",
+  "7.4",
+  "8.3",
+  "8.4",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T9",
+  "T13"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "T8: джерело штрафу — cost-sensitive ваги релевантності з агрегації по HLT (Eq. 6), без d_T, без n_l, multi-label, max L 2.8M, partition-конвеєр, text, 6 колекцій, приріст P@1 +2.4 на Amazon-3M (Table 6, p. 10). Числа XR-Transformer* ідентичні Table 3-4 у yu2022pecos — не дублювати в T13. Wiki-500K L=501,070 тут vs 501,008 в AttentionXML."
+}

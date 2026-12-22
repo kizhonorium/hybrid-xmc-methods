@@ -1,0 +1,561 @@
+[
+  {
+    "ref": "key:ullah2026haste",
+    "field": "venue",
+    "value": "ICML 2026 (accepted, regular track; OpenReview PAOhstVuIt; PMLR proceedings volume not yet published as of 2026-09-07)",
+    "evidence": "OpenReview API v2 https://api2.openreview.net/notes/search?term=HASTE+Hardware-Aware+Dynamic+Sparse+Training+Large+Output+Spaces — note PAOhstVuIt, venue 'ICML 2026 regular', venueid ICML.cc/2026/Conference, authors Ullah, Zhang, Randrianantenaina, Schultheis, Babbar; arXiv API 2606.01117v1 comment 'Accepted at ICML 2026 Regular'; https://proceedings.mlr.press/ index (fetched 2026-09-07) lists volumes up to v339 and no 'Proceedings of ICML 2026' (latest ICML volume is v267 = ICML 2025)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ullah2026haste",
+    "field": "url",
+    "value": "https://openreview.net/forum?id=PAOhstVuIt",
+    "evidence": "OpenReview API v2 search hit id PAOhstVuIt (see venue evidence)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ullah2026haste",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Venue now double-sourced (arXiv comment + OpenReview ICML.cc/2026/Conference record PAOhstVuIt). No PMLR page yet: cite as 'ICML 2026' and add 'PMLR vol.' when proceedings.mlr.press publishes the ICML 2026 volume.",
+    "evidence": "same as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:he2026tara",
+    "field": "venue",
+    "value": "CVPR 2026 (Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition), pp. 31124–31134",
+    "evidence": "CVF Open Access https://openaccess.thecvf.com/content/CVPR2026/html/He_Taxonomy-Aware_Representation_Alignment_for_Hierarchical_Visual_Recognition_with_Large_Multimodal_CVPR_2026_paper.html — BibTeX He_2026_CVPR: author {He, Hulingxiao and Tan, Zhi and Peng, Yuxin}, booktitle CVPR, month June, year 2026, pages 31124-31134; citation_firstpage/lastpage meta tags identical",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:he2026tara",
+    "field": "url",
+    "value": "https://openaccess.thecvf.com/content/CVPR2026/html/He_Taxonomy-Aware_Representation_Alignment_for_Hierarchical_Visual_Recognition_with_Large_Multimodal_CVPR_2026_paper.html",
+    "evidence": "CVF Open Access page fetched 2026-09-07 (HTTP 200)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:he2026tara",
+    "field": "pdf_url",
+    "value": "https://openaccess.thecvf.com/content/CVPR2026/papers/He_Taxonomy-Aware_Representation_Alignment_for_Hierarchical_Visual_Recognition_with_Large_Multimodal_CVPR_2026_paper.pdf",
+    "evidence": "citation_pdf_url meta tag on the CVF page",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:he2026tara",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Proceedings record = CVF Open Access (pp. 31124–31134). No IEEE DOI yet: Crossref bibliographic search (query.bibliographic, from-pub-date 2026) returns no record; Semantic Scholar lists only the CoRR/DBLP arXiv record. Keep doi=null until the IEEE Xplore DOI is registered.",
+    "evidence": "https://api.crossref.org/works?query.bibliographic=Taxonomy-Aware+Representation+Alignment+for+Hierarchical+Visual+Recognition+with+Large+Multimodal+Models&filter=from-pub-date:2026-01-01 — no matching item; Semantic Scholar search hit externalIds {ArXiv 2603.00431, DBLP journals/corr/abs-2603-00431}",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koloski2026maple",
+    "field": "venue",
+    "value": "REO: Advances in Representation Learning for Earth Observation — 1st REO workshop at EurIPS 2025 (Copenhagen, 7 December 2025), poster #75; non-archival (papers hosted on the workshop GitHub)",
+    "evidence": "Workshop site https://sites.google.com/view/reoeurips (fetched 2026-09-07): 'REO' workshop at EurIPS, 7 December 2025, University of Copenhagen South Campus; accepted-paper list includes 'MAPLE: Multi-Path Adaptive Propagation with Level-Aware Embeddings for Hierarchical Multi-Label Image Classification', poster #75; GitHub API https://api.github.com/repos/REO-workshop/2025-EurIPS-REO-workshop/contents/papers lists papers/MAPLE_Koloski.pdf (26 papers); README: '1st workshop on Advances on Representation Learning for Earth Observation - REO@EurIPS'; arXiv API comment: 'REO: ... accepted workshow paper at EurIPS'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koloski2026maple",
+    "field": "year",
+    "value": 2025,
+    "evidence": "Workshop held 7 December 2025 (sites.google.com/view/reoeurips; repo name 2025-EurIPS-REO-workshop); the arXiv record 2603.29784 v1 was only posted 2026-03-31, after the event. Year follows the venue; keep arXiv id for the persistent copy",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:koloski2026maple",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Workshop status independently confirmed (REO@EurIPS 2025 accepted list, poster #75; PDF at https://github.com/REO-workshop/2025-EurIPS-REO-workshop/blob/main/papers/MAPLE_Koloski.pdf). Not on OpenReview (no EurIPS.cc/2025/Workshop/REO group; API search negative), no DOI (Crossref negative). If a year-2026 citation is preferred, cite the arXiv version (v1, 31 Mar 2026) and mention the workshop in the note.",
+    "evidence": "see venue/year evidence; OpenReview API v2 https://api2.openreview.net/groups?id=EurIPS.cc/2025/Workshop/REO → NotFoundError",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:mahajan2026merit",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Status: arXiv 2608.28931 v1 (2026-08-28) comment 'Accepted to EMNLP 2026' — only source of the acceptance claim; the ACL Anthology EMNLP venue page (https://aclanthology.org/venues/emnlp/) lists no 2026 volumes yet and Crossref has no record. Keep venue as 'arXiv (accepted to EMNLP 2026 per author comment)' and upgrade to the Anthology record (2026.emnlp-main.*) when published.",
+    "evidence": "arXiv API id_list=2608.28931 (comment field); https://aclanthology.org/venues/emnlp/ fetched 2026-09-07 — no href '/volumes/2026.emnlp-'; https://api.crossref.org/works?query.bibliographic=MERIT+Mitigating+Exposure+Bias+in+Generative+XMC — no matching item",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:menon2021longtail",
+    "field": "venue",
+    "value": "ICLR 2021 (spotlight)",
+    "evidence": "https://iclr.cc/virtual/2021/spotlight/3516 (WebFetch): title 'Long-tail learning via logit adjustment', authors Menon, Jayasumana, Rawat, Jain, Veit, Kumar, presentation type Spotlight, OpenReview link https://openreview.net/forum?id=37nvvqkCo5; https://iclr.cc/virtual/2021/poster/2675 lists the same paper with the same OpenReview link; arXiv 2007.07314v2 comment 'Published as a conference paper in ICLR 2021'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:menon2021longtail",
+    "field": "url",
+    "value": "https://openreview.net/forum?id=37nvvqkCo5",
+    "evidence": "OpenReview id shown on both iclr.cc virtual pages (spotlight/3516, poster/2675); web search also returns https://openreview.net/pdf?id=37nvvqkCo5 titled 'LONG-TAIL LEARNING VIA LOGIT ADJUSTMENT'. The OpenReview API itself was challenge-walled (403) on 2026-09-07, so the id is verified via iclr.cc, not the API",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:menon2021longtail",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] OpenReview forum id 37nvvqkCo5 (ICLR 2021, spotlight) confirmed via the ICLR virtual site; ICLR is not in Crossref (no DOI).",
+    "evidence": "see above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ge2021embedding",
+    "field": "venue",
+    "value": "ICASSP 2021 (IEEE International Conference on Acoustics, Speech and Signal Processing), pp. 2835–2839",
+    "evidence": "Crossref https://api.crossref.org/works?query.bibliographic=Embedding+Semantic+Hierarchy+in+Discrete+Optimal+Transport+for+Risk+Minimization — top hit DOI 10.1109/icassp39728.2021.9414891, type proceedings-article, container 'ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)', page 2835-2839, issued 2021-06-06, authors Ge, Li, Li, Fan, Xie, You, Liu; arXiv 2105.00101v1 comment 'Accepted to ... (ICASSP) 2021'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ge2021embedding",
+    "field": "doi",
+    "value": "10.1109/ICASSP39728.2021.9414891",
+    "evidence": "Crossref record (see venue evidence)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ge2021embedding",
+    "field": "url",
+    "value": "https://doi.org/10.1109/ICASSP39728.2021.9414891",
+    "evidence": "Crossref record URL",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ge2021embedding",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Conference version confirmed (ICASSP 2021, IEEE DOI); BibTeX type should be @inproceedings. A journal extension exists: Xie et al., 'Inducing semantic hierarchy structure in empirical risk minimization with optimal transport measures', Neurocomputing 2023, DOI 10.1016/j.neucom.2023.01.093 (Crossref hit #2) — different first author/title, not merged.",
+    "evidence": "Crossref search results listed above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tian2025hybrid",
+    "field": "venue",
+    "value": "ICASSP 2025 (IEEE International Conference on Acoustics, Speech and Signal Processing), pp. 1–5",
+    "evidence": "Crossref https://api.crossref.org/works?query.bibliographic=Hybrid+Losses+for+Hierarchical+Embedding+Learning&filter=from-pub-date:2025-01-01 — top hit DOI 10.1109/icassp49660.2025.10889639, proceedings-article, container 'ICASSP 2025 - 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)', page 1-5, issued 2025-04-06, authors Tian, Lattner, McFee, Saitis; arXiv 2501.12796v1 comment 'Accepted to ICASSP 2025'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tian2025hybrid",
+    "field": "doi",
+    "value": "10.1109/ICASSP49660.2025.10889639",
+    "evidence": "Crossref record (see venue evidence)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tian2025hybrid",
+    "field": "url",
+    "value": "https://doi.org/10.1109/ICASSP49660.2025.10889639",
+    "evidence": "Crossref record URL",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tian2025hybrid",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Conference version confirmed (ICASSP 2025, IEEE DOI); BibTeX type should be @inproceedings.",
+    "evidence": "Crossref record",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:xu2022threestage",
+    "field": "venue",
+    "value": "DASFAA 2022 (Database Systems for Advanced Applications, 27th International Conference, Virtual Event, April 11–14, 2022), Proceedings Part III, Lecture Notes in Computer Science, Springer, pp. 289–296",
+    "evidence": "Crossref chapter record https://api.crossref.org/works/10.1007/978-3-031-00129-1_23 — container-title ['Lecture Notes in Computer Science','Database Systems for Advanced Applications'], page 289-296, ISBN 9783031001284/9783031001291, published-online 2022-04-08; Crossref book record https://api.crossref.org/works/10.1007/978-3-031-00129-1 — title 'Database Systems for Advanced Applications', subtitle '27th International Conference, DASFAA 2022, Virtual Event, April 11–14, 2022, Proceedings, Part III', editors Bhattacharya, Lee Mong Li, Agrawal, Reddy, Mohania, Mondal, Goyal, Uday Kiran",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:xu2022threestage",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Conference confirmed as DASFAA 2022 Part III via the Crossref book record (ISBN 978-3-031-00129-1). Series volume LNCS 13247 per the Springer/Amazon catalogue listing surfaced by web search (Springer book page itself redirects to an IdP and could not be fetched) — add 'LNCS 13247' only if that is acceptable at catalogue-listing confidence.",
+    "evidence": "WebSearch result titles: 'Database Systems for Advanced Applications: 27th International Conference, DASFAA 2022 ... Proceedings, Part III (Lecture Notes in Computer Science Book 13247)' (amazon.com) and link.springer.com/book/10.1007/978-3-031-00129-1 'Proceedings, Part III'; WebFetch of the Springer page → 303 to idp.springer.com",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:li2025hierarchyaware",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Still a preprint: arXiv API v1 only (2025-12-25, no comment/journal_ref); Crossref bibliographic search (from 2025-06) has no record; OpenReview API search returns no submission; web search shows only arXiv/ResearchGate copies (work done during Google Summer of Code 2025 with Intel, per the arXiv HTML). DBLP and Semantic Scholar were unreachable (bot challenge / 429). Keep venue=arXiv.",
+    "evidence": "arXiv API id_list=2512.21529; https://api.crossref.org/works?query.bibliographic=Hierarchy-Aware+Fine-Tuning+of+Vision-Language+Models&filter=from-pub-date:2025-06-01 — no matching item; OpenReview API v2 notes/search — no matching note",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kahler2026generative",
+    "field": "venue",
+    "value": "KONVENS 2026 (Conference on Natural Language Processing, University of Hamburg, 14–17 September 2026) — accepted, Paper #14, Oral Session 6 'Structured Information Extraction and Knowledge Systems' (17 Sept 2026); proceedings not yet published",
+    "evidence": "https://konvens2026.uni-hamburg.de/index.php/dates-program/ (WebFetch 2026-09-07): conference 14–17 Sept 2026, Hamburg; notification 10 July 2026; camera-ready 1 Aug 2026; program lists 'Does generative AI supersede supervised XMLC? A Benchmark Study on Automated Subject Indexing with German Scientific Literature' (Paper #14, Maximilian Kähler et al.) in Oral Session 6, Thursday 17 Sept 2026; arXiv 2607.14882v2 (2026-08-17) comment still reads 'Submitted to KONVENS 2026'; https://aclanthology.org/venues/konvens/ lists KONVENS volumes 2021–2025 only",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kahler2026generative",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Acceptance CONFIRMED by the KONVENS 2026 conference programme (supersedes the overrides.json venue 'submitted ... acceptance not confirmed'). The proceedings volume (expected in the ACL Anthology as 2026.konvens-1.*) does not exist yet — cite as 'KONVENS 2026, to appear' + arXiv 2607.14882 until then.",
+    "evidence": "same as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "title",
+    "value": "On the Transferability Between Extreme Multi-Label and Hierarchical Text Classification",
+    "evidence": "Crossref https://api.crossref.org/works/10.1145/3820755.3832808 — type proceedings-article, title 'On the Transferability Between Extreme Multi-Label and Hierarchical Text Classification', container 'Proceedings of the 2026 ACM Symposium on Document Engineering', event DocEng '26 (26th ACM Symposium on Document Engineering, Fribourg, Switzerland), page 1-4, published online 2026-08-18 (print 2026-08-25); OpenAlex W7203664559 same DOI/title, pages 1-4",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "authors",
+    "value": [
+      "Hauss, Florian",
+      "Speier, Tom",
+      "Bertalis, Nerijus",
+      "Granse, Paul",
+      "Gül, Ferhat",
+      "Menkel, Leon",
+      "Schüler, David",
+      "Galke Poech, Lukas",
+      "Scherp, Ansgar"
+    ],
+    "evidence": "Crossref record 10.1145/3820755.3832808 author sequence: Hauss (first), Speier, Bertalis, Granse, Gül, Menkel, Schüler, 'Galke Poech, Lukas', Scherp. 'Galke Poech' is NOT an error: ORCID public API https://pub.orcid.org/v3.0/expanded-search/?q=family-name:Galke* AND given-names:Lukas → ORCID 0000-0001-6124-1092, family-names 'Galke Poech', given-names 'Lukas Paul Achatius', other names ['Lukas Paul Achatius Galke','Lukas Galke','Lukas Galke Poech','Lukas Poech'], affiliations incl. University of Southern Denmark. The arXiv version (2411.13687v3, 2026-01-26) lists the same nine people in a different order and as 'Lukas Galke': Bertalis, Granse, Gül, Hauss, Menkel, Schüler, Speier, Galke, Scherp (arXiv API + PDF byline: a Ulm University, b University of Southern Denmark)",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "venue",
+    "value": "DocEng '26: Proceedings of the 26th ACM Symposium on Document Engineering (Fribourg, Switzerland), ACM, pp. 1–4 (short paper)",
+    "evidence": "Crossref record 10.1145/3820755.3832808 (event, container-title, page)",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "year",
+    "value": 2026,
+    "evidence": "Crossref issued 2026-08-18 (online), published-print 2026-08-25",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "doi",
+    "value": "10.1145/3820755.3832808",
+    "evidence": "Crossref record resolves (HTTP 200; resource URL https://dl.acm.org/doi/10.1145/3820755.3832808)",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "url",
+    "value": "https://doi.org/10.1145/3820755.3832808",
+    "evidence": "Crossref record URL",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "max_L_source",
+    "value": "arXiv 2411.13687v3 (extended preprint) Table 2 / dataset table: Amazon-670K 670,091 labels; AmazonCat-13K 13,330; Wiki10-31K 30,938; HTC side NYT 166, RCV1-v2 103 — taken from the arXiv version; the 4-page DocEng version was not checked (dl.acm.org 403)",
+    "evidence": "local full text lit/text/bertalis2024xmc.txt (arXiv v3 PDF, header 'arXiv:2411.13687v3 [cs.CL] 26 Jan 2026'); Crossref page range 1-4 for the DocEng version",
+    "confidence": "medium"
+  },
+  {
+    "ref": "arxiv:2411.13687",
+    "field": "alias_of",
+    "value": "doi:10.1145/3820755.3832808",
+    "evidence": "Same work, two versions. CANONICAL = DocEng '26 version of record (peer-reviewed, ACM DOI 10.1145/3820755.3832808, published 2026-08-18): CSUR-level bibliographies cite the refereed version; the existing notes in the index already say 'Cite the DocEng version'. ALIAS = arXiv 2411.13687 (v1 2024-11-20 … v3 2026-01-26), title 'Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free', author order Bertalis, Granse, Gül, Hauss, Menkel, Schüler, Speier, Galke, Scherp — the longer preprint that carries the full tables (source of max_L). Both ids stay on the single record bertalis2024xmc (arxiv_id + doi); the arXiv version should be cited in a note as the extended version. Reverse choice (arXiv canonical) is defensible if the survey needs the Amazon-670K numbers that the 4-page paper may not contain — that cannot be checked because dl.acm.org is 403",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:bertalis2024xmc",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Two versions verified: (1) arXiv 2411.13687 v3 (26 Jan 2026), 'Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free', authors Bertalis, Granse, Gül, Hauss, Menkel, Schüler, Speier, Galke, Scherp (Ulm University; Galke at University of Southern Denmark); (2) DocEng '26 short paper, DOI 10.1145/3820755.3832808, 'On the Transferability Between Extreme Multi-Label and Hierarchical Text Classification', authors Hauss, Speier, Bertalis, Granse, Gül, Menkel, Schüler, Galke Poech, Scherp, pp. 1–4, Fribourg, published 2026-08-18. 'Galke Poech' is the author's current registered surname (ORCID 0000-0001-6124-1092; other name 'Lukas Galke') — keep 'Galke Poech, Lukas' for the DocEng citation and 'Galke, Lukas' if the arXiv version is cited. First-author change (Bertalis → Hauss) means the in-text citation label changes to 'Hauss et al. (2026)' once the DocEng version is canonical.",
+    "evidence": "Crossref 10.1145/3820755.3832808; arXiv API 2411.13687; ORCID public API record 0000-0001-6124-1092; local PDF text",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:gupta2024dexml",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Second author settled as 'Khatri, Devvrit': the ICLR 2024 camera-ready PDF byline reads 'Nilesh Gupta, Devvrit Khatri, Ankit Singh Rawat, Srinadh Bhojanapalli, Prateek Jain, Inderjit Dhillon' (header 'Published as a conference paper at ICLR 2024') and the arXiv API (2310.10636v2, journal_ref 'ICLR 2024 camera-ready publication') lists 'Devvrit Khatri'. OpenReview's 'Fnu Devvrit' is a placeholder-style given name ('FNU' = first name unknown) on the author profile, and DBLP indexes the mononym 'Devvrit' — neither is the form printed in the paper. No field change needed.",
+    "evidence": "local full text lit/text/gupta2024dexml.txt line 8 'Devvrit Khatri†⋄'; arXiv API id_list=2310.10636 authors; OpenReview API was challenge-walled (403) on 2026-09-07, so the 'Fnu Devvrit' form rests on the earlier session's OpenReview reading",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jiang2022uncertainty",
+    "field": "authors",
+    "value": [
+      "Jiang, Jyun-Yu",
+      "Chang, Wei-Cheng",
+      "Zhang, Jiong",
+      "Hsieh, Cho-Jui",
+      "Yu, Hsiang-Fu"
+    ],
+    "evidence": "arXiv PDF https://arxiv.org/pdf/2210.10160v1 page 1 byline (pdftotext): 'Jiong Zhang / Amazon Search / Palo Alto, CA 94301 / [e-mail redacted]'; the arXiv metadata (API author list 'Jiong Zhong') is a typo in the record — the paper itself and the reference list (PECOS: 'H.-F. Yu, K. Zhong, J. Zhang, ...') use Zhang",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jiang2022uncertainty",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Third author corrected to 'Zhang, Jiong' (PDF byline; arXiv metadata says 'Zhong'). Still a preprint: Crossref bibliographic search (from 2022) has no record; OpenReview search negative; DBLP/Semantic Scholar unreachable today.",
+    "evidence": "https://api.crossref.org/works?query.bibliographic=Uncertainty+in+Extreme+Multi-label+Classification&filter=from-pub-date:2022-01-01 — no matching item; OpenReview API v2 notes/search — no matching note",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "authors",
+    "value": [
+      "Siblini, Wissam",
+      "Kuntz, Pascale",
+      "Meyer, Frank"
+    ],
+    "evidence": "PMLR https://proceedings.mlr.press/v80/siblini18a.html — citation_author meta tags in order Wissam Siblini, Pascale Kuntz, Frank Meyer; BibTeX author = {Siblini, Wissam and Kuntz, Pascale and Meyer, Frank}; PDF http://proceedings.mlr.press/v80/siblini18a/siblini18a.pdf page-1 byline 'Wissam Siblini 1 2 Pascale Kuntz 1 Frank Meyer 2'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "venue",
+    "value": "ICML 2018 (Proceedings of the 35th International Conference on Machine Learning), PMLR 80, pp. 4664–4673",
+    "evidence": "PMLR page BibTeX pmlr-v80-siblini18a: booktitle 'Proceedings of the 35th International Conference on Machine Learning', pages 4664--4673, volume 80, editors Dy & Krause, month 10--15 Jul 2018; citation_firstpage 4664 / citation_lastpage 4673",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Author order and pages corrected to the PMLR v80 record (Siblini, Kuntz, Meyer; pp. 4664–4673). DBLP conf/icml/SibliniMK18 (fetched 2026-09-07) lists pp. 4671-4680 and order Siblini, Meyer, Kuntz — both disagree with the publisher's page and the PDF byline; PMLR is the record of authority.",
+    "evidence": "DBLP search API hit conf/icml/SibliniMK18 (pages 4671-4680, authors Wissam Siblini, Frank Meyer, Pascale Kuntz) vs PMLR page + PDF",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wei2019does",
+    "field": "venue",
+    "value": "IEEE Transactions on Neural Networks and Learning Systems, 31(7), pp. 2315–2324 (July 2020; early access 10 Sept 2019)",
+    "evidence": "PubMed E-utilities https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31514160&retmode=json — source 'IEEE Trans Neural Netw Learn Syst', volume 31, issue 7, pages 2315-2324, pubdate '2020 Jul', epubdate '2019 Sep 10', elocationid 'doi: 10.1109/TNNLS.2019.2935143'; OpenAlex https://api.openalex.org/works/doi:10.1109/TNNLS.2019.2935143 biblio volume 31 issue 7; Crossref still holds the early-access record (pp. 1-10, no volume)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wei2019does",
+    "field": "year",
+    "value": 2020,
+    "evidence": "Print issue July 2020 (PubMed pubdate '2020 Jul', vol 31 no 7); 2019 is the early-access date",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wei2019does",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Print citation resolved: TNNLS 31(7):2315–2324, July 2020 (PubMed 31514160 + OpenAlex); Crossref's record is still the 2019 early-access stub. Cite as 2020.",
+    "evidence": "see venue evidence",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:dasgupta2023review",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] arXiv API re-check: 2302.05971v3 (updated 2025-05-15, '63 pages, 14 figures') lists seven authors — Arpan Dasgupta, Preeti Lamba, Ankita Kushwaha, Kiran Ravish, Siddhant Katyan, Shrutimoy Das, Pawan Kumar — matching the index; no journal_ref/DOI; Crossref search (from 2023) finds no published version. Year 2023 = v1; if v3 is cited, note 'v3, May 2025'.",
+    "evidence": "arXiv API id_list=2302.05971 (authors, updated date, comment); https://api.crossref.org/works?query.bibliographic=Review+of+Extreme+Multilabel+Classification+Dasgupta+Kumar&filter=from-pub-date:2023-01-01 — no matching item",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wei2022survey",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Journal version re-checked: none. arXiv API shows v1 only (2022-10-08, comment 'A preliminary version'); Semantic Scholar record (CorpusId 252780363) venue arXiv.org with DBLP journals/corr/abs-2210-03968 only; Crossref bibliographic search returns no journal record; web search (S2, DBLP, Tong Wei's SEU publication page) shows only the arXiv copy. Still a preprint as of 2026-09-07.",
+    "evidence": "arXiv API id_list=2210.03968; https://api.semanticscholar.org/graph/v1/paper/search?query=A+Survey+on+Extreme+Multi-label+Learning (HTTP 200 hit); Crossref query.bibliographic — no match; WebSearch results: dblp.org/rec/journals/corr/abs-2210-03968.html, semanticscholar.org paper 70af7b6b…",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tsoumakas2008homer",
+    "field": "venue",
+    "value": "Proc. ECML/PKDD 2008 Workshop on Mining Multidimensional Data (MMD'08), Antwerp, Belgium, 15 September 2008",
+    "evidence": "AUTH Intelligent Systems Lab publication page https://intelligence.csd.auth.gr/publication/conference-papers/effective-and-efficient-multilabel-classification-in-domains-with-large-number-of-labels/ (HTTP 200 after 301): 'G. Tsoumakas, I. Katakis, I. Vlahavas, \"Effective and Efficient Multilabel Classification in Domains with Large Number of Labels\", Proc. ECML/PKDD 2008 Workshop on Mining Multidimensional Data (MMD'08), Antwerp, Belgium, 2008.' — Appeared In field identical; author-hosted PDF http://lpis.csd.auth.gr/publications/tsoumakas-mmd08.pdf (HTTP 200, application/pdf) header carries no venue line. The day (15 Sept 2008) is the ECML/PKDD 2008 workshop day and is NOT on the AUTH page — drop it if only page-confirmed strings are wanted",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:tsoumakas2008homer",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Venue string + location confirmed on the authors' institutional page (AUTH ISL). Page range 'pp. 30–44' circulates in citing papers/web-search summaries but no primary source (workshop proceedings PDF) was reached — leave pages out or mark unverified. DBLP has no record for this workshop paper (DBLP was bot-challenge-walled all day 2026-09-07 anyway); Semantic Scholar 429; Crossref/OpenAlex none. Verified_how stays publisher-page (institutional page).",
+    "evidence": "see venue evidence; WebSearch summary claiming pp. 30–44 had no attributable source URL",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "venue",
+    "value": "ICML 1997 (Proceedings of the Fourteenth International Conference on Machine Learning, Nashville, TN, July 1997), Morgan Kaufmann, pp. 170–178",
+    "evidence": "Author-hosted PDF https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf (HTTP 200, 9 pages) — page-1 header: 'In Proceedings of the Fourteenth International Conference on Machine Learning (ML-97), pages 170-178, Nashville, Tennessee, July 1997'; DBLP record conf/icml/KollerS97 (https://dblp.org/rec/conf/icml/KollerS97.html — record page challenge-walled on 2026-09-07, URL from the DBLP search-result title 'dblp: Hierarchically Classifying Documents Using Very Few Words.'); ACM DL listing https://dl.acm.org/doi/10.5555/645526.657130 (not fetched)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "url",
+    "value": "https://dblp.org/rec/conf/icml/KollerS97.html",
+    "evidence": "DBLP record URL (replaces the DBLP search URL); page itself not fetchable today (Anubis challenge), URL confirmed by web-search listing",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "pdf_url",
+    "value": "https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf",
+    "evidence": "fetched 2026-09-07, HTTP 200, PDF 1.2, 9 pages, header quoted above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Pages 170–178 and venue now backed by the paper's own header (author-hosted PDF) in addition to DBLP conf/icml/KollerS97. ACM DL id 10.5555/645526.657130 is an ACM legacy identifier, not a resolving DOI — keep doi=null.",
+    "evidence": "see above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:gupta2022elias",
+    "field": "venue",
+    "value": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35), pp. 19798–19809",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/068431-1439 — proceedings-article, container 'Advances in Neural Information Processing Systems 35', event NeurIPS 2022 New Orleans 2022-11-28..12-09, page 19798-19809, authors Gupta, Chen, Yu, Hsieh, Dhillon; doi.org → 302 → http://www.proceedings.com/068431-1439.html (200)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:gupta2022elias",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null. ELIAS: Crossref title 'ELIAS: End-To-End Learning to Index and Search in Large Output Spaces'.",
+    "evidence": "Crossref record + doi.org HEAD chain",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kharbanda2022cascadexml",
+    "field": "doi",
+    "value": "10.52202/068431-0151",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/068431-0151 — 'CascadeXML: Rethinking Transformers for End-To-End Multi-Resolution Training in Extreme Multi-Label Classification', Advances in Neural Information Processing Systems 35, pp. 2074-2087, authors Kharbanda, Banerjee, Schultheis, Babbar; doi.org → 302 → proceedings.com/068431-0151.html (200)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kharbanda2022cascadexml",
+    "field": "venue",
+    "value": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35), pp. 2074–2087",
+    "evidence": "Crossref record 10.52202/068431-0151 (page 2074-2087)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kharbanda2022cascadexml",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null. CascadeXML: DOI previously left null 'could not confirm on a publisher page' — now confirmed via Crossref + doi.org resolution.",
+    "evidence": "Crossref record + doi.org HEAD chain",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tay2022dsi",
+    "field": "venue",
+    "value": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35), pp. 21831–21843",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/068431-1587 — page 21831-21843, 13 authors Tay … Metzler",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:tay2022dsi",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null.",
+    "evidence": "Crossref record",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:valmadre2022hierarchical",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null. Valmadre: Crossref confirms pp. 18034-18045 (already in venue); verified_how should read crossref.",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/068431-1311",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:schultheis2023generalized",
+    "field": "venue",
+    "value": "NeurIPS 2023 (Advances in Neural Information Processing Systems 36), pp. 22269–22303",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/075280-0978 — container 'Advances in Neural Information Processing Systems 36', event NeurIPS 2023 New Orleans 2023-12-10..16, page 22269-22303, authors Schultheis, Wydmuch, Kotlowski, Babbar, Dembczynski",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:schultheis2023generalized",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null. Schultheis 2023: the DOI is now directly confirmed (not only via a bibliographic search hit); verified_how should read crossref.",
+    "evidence": "Crossref record",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:goren2024hierarchical",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] Curran/proceedings.com DOI (prefix 10.52202) POLICY: these DOIs are registered in Crossref by the Neural Information Processing Systems Foundation for the printed NeurIPS proceedings (Curran Associates) and resolve via doi.org → www.proceedings.com; all six in the index (ELIAS 068431-1439, CascadeXML 068431-0151, DSI 068431-1587, Valmadre 068431-1311, Schultheis 2023 075280-0978, Goren 2024 079017-3526) return Crossref HTTP 200 with page ranges. Rule: for NeurIPS 2022+ papers record the 10.52202 DOI in `doi` (it is the only DOI the paper has), keep `url` on proceedings.neurips.cc/OpenReview, set verified_how=crossref; for NeurIPS ≤2021 papers no such DOI exists (Crossref prefix:10.52202 searches for MACH 2019, C-HMCNN 2020, Liu et al. 2021 return nothing) → doi=null. Goren: Crossref confirms pp. 111047-111073 (already in venue); verified_how should read crossref.",
+    "evidence": "Crossref https://api.crossref.org/works/10.52202/079017-3526",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:giunchiglia2020coherent",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] No Curran DOI: Crossref search 'Coherent Hierarchical Multi-Label Classification Networks' with filter prefix:10.52202 returns no matching item (NeurIPS 2020 proceedings were not DOI-registered) — doi stays null; venue rests on arXiv journal_ref 'NeurIPS 2020' + proceedings.neurips.cc.",
+    "evidence": "https://api.crossref.org/works?query.bibliographic=Coherent+Hierarchical+Multi-Label+Classification+Networks&filter=prefix:10.52202 — top hits are unrelated NeurIPS 35/36 papers",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:medini2019mach",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] No Curran DOI for NeurIPS 2019 (Crossref prefix:10.52202 search negative) — doi stays null.",
+    "evidence": "https://api.crossref.org/works?query.bibliographic=Extreme+Classification+in+Log+Memory+using+Count-Min+Sketch&filter=prefix:10.52202 — no matching item",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:liu2021label",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] No Curran DOI for NeurIPS 2021 (Crossref prefix:10.52202 search negative) — doi stays null.",
+    "evidence": "https://api.crossref.org/works?query.bibliographic=Label+Disentanglement+in+Partition-based+Extreme+Multilabel+Classification&filter=prefix:10.52202 — no matching item",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:medini2019mach",
+    "field": "max_L",
+    "value": 49460000,
+    "evidence": "Full text lit/text/medini2019mach.txt (arXiv 1910.13830 = NeurIPS 2019 paper): abstract '... product search dataset sampled from Amazon Search Engine with 70 million queries and 49.46 million products'; Sect. on the dataset: 'The dataset has 70.3 M unique queries and 49.46 M products'; the title ('... Amazon Search with 50M Products') and the introduction ('around 50 million products') round to 50M",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:medini2019mach",
+    "field": "max_L_source",
+    "value": "abstract: '70 million queries and 49.46 million products'; dataset section: '70.3 M unique queries and 49.46 M products' (private Amazon dataset); the title's '50M Products' and the intro's 'around 50 million' are rounded figures",
+    "evidence": "same as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:giunchiglia2020coherent",
+    "field": "max_L_source",
+    "value": "Table 1 ('Summary of the 20 real-world datasets'): Gene Ontology SPO n=4166 (largest), SEQ 4130, EXPR and GASCH2 4128, CELLCYCLE and GASCH1 4122, DERISI 4116, EISEN 3570; FunCat sets 461–499; TREE sets 46–398. The prose of Sect. 5.4 says 'number of classes (from 56 to 4130)', which contradicts its own Table 1 (max 4166 for SPO-GO; min 46 for IMCLEF07D) — max_L follows Table 1",
+    "evidence": "Full text lit/text/giunchiglia2020coherent.txt lines 493–527 (Table 1 rows and the Sect. 5.4 sentence)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:giunchiglia2020coherent",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] 4130 vs 4166 resolved: 4166 is Table 1's SPO (GO) class count; 4130 is SEQ (GO) and the (inconsistent) upper bound quoted in the Sect. 5.4 prose. Keep max_L=4166 and cite Table 1.",
+    "evidence": "same as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:molfetta2025feast",
+    "field": "max_L",
+    "value": 28675,
+    "evidence": "Full text lit/text/molfetta2025feast.txt (ECAI 2025 / arXiv 2603.03176): Sect. 2 'Base Term … precisely one base term (4,367 possible ones)'; 'a total of 28 facet categories, each one possessing a specific number of facet descriptors, ranging from as few as 2 (for facet F26) to as many as 19,744 (for facet F01)'; Table 1 (coverage relative to MTX_12): base term classes 1,726/4,367 (39.52%) before and 1,650/4,367 (37.78%) after preprocessing; facet categories 27/28 → 28/28; facet descriptors 1,508/28,675 (5.26%) → 1,355/28,675 (4.73%). The record's own rule ('max_L counts the largest of the hierarchies') selects the facet-descriptor vocabulary, 28,675",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:molfetta2025feast",
+    "field": "max_L_source",
+    "value": "Table 1 + Sect. 2: FoodEx2 MTX_12 catalogue — 4,367 base-term classes (base-term hierarchy), 28 facet categories, 28,675 facet descriptors in total (largest single facet F01 = 19,744); only 1,726 base terms and 1,508 descriptors occur in the data before preprocessing (1,650 / 1,355 after). max_L = 28,675 (largest label space); 4,367 is the base-term stage; the CONFLICT hier-htc=28675 vs nomenclatures=4367 was two different hierarchies, not a discrepancy",
+    "evidence": "same as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:molfetta2025feast",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] max_L conflict resolved from the full text: both 4,367 (base terms) and 28,675 (facet descriptors) are correct counts of different FoodEx2 hierarchies; max_L set to 28,675 per the record's stated convention. Crossref/arXiv re-confirm ECAI 2025, FAIA, pp. 4169–4176, DOI 10.3233/FAIA251309.",
+    "evidence": "arXiv API 2603.03176 journal_ref/doi; local full text",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bengio2019extreme",
+    "field": "doi",
+    "value": "10.4230/DagRep.8.7.62",
+    "evidence": "Publisher page https://drops.dagstuhl.de/entities/document/10.4230/DagRep.8.7.62 — citation_doi meta tag '10.4230/DagRep.8.7.62' (mixed case is the publisher's display form; DataCite normalises to lowercase); doi.org → 302 → the same drops.dagstuhl.de page (200)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bengio2019extreme",
+    "field": "pdf_url",
+    "value": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume08/issue07/18291/DagRep.8.7.62/DagRep.8.7.62.pdf",
+    "evidence": "citation_pdf_url meta tag on the publisher page",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bengio2019extreme",
+    "field": "notes_add",
+    "value": "[r2-venue-checks 2026-09-07] The DOI is registered with DataCite, NOT Crossref — Crossref returns 404 by design, so the gate-1 verifier's 'crossref: HTTP Error 404' must be treated as 'not applicable', not as a failed verification. DataCite API https://api.datacite.org/dois/10.4230/DagRep.8.7.62: title 'Extreme Classification (Dagstuhl Seminar 18291)', creators Bengio, Dembczynski, Joachims, Kloft, Varma; publisher Schloss Dagstuhl – Leibniz-Zentrum für Informatik; publicationYear 2019 (Issued 2019; Available/Created 2019-01-22); container Dagstuhl Reports (ISSN 2192-5283) vol 8, issue 7, pp. 62–80, IsPartOf 10.4230/DagRep.8.7.0; resourceType 'Seminar Report' (bibtex type article). Publisher page meta tags agree (journal Dagstuhl Reports, 8(7):62–80, date 2019). Record is correct; only the DOI casing and pdf_url were added.",
+    "evidence": "DataCite API + drops.dagstuhl.de meta tags + doi.org HEAD (302 → drops.dagstuhl.de, 200)",
+    "confidence": "high"
+  }
+]

@@ -1,0 +1,79 @@
+{
+ "key": "zhang2025gkiicd",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "augmentation",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat BCE over all C ICD-9 codes (eq. 10, §3.2.2) with a per-code label-attention classifier (§3.3); no candidate narrowing or label index.",
+  "G": "Given ICD-9 hierarchy: Hierarchy(c_i) = descriptions of all groups the code belongs to, e.g. 038.9 -> 030-041 -> 001-139 (§3.2.1, eq. 8).",
+  "R": "Structure enters the training objective as an explicit extra term: hierarchy descriptions are concatenated into a synthetic guideline x̂ that is supervised by L_guide (BCE, eq. 11) and tied to the raw document by L_sim (cosine, eq. 14) in L = L_raw + L_guide + λ L_sim (eq. 15). Not a factorisation (R=2) and not a candidate/negative filter (R=1); inference ignores the hierarchy.",
+  "W": "Tail mechanism = knowledge-based synthetic samples (guidelines) built from code descriptions, UMLS synonyms and hierarchy (§3.2.1); secondary label-features (code description text). No reweighting/propensity.",
+  "M": "Text only: MIMIC-III discharge summaries (§4.1)."
+ },
+ "conflict_resolution": "Index hint R=1 re-coded to R=3: the hierarchy never narrows candidates or negatives, it adds loss terms over a hierarchy-derived synthetic input. Index W hint 'description+synonym+hierarchy knowledge injection' mapped to augmentation (+ label-features secondary). Index max_L null -> 8,929 from Table 1.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 8929,
+ "max_L_source": "Table 1, §4.1 (MIMIC-III-Full: 8,929 unique ICD-9 codes in the whole dataset; L_unit: codes present in data; full ICD-9 ≈ 14,000, ICD-10-CM > 70,000 per Limitations)",
+ "datasets": [
+  {
+   "name": "MIMIC-III-Full",
+   "L": 8929,
+   "N": 47723,
+   "source": "Table 1, §4.1 (train 47,723 / dev 1,631 / test 3,372)",
+   "depth": "3 levels by the §3.2.1 example (code -> group -> chapter)",
+   "tail_share": null
+  },
+  {
+   "name": "MIMIC-III-Top-50",
+   "L": 50,
+   "N": 8066,
+   "source": "Table 1, §4.1 (train 8,066 / dev 1,573 / test 1,729)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {"metric": "Macro AUC (GKI-ICD; PLM-CA 0.916)", "value": 0.962, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "Micro AUC (GKI-ICD; PLM-CA 0.989)", "value": 0.993, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "Macro F1 (GKI-ICD; PLM-CA 0.103)", "value": 0.123, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "Micro F1 (GKI-ICD; PLM-CA 0.599)", "value": 0.612, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "P@8 (GKI-ICD; PLM-CA 0.772)", "value": 0.777, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "P@15 (GKI-ICD; PLM-CA 0.616)", "value": 0.624, "dataset": "MIMIC-III-Full", "source": "Table 2, §4.2"},
+  {"metric": "Macro F1 (GKI-ICD)", "value": 0.692, "dataset": "MIMIC-III-Top-50", "source": "Table 2, §4.2"},
+  {"metric": "Micro F1 (GKI-ICD)", "value": 0.735, "dataset": "MIMIC-III-Top-50", "source": "Table 2, §4.2"},
+  {"metric": "P@5 (GKI-ICD)", "value": 0.681, "dataset": "MIMIC-III-Top-50", "source": "Table 2, §4.2"},
+  {"metric": "Ablation Macro F1: w/o knowledge", "value": 0.109, "dataset": "MIMIC-III-Full", "source": "Table 3, §4.3"},
+  {"metric": "Ablation Macro F1: + description", "value": 0.118, "dataset": "MIMIC-III-Full", "source": "Table 3, §4.3"},
+  {"metric": "Ablation Macro F1: + description + hierarchy", "value": 0.123, "dataset": "MIMIC-III-Full", "source": "Table 3, §4.3"},
+  {"metric": "Ablation Macro F1: + description + synonym + hierarchy", "value": 0.123, "dataset": "MIMIC-III-Full", "source": "Table 3, §4.3"},
+  {"metric": "Ablation MAP: w/o knowledge -> all knowledge", "value": "0.653 -> 0.661", "dataset": "MIMIC-III-Full", "source": "Table 3, §4.3"},
+  {"metric": "F1 on codes with 1-10 training occurrences, PLM-CA -> GKI-ICD", "value": "0.029 -> 0.132", "dataset": "MIMIC-III-Full", "source": "Table 4, §4.4"},
+  {"metric": "F1 on codes with 11-50 occurrences, PLM-CA -> GKI-ICD", "value": "0.293 -> 0.322", "dataset": "MIMIC-III-Full", "source": "Table 4, §4.4"},
+  {"metric": "F1 on codes with >500 occurrences, PLM-CA -> GKI-ICD", "value": "0.684 -> 0.687", "dataset": "MIMIC-III-Full", "source": "Table 4, §4.4"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "integrates three key types of knowledge, namely ICD Description, ICD Synonym, and ICD Hierarchy", "loc": "Abstract"},
+  {"text": "particularly grouping rare codes with more common ones", "loc": "§1 (on ICD Hierarchy)"},
+  {"text": "without requiring any additional specially-designed networks or prompts", "loc": "§1, contributions"},
+  {"text": "an improvement of 0.103 micro-F1 score over PLM-CA", "loc": "§4.4"},
+  {"text": "easy to be applied to other multi-label classification problems", "loc": "§5 Conclusion"}
+ ],
+ "sections": ["6", "7.7", "8", "8.4", "9", "11", "12"],
+ "tables": ["T6", "T8", "T10", "T12"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Hierarchy-as-text knowledge injection on MIMIC-III (8,929 codes). Table 3 shows the hierarchy's marginal contribution over description+synonym is ≈0 (Macro F1 0.123 -> 0.123, Micro F1 +0.001, MAP +0.001); description alone gives most of the gain. Rare-code gain (Table 4, 1-10 occurrences: F1 0.029 -> 0.132) is for all three knowledge types combined — no per-knowledge ablation on rare codes. Table 4 captioned 'F1-scores' but §4.4 calls it micro-F1. Table 3 'w/o knowledge' baseline (0.109) differs from PLM-CA in Table 2 (0.103) because ablations use R-drop and 8192-token truncation. Limitations: ICD-9 only, no Alphabetic Index. LLM zero-shot reported worse than fine-tuned PLMs (§4.2, citing Boyle et al. 2023). Largest given-taxonomy-as-tail-mechanism case at 10^4 in corpus after singh2026graphconstrained (15,761)."
+}

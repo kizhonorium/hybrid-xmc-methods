@@ -1,0 +1,152 @@
+{
+ "key": "tagami2017annexml",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "PROVISIONAL (abstract only): embeddings are learned 'within data partitions' (index: abstract) — partitions of data points, not of the label space; rubric codes instance clustering as P=none with an 'instance-partition' flag.",
+  "G": "No structure over labels; the k-NN graph is built over the label VECTORS of training points, i.e. a structure over instances (index: abstract).",
+  "R": "No label structure enters training; the learned graph is an ANN index over embedded instances used at prediction — instance-side, hence R=0 under the rubric (the label-side analogue would be R=1).",
+  "W": "No tail mechanism stated in the abstract; SLEEC-style kNN memory of rare labels is a property, not a mechanism.",
+  "M": "Text XMC benchmarks per secondary tables (Eurlex, Wiki10, AmazonCat, Wiki-500K, Amazon-670K, Amazon-3M)."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) ⟨disjoint, learned, 1, none, text⟩ vs abstract 'within data partitions' → instance-partition → provisional ⟨none, none, 0⟩; index notes themselves say 'confirm in full text'. If the full text shows the graph/partition is built over LABELS, recode to ⟨disjoint or learned-index, learned, 1⟩. max_L kept null: secondary tables attribute Amazon-3M results to AnnexML (liang2024mhe Table 2, p. 8) but provenance (own paper vs AttentionXML re-run) is unverified.",
+ "instance_partition": true,
+ "hybrid": true,
+ "hybrid_components": [
+  "partition",
+  "embedding",
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not verified (no full text); secondary: AnnexML results reported on Amazon-3M (L=2,812,281 per liang2024mhe Table 11, p. 20) in liang2024mhe Table 2, p. 8 and on Wiki-500K in chang2020xtransformer Table 3, p. 7",
+ "datasets": [
+  {
+   "name": "Eurlex-4K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": null,
+   "N": null,
+   "source": "secondary: liang2024mhe, Table 2, p. 8"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": null,
+   "N": null,
+   "source": "secondary: liang2024mhe, Table 2, p. 8"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (AnnexML, secondary)",
+   "value": 79.66,
+   "dataset": "Eurlex-4K",
+   "source": "chang2020xtransformer, Table 3, p. 7 (from AttentionXML [32, Table 3])"
+  },
+  {
+   "metric": "P@1 (AnnexML, secondary)",
+   "value": 86.46,
+   "dataset": "Wiki10-31K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (AnnexML, secondary)",
+   "value": 93.54,
+   "dataset": "AmazonCat-13K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (AnnexML, secondary; Parabel 68.70)",
+   "value": 64.22,
+   "dataset": "Wiki-500K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@5 (AnnexML, secondary)",
+   "value": 32.79,
+   "dataset": "Wiki-500K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (AnnexML, secondary; Parabel 44.91)",
+   "value": 42.09,
+   "dataset": "Amazon-670K",
+   "source": "liang2024mhe, Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (AnnexML, secondary; Parabel 42.20)",
+   "value": 49.3,
+   "dataset": "Amazon-3M",
+   "source": "liang2024mhe, Table 2, p. 8"
+  },
+  {
+   "metric": "Inference speed-up vs SLEEC (x, up to)",
+   "value": 58,
+   "dataset": "unspecified",
+   "source": "index: abstract"
+  }
+ ],
+ "complexity": {
+  "train": null,
+  "inference": "approximate nearest-neighbour search over the learned k-NN graph instead of exhaustive kNN; up to 58x faster than SLEEC at equal accuracy (index: abstract)",
+  "memory": null,
+  "source": "index: abstract"
+ },
+ "quotes": [],
+ "sections": [
+  "5",
+  "7.2",
+  "7.3",
+  "7.8",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2017,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card built from lit/index.json (abstract, description_uk, notes) and secondary result tables in chang2020xtransformer (Table 3, p. 7) and liang2024mhe (Table 2, p. 8); no facts entries. Abstract: k-NN graph over label vectors, embeddings reproducing it within data partitions, ANN search over the learned graph. Coding is provisional (instance-partition reading of 'data partitions'); index hint ⟨disjoint, learned, 1⟩ recorded. Hybrid = partition + embedding + explicit graph ANN index; direct precursor of Slice / dual-encoder+ANN designs. All numbers secondary and inherited from AttentionXML's table — T13. Code availability unverified. || [2026-09-15 verify] Парафраз(и), не дослівна цитата (немає повного тексту для звірки), перенесено з quotes: «up to 58x faster than SLEEC at equal accuracy» (index: abstract (OpenAlex paraphrase, not verbatim))",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_to_paraphrase_note",
+   "moved": "«up to 58x faster than SLEEC at equal accuracy» (index: abstract (OpenAlex paraphrase, not verbatim))"
+  }
+ ]
+}

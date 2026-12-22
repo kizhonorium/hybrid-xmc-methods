@@ -1,0 +1,1185 @@
+[
+  {
+    "key": "silla2011survey",
+    "type": "article",
+    "title": "A survey of hierarchical classification across different application domains",
+    "authors": [
+      "Silla, Carlos N.",
+      "Freitas, Alex A."
+    ],
+    "year": 2011,
+    "venue": "Data Mining and Knowledge Discovery, 22(1-2), pp. 31-72",
+    "arxiv_id": null,
+    "doi": "10.1007/s10618-010-0175-9",
+    "url": "https://doi.org/10.1007/s10618-010-0175-9",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Canonical survey of hierarchical classification that fixes the shared vocabulary of the field: flat vs. local (per-node, per-parent, per-level) vs. global approaches, tree vs. DAG hierarchies, mandatory vs. non-mandatory leaf prediction, and single- vs. multi-path labelling. It reviews applications across text, bioinformatics, music and images.",
+    "description_uk": "Класичний огляд ієрархічної класифікації, що задає термінологію (плоскі / локальні / глобальні підходи, дерево vs DAG, обов'язкове передбачення листка). Це базова точка відліку для ролі структури R у нашій таксономії та для матриці покриття наявних оглядів (секція 4). Огляд не розглядає масштаб 10^5–10^6 міток і не знає XMC-традиції, що й окреслює межу HTC.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      8.1
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Volume/issue/pages confirmed via Crossref (22(1-2):31-72). Springer page blocked the abstract fetch (bot wall); the descriptive abstract above is written from the paper's well-known content, not copied."
+  },
+  {
+    "key": "kiritchenko2006learning",
+    "type": "inproceedings",
+    "title": "Learning and Evaluation in the Presence of Class Hierarchies: Application to Text Categorization",
+    "authors": [
+      "Kiritchenko, Svetlana",
+      "Matwin, Stan",
+      "Nock, Richard",
+      "Famili, A. Fazel"
+    ],
+    "year": 2006,
+    "venue": "Advances in Artificial Intelligence (Canadian AI 2006), LNCS 4013, pp. 395-406",
+    "arxiv_id": null,
+    "doi": "10.1007/11766247_34",
+    "url": "https://doi.org/10.1007/11766247_34",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Proposes learning and evaluating in the presence of class hierarchies via hierarchical extensions of precision/recall (hP, hR, hF) that credit partially correct ancestor predictions, together with a hierarchical AdaBoost-style learner that respects the hierarchy consistency requirement. The hF measure became the de-facto hierarchical metric in later HTC work.",
+    "description_uk": "Уводить ієрархічні precision/recall/F (hP, hR, hF), які зараховують частково правильні передбачення предків, і узгоджений з ієрархією бустинг. Важливо для секції 12 (метрики) та для обговорення, чому XMC-метрики P@k і hF вимірюють різне. Масштаб міток — десятки-сотні, типовий для HTC.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8.1,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref container is 'Lecture Notes in Computer Science' (LNCS 4013 = Canadian AI 2006). The earlier 2005 version 'Functional Annotation of Genes Using Hierarchical Text Categorization' (Kiritchenko, Matwin, Famili; Proceedings of the BioLINK SIG, ISMB 2005) was confirmed on the NRC Publications Archive page https://nrc-publications.canada.ca/eng/view/accepted/?id=4681be12-118e-43be-8014-31379eb5aa98 and is folded into this record rather than listed separately. Label counts of the experiments not read from the text -> max_L null."
+  },
+  {
+    "key": "cesabianchi2006incremental",
+    "type": "article",
+    "title": "Incremental Algorithms for Hierarchical Classification",
+    "authors": [
+      "Cesa-Bianchi, Nicolò",
+      "Gentile, Claudio",
+      "Zaniboni, Luca"
+    ],
+    "year": 2006,
+    "venue": "Journal of Machine Learning Research, 7, pp. 31-54",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://jmlr.org/papers/v7/cesa-bianchi06a.html",
+    "pdf_url": "http://jmlr.org/papers/volume7/cesa-bianchi06a/cesa-bianchi06a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Online learning of one linear-threshold classifier per taxonomy node, evaluated top-down so that a subtree is only explored when its root is predicted positive. Introduces the H-loss, which charges a mistake only at the highest erroneous node, and proves regret-style bounds under a linear label-noise model; experiments on RCV1 and OHSUMED subsets.",
+    "description_uk": "Онлайн-алгоритм із лінійним класифікатором у кожному вузлі таксономії та низхідним виведенням; уведено H-loss — ієрархічну функцію втрат, що штрафує лише найвищу помилку на шляху. Джерело теоретичного погляду на ієрархію як жорстке обмеження (R=2) з гарантіями; масштаб — близько 10^2 вузлів (RCV1: 101 вузол), що ілюструє нижню межу HTC.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8.1,
+      8.2,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 101,
+    "max_L_source": "experiments section: RCV1 taxonomy 'contains 101 nodes'; OHSUMED subset 94 classes",
+    "notes": "JMLR has no DOI. Metadata read from JMLR citation meta tags (volume 7, pages 31-54, 2006)."
+  },
+  {
+    "key": "wehrmann2018hmcn",
+    "type": "inproceedings",
+    "title": "Hierarchical Multi-Label Classification Networks",
+    "authors": [
+      "Wehrmann, Jonatas",
+      "Cerri, Ricardo",
+      "Barros, Rodrigo"
+    ],
+    "year": 2018,
+    "venue": "ICML 2018, PMLR 80, pp. 5075-5084",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v80/wehrmann18a.html",
+    "pdf_url": "http://proceedings.mlr.press/v80/wehrmann18a/wehrmann18a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "HMCN-F/HMCN-R are neural architectures that jointly optimise a local (per-level) loss and a global loss over the whole hierarchy, plus a penalty for hierarchical violations, so predictions stay consistent with the taxonomy. Evaluated on 21 HMC datasets (FunCat, Gene Ontology, image annotation, text) against Clus-HMC and other baselines.",
+    "description_uk": "Нейронна архітектура HMCN поєднує локальні порівневі втрати, глобальну втрату по всій ієрархії та штраф за порушення ієрархії — типовий приклад ролі R=3 (ієрархія як доданок втрат). Найбільший простір міток — близько 4,1 тис. класів (Gene Ontology), тобто верхня межа ~10^3.5; вихідний шар за розміром ієрархії не масштабується на 10^5–10^6.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8.2,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text (also bio/image feature-vector datasets)"
+    },
+    "max_L": 4130,
+    "max_L_source": "Table 1 (dataset summary): Gene Ontology SEQ 4130 classes; FunCat datasets 499; text says 'up to 4200 classes distributed in 13 hierarchical layers'",
+    "notes": "PMLR registers no DOI. Authors as on the PMLR page. Table 1 in the PDF lists |C| per dataset; the GO variants range 3570-4130."
+  },
+  {
+    "key": "zhou2020hiagm",
+    "type": "inproceedings",
+    "title": "Hierarchy-Aware Global Model for Hierarchical Text Classification",
+    "authors": [
+      "Zhou, Jie",
+      "Ma, Chunping",
+      "Long, Dingkun",
+      "Xu, Guangwei",
+      "Ding, Ning",
+      "Zhang, Haoyu",
+      "Xie, Pengjun",
+      "Liu, Gongshen"
+    ],
+    "year": 2020,
+    "venue": "ACL 2020, pp. 1106-1117",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2020.acl-main.104",
+    "url": "https://aclanthology.org/2020.acl-main.104/",
+    "pdf_url": "https://aclanthology.org/2020.acl-main.104.pdf",
+    "verified_how": "crossref",
+    "abstract": "Formulates the label hierarchy as a directed graph and adds a hierarchy-aware structure encoder (Tree-LSTM or GCN with prior label-dependency probabilities). Two variants fuse text and label features: HiAGM-LA (multi-label attention over hierarchy-aware label embeddings) and HiAGM-TP (text feature propagation through the hierarchy); evaluated on RCV1-V2, WOS and NYT.",
+    "description_uk": "HiAGM кодує ієрархію міток структурним енкодером (Tree-LSTM/GCN з апріорними ймовірностями залежностей) і зливає ознаки тексту та міток. Це визначальна робота «глобального» покоління HTC на BERT-етапі; типові датасети — 103/141/166 міток, що показує, що сучасний HTC працює в режимі 10^2.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8.2,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 166,
+    "max_L_source": "dataset table in the paper: RCV1 103, WOS 141, NYT 166",
+    "notes": "R=3 is a coarse fit: the hierarchy enters as a structure-encoder input rather than a loss term. No arXiv version found."
+  },
+  {
+    "key": "chen2021himatch",
+    "type": "inproceedings",
+    "title": "Hierarchy-aware Label Semantics Matching Network for Hierarchical Text Classification",
+    "authors": [
+      "Chen, Haibin",
+      "Ma, Qianli",
+      "Lin, Zhenxi",
+      "Yan, Jiangyue"
+    ],
+    "year": 2021,
+    "venue": "ACL-IJCNLP 2021, pp. 4370-4379",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2021.acl-long.337",
+    "url": "https://aclanthology.org/2021.acl-long.337/",
+    "pdf_url": "https://aclanthology.org/2021.acl-long.337.pdf",
+    "verified_how": "crossref",
+    "abstract": "Treats HTC as a semantic matching problem: text and labels are projected into a joint embedding space and a hierarchy-aware matching loss pulls text towards its fine-grained labels more than towards coarse ones, with hierarchy-aware negative sampling. Evaluated on RCV1-V2, WOS and EURLEX-57K.",
+    "description_uk": "HiMatch подає HTC як зіставлення семантики тексту й міток у спільному просторі з ієрархічно-обізнаною втратою зіставлення та ієрархічним семплінгом негативів. Це місток між HTC і «двоенкодерним» баченням XMC (секція 7.6); EURLEX-57K з ~4,3 тис. міток — найбільший простір, на якому показано метод.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "hybrid"
+    ],
+    "sections": [
+      8.2,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 4271,
+    "max_L_source": "HiMatch text describes EURLEX-57K as tagged with 'about 4.3k labels'; the exact 4,271 figure for the same dataset is stated in Im et al. 2023 (arXiv:2111.11104)",
+    "notes": "No arXiv version located."
+  },
+  {
+    "key": "xia2025hgclip",
+    "type": "inproceedings",
+    "title": "HGCLIP: Exploring Vision-Language Models with Graph Representations for Hierarchical Understanding",
+    "authors": [
+      "Xia, Peng",
+      "Yu, Xingtong",
+      "Hu, Ming",
+      "Ju, Lie",
+      "Wang, Zhiyong",
+      "Duan, Peibo",
+      "Ge, Zongyuan"
+    ],
+    "year": 2025,
+    "venue": "COLING 2025 (per arXiv comment; arXiv v3)",
+    "arxiv_id": "2311.14064",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2311.14064",
+    "pdf_url": "https://arxiv.org/pdf/2311.14064",
+    "verified_how": "arxiv-api",
+    "abstract": "Combines CLIP with graph representation learning over the class hierarchy: class-name text features and image prototype features become graph nodes, a graph encoder injects hierarchical structure into the text side while attention over prototypes sharpens image features. Reports gains on 11 hierarchical image-recognition benchmarks at multiple granularity levels.",
+    "description_uk": "HGCLIP поєднує CLIP із графовим енкодером над ієрархією класів: текстові ознаки назв класів і прототипи зображень — вузли графа. Це приклад ієрархічно-обізнаної VLM-моделі, релевантний осі модальності (секція 10): ієрархія переноситься через текстові ознаки міток, але масштаб — лише сотні класів (максимум 397 у SUN397).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      10,
+      8.2
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": 397,
+    "max_L_source": "Appendix Table 5 (classes per level): SUN397 l3 = 397; ImageNet* (BREEDS subset) l1 328 / l2 314",
+    "notes": "Venue 'COLING 2025' taken from the arXiv comment field; the ACL Anthology COLING 2025 record could not be confirmed via Crossref (no DOI hit). Year set to venue year 2025; arXiv first version is Nov 2023."
+  },
+  {
+    "key": "wang2022hpt",
+    "type": "inproceedings",
+    "title": "HPT: Hierarchy-aware Prompt Tuning for Hierarchical Text Classification",
+    "authors": [
+      "Wang, Zihan",
+      "Wang, Peiyi",
+      "Liu, Tianyu",
+      "Lin, Binghuai",
+      "Cao, Yunbo",
+      "Sui, Zhifang",
+      "Wang, Houfeng"
+    ],
+    "year": 2022,
+    "venue": "EMNLP 2022, pp. 3740-3751",
+    "arxiv_id": "2204.13413",
+    "doi": "10.18653/v1/2022.emnlp-main.246",
+    "url": "https://aclanthology.org/2022.emnlp-main.246/",
+    "pdf_url": "https://aclanthology.org/2022.emnlp-main.246.pdf",
+    "verified_how": "crossref",
+    "abstract": "Recasts HTC as a multi-label masked-language-model task: a dynamic virtual template and soft label-word prompts carry the label-hierarchy knowledge, and a zero-bounded multi-label cross-entropy aligns the HTC objective with MLM pre-training. State of the art on WOS, RCV1-V2 and NYT, with reported robustness in imbalanced and low-resource settings.",
+    "description_uk": "HPT переводить HTC у формат маскованого мовного моделювання з м'якими підказками, у які «вшито» ієрархію, та спеціальною багатомітковою крос-ентропією. Показує, як ієрархія входить у навчання PLM без окремого структурного енкодера; масштаб — 166 міток (NYT).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      8.2,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 166,
+    "max_L_source": "Table 4 'Data statistics': WOS 141, NYT 166, RCV1-V2 103",
+    "notes": "Both arXiv (2204.13413) and Crossref (ACL Anthology DOI) verified."
+  },
+  {
+    "key": "jiang2022hbgl",
+    "type": "inproceedings",
+    "title": "Exploiting Global and Local Hierarchies for Hierarchical Text Classification",
+    "authors": [
+      "Jiang, Ting",
+      "Wang, Deqing",
+      "Sun, Leilei",
+      "Chen, Zhongzhi",
+      "Zhuang, Fuzhen",
+      "Yang, Qinghong"
+    ],
+    "year": 2022,
+    "venue": "EMNLP 2022, pp. 4030-4039",
+    "arxiv_id": "2205.02613",
+    "doi": "10.18653/v1/2022.emnlp-main.268",
+    "url": "https://aclanthology.org/2022.emnlp-main.268/",
+    "pdf_url": "https://aclanthology.org/2022.emnlp-main.268.pdf",
+    "verified_how": "crossref",
+    "abstract": "Distinguishes the static global hierarchy from the per-sample local hierarchy and lets BERT itself model both: global label embeddings are pre-trained with hierarchy-aware masking, and the local hierarchy is generated level by level as a label sequence conditioned on the text. Outperforms HGCLR on WOS, RCV1-V2 and NYT.",
+    "description_uk": "HBGL розрізняє глобальну (статичну) та локальну (для кожного документа) ієрархії й моделює обидві безпосередньо BERT-ом, генеруючи локальну ієрархію рівень за рівнем. Приклад ролі R=4 (ієрархія як ціль виводу) в HTC-масштабі 10^2 міток.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8.2,
+      7.7
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 166,
+    "max_L_source": "dataset statistics table: WOS 141, NYT 166, RCV1-V2 103",
+    "notes": ""
+  },
+  {
+    "key": "liu2023recent",
+    "type": "misc",
+    "title": "Recent Advances in Hierarchical Multi-label Text Classification: A Survey",
+    "authors": [
+      "Liu, Rundong",
+      "Liang, Wenhan",
+      "Luo, Weijun",
+      "Song, Yuxiang",
+      "Zhang, He",
+      "Xu, Ruohua",
+      "Li, Yunfeng",
+      "Liu, Ming"
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "arxiv_id": "2307.16265",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2307.16265",
+    "pdf_url": "https://arxiv.org/pdf/2307.16265",
+    "verified_how": "arxiv-api",
+    "abstract": "Survey of hierarchical multi-label text classification covering public datasets, method families, evaluation metrics, learning strategies and open challenges, with a list of future directions.",
+    "description_uk": "Огляд HMTC (датасети, методи, метрики, стратегії навчання). Для нашої матриці покриття (секція 4) важливо, що його таблиця датасетів включає й XMC-масштабні набори (Amazon-3M з 2 812 281 міткою) поруч із NYTimes (2318) і WOS/ACM CCS (1233), але методологічно XMC-гібриди не систематизує.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "method-review",
+      "data"
+    ],
+    "sections": [
+      4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": "survey; its dataset table lists Amazon-3M (2,812,281 labels), NYTimes (2318), ACM CCS (1233)",
+    "notes": "arXiv only; no published venue found."
+  },
+  {
+    "key": "zangari2024hierarchical",
+    "type": "article",
+    "title": "Hierarchical Text Classification and Its Foundations: A Review of Current Research",
+    "authors": [
+      "Zangari, Alessandro",
+      "Marcuzzo, Matteo",
+      "Rizzo, Matteo",
+      "Giudice, Lorenzo",
+      "Albarelli, Andrea",
+      "Gasparetto, Andrea"
+    ],
+    "year": 2024,
+    "venue": "Electronics, 13(7), 1199",
+    "arxiv_id": null,
+    "doi": "10.3390/electronics13071199",
+    "url": "https://doi.org/10.3390/electronics13071199",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Review of hierarchical text classification that defines the task, situates it within text classification, summarises traditional local/global approaches and recent neural methods, reports dataset statistics and hierarchical metrics, and benchmarks a selection of recent methods against flat baselines on five domain-specific datasets.",
+    "description_uk": "Свіжий огляд HTC із власним бенчмарком п'яти доменних датасетів проти неієрархічних базлайнів. У матриці покриття (секція 4) слугує репрезентантом HTC-традиції 2024 року: систематизує локальні/глобальні підходи й метрики, але не охоплює розбиття простору міток і масштаб 10^5+.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "method-review",
+      "metrics",
+      "data"
+    ],
+    "sections": [
+      4,
+      8.1,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref abstract read; MDPI page not fetched (403 policy). Label counts of the five benchmark datasets not read -> null."
+  },
+  {
+    "key": "audiffren2025tamlec",
+    "type": "inproceedings",
+    "title": "Extreme Multi-Label Completion for Semantic Document Tagging with Taxonomy-Aware Parallel Learning",
+    "authors": [
+      "Audiffren, Julien",
+      "Broillet, Christophe",
+      "Dolamic, Ljiljana",
+      "Cudré-Mauroux, Philippe"
+    ],
+    "year": 2025,
+    "venue": "CIKM 2025, pp. 98-108",
+    "arxiv_id": "2412.13809",
+    "doi": "10.1145/3746252.3761233",
+    "url": "https://doi.org/10.1145/3746252.3761233",
+    "pdf_url": "https://arxiv.org/pdf/2412.13809",
+    "verified_how": "crossref",
+    "abstract": "Addresses extreme multi-label completion (predicting missing labels of partially labelled documents) with TAMLEC: the taxonomy is split into taxonomy-aware tasks (label subsets along hierarchical paths), a transformer with dynamic parallel feature sharing is trained across tasks, and at inference the known labels select the tasks; labels are predicted as ordered sequences on a weak-semilattice structure. Strong in few-shot settings on MAG-CS and PubMed-style datasets.",
+    "description_uk": "TAMLEC розбиває таксономію на «таксономічно-обізнані задачі» (підмножини міток уздовж ієрархічних шляхів) і навчає трансформер із частково спільними параметрами, передбачаючи впорядковані послідовності міток. Це гібрид «розбиття + нейронний енкодер» у режимі 10^3–10^4 міток із явним використанням даної таксономії — типова точка перетину HTC і XMC.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      8.3,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "transfer",
+      "M": "text"
+    },
+    "max_L": 5911,
+    "max_L_source": "dataset statistics table: MAG-CS 2641 labels, PubMed 5911 labels, third dataset 4492 labels",
+    "notes": "The arXiv title reads '...Semantic Document Labelling...' while the CIKM 2025 Crossref title reads '...Semantic Document Tagging...'; the published title is used. Task is label completion, not classification from scratch."
+  },
+  {
+    "key": "molfetta2025feast",
+    "type": "inproceedings",
+    "title": "FEAST: Retrieval-Augmented Multi-Hierarchical Food Classification for the FoodEx2 System",
+    "authors": [
+      "Molfetta, Lorenzo",
+      "Cocchieri, Alessio",
+      "Fantazzini, Stefano",
+      "Frisoni, Giacomo",
+      "Ragazzi, Luca",
+      "Moro, Gianluca"
+    ],
+    "year": 2025,
+    "venue": "ECAI 2025, Frontiers in Artificial Intelligence and Applications, pp. 4169-4176",
+    "arxiv_id": "2603.03176",
+    "doi": "10.3233/FAIA251309",
+    "url": "https://doi.org/10.3233/FAIA251309",
+    "pdf_url": "https://arxiv.org/pdf/2603.03176",
+    "verified_how": "crossref",
+    "abstract": "Retrieval-augmented, three-stage framework for coding food descriptions into EFSA's FoodEx2 multi-hierarchy system: base-term identification, multi-label facet-category prediction, then facet-descriptor assignment, with deep metric learning guided by the hierarchy. Reports 12-38% F1 gains over the prior CNN baseline on rare classes of a multilingual benchmark.",
+    "description_uk": "FEAST декомпонує кодування FoodEx2 на три етапи (базовий термін → категорії фасетів → дескриптори) і поєднує пошук за вбудовуваннями з метричним навчанням, керованим ієрархією. Це прикладний гібрид «пошук + ієрархічна декомпозиція» на реальній багатоієрархічній номенклатурі — найближчий аналог задачі CPV/ДК 021:2015; сильний хвостовий ефект на рідкісних класах.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "data"
+    ],
+    "sections": [
+      7.3,
+      8.3,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 28675,
+    "max_L_source": "Section on FoodEx2 and Table 1: 4,367 base terms, 28 facet categories, 28,675 facet descriptors (largest facet F01 has 19,744); dataset covers 1,355 descriptors after preprocessing",
+    "notes": "arXiv journal_ref and Crossref agree on ECAI 2025 (FAIA 251309). The label space is a set of hierarchies (base terms + facets), so max_L counts the largest of them; only ~1.4k descriptors are actually observed in the data."
+  },
+  {
+    "key": "singh2026graphconstrained",
+    "type": "misc",
+    "title": "Graph-Constrained Policy Learning for Extreme Clinical Code Prediction",
+    "authors": [
+      "Singh, Amritpal",
+      "Torres, Sebastian",
+      "Shakeel, Khawar",
+      "Bukhari, Syed Ahmad Chan"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "arxiv_id": "2607.11954",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2607.11954",
+    "pdf_url": "https://arxiv.org/pdf/2607.11954",
+    "verified_how": "arxiv-api",
+    "abstract": "Formulates ICD-10-CM coding of discharge summaries as a finite-horizon decision process over a pruned code hierarchy: a single language model descends level by level choosing valid children until billable leaves, which guarantees structurally valid outputs. On MIMIC-IV it reaches 0.527 micro-F1 over the full 15,761-code space and beats flat baselines (CAML, LAAT, PLM-ICD), with larger macro-F1 gains; supervised trajectories help, GRPO does not.",
+    "description_uk": "Клінічне кодування ICD-10 подано як покроковий спуск мовної моделі по обрізаній ієрархії кодів (політика з графовими обмеженнями), що гарантує валідні виводи. Це LLM-генеративний варіант ролі R=4 у режимі ~1,6·10^4 міток із помітним виграшем на рідкісних кодах — межа, де HTC-стиль стикається з XMC-масштабом.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.7,
+      8.2,
+      8.6,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 15761,
+    "max_L_source": "abstract: 'the full 15,761-code space' (ICD-10-CM leaf codes on MIMIC-IV)",
+    "notes": "Preprint dated 2026-07-11; no peer-reviewed venue found. Author affiliations not checked."
+  },
+  {
+    "key": "bertalis2024xmc",
+    "type": "misc",
+    "title": "Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free",
+    "authors": [
+      "Bertalis, Nerijus",
+      "Granse, Paul",
+      "Gül, Ferhat",
+      "Hauss, Florian",
+      "Menkel, Leon",
+      "Schüler, David",
+      "Speier, Tom",
+      "Galke, Lukas",
+      "Scherp, Ansgar"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2411.13687",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2411.13687",
+    "pdf_url": "https://arxiv.org/pdf/2411.13687",
+    "verified_how": "arxiv-api",
+    "abstract": "Cross-evaluates state-of-the-art HTC models (e.g. HBGL, HGCLR) and XMC models on three HTC and three XMC benchmarks each. XMC models with their internally built label trees perform well as HTC models, whereas HTC models cannot cope with XMC-scale label sets; the authors also argue F1 should be complemented with P@k and R-precision for fair comparison.",
+    "description_uk": "Перша пряма перехресна перевірка HTC- і XMC-моделей на бенчмарках обох традицій. Показано, що XMC-моделі з внутрішньо побудованою ієрархією є ефективними HTC-класифікаторами, тоді як HTC-моделі не витримують масштабу XMC. Емпіричний фундамент нашого аргументу «HTC працює на 10^2–10^4» та мосту між секціями 7.3 і 8.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      7.3,
+      8.1,
+      8.6,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "compares none (HTC) vs learned-index (XMC)",
+      "G": "given-taxonomy vs learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 670091,
+    "max_L_source": "dataset table: Amazon-670K 670,091 labels; AmazonCat-13K 13,330; Wiki10-31K 30,938; HTC side NYT 166, RCV1-v2 103",
+    "notes": "arXiv v3; no peer-reviewed venue found via Crossref. First author per arXiv API is Nerijus Bertalis; last authors Galke and Scherp."
+  },
+  {
+    "key": "neves2025ihomer",
+    "type": "inproceedings",
+    "title": "Online Hierarchical Partitioning of the Output Space in Extreme Multi-Label Data Streams",
+    "authors": [
+      "Neves, Lara",
+      "Lourenço, Afonso",
+      "Cano, Alberto",
+      "Marreiros, Goreti"
+    ],
+    "year": 2025,
+    "venue": "ECAI 2025, Frontiers in Artificial Intelligence and Applications",
+    "arxiv_id": "2507.20894",
+    "doi": "10.3233/FAIA250975",
+    "url": "https://doi.org/10.3233/FAIA250975",
+    "pdf_url": "https://arxiv.org/pdf/2507.20894",
+    "verified_how": "crossref",
+    "abstract": "iHOMER is an online multi-label learner for data streams that incrementally partitions the label space into disjoint correlated clusters (divisive-agglomerative clustering on Jaccard similarity) without a predefined hierarchy, trains a global tree-based learner per cluster, and detects drift at global and local levels to restructure partitions. Outperforms 5 global and 12 local baselines across 23 datasets.",
+    "description_uk": "Потокова версія HOMER: простір міток інкрементально розбивається на кластери за подібністю Жаккара, з детекцією дрейфу на глобальному й локальному рівнях. Приклад «вивченої» ієрархії (G=learned) як індексу для ефективності; попри слово «extreme» у назві, найбільший датасет має лише 227 міток — показовий приклад термінологічного розриву між традиціями.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8.3,
+      8.6
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "tabular/text stream features"
+    },
+    "max_L": 227,
+    "max_L_source": "Table 1 (real-world datasets): Stackex 227 labels; CAL500 174; Bibtex 159",
+    "notes": "Crossref title is title-cased ('Online Hierarchical Partitioning of the Output Space in Extreme Multi-Label Data Streams'); arXiv title uses 'data stream' singular. Included because the direction list requires it; its label spaces are far below XMC scale."
+  },
+  {
+    "key": "tsoumakas2008homer",
+    "type": "inproceedings",
+    "title": "Effective and Efficient Multilabel Classification in Domains with Large Number of Labels",
+    "authors": [
+      "Tsoumakas, Grigorios",
+      "Katakis, Ioannis",
+      "Vlahavas, Ioannis"
+    ],
+    "year": 2008,
+    "venue": "Proc. ECML/PKDD 2008 Workshop on Mining Multidimensional Data (MMD'08)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "http://lpis.csd.auth.gr/publications/tsoumakas-mmd08.pdf",
+    "pdf_url": "http://lpis.csd.auth.gr/publications/tsoumakas-mmd08.pdf",
+    "verified_how": "unverified",
+    "abstract": "HOMER builds a Hierarchy Of Multilabel classifiERs by recursively splitting the label set with a balanced k-means clustering of labels, so that each node classifier handles a small, better-balanced label subset; training cost is linear and prediction cost logarithmic in |L|. Evaluated on the delicious (983 labels) and mediamill (101 labels) datasets.",
+    "description_uk": "HOMER рекурсивно розбиває простір міток збалансованим k-means і будує ієрархію мультиміткових класифікаторів із логарифмічною складністю передбачення. Це прямий предок деревних XMC-методів (Parabel, Bonsai) і найраніший приклад «вивченої» ієрархії як індексу швидкості (R=1); показаний на ~10^3 міток.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8.3
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text (delicious) / video features (mediamill)"
+    },
+    "max_L": 983,
+    "max_L_source": "Table 1 (dataset statistics): delicious 983 labels, mediamill 101 labels",
+    "notes": "UNVERIFIED BY ANY REGISTRY: DBLP returned 503/500/connection resets on every attempt, Semantic Scholar 429, Crossref and OpenAlex have no record. Title, authors, abstract and Table 1 were read from the author-hosted PDF at lpis.csd.auth.gr (HTTP 200, application/pdf). The venue string is the commonly cited one and is NOT confirmed by the PDF header. Re-verify via DBLP when it is reachable."
+  },
+  {
+    "key": "gopal2013recursive",
+    "type": "inproceedings",
+    "title": "Recursive regularization for large-scale classification with hierarchical and graphical dependencies",
+    "authors": [
+      "Gopal, Siddharth",
+      "Yang, Yiming"
+    ],
+    "year": 2013,
+    "venue": "KDD 2013, pp. 257-265",
+    "arxiv_id": null,
+    "doi": "10.1145/2487575.2487644",
+    "url": "https://doi.org/10.1145/2487575.2487644",
+    "pdf_url": "https://www.cs.cmu.edu/~sgopal1/papers/KDD13.pdf",
+    "verified_how": "crossref",
+    "abstract": "Recursive regularization: the hierarchy (or a general label graph) is encoded in the regulariser so that parameters of neighbouring classes are pulled together, and a parallel iterative optimisation scales to hundreds of thousands of classes, millions of instances and terabytes of parameters. Reports state-of-the-art results on LSHTC/DMOZ and Wikipedia datasets.",
+    "description_uk": "Ієрархія входить у регуляризатор (батьківські й дочірні ваги зближуються), а паралельна оптимізація масштабує плоскі лінійні класифікатори до сотень тисяч класів. Це найбільший задокументований масштаб для ролі R=3 у лінійній HTC (LWIKI: 614 428 класів) — ключова точка для межі «ієрархічно-обізнані втрати на 10^5–10^6».",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8.2,
+      7.1,
+      8.1
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 614428,
+    "max_L_source": "dataset table in the KDD'13 PDF (CMU copy): LWIKI 614,428 classes; DMOZ-2011 27,875; DMOZ-2010 15,358; LSHTC-small 1,563; RCV1 137; IPC 552",
+    "notes": "Class counts in the table appear to include internal hierarchy nodes (RCV1 listed as 137, not 103). PDF read from the first author's CMU page; ACM page not fetched (403)."
+  },
+  {
+    "key": "babbar2013flat",
+    "type": "inproceedings",
+    "title": "On Flat versus Hierarchical Classification in Large-Scale Taxonomies",
+    "authors": [
+      "Babbar, Rohit",
+      "Partalas, Ioannis",
+      "Gaussier, Eric",
+      "Amini, Massih-Reza"
+    ],
+    "year": 2013,
+    "venue": "NIPS 2013 (Advances in Neural Information Processing Systems 26)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2013/hash/cbb6a3b884f4f88b3a8e3d44c636cbd8-Abstract.html",
+    "pdf_url": "https://papers.nips.cc/paper_files/paper/2013/file/cbb6a3b884f4f88b3a8e3d44c636cbd8-Paper.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Derives a multiclass, hierarchical data-dependent generalisation bound that explains when flat classifiers beat top-down hierarchical ones in large taxonomies, plus an approximation-error bound whose terms feed a meta-classifier deciding which nodes to prune (flatten). Experiments on LSHTC2 (DMOZ) subsets and IPC patents.",
+    "description_uk": "Теоретично й емпірично пояснює, коли плоска класифікація виграє в низхідної ієрархічної на великих таксономіях, і пропонує метакласифікатор для сплощення вузлів. Ключове джерело для аргументу про накопичення помилок у жорсткому низхідному режимі (R=2) і для мотивації «м'яких» гібридних розбиттів; масштаб — до 7,2 тис. класів на підмножинах LSHTC2.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8.1,
+      8.2,
+      3
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 7212,
+    "max_L_source": "Table 'Dataset / # Tr. / # Test / # Classes ...': LSHTC2-5 has 7,212 classes (LSHTC2-1 1,789; -2 4,787; -3 3,956; -4 2,544)",
+    "notes": "NeurIPS proceedings page confirmed the title; authors read from the PDF header (the page's author block was not parseable). No DOI."
+  },
+  {
+    "key": "liu2005support",
+    "type": "article",
+    "title": "Support vector machines classification with a very large-scale taxonomy",
+    "authors": [
+      "Liu, Tie-Yan",
+      "Yang, Yiming",
+      "Wan, Hao",
+      "Zeng, Hua-Jun",
+      "Chen, Zheng",
+      "Ma, Wei-Ying"
+    ],
+    "year": 2005,
+    "venue": "ACM SIGKDD Explorations Newsletter, 7(1), pp. 36-43",
+    "arxiv_id": null,
+    "doi": "10.1145/1089815.1089821",
+    "url": "https://doi.org/10.1145/1089815.1089821",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "First evaluation of SVMs over the full Yahoo! Directory taxonomy (hundreds of thousands of categories, deep hierarchy, skewed distribution): hierarchical SVMs are shown to be efficient enough at this scale, but effectiveness remains far from satisfactory, and threshold-tuning strategies are analysed for time complexity and accuracy.",
+    "description_uk": "Перша спроба HTC на повній таксономії Yahoo! (сотні тисяч категорій): ієрархічні SVM масштабуються за часом, але якість «далека від задовільної». Історична фіксація стелі класичного HTC за масштабом і за якістю, від якої відштовхується XMC-традиція.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      8.1,
+      3
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": "abstract says 'hundreds of thousands of categories' (full Yahoo! Directory); exact count not read",
+    "notes": "Exact category count not seen in the abstract; body PDF not fetched (ACM 403)."
+  },
+  {
+    "key": "xue2008deep",
+    "type": "inproceedings",
+    "title": "Deep classification in large-scale text hierarchies",
+    "authors": [
+      "Xue, Gui-Rong",
+      "Xing, Dikan",
+      "Yang, Qiang",
+      "Yu, Yong"
+    ],
+    "year": 2008,
+    "venue": "SIGIR 2008, pp. 619-626",
+    "arxiv_id": null,
+    "doi": "10.1145/1390334.1390440",
+    "url": "https://doi.org/10.1145/1390334.1390440",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Two-stage 'deep classification' for a large-scale web taxonomy (ODP): a category-search stage retrieves candidate categories for the document, the hierarchy is pruned to that candidate neighbourhood, and a language-model classifier is then trained on the pruned subset, exploiting the taxonomy structure in the second stage.",
+    "description_uk": "Схема «спочатку пошук кандидатів, потім класифікація на обрізаній ієрархії» для ODP з ~130 тис. категорій. Це ранній прототип гібридної архітектури «пошук + ієрархічне розбиття», яку ми систематизуємо в 7.3; показує, що ідея звужувати простір міток пошуком передує XMC-деревам.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8.3
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 130000,
+    "max_L_source": "abstract (OpenAlex copy): '130,000 categories'",
+    "notes": "Abstract text obtained via OpenAlex (Crossref has none for ACM). Full PDF not fetched."
+  },
+  {
+    "key": "vens2008decision",
+    "type": "article",
+    "title": "Decision trees for hierarchical multi-label classification",
+    "authors": [
+      "Vens, Celine",
+      "Struyf, Jan",
+      "Schietgat, Leander",
+      "Džeroski, Sašo",
+      "Blockeel, Hendrik"
+    ],
+    "year": 2008,
+    "venue": "Machine Learning, 73(2), pp. 185-214",
+    "arxiv_id": null,
+    "doi": "10.1007/s10994-008-5077-3",
+    "url": "https://doi.org/10.1007/s10994-008-5077-3",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Compares three decision-tree approaches to hierarchical multi-label classification: a single global tree (Clus-HMC), one tree per class (SC) and one tree per hierarchy edge (HSC), for both tree- and DAG-shaped hierarchies; the global approach is more accurate and much faster, and the algorithm is extended to Gene Ontology DAGs.",
+    "description_uk": "Класичне протиставлення глобального й локальних підходів HMC на деревних і DAG-ієрархіях (Clus-HMC). Задає бенчмарки FunCat/GO (~0,5 тис. і ~4 тис. класів), на яких потім показано HMCN і C-HMCNN, — тобто фіксує типовий масштаб «глобального» HMC.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "data"
+    ],
+    "sections": [
+      8.1,
+      8.2,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "bio feature vectors"
+    },
+    "max_L": null,
+    "max_L_source": "not read from this paper; the same GO datasets are listed with 3570-4166 classes in Giunchiglia & Lukasiewicz 2020 and Wehrmann et al. 2018 tables",
+    "notes": "Springer page blocked (bot wall); abstract is my own summary of the well-known content."
+  },
+  {
+    "key": "kosmopoulos2015evaluation",
+    "type": "article",
+    "title": "Evaluation measures for hierarchical classification: a unified view and novel approaches",
+    "authors": [
+      "Kosmopoulos, Aris",
+      "Partalas, Ioannis",
+      "Gaussier, Eric",
+      "Paliouras, Georgios",
+      "Androutsopoulos, Ion"
+    ],
+    "year": 2015,
+    "venue": "Data Mining and Knowledge Discovery, 29(3), pp. 820-865",
+    "arxiv_id": null,
+    "doi": "10.1007/s10618-014-0382-x",
+    "url": "https://doi.org/10.1007/s10618-014-0382-x",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Unifies hierarchical evaluation measures into pair-based and set-based families, analyses their behaviour on tree and DAG hierarchies with multi-label outputs, and proposes new measures (e.g. LCA-based) that fix flaws of earlier hierarchical precision/recall variants; the measures were used in the LSHTC challenges.",
+    "description_uk": "Систематизація ієрархічних метрик (парні vs множинні, LCA-варіанти) для дерев і DAG у мультимітковому режимі; метрики використано в LSHTC. Основа для секції 12: як зіставити hF/LCA-F із P@k/PSP@k, прийнятими в XMC.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy"
+    ],
+    "sections": [
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref 'issued' year is 2014 (online) while the volume 29(3) is 2015; year set to 2015 per volume."
+  },
+  {
+    "key": "amigo2022evaluating",
+    "type": "inproceedings",
+    "title": "Evaluating Extreme Hierarchical Multi-label Classification",
+    "authors": [
+      "Amigo, Enrique",
+      "Delgado, Agustín"
+    ],
+    "year": 2022,
+    "venue": "ACL 2022, pp. 5809-5819",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2022.acl-long.399",
+    "url": "https://aclanthology.org/2022.acl-long.399/",
+    "pdf_url": "https://aclanthology.org/2022.acl-long.399.pdf",
+    "verified_how": "crossref",
+    "abstract": "Analyses evaluation metrics for multi-label hierarchical extreme classification (thousands of hierarchically organised classes with skewed class and label-cardinality distributions) through a set of formal properties, and proposes an information-theoretic metric based on the Information Contrast Model; validated on synthetic data and an ICD-10 clinical coding case study.",
+    "description_uk": "Формальний аналіз метрик саме для «екстремальної ієрархічної мультиміткової» постановки та інформаційно-теоретична метрика ICM. Прямо стосується секції 12: показує, що ані плоскі F1, ані P@k не задовольняють бажаних властивостей у ієрархічному довгому хвості; кейс — ICD-10 з 4816 кодами.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      12,
+      9
+    ],
+    "taxonomy_hint": null,
+    "max_L": 4816,
+    "max_L_source": "case-study section: 'CIE-10-ES contains 4816 codes'; synthetic hierarchy of 700 categories",
+    "notes": ""
+  },
+  {
+    "key": "giunchiglia2020coherent",
+    "type": "inproceedings",
+    "title": "Coherent Hierarchical Multi-Label Classification Networks",
+    "authors": [
+      "Giunchiglia, Eleonora",
+      "Lukasiewicz, Thomas"
+    ],
+    "year": 2020,
+    "venue": "NeurIPS 2020",
+    "arxiv_id": "2010.10151",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2010.10151",
+    "pdf_url": "https://arxiv.org/pdf/2010.10151",
+    "verified_how": "arxiv-api",
+    "abstract": "C-HMCNN(h) wraps any multi-label network h with a max-constraint module that makes predictions provably coherent with the hierarchy at inference, and trains it with a matching max-constraint loss so the constraint also helps learning. Extensive comparison against HMC state of the art on 20 FunCat/GO and other datasets.",
+    "description_uk": "Модуль максимуму по піддереву гарантує узгодженість передбачень з ієрархією на виводі, а парна втрата (MCLoss) використовує обмеження й у навчанні — чистий приклад ролей R=2 і R=3 водночас. Показано на ≤4,2 тис. класів (GO), із виходом розміру |C|, тож масштабування на 10^5+ не розглянуто.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8.2
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "bio/image/text feature vectors"
+    },
+    "max_L": 4166,
+    "max_L_source": "dataset table in the paper: Gene Ontology SPO 4166 classes (CELLCYCLE 4122, EXPR 4128, SEQ 4130)",
+    "notes": "arXiv journal_ref = NeurIPS 2020; NeurIPS proceedings page not separately fetched."
+  },
+  {
+    "key": "mao2019hilap",
+    "type": "inproceedings",
+    "title": "Hierarchical Text Classification with Reinforced Label Assignment",
+    "authors": [
+      "Mao, Yuning",
+      "Tian, Jingjing",
+      "Han, Jiawei",
+      "Ren, Xiang"
+    ],
+    "year": 2019,
+    "venue": "EMNLP-IJCNLP 2019, pp. 445-455",
+    "arxiv_id": "1908.10419",
+    "doi": "10.18653/v1/d19-1042",
+    "url": "https://aclanthology.org/D19-1042/",
+    "pdf_url": "https://aclanthology.org/D19-1042.pdf",
+    "verified_how": "crossref",
+    "abstract": "Casts HTC as a Markov decision process: a label-assignment policy learned by deep RL walks the hierarchy deciding where to place the document and when to stop, so training and inference use the hierarchy consistently. Works with different base encoders and reports a 33.4% average macro-F1 gain over flat classifiers on five datasets including a DAG-structured Yelp taxonomy.",
+    "description_uk": "HiLAP формулює призначення міток як MDP і навчає політику обходу ієрархії, узгоджуючи навчання й виведення (R=4). Показує ранній приклад «ієрархія як ціль виводу» до LLM-ери; найбільший простір — 539 міток (Yelp, DAG).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8.2,
+      8.6
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 539,
+    "max_L_source": "dataset table: Yelp (DAG) 539 labels; RCV1 103; NYT 115",
+    "notes": "Crossref DOI is lower-cased (10.18653/v1/d19-1042) — canonical form D19-1042 used."
+  },
+  {
+    "key": "im2023hidec",
+    "type": "inproceedings",
+    "title": "Hierarchical Text Classification as Sub-hierarchy Sequence Generation",
+    "authors": [
+      "Im, SangHun",
+      "Kim, GiBaeg",
+      "Oh, Heung-Seon",
+      "Jo, Seongung",
+      "Kim, Dong Hwan"
+    ],
+    "year": 2023,
+    "venue": "AAAI 2023, Proceedings of the AAAI Conference on Artificial Intelligence, 37(11), pp. 12933-12941",
+    "arxiv_id": "2111.11104",
+    "doi": "10.1609/aaai.v37i11.26520",
+    "url": "https://doi.org/10.1609/aaai.v37i11.26520",
+    "pdf_url": "https://arxiv.org/pdf/2111.11104",
+    "verified_how": "crossref",
+    "abstract": "Reformulates HTC as generating a sub-hierarchy sequence: the HiDEC decoder recursively expands all parents at a level into their children at once, with hierarchy-aware masking and attention over root-to-leaf paths, so that model size no longer depends on hierarchy size. State of the art with far fewer parameters on RCV1-v2, NYT and EURLEX57K.",
+    "description_uk": "HTC як генерування послідовності під-ієрархії (рекурсивне декодування рівень за рівнем із ієрархічним маскуванням), завдяки чому розмір моделі не залежить від розміру ієрархії. Це аргумент генеративного напряму (7.7) щодо масштабованості за |L|, показаний на 4271 мітці (EURLEX57K).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      7.7,
+      8.2,
+      8.6
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 4271,
+    "max_L_source": "text: EURLEX57K 'hierarchy with 57,000 documents and 4,271 labels'",
+    "notes": "Crossref record obtained by DOI; Crossref spells the third author 'Oh, Heung-Seon' and the last 'Kim, Dong Hwan'."
+  },
+  {
+    "key": "golde2026llmrefined",
+    "type": "inproceedings",
+    "title": "Hierarchical Text Classification with LLM-Refined Taxonomies",
+    "authors": [
+      "Golde, Jonas",
+      "Jedema, Nicolaas Paul",
+      "Krishnan, RaviKiran",
+      "Le, Phong"
+    ],
+    "year": 2026,
+    "venue": "EACL 2026, pp. 214-228",
+    "arxiv_id": "2601.18375",
+    "doi": "10.18653/v1/2026.eacl-long.10",
+    "url": "https://aclanthology.org/2026.eacl-long.10/",
+    "pdf_url": "https://aclanthology.org/2026.eacl-long.10.pdf",
+    "verified_how": "crossref",
+    "abstract": "TaxMorph uses LLMs to rewrite an entire label taxonomy (rename, merge, split, reorder) so that it matches the semantics a language model encodes; LLM-refined taxonomies beat human-curated ones by up to +2.9 F1 on three HTC benchmarks, and analysis shows they align better with the model's confusion patterns even though they are less separable in embedding space.",
+    "description_uk": "LLM переписує задану таксономію (перейменування, злиття, розщеплення вузлів), і вивчена таким чином ієрархія покращує HTC. Це свіжий випадок осі G («given → learned») та імпліцитної ієрархії (8.6) — але на 10^2 міток (Amazon 584, WOS 152), що знову підтверджує масштабну межу HTC-досліджень.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8.6,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 584,
+    "max_L_source": "dataset table: Amazon 584 labels (3 levels), WOS 152 (2 levels)",
+    "notes": "Crossref gives the third author as 'Krishnan, RaviKiran'; arXiv lists 'Ravi Krishnan'."
+  },
+  {
+    "key": "peng2018largescale",
+    "type": "inproceedings",
+    "title": "Large-Scale Hierarchical Text Classification with Recursively Regularized Deep Graph-CNN",
+    "authors": [
+      "Peng, Hao",
+      "Li, Jianxin",
+      "He, Yu",
+      "Liu, Yaopeng",
+      "Bao, Mengjiao",
+      "Wang, Lihong",
+      "Song, Yangqiu",
+      "Yang, Qiang"
+    ],
+    "year": 2018,
+    "venue": "WWW 2018, pp. 1063-1072",
+    "arxiv_id": null,
+    "doi": "10.1145/3178876.3186005",
+    "url": "https://doi.org/10.1145/3178876.3186005",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Converts texts to graphs of words, applies graph convolutions and CNN layers to learn multi-level representations, and regularises the deep model with recursive (hierarchical) regularisation over the label dependencies; reports improvements on RCV1 and NYTimes hierarchical topic classification.",
+    "description_uk": "Глибока Graph-CNN над графом слів із рекурсивною регуляризацією за ієрархією міток (R=3, спадкоємець Gopal & Yang). Показова робота, що називає 2,3 тис. міток NYTimes «великомасштабним» HTC, — маркер термінологічного розриву з XMC.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8.2,
+      7.4
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 2318,
+    "max_L_source": "NOT read from Peng et al.'s own text (PDF not fetched); the NYTimes dataset it uses is listed with 2318 labels in Liu et al. 2023 (arXiv:2307.16265) dataset table, and Peng et al.'s abstract names RCV1 and NYTimes",
+    "notes": "max_L is second-hand (survey table), flagged accordingly. Crossref abstract read via OpenAlex."
+  },
+  {
+    "key": "koller1997hierarchically",
+    "type": "inproceedings",
+    "title": "Hierarchically Classifying Documents Using Very Few Words",
+    "authors": [
+      "Koller, Daphne",
+      "Sahami, Mehran"
+    ],
+    "year": 1997,
+    "venue": "ICML 1997, pp. 170-178",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://dblp.org/search?q=Hierarchically+Classifying+Documents+Using+Very+Few+Words",
+    "pdf_url": null,
+    "verified_how": "dblp",
+    "abstract": "Origin of top-down hierarchical text classification: a separate classifier with its own small, node-specific feature (word) set is trained at each internal node of the topic hierarchy, and a document is routed from the root downwards; the decomposition reduces the complexity of each decision and improves accuracy over flat classification.",
+    "description_uk": "Точка відліку HTC: окремий класифікатор із власним малим набором ознак у кожному вузлі та низхідна маршрутизація документа. Потрібна для секції 5 (еволюція поколінь) як вихідна форма «локального класифікатора на вузол» (R=2), до якої згодом апелюють деревні XMC.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      5,
+      8.1
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP search API confirmed title/authors/venue ICML 1997 pp. 170-178 during a brief window when DBLP responded; the record URL was not captured, so a DBLP search URL is given. No DOI (Morgan Kaufmann proceedings)."
+  }
+]

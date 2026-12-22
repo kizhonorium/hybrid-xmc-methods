@@ -1,0 +1,145 @@
+{
+ "key": "dodge2019show",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "not a classification method — a reporting/statistics paper; label-space partitioning is n/a.",
+  "G": "n/a — no label taxonomy of any kind is used or discussed; case-study tasks (SST-5, SNLI, SciTail, SQuAD) are small-label-space, non-hierarchical NLP benchmarks.",
+  "R": "n/a — no training procedure is proposed; the contribution is a closed-form estimator of expected validation performance vs. hyperparameter-search budget (§3.1, eq. 1-7), plus a reporting checklist (§5, Text Box 1).",
+  "W": "n/a — no reweighting/propensity mechanism; rarity of labels is never addressed.",
+  "M": "n/a — text-only NLP tasks (sentiment, entailment, QA), none multi-label or hierarchical."
+ },
+ "conflict_resolution": "Index gave max_L=null and empty taxonomy_hints; full text confirms — no XMC task, no label hierarchy anywhere in the paper. No conflict to resolve. No facts/*.json file mentions this key (grep returned zero matches).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [],
+ "metrics": [
+  {
+   "metric": "Budget crossover point, LR vs CNN expected validation accuracy",
+   "value": "~10 hyperparameter trials",
+   "dataset": "SST-5 (fine-grained)",
+   "source": "Fig. 1, §1, p. 2186"
+  },
+  {
+   "metric": "Budget for expected max EM to match reported BiDAF EM",
+   "value": "~18 GPU-days (55 trials)",
+   "dataset": "SQuAD (BiDAF)",
+   "source": "Fig. 4, §4.4"
+  },
+  {
+   "metric": "Range of budgets needed to match reported accuracy across 5 models",
+   "value": "2 (n-gram) to 20 (DGEM) trials",
+   "dataset": "SciTail",
+   "source": "§4.4, p. 2190"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting train/val/test splits",
+   "value": 92,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting best hyperparameter assignments",
+   "value": 74,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting code",
+   "value": 30,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting dev accuracy",
+   "value": 24,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting computing infrastructure",
+   "value": 18,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting empirical runtime",
+   "value": 14,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting search strategy",
+   "value": 14,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting score distribution",
+   "value": 10,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting number of hyperparameter trials",
+   "value": 10,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting hyperparameter search bounds",
+   "value": 8,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "Table 1, Appendix A"
+  },
+  {
+   "metric": "EMNLP 2018 papers reporting ALL checklist items",
+   "value": 0,
+   "dataset": "50 randomly sampled EMNLP 2018 papers",
+   "source": "§5, p. 2189"
+  }
+ ],
+ "complexity": null,
+ "quotes": [
+  {
+   "text": "test-set performance scores alone are insufficient for drawing accurate conclusions",
+   "loc": "Abstract"
+  },
+  {
+   "text": "does not require additional computation beyond hyperparameter search or optimization",
+   "loc": "§1, p. 2186"
+  },
+  {
+   "text": "our approach has strictly less error than using the bootstrap",
+   "loc": "§3.2"
+  },
+  {
+   "text": "none of the papers reported all of the items in our checklist",
+   "loc": "§5, p. 2189"
+  },
+  {
+   "text": "leaderboards obscure the budget that was used to tune hyperparameters",
+   "loc": "§6, p. 2191"
+  }
+ ],
+ "sections": [
+  "2",
+  "12.5"
+ ],
+ "tables": [],
+ "year": 2019,
+ "code_available": true,
+ "notes": "Не метод XMC і не метрика над ієрархією — методологічна робота NLP-спільноти про звітність експериментів (expected validation performance E[V*_n|n] як функція бюджету гіперпошуку, закрита форма через порядкові статистики максимуму n i.i.d. прогонів, eq. 1-7; чекліст відтворюваності, Text Box 1; емпіричне покриття чекліста на 50 статтях EMNLP 2018, Table 1 — жодна стаття не звітує всі пункти). Структура міток (ієрархія/таксономія) ніде не використовується і не згадується — усі 4 кейс-стаді (SST-5, SNLI, SciTail, SQuAD) не мультиміткові й не ієрархічні, max_L=null. Релевантність для огляду: §2 (методика власного огляду) і §12.5/T13 (вимога супроводжувати звітовані числа адресою і, за можливості, інформацією про бюджет/варіативність) — аргумент, що порівняння сімей XMC-методів (OvA/дерева/вбудовування/LLM) за одним числом без контролю бюджету підбору гіперпараметрів вводить в оману, особливо коли бюджети типово різняться на порядки (лінійні OvA vs дотюнінг LLM). Не бере участі в T4-T11 (не огляд, не таксономія, не колекція, не номенклатура)."
+}

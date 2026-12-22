@@ -1,0 +1,21 @@
+{
+ "name": "waveB-fetch — тексти для карток хвилі B (ще не тягнуті)",
+ "select": [
+  "key:bhatia2016repository",
+  "key:minekonomrozvytku2015dk021",
+  "key:prozorro2026openprocurementapi",
+  "key:ted2026tenderselectronicdaily",
+  "key:naik2018largescale",
+  "key:yan2023text2tree",
+  "key:wang2024hiadv",
+  "key:zhang2025gkiicd",
+  "key:yadav2024emmett",
+  "key:franca2025rankfusion",
+  "key:tan2026llmbottleneck",
+  "key:schwalbe2026vlmhierarchy",
+  "key:liang2024mhe",
+  "key:jiang2024xmred",
+  "key:narushynska2025pig",
+  "key:narushynska2025entropy"
+ ]
+}

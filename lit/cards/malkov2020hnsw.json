@@ -1,0 +1,80 @@
+{
+ "key": "malkov2020hnsw",
+ "is_method": true,
+ "full_text": "full",
+ "P": "learned-index",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Graph index built from the data (edges chosen by distance with the RNG-like heuristic, Alg. 4, p. 5); no cells or clusters at all ('fully graph-based, without any need for additional search structures', Abstract). The rubric lists Slice-HNSW under learned-index; the index hint 'overlapping' describes overlapping neighbourhoods, not membership in >1 cluster.",
+  "G": "Structure (levels + edges) derived from the data; levels are random — 'the layers are not correlated with the spatial positions of the data elements' (§4.2.1, p. 7); no external/given structure of the indexed elements is used anywhere in construction or search.",
+  "R": "Pure speed index: narrows candidates for metric search; there is no training loss.",
+  "W": "No notion of element frequency or tail.",
+  "M": "Modality-agnostic vector index (SIFT/DEEP/CoPhIR image descriptors, GloVe, sparse TF-IDF Wiki, DNA strings; Tables 1–2, p. 9); coded 'text' per batch convention (label/text vectors in XMC usage)."
+ },
+ "conflict_resolution": "Index hint P=overlapping → recoded learned-index: HNSW has no partition cells; overlap of neighbourhoods is not cluster membership; rubric explicitly puts Slice-HNSW in learned-index. Text is the arXiv manuscript (14 pp.); page addresses follow the manuscript, not TPAMI pagination 824–836.",
+ "hybrid": false,
+ "hybrid_components": [
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed set N = 200,000,000 (200M subset of SIFT1B, §5.4, Table 3, p. 10); 4-byte ids cap ≈ 4e9 elements (§4.2.3, p. 8)",
+ "datasets": [
+  {"name": "SIFT", "L": null, "N": 1000000, "source": "Table 1, p. 9 (d=128, L2)"},
+  {"name": "GloVe", "L": null, "N": 1200000, "source": "Table 1, p. 9 (d=100, cosine)"},
+  {"name": "CoPhIR", "L": null, "N": 2000000, "source": "Table 1, p. 9 (d=272, L2)"},
+  {"name": "Random vectors (hypercube)", "L": null, "N": 30000000, "source": "Table 1, p. 9 (d=4, L2)"},
+  {"name": "DEEP (1M subset)", "L": null, "N": 1000000, "source": "Table 1, p. 9 (d=96, L2)"},
+  {"name": "MNIST", "L": null, "N": 60000, "source": "Table 1, p. 9 (d=784, L2)"},
+  {"name": "Wiki-sparse (TF-IDF)", "L": null, "N": 4000000, "source": "Table 2, p. 9 (sparse cosine)"},
+  {"name": "Wiki-8 / Wiki-128", "L": null, "N": 2000000, "source": "Table 2, p. 9 (Jensen–Shannon)"},
+  {"name": "DNA", "L": null, "N": 1000000, "source": "Table 2, p. 9 (Levenshtein)"},
+  {"name": "SIFT1B 200M subset", "L": null, "N": 200000000, "source": "§5.4, Table 3, p. 10"}
+ ],
+ "metrics": [
+  {"metric": "Build time, HNSW M=16 efConstruction=500 (h)", "value": 5.6, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Build time, HNSW M=16 efConstruction=40 (min)", "value": 42, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Peak RAM, HNSW (Gb)", "value": 64, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Build time, Faiss OPQ64,IMI2x14,PQ64 (h)", "value": 12, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Peak RAM, Faiss OPQ64,IMI2x14,PQ64 (Gb)", "value": 30, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Peak RAM, Faiss OPQ32,IMI2x14,PQ32 (Gb)", "value": 23.5, "dataset": "SIFT1B 200M subset", "source": "Table 3, p. 10"},
+  {"metric": "Index memory per object, excluding data (bytes, M in 6..48)", "value": "60–450", "dataset": "—", "source": "§4.2.3, p. 8"}
+ ],
+ "complexity": {
+  "train": "O(N log N) index construction by incremental insertion (each insertion = sequence of layer searches, expected layers E[l+1] = 1/mL + 1, eq. 1) (§4.2.2, p. 7); parallel with few sync points (§4.1, p. 6)",
+  "inference": "O(log N) per query under exact-Delaunay + constant-degree assumptions: expected steps per layer S = 1/(1−exp(−mL)), distance evaluations per layer ≤ C·S, O(log N) layers (§4.2.1, p. 7); empirically deviates from pure log at d=128 on 200M (§5.4, p. 10)",
+  "memory": "(Mmax0 + mL·Mmax)·bytes_per_link per element ≈ 60–450 bytes/object beyond the data (§4.2.3, p. 8); 64 Gb peak on 200M SIFT vs 23.5–30 Gb for Faiss IVF-PQ (Table 3, p. 10)",
+  "source": "§4.2.1–4.2.3, pp. 7–8; Table 3, p. 10"
+ },
+ "index_scheme": {
+  "index_type": "graph (multi-layer proximity graph, skip-list-like hierarchy)",
+  "disjoint": null,
+  "overlap_mechanism": "no cells; neighbourhoods overlap by construction (each node has ≤ Mmax bidirectional links per layer, Mmax0 = 2M on layer 0)",
+  "similarity_source": "the metric itself: edges chosen among ef nearest candidates by the RNG-like heuristic (Alg. 4, p. 5)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none (degree cap Mmax only); levels random with exponentially decaying probability",
+  "overlap_degree_m": null,
+  "build_cost": "O(N log N), incremental insertion (§4.2.2, p. 7)",
+  "tail_effect": "not studied; no notion of frequency"
+ },
+ "quotes": [
+  {"text": "fully graph-based, without any need for additional search structures", "loc": "Abstract, p. 1"},
+  {"text": "allows a logarithmic complexity scaling", "loc": "Abstract, p. 1"},
+  {"text": "an extension of the probabilistic skip list structure", "loc": "§1, p. 1"},
+  {"text": "the layers are not correlated with the spatial positions of the data elements", "loc": "§4.2.1, p. 7"},
+  {"text": "the construction time scales as O(N·log(N))", "loc": "§4.2.2, p. 7"},
+  {"text": "about 60-450 bytes per object", "loc": "§4.2.3, p. 8"}
+ ],
+ "sections": ["3", "3.6", "5", "7.6", "8.5"],
+ "tables": ["T6", "T7", "T9"],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Infrastructure paper (ANN index), not an XMC method: multilabel=false, max_L=null. Index type: graph; complexity O(log N) query (conditional proof), O(N log N) build, 60–450 B/object memory; max scale in paper 200M points (Table 3, p. 10). Uses NO given structure of the indexed items — levels are random and edges follow distances only (§4.2.1, p. 7); this is the §8.5 argument that the dominant index in hybrid XMC (Slice/NGAME/DEXA) is taxonomy-blind. Memory cost vs IVF-PQ: 64 vs 23.5–30 Gb at 200M (Table 3). Text = arXiv manuscript; pages are manuscript pages."
+}

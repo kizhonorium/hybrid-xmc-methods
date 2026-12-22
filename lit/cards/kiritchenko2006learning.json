@@ -1,0 +1,196 @@
+{
+ "key": "kiritchenko2006learning",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partitioning: a single AdaBoost.MH model over all categories at once ('global' approach, §2, p. 397; §5.1, p. 400).",
+  "G": "Given hierarchies: 20 Newsgroups 2-level tree, RCV1 V2 103 topics in 4 levels, Gene Ontology P/F/C DAGs via SGD annotations (§7.1, pp. 405–406).",
+  "R": "Structure enters as path-consistency: training targets are closed under ancestors (step 1: Ĉ_i = ∪ Ancestors(c_k), §5, p. 399) and inconsistent predictions are re-labelled at inference (step 3, p. 400). The AdaBoost.MH loss itself is flat on the expanded labels — no structure-weighted term, hence not R=3. Index hint R=2 adopted.",
+  "W": "AdaBoost example reweighting targets hard examples, not rare labels; rarity is never discussed.",
+  "M": "Text: Usenet posts, Reuters news, Medline abstracts (§7.1)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 2, none, text⟩ adopted; R=2 justified via path-consistency of targets/outputs rather than a chain-rule factorisation. Index max_L=null → 1078 from Table 1 (medline F, p. 407). Author order: NRC cover lists Kiritchenko, Famili, Matwin, Nock; paper title page and Crossref list Kiritchenko, Matwin, Nock, Famili — cite the latter. Silla 2011 (p. 27) attributes a 'worst case 29.39%' gain to this paper; no such figure appears in Table 1 (global−flat gaps on real data range 2.76 to 43.93 hF1 points) — discrepancy recorded, not resolved.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 1078,
+ "max_L_source": "Table 1, p. 407: 'medline F' # of categories = 1078 (L_unit: all GO-DAG nodes incl. internal; medline P 1025, medline C 331, RCV1 V2 103)",
+ "datasets": [
+  {
+   "name": "20 newsgroups (15 categories under 5 parents)",
+   "L": 20,
+   "N": null,
+   "source": "Table 1, p. 407; §7.1, p. 405",
+   "depth": 2,
+   "tail_share": null
+  },
+  {
+   "name": "RCV1 V2",
+   "L": 103,
+   "N": 800000,
+   "source": "Table 1, p. 407; §7.1, p. 405 ('over 800,000 documents'; 10 monthly time-sensitive splits)",
+   "depth": 4,
+   "tail_share": null
+  },
+  {
+   "name": "Medline P (GO biological process, SGD)",
+   "L": 1025,
+   "N": null,
+   "source": "Table 1, p. 407",
+   "depth": 12,
+   "tail_share": null
+  },
+  {
+   "name": "Medline F (GO molecular function, SGD)",
+   "L": 1078,
+   "N": null,
+   "source": "Table 1, p. 407",
+   "depth": 10,
+   "tail_share": null
+  },
+  {
+   "name": "Medline C (GO cellular component, SGD)",
+   "L": 331,
+   "N": null,
+   "source": "Table 1, p. 407",
+   "depth": 8,
+   "tail_share": null
+  },
+  {
+   "name": "Synthetic balanced trees (levels × out-degree 2–5; 10 train + 5 test per class)",
+   "L": 120,
+   "N": null,
+   "source": "Table 1, p. 407; §7.1, p. 405 (L from 6 to 120)",
+   "depth": 5,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "hF1 (flat / local / global AdaBoost)",
+   "value": 79.26,
+   "dataset": "20 newsgroups (global; flat 75.51, local 80.01)",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 73.10, local 74.03)",
+   "value": 75.86,
+   "dataset": "RCV1 V2",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 15.32, local 59.27)",
+   "value": 59.25,
+   "dataset": "Medline P",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 8.78, local 43.36)",
+   "value": 38.17,
+   "dataset": "Medline F",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 42.81, local 72.07)",
+   "value": 73.35,
+   "dataset": "Medline C",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 20.88, local 68.44)",
+   "value": 72.7,
+   "dataset": "synthetic 62 classes, 5 levels, out-degree 2, with attribute inheritance",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "hF1 (global; flat 0.79, local 17.97)",
+   "value": 21.91,
+   "dataset": "synthetic 120 classes, 4 levels, out-degree 3, no inheritance",
+   "source": "Table 1, p. 407"
+  },
+  {
+   "metric": "boosting iterations (real datasets)",
+   "value": 500,
+   "dataset": "all real datasets",
+   "source": "Table 1, p. 407"
+  }
+ ],
+ "complexity": {
+  "train": "no formal bound; global learner sees ∼k^(depth−1) categories for out-degree k, local learner grows only linearly (§7.3, p. 407); 500–3500 boosting rounds",
+  "inference": "one confidence score per category + consistency re-labelling post-process (§5, p. 400)",
+  "memory": null,
+  "source": "§5, p. 400; §7.3, p. 407"
+ },
+ "metric_profile": {
+  "name": "hP / hR / hF_β (hierarchical precision, recall, F)",
+  "definition": "extend true set C_i and predicted set C'_i with all ancestors except the root; hP = Σ_i|Ĉ_i∩Ĉ'_i| / Σ_i|Ĉ'_i|, hR = Σ_i|Ĉ_i∩Ĉ'_i| / Σ_i|Ĉ_i| (micro-averaged); hF_β = (β²+1)hP·hR/(β²hP+hR) (§6, p. 404)",
+  "assumptions": "tree or DAG (defined on a poset via Ancestors; Fig. 1 is a DAG); multi-label; no MLNP requirement; no parameters",
+  "required_properties": "1) credit for partially correct (same-subgraph) predictions; 2) distant errors penalised more (incl. one-level-down cases); 3) errors at higher levels penalised more (§6, p. 403)",
+  "metric_sees": "tree-distance (shared ancestors) and depth; rarity: no — no frequency term, micro-averaging further mutes rare classes",
+  "tautology_risk": "high — the proposed global learner trains on exactly the ancestor-closed target sets Ĉ_i that hP/hR score, so the metric rewards the output the method is tuned to produce",
+  "known_flaws_later": "over-penalises nodes with many ancestors and rewards over-general predictions — Kosmopoulos et al. 2015 (LCA variants)"
+ },
+ "quotes": [
+  {
+   "text": "consistent classification which takes into account the semantics of a class hierarchy",
+   "loc": "Abstract, p. 395"
+  },
+  {
+   "text": "discriminates errors by both distance and depth in a class hierarchy",
+   "loc": "Abstract, p. 395"
+  },
+  {
+   "text": "each example belongs not only to its class, but also to all ancestors",
+   "loc": "§6, p. 404"
+  },
+  {
+   "text": "Second, it does not change with depth",
+   "loc": "§6, p. 403 (on distance-based measures)"
+  },
+  {
+   "text": "an increase in out-degree (k) adds a significant number of categories",
+   "loc": "§7.3, p. 407"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "8",
+  "8.1",
+  "8.2",
+  "8.4",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2006,
+ "code_available": false,
+ "notes": "Canonical source of hP/hR/hF (micro-averaged ancestor-expansion measures, root excluded; tree or DAG; multi-label) plus a 'global' hierarchical AdaBoost.MH that trains on ancestor-closed targets and re-labels inconsistent outputs (R=2 via path-consistency, flat loss otherwise). Scale up to 1078 GO categories (Medline F), depth up to 12; RCV1 V2 103 topics. Table 1 (p. 407): global beats flat everywhere; local wins on the 'bushy' Medline F (out-degree 10.29) and 20NG. T12: metric_sees = tree-distance + depth, rarity-blind; high tautology risk because the learner optimises the same ancestor-closed sets the metric counts. Discrepancy: Silla 2011's '29.39%' figure is not in this paper's Table 1. The 2005 BioLINK version (kiritchenko2005functional) is the measure's origin; this LNCS paper is the formal definition.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "introduces the notion of consistent classification which takes into account the semantics of a class hierarchy",
+   "new": "consistent classification which takes into account the semantics of a class hierarchy"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "each example belongs not only to its class, but also to all ancestors of the class",
+   "new": "each example belongs not only to its class, but also to all ancestors"
+  }
+ ]
+}

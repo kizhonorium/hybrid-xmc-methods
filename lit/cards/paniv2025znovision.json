@@ -1,0 +1,52 @@
+{
+ "key": "paniv2025znovision",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "not applicable — benchmark paper, not a method",
+  "G": "not applicable",
+  "R": "not applicable",
+  "W": "not applicable",
+  "M": "context only: image+text (VLM evaluation) in Ukrainian; not a classification method"
+ },
+ "conflict_resolution": "Abstract says '12 academic disciplines'; §3 and Table 2 (p. 15) list 13 categories including 'Other' (31 questions) — both recorded. Index/facts '>4300 questions' -> exact 4,306 (Table 1, p. 15).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a label-space classification task; largest 'class' count is 13 question categories (Table 2, p. 15)",
+ "datasets": [
+  {"name": "ZNO-Vision (Ukrainian standardised exam, image-required multiple-choice)", "L": 13, "N": 4306, "source": "Table 1 (dev 491 / val 490 / test 3,325; 54.16% visual-only) and Table 2 (13 categories), p. 15", "depth": null, "tail_share": "smallest categories: German 17, Spanish 22 questions (Table 2, p. 15)"},
+  {"name": "Multi30K-UK (caption generation, test 2017 & 2018)", "L": null, "N": null, "source": "Table 4, p. 17 (sizes not printed)", "depth": null, "tail_share": null},
+  {"name": "UACUISINE (20 Ukrainian dishes, 7 question types)", "L": 20, "N": null, "source": "§3, p. 16; Table 5, p. 18", "depth": null, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "Accuracy val / test, Claude 3.7 Sonnet (best)", "value": "0.75 / 0.72", "dataset": "ZNO-Vision", "source": "Table 3, p. 16"},
+  {"metric": "Accuracy test, Gemini 2.5 Pro / GPT-4o", "value": "0.69 / 0.63", "dataset": "ZNO-Vision", "source": "Table 3, p. 16"},
+  {"metric": "Accuracy test, best open models: Qwen2.5-VL-7B / Llama-4-Maverick", "value": "0.56 / 0.53", "dataset": "ZNO-Vision", "source": "Table 3, p. 16"},
+  {"metric": "Baseline: first-choice / text-only (no image)", "value": "22% / ≈34%", "dataset": "ZNO-Vision", "source": "§3-4, p. 16"},
+  {"metric": "Caption BERTScore / SacreBLEU 2017, GPT-4o (best)", "value": "0.74 / 3.54", "dataset": "Multi30K-UK", "source": "Table 4, p. 17"},
+  {"metric": "UACUISINE three metrics, Claude 3.7 Sonnet (best overall)", "value": "0.69 / 0.25 / 0.73", "dataset": "UACUISINE", "source": "Table 5, p. 18"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "there is a profound lack of benchmarks or evaluation suites for low- and mid-resource languages", "loc": "Abstract, p. 14"},
+  {"text": "only a handful of models performed above baseline", "loc": "Abstract, p. 14"},
+  {"text": "The dataset consists of 4306 question-pairs in 13 categories", "loc": "§3, p. 15"},
+  {"text": "Most text-only evaluations score approximately 34%", "loc": "§4, p. 16"}
+ ],
+ "sections": ["10", "11.2", "13", "14"],
+ "tables": ["T10"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Non-method (benchmark). For T10: Ukrainian multimodal context row only — 4,306 expert ZNO questions, 13 subject categories, 54% visual-only (OCR-dependent); not an XMC collection (no label space, max_L null). Key numbers for §10/§11.2: best closed VLM 0.72 test accuracy, best open 0.56, baselines 22% (first choice) / ≈34% (text-only); small models do not beat the text-only baseline. Documented VLM failure modes in Ukrainian (code-switching to English/Chinese/Russian, invented words, cultural misattribution of borsch) are a caveat for LLM/generative approaches (§7.7) on Ukrainian tender text. Gemini 2.5 Pro refusals give 0.00 in Tables 4-5 (not a quality score). Code and data public: github.com/lang-uk/mmzno-benchmark."
+}

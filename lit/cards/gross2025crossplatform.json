@@ -1,0 +1,69 @@
+{
+ "key": "gross2025crossplatform",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partitioning: per-level Softmax heads over the full Google Product Taxonomy branch (§IV-C).",
+  "G": "Google Product Taxonomy (all 271,700 products enriched with its categories, §III); new sub-categories from recategorisation are appended to the same taxonomy (§IV-D).",
+  "R": "Hard constraint: dynamic masking — 'a binary mask zeros out non-child categories in the Softmax layer of the next level' and the parent-level prediction is concatenated into the next level's input (top-down / path consistency, §IV-C); trained with per-level categorical cross-entropy.",
+  "W": "No reweighting or propensity; imbalance only measured (Macro vs Weighted F1, §IV-E) and described (§III-A). Recategorisation changes the taxonomy, not tail-label weights.",
+  "M": "Text (RoBERTa) + image (ViT) + joint CLIP under ONE taxonomy. Cross-platform test (train Zalando -> 39 platforms, Table III) is an input-source shift with a shared label taxonomy, hence not cross-domain in the rubric sense (structure is not transferred between taxonomies)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 2, none, cross-modal-in-domain⟩ confirmed by text. Index max_L null -> 56 Level-3 subcategories (§III-A) as a LOWER BOUND: Level-4 category count (the deepest evaluated level, Table II) is not printed. Abstract 'purities above 86%' vs §V-C 85% on the full noisier Zalando shoe set — kept both.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 56,
+ "max_L_source": "§III-A: '17 of the 56 Level 3 subcategories' (L_unit: nodes of one level; Level-4 count not printed although Table II evaluates Levels 2-4; lower bound, true L ≥ 56)",
+ "datasets": [
+  {
+   "name": "EURWEB fashion products (private; 40 e-commerce platforms; Google Product Taxonomy, 'Apparel & Accessories' branch)",
+   "L": 56,
+   "N": 271700,
+   "source": "§III (N), §III-A (8 Level-2 categories, 56 Level-3 subcategories)",
+   "depth": "up to 5 levels; average Level 3; 67.3% of products labelled to Level 3, <7% to Level 5 (§III-A)",
+   "tail_share": "not printed as a label share; 'Shoes'+'Clothing' = 84.28% of products, 'Shoe Accessories' < 0.1% (§III-A)"
+  }
+ ],
+ "metrics": [
+  {"metric": "Flat classification Accuracy, RoBERTa (best text) / ViT (best image)", "value": "95.10% / 86.69%", "dataset": "EURWEB", "source": "Table I, §IV-B"},
+  {"metric": "hF1, CLIP Late-Fusion (best)", "value": 98.59, "dataset": "EURWEB", "source": "Table II, §V-A"},
+  {"metric": "Macro F1 Level 2 / 3 / 4, CLIP Late-Fusion", "value": "99.32% / 98.31% / 98.23%", "dataset": "EURWEB", "source": "Table II, §V-A"},
+  {"metric": "hF1, CLIP Early-Fusion / Attention-Based", "value": "97.70% / 96.36%", "dataset": "EURWEB", "source": "Table II"},
+  {"metric": "hF1, RoBERTa&ViT Early / Late / Attention", "value": "90.85% / 95.54% / 90.66%", "dataset": "EURWEB", "source": "Table II"},
+  {"metric": "hF1, RoBERTa-only / ViT-only / SimCLR", "value": "92.41% / 90.92% / 83.77%", "dataset": "EURWEB", "source": "Table II, §V-B"},
+  {"metric": "Macro F1 Level 4, RoBERTa-only / ViT-only / SimCLR", "value": "54.27% / 42.65% / 23.87%", "dataset": "EURWEB", "source": "Table II"},
+  {"metric": "Cross-platform hF1 (train Zalando, test 39 platforms): ViT / CLIP Concat / CLIP MLP", "value": "86.63% / 93.78% / 91.88%", "dataset": "EURWEB cross-platform", "source": "Table III, §V-D"},
+  {"metric": "Cross-platform Macro F1 Level 4: ViT / CLIP Concat / CLIP MLP", "value": "40.42% / 61.79% / 61.22%", "dataset": "EURWEB cross-platform", "source": "Table III"},
+  {"metric": "Recategorisation of 'Shoes': new subcategories / purity L3 / L4 / full Zalando shoe set", "value": "7 / 89% / 86.4% / 85%", "dataset": "Zalando shoes", "source": "§V-C"}
+ ],
+ "complexity": {
+  "train": null,
+  "inference": "Two-stage deployment: lightweight RoBERTa on all new products weekly; low-confidence items escalated to RoBERTa+ViT in GPU Docker containers (§VI); no timings printed",
+  "memory": null,
+  "source": "§VI"
+ },
+ "quotes": [
+  {"text": "Skewed product distributions hinder robust training for long-tail categories", "loc": "§I"},
+  {"text": "a binary mask zeros out non-child categories in the Softmax layer of the next level", "loc": "§IV-C"},
+  {"text": "simpler early-fusion methods generalize more effectively to unseen platforms", "loc": "Abstract"},
+  {"text": "Retailers varied substantially in their taxonomy depth and granularity", "loc": "§VI"},
+  {"text": "predicting “Shoes” instead of “Sneakers” should not be penalized as harshly as predicting “Handbags”", "loc": "§IV-E"}
+ ],
+ "sections": ["7.8", "8.1", "8.2", "8.5", "10", "11.2", "12", "13", "14"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2025,
+ "code_available": false,
+ "notes": "Closest applied analogue to CPV/ДК 021 tender classification in the corpus (product nomenclature, text+image, 40 data sources) but small L (≥56 at Level 3; Level-4 count unprinted). Cross-platform generalisation = shift of input source under a SHARED Google Product Taxonomy, NOT taxonomy-to-taxonomy transfer — so it does not instantiate M=cross-domain for §10 П4; platform-native taxonomies (breadcrumbs) were pre-mapped to GPT (§III, §VI). Empirical signal: late fusion best in-domain (hF1 98.59%), early fusion best on unseen platforms (93.78% vs 91.88%). Macro F1 at Level 4 drops from 98.23% in-domain to 61.79% cross-platform (different train sets, Table II vs III). Recategorisation = learned clustering that EXTENDS the given taxonomy (7 new 'Shoes' subcategories over 2 extra levels, purity 85-89%). Hierarchical hP/hR/hF (ancestor-set overlap, eq. 1-3) used alongside Macro/Weighted F1. Table II training set (Zalando vs all 40 platforms) not stated. Code/data not released (industrial partner EURWEB). Single-label per level (multilabel=false)."
+}

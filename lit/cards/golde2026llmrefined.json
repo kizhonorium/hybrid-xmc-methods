@@ -1,0 +1,68 @@
+{
+ "key": "golde2026llmrefined",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "learned",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat multi-label bi-encoder over all labels, no partition (§3.1, p. 4).",
+  "G": "Input taxonomies are human-curated (Amazon, Books, WOS), but the working hierarchy G′ is produced by LLM transformations — rename / rearrange / generate intermediate / merge (§2.2, p. 3): Sonnet-3 renames 397 of 584 Amazon nodes, Sonnet-3.5 rearranges 138 of 145 WOS level-2 nodes and generates 82 new intermediate nodes (Table 3, p. 5) — 'given → learned'; uses_given_taxonomy=true for the input.",
+  "R": "Classifier training is structure-blind: dot-product bi-encoder (DistilBERT/BERT), sigmoid + BCE, threshold 0.5 (§3.1, p. 4); the hierarchy acts only through the refined label inventory/names and, in the Full Path setting, through path text as label features. No structure-weighted loss term — index hint R=3 not supported by the text.",
+  "W": "No tail mechanism; few-shot k∈{2,4,8,16} per leaf (§4.3, p. 6) is a data-scarcity analysis, not reweighting.",
+  "M": "Text: Amazon product reviews, Books blurbs, WOS abstracts (§3, p. 3)."
+ },
+ "conflict_resolution": "Index hint ⟨none, learned, 3, none, text⟩ → R re-coded 3→0: the paper's classifier is a flat bi-encoder with BCE and no structural term (§3.1, p. 4); structure enters only via LLM-refined label inventory and optional full-path label text (label-features). G=learned kept with the caveat that the input taxonomy is given. max_L 584 confirmed (Table 1, p. 3; all-nodes = 6+64+514). Text says 'four' benchmarks (§3, p. 3; Fig. 3 caption) but only three appear in every table — discrepancy flagged.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 584,
+ "max_L_source": "Table 1, p. 3 (Amazon: 584 classes, depth 3; Table 2, p. 3: 6/64/514 per level; L_unit: all-nodes)",
+ "datasets": [
+  {"name": "Amazon (Kaggle hierarchical-text-classification)", "L": 584, "N": 37700, "source": "Table 1, p. 3 (train 37.7k / val 4.7k / test 4.7k); levels 6/64/514 (Table 2, p. 3)", "depth": 3},
+  {"name": "Books (BGC, Aly et al. 2019)", "L": 152, "N": 58700, "source": "Table 1, p. 3 (train 58.7k / val 14.8k / test 18.4k); levels 7/52/77/16 (Table 2, p. 3)", "depth": 4},
+  {"name": "Web of Science (WOS)", "L": 152, "N": 32900, "source": "Table 1, p. 3 (train 32.9k / val 7.0k / test 7.0k); levels 7/145 (Table 2, p. 3)", "depth": 2}
+ ],
+ "metrics": [
+  {"metric": "macro-F1 avg over 3 datasets, TaxMorph (Sonnet-3.5) Single Node (human-curated 0.608)", "value": 0.625, "dataset": "Amazon+Books+WOS", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1, TaxMorph (Sonnet-3.5) Single Node (human-curated 0.583)", "value": 0.612, "dataset": "Books", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1, TaxMorph (Sonnet-3.5) Single Node (human-curated 0.785)", "value": 0.802, "dataset": "WOS", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1, TaxMorph (Haiku) Single Node (human-curated 0.457)", "value": 0.475, "dataset": "Amazon", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1 avg, Linear Layer control (no label text)", "value": 0.403, "dataset": "Amazon+Books+WOS", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1 avg, Structured Identifier control", "value": 0.542, "dataset": "Amazon+Books+WOS", "source": "Table 4, p. 6"},
+  {"metric": "macro-F1 avg, human-curated Full Path (Single Node 0.608)", "value": 0.599, "dataset": "Amazon+Books+WOS", "source": "Table 4, p. 6"},
+  {"metric": "few-shot k=16 macro-F1, TaxMorph Sonnet-3.5 (human-curated 0.462)", "value": 0.484, "dataset": "Books", "source": "§4.3, p. 6"},
+  {"metric": "few-shot k=16 macro-F1, TaxMorph Sonnet-3.5 (human-curated 0.667)", "value": 0.691, "dataset": "WOS", "source": "§4.3, p. 6"},
+  {"metric": "few-shot k=2 macro-F1, TaxMorph Sonnet-3.5 (human-curated 0.401)", "value": 0.458, "dataset": "WOS", "source": "§4.3, p. 6"},
+  {"metric": "macro-F1 avg with BERT classifier, TaxMorph Sonnet-3.5 Single Node (human-curated 0.607)", "value": 0.628, "dataset": "Amazon+Books+WOS", "source": "Table 5, p. 13"},
+  {"metric": "nodes renamed by Sonnet-3 (of 584)", "value": 397, "dataset": "Amazon taxonomy", "source": "Table 3, p. 5"},
+  {"metric": "nodes rearranged by Sonnet-3.5 (of 145 at level 2)", "value": 138, "dataset": "WOS taxonomy", "source": "Table 3, p. 5"},
+  {"metric": "share of cases needing a human reviewer (%)", "value": 0.6, "dataset": "all taxonomies", "source": "§4.1, p. 5"}
+ ],
+ "complexity": {
+  "train": "one LLM pass over the entire taxonomy per refinement (3 refinements × 3 LLMs), then standard DistilBERT bi-encoder fine-tuning, 10,000 steps, batch 32 (§3.1, p. 4); no cost figures",
+  "inference": "flat scoring of all L labels by dot product + sigmoid threshold 0.5 (§3.1, p. 4); L ≤ 584",
+  "memory": "not reported",
+  "source": "§2.2–2.3, p. 3; §3.1, p. 4"
+ },
+ "quotes": [
+  {"text": "uses large language models (LLMs) to transform entire taxonomies", "loc": "Abstract, p. 1"},
+  {"text": "human-curated taxonomies lead to more easily separable clusters in embedding space", "loc": "Abstract, p. 1"},
+  {"text": "prompt the LLM to process the entire taxonomy at once", "loc": "§2.2, p. 3"},
+  {"text": "without modifying the original training data or requiring reannotation", "loc": "§2.3, p. 3"},
+  {"text": "typically assume that the underlying taxonomy is fixed and well-formed", "loc": "§5, p. 8"}
+ ],
+ "sections": ["8.1", "8.6", "11", "12", "13"],
+ "tables": ["T6", "T10", "T12", "T13"],
+ "year": 2026,
+ "code_available": false,
+ "notes": "TaxMorph: Claude (Haiku / Sonnet-3 / Sonnet-3.5) rewrites the whole taxonomy as JSON path mappings (rename, rearrange, generate intermediate nodes, merge; no new leaves), post-processed by Levenshtein matching (0.6% human review). Downstream classifier is a flat DistilBERT/BERT bi-encoder with BCE — structure-blind. Refined taxonomies give +1.7 avg / +2.9 max macro-F1 (Table 4), also in few-shot; label text matters more than structure (Linear 0.403 < Structured ID 0.542 < Single Node 0.608); Single Node beats Full Path. Own Taxonomy Probing Metric shows refined taxonomies are less separable in embedding space but track model confusions. Scale ceiling 10^2 labels (Amazon 584 all-nodes, Books 152, WOS 152). Text claims four benchmarks, tables show three. Limitations: single LLM family, encoder-only classifiers, no human validation of edits. No code link found."
+}

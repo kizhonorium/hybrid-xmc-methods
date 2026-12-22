@@ -1,0 +1,33 @@
+{"key": "moiraghi2024zeroshot", "is_method": true, "full_text": "full",
+ "P": "disjoint", "G": "given-taxonomy", "R": 2, "W": "label-features", "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {"P": "задане дерево CPV; top-down вивід оцінює лише дітей прийнятого вузла — кожна мітка в одному піддереві (Alg. 1, p. 5)", "G": "CPV 2008: 9454 класи, 6531 листків, 45 коренів, глибина 7 — зовнішня таксономія (Sec. III p. 3)", "R": "2 — top-down жорстке обмеження кандидатів + зупинка на внутрішньому вузлі (поріг 0.5 / стопер, p. 5); у навчанні структура задає негативи exclusive-siblings (Table I p. 5); немає ієрархічного доданку втрат чи генерації шляху. Індексна підказка/override R=4 (вузол будь-якої глибини як ціль) — можливе прочитання, залишено для арбітражу", "W": "label-features — описи міток є входом крос-енкодера ⇒ zero-shot для unseen (Sec. IV p. 4–5)", "M": "text — італійські тендери + категоріальні метадані як текст"},
+ "conflict_resolution": "Підказка nomenclatures: P='disjoint (given CPV tree, top-down traversal)', R=4; override індексу: 'екземпляр G=given-taxonomy, R=4'. Текст: HCE — top-down обхід з пороговою зупинкою, без генерації шляху та без ієрархічної втрати; рубрика явно відносить 'top-down' до R=2. Кодую R=2, фіксую R=4 як альтернативу для арбітражу фази 2 (аргумент за 4: вихід — вузол довільної глибини таксономії).",
+ "hybrid": true, "hybrid_components": ["tree", "neural-encoder"], "uses_tree_distance": false, "uses_given_taxonomy": true, "multilabel": false, "partition_pipeline": true,
+ "max_L": 9454, "max_L_source": "Sec. III, p. 3 (CPV: 9454 classes, 6531 leaves, 45 roots, max depth 7)",
+ "datasets": [
+  {"name": "CPV 2008 taxonomy", "L": 9454, "N": null, "source": "Sec. III, p. 3 (6531 leaves, 45 roots, avg children 1.00±1.99, depth 7)"},
+  {"name": "contrattipubblici.org (SpazioDati) full database", "L": null, "N": 67000000, "source": "Sec. III, p. 3 (6.7e7 contracts; 492 labels never observed; 5366 labels <100 records ≈4.5e6 obs.); експериментальна вибірка не надрукована"}
+ ],
+ "metrics": [
+  {"metric": "hP@1 micro (HCE top-down)", "value": 0.5334, "dataset": "CPV test", "source": "Table III, p. 7"},
+  {"metric": "hP@1 macro (HCE top-down)", "value": 0.3274, "dataset": "CPV test", "source": "Table III, p. 7"},
+  {"metric": "hP@1 micro (RF-SVD top-down)", "value": 0.5399, "dataset": "CPV test", "source": "Table III, p. 7"},
+  {"metric": "hP@1 macro (RF-SVD top-down)", "value": 0.3246, "dataset": "CPV test", "source": "Table III, p. 7"},
+  {"metric": "hP@1 micro (RF-SVD big-bang)", "value": 0.2174, "dataset": "CPV test", "source": "Table III, p. 7"},
+  {"metric": "ϱ precision–frequency (HCE)", "value": 0.2367, "dataset": "CPV test", "source": "Table III, p. 7 (RF top-down .3109)"},
+  {"metric": "macro hP@1 unseen (HCE)", "value": 0.3333, "dataset": "CPV test", "source": "Table IV, p. 7 (seen .3273, p=0.9593)"},
+  {"metric": "macro hP@1 unseen (RF-SVD top-down)", "value": 0.0192, "dataset": "CPV test", "source": "Table IV, p. 7"},
+  {"metric": "hP@5 micro (HCE)", "value": 0.6017, "dataset": "CPV test", "source": "Table V, p. 8"},
+  {"metric": "HMeanIR", "value": 119.16, "dataset": "training data", "source": "Sec. III, p. 4"},
+  {"metric": "pair accuracy (BERT binary)", "value": 0.9441, "dataset": "test pairs", "source": "Sec. IV, p. 5"}
+ ],
+ "complexity": {"train": "5 епох BERT-крос-енкодера на парах ⟨тендер, опис⟩ з exclusive-sibling негативами, перегенерованих щоепохи (p. 5)", "inference": "top-down: один прохід крос-енкодера на кожного кандидата-дитину на кожному відвіданому вузлі; обрано через меншу кількість ітерацій vs bottom-up/big-bang; 'long inference time' LM визнано (Sec. IV-C, p. 5); формальної оцінки немає", "memory": null, "source": "Sec. IV-C, p. 5"},
+ "quotes": [
+  {"text": "The CPV taxonomy is composed of 9454 classes (6531 of which are leaves)", "loc": "Sec. III, p. 3"},
+  {"text": "there is no work that considers the whole CPV taxonomy", "loc": "Sec. II, p. 3"},
+  {"text": "if no root label reaches the given threshold, the HCE abstains from classification", "loc": "Sec. IV-C, p. 5"}
+ ],
+ "sections": ["1", "6", "7.5", "8", "9", "11", "12"], "tables": ["T6", "T10", "T12"],
+ "year": 2024, "code_available": null,
+ "notes": "Прикладна CPV-інстанція з адресами: 9454/6531/45/глибина 7/сер. дітей 1.00±1.99 (Sec. III p. 3); хвіст у базі 6.7e7: 492 нульових міток, 5366 (<100 записів) ≈4.5e6 спостережень; HMeanIR 119.16 (p. 4). Метод: BERT крос-енкодер над описами міток + top-down обхід з порогом 0.5 і FFNN-стопером; single-label, not-leaf-mandatory. Результати: hP@1 micro .5334 (≈ RF top-down .5399), macro .3274; unseen macro .3333 vs ≤.0474 бейзлайнів (Table IV p. 7); деградація з глибиною (Table VI p. 8). Розмір експериментальної вибірки не надруковано; дані комерційні. Код не згадано."}

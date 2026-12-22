@@ -1,0 +1,54 @@
+{
+ "key": "xu2022threestage",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Abstract-level only: fine-grained entity typing predicts into a flat type set; no sign of label-space partitioning (index abstract).",
+  "G": "Type hierarchy of FET benchmarks is externally given ('type hierarchy', index abstract).",
+  "R": "Hierarchical label smoothing = structured soft targets shifted toward ancestors/related types instead of uniform smoothing (index abstract) — an explicit structure-weighted target term over CE (R=3); whether weights use a numeric tree distance is unknown. The three-stage curriculum addresses label noise, not structure.",
+  "W": "No tail mechanism visible at abstract level; curriculum targets distant-supervision noise.",
+  "M": "Text (entity mentions)."
+ },
+ "conflict_resolution": "No full text (Springer paywall; lit/text file absent) and no lit/facts entry (grep by key and by title fragments returned nothing). Index taxonomy hint ⟨none, given-taxonomy, 3, none, text⟩ adopted unchanged as the only available source; all fields are abstract-level inferences.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [],
+ "metrics": [],
+ "complexity": null,
+ "hier_loss": {
+  "penalty_source": "hierarchical label smoothing: target distribution for a fine-grained type smoothed toward its ancestors/related types in the type hierarchy rather than uniformly (index abstract); combined with a three-stage curriculum over noisy distant supervision",
+  "uses_tree_distance_in_loss": null,
+  "uses_label_frequency": null,
+  "label_setting": "multi-label (fine-grained entity typing) — by task type, not verified",
+  "max_L": null,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "unknown (full text unavailable)"
+ },
+ "quotes": [],
+ "sections": [
+  "8",
+  "8.4",
+  "14"
+ ],
+ "tables": [
+  "T8"
+ ],
+ "year": 2022,
+ "code_available": null,
+ "notes": "ABSTRACT-ONLY card. Full text paywalled (Springer LNCS, DASFAA 2022 Part III); index notes say datasets and type counts are unverified. Role in the review: supporting evidence that hierarchical (ancestor-directed) label smoothing exists in multi-label TEXT entity typing (pair with chan2026whenlabels for images and murty2018hierarchical for the same FET task); mark as 'abstract-only' in T8. max_L, metrics, tree-distance use and code availability unknown. LNCS volume 13247 known only at catalogue-listing confidence (index r2-venue-checks) — not added."
+}

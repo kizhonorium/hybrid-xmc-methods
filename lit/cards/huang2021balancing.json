@@ -1,0 +1,209 @@
+{
+ "key": "huang2021balancing",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Flat BERT classifier with one sigmoid output per label (18,211 for PubMed); the label space is never partitioned (§2, p. 2; Appendix A, p. 8).",
+  "G": "No taxonomy used, although the PubMed labels are MeSH headings, which form a tree (§3.1, p. 3); структура міток не використовується.",
+  "R": "Label structure plays no role in training or inference (inferred from absence: all losses are per-label modifications of BCE, eq. 2–8, p. 3).",
+  "W": "All studied mechanisms are multiplicative weights inside per-label BCE: focal modulation (eq. 2), class-balanced r_CB=(1−β)/(1−β^{n_i}) (eq. 3–4), co-occurrence-aware rebalancing r̂_DB=α+σ(β(P_i^C/P^I−μ)) (eq. 5), negative-tolerant regularisation with scale 1/λ and class bias v_i=−κ·b̂_i (eq. 6–7), DB = all three (eq. 8); 'the core idea of these balancing methods is to reweight BCE' (§2, p. 2).",
+  "M": "Reuters-21578 newswire and PubMed titles+abstracts (Table 1, p. 3)."
+ },
+ "conflict_resolution": "No conflict: index hint ⟨none, none, 0, reweighting (DB), text⟩ matches. Index note that it is unclear whether the 18,211 PubMed labels are MeSH terms — the text confirms they are MeSH headings from BioASQ (§3.1, p. 3); the MeSH hierarchy is not used anywhere.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 18211,
+ "max_L_source": "Table 1, p. 3 (PubMed, 18,211 labels; L_unit: flat MeSH headings occurring in the 2020–2021 subset)",
+ "datasets": [
+  {
+   "name": "Reuters-21578",
+   "L": 90,
+   "N": 10788,
+   "source": "Table 1, p. 3 (7,769 train incl. 1,000 val / 3,019 test, §3.1)",
+   "tail_share": "30 of 90 labels (33%) have ≤8 instances; head 30 (≥35), medium 31 (8–35) (§3.1, p. 3)"
+  },
+  {
+   "name": "PubMed (BioASQ, MeSH, 2020–2021)",
+   "L": 18211,
+   "N": 224897,
+   "source": "Table 1, p. 3 (10,000 docs for val+test, §3.1)",
+   "depth": "MeSH tree exists but is not used",
+   "tail_share": "6,612 of 18,211 labels (36.3%) have ≤15 instances; head 6,018 (≥50), medium 5,581 (15–50) (§3.1, pp. 3–4)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Total micro-F1/macro-F1 (DB)",
+   "value": "90.62/64.47",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Total micro-F1/macro-F1 (BCE)",
+   "value": "89.14/47.32",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤8) micro-F1/macro-F1 (BCE)",
+   "value": "0.00/0.00",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤8) micro-F1/macro-F1 (FL)",
+   "value": "27.40/15.37",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤8) micro-F1/macro-F1 (CB)",
+   "value": "23.08/9.93",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤8) micro-F1/macro-F1 (CB-NTR)",
+   "value": "46.32/32.31",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤8) micro-F1/macro-F1 (DB)",
+   "value": "48.89/31.39",
+   "dataset": "Reuters-21578",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Total micro-F1/macro-F1 (BCE) — collapse",
+   "value": "26.17/0.02",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Total micro-F1/macro-F1 (SVM one-vs-rest)",
+   "value": "58.54/13.31",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Total micro-F1/macro-F1 (DB)",
+   "value": "60.63/19.19",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Total micro-F1/macro-F1 (CB-NTR)",
+   "value": "61.07/18.40",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (FL)",
+   "value": "8.58/0.86",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (CB)",
+   "value": "9.92/1.01",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (R-FL)",
+   "value": "11.45/1.15",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (NTR-FL)",
+   "value": "15.86/1.82",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (CB-NTR)",
+   "value": "24.15/2.97",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Tail(≤15) micro-F1/macro-F1 (DB)",
+   "value": "24.19/3.08",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "Medium(15–50) micro-F1/macro-F1 (DB; CB-NTR 37.18/13.43)",
+   "value": "41.14/15.33",
+   "dataset": "PubMed",
+   "source": "Table 2, p. 4"
+  }
+ ],
+ "complexity": {
+  "train": "Same cost as BCE fine-tuning of BERT-base/BioBERT-base (110M params) plus per-label multiplicative weights; class bias v_i estimated once from priors (eq. 7, p. 3); epoch times in Appendix A, p. 8",
+  "inference": "flat sigmoid layer over L labels; not discussed",
+  "memory": "not discussed",
+  "source": "Appendix A, p. 8"
+ },
+ "quotes": [
+  {
+   "text": "they result in oversampling of common labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the main idea of these balancing methods is to reweight BCE",
+   "loc": "§2, p. 2"
+  },
+  {
+   "text": "lower the threshold for tail classes and to avoid over-suppression",
+   "loc": "§2.3, p. 3"
+  },
+  {
+   "text": "manually labelled for Medical Subject Headings (MeSH)",
+   "loc": "§3.1, p. 3"
+  },
+  {
+   "text": "DB provides the biggest improvement in tail class assignment",
+   "loc": "§4, p. 4"
+  },
+  {
+   "text": "It does not require additional information",
+   "loc": "§5, p. 5"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "8.6",
+  "9",
+  "10",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Структура міток не використовується (MeSH hierarchy available but ignored — example of an unused given taxonomy). Mechanisms (multi-label forms, eq. 2–8, p. 3): FL; CB with effective-number weight; R-FL with co-occurrence-aware rebalancing r_DB=P_i^C/P^I smoothed to [α,α+1]; NTR with negative scale 1/λ and class-specific bias v_i=−κ·b̂_i, b̂_i=−log(1/p_i−1); DB = r̂_DB × NTR × focal; new CB-NTR. Ablation reading: NTR is the largest single contributor on the tail (PubMed tail miF 15.86 vs R-FL 11.45); DB ≈ CB-NTR on the tail (24.19 vs 24.15), DB better on medium (41.14 vs 37.18); plain CB nearly neutral on PubMed tail; plain BCE collapses on PubMed (26.17/0.02). Evaluation protocol: best micro/macro-F1 over thresholds, head/medium/tail tertiles with dataset-specific cut-offs (35/8 Reuters; 50/15 PubMed) — not comparable with P@k. Encoders: bert-base-cased / biobert-base-cased-v1.1 (Appendix A, p. 8). Text = arXiv v2; page numbers refer to it (EMNLP pp. 8153–8161).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "verbatim_fix",
+   "note": "'core idea' -> 'main idea' (джерело: 'The main idea...', §2 p.2)"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "key": "wei2019does",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "ADATTL is a wrapper that trims a fraction λ of the least-frequent labels; it never partitions the label space. Base learners LEML (embedding) and FastXML (instance-partition tree, not a label tree) (§5, p. 2850).",
+  "G": "No taxonomy of any kind; labels are only sorted by number of positive examples u_j (notation Table 1, p. 2848).",
+  "R": "Структура міток не використовується: neither the impact analysis (Propositions 1–2, §3.3–3.4, p. 2849) nor ADATTL (Algorithm 1, p. 2850) uses any label structure; FastXML trees are over instances and merely shrink when L is reduced (§5.2, p. 2851).",
+  "W": "Closest category with sign inverted: frequency-dependent label weighting where tail labels get weight zero (trimmed) — the opposite direction of propensity/tail re-weighting; motivated by the result that a label's contribution to P@k/nDCG@k is proportional to its frequency u_j (eq. 4, 6, p. 2849). Index hints: 'none (pruning)' vs 'reweighting (trimming)'.",
+  "M": "Text collections Bibtex, Delicious, EUR-Lex, Wiki10 (§5, p. 2850)."
+ },
+ "conflict_resolution": "Index hints disagree on W: longtail → 'none (tail-label pruning for compact models)', xmc-classic → 'reweighting (tail-label trimming, inverse of tail promotion)'. Coded W=reweighting because the operative lever is a frequency-dependent per-label weight (zero for the tail), which belongs in T6 next to propensity weighting as its opposite direction; 'pruning / negative reweighting' recorded in notes. Text version caveat: only the IJCAI-18 precursor (6 pp.) is available; the cited TNNLS 2020 version (10 pp.) was not read — page addresses refer to IJCAI pp. 2847–2853.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 30000,
+ "max_L_source": "§5, p. 2850: 'Wiki10 (30K labels)' as printed (repository value 30,938 not printed in this text); L_unit: flat labels",
+ "datasets": [
+  {"name": "Bibtex", "L": 159, "N": null, "source": "§5, p. 2850"},
+  {"name": "Delicious", "L": 983, "N": null, "source": "§5, p. 2850"},
+  {"name": "EUR-Lex", "L": 3993, "N": null, "source": "§5, p. 2850"},
+  {"name": "Wiki10", "L": 30000, "N": null, "source": "§5, p. 2850 ('30K labels', rounded)", "tail_share": ">70% of labels occur in at most 15 examples (§1, p. 2847; Fig. 1, p. 2848)"}
+ ],
+ "metrics": [
+  {"metric": "Prediction time reduction over LEML (%) at ADATTL adaptive threshold (3.67 s → 0.29 s)", "value": 92.1, "dataset": "Wiki10", "source": "Table 2, p. 2851"},
+  {"metric": "Model size reduction over LEML (%) (506.88 MB → 405.52 MB)", "value": 20.0, "dataset": "Wiki10", "source": "Table 2, p. 2851"},
+  {"metric": "Prediction time reduction over LEML (%) (3.85 s → 1.85 s)", "value": 51.92, "dataset": "EUR-Lex", "source": "Table 2, p. 2851"},
+  {"metric": "Model size reduction over LEML (%) (34.31 MB → 24.22 MB)", "value": 29.41, "dataset": "EUR-Lex", "source": "Table 2, p. 2851"},
+  {"metric": "Prediction time reduction over FastXML (%) (45.74 s → 25.10 s)", "value": 45.12, "dataset": "Wiki10", "source": "Table 3, p. 2851"},
+  {"metric": "Model size reduction over FastXML (%) (501.47 MB → 301.42 MB)", "value": 39.89, "dataset": "Wiki10", "source": "Table 3, p. 2851"},
+  {"metric": "Model size reduction over FastXML (%) (194.40 MB → 130.09 MB)", "value": 33.08, "dataset": "EUR-Lex", "source": "Table 3, p. 2851"},
+  {"metric": "Share of labels with ≤15 training examples (%)", "value": 70, "dataset": "Wiki10, EUR-Lex", "source": "§1, p. 2847; Fig. 1, p. 2848"},
+  {"metric": "LEML model size with full label set vs 50% tail trimmed (MB)", "value": 507, "dataset": "Wiki10", "source": "Fig. 2(a), p. 2848 (455 MB after trimming)"}
+ ],
+ "complexity": {
+  "train": "ADATTL: T simulated trainings of the base model on random (label-fraction λ, instance-subsample) pairs + quartic polynomial regression + golden-section/parabolic search over λ (Algorithm 1, §4, p. 2850); no big-O given",
+  "inference": "base model on the reduced label set; measured 45–92% prediction-time reduction (Tables 2–3, p. 2851)",
+  "memory": "20–40% model-size reduction at the adaptive threshold (Tables 2–3, p. 2851)",
+  "source": "§4, §5, pp. 2850–2851"
+ },
+ "quotes": [
+  {"text": "tail labels impact much less than common labels", "loc": "Abstract, p. 2847"},
+  {"text": "There are more than 70% labels which occur in at most 15 examples", "loc": "§1, p. 2847"},
+  {"text": "does not need to take tail labels into account", "loc": "§1, p. 2847"},
+  {"text": "low-rank assumption, which tends to be violated due to the presence of tail labels", "loc": "§5.1, p. 2850"},
+  {"text": "the weights for labels were set in an ad hoc fashion", "loc": "§6, p. 2852 (on propensity-scored metrics)"},
+  {"text": "significant attention should be paid to the design of performance metrics", "loc": "§7, p. 2852"}
+ ],
+ "sections": ["3.3", "7.2", "9", "12", "12.2"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2020,
+ "code_available": null,
+ "notes": "Структура міток не використовується. TEXT VERSION = IJCAI-18 precursor (pp. 2847–2853), not the cited TNNLS 2020 article; the index/OpenAlex abstract speaks of propensity-scored metrics and 'product of label weight and label frequency', which does not appear in the IJCAI text (analysis is for unweighted P@k and nDCG@k only, eq. 4 and 6, p. 2849) — the journal version presumably generalises to weighted metrics; unverified. Core result: expected contribution of label j to P@k/nDCG@k is proportional to its positive count u_j under random-missing (Prop. 1) or random-misclassification (Prop. 2) models with c labels per instance and random top-k selection — a random-classifier model, not a learned one. Mechanism = tail-label pruning (negative reweighting), wrapper over LEML/FastXML. PSP@k never measured; only discussed (§6). N per dataset not printed. Fig. 2 claim 'P@1 and nDCG@1 do not deteriorate' is graphical (≈1 pp). Table 2/3 Bibtex rows interleaved with figure axes in pdftotext."
+}

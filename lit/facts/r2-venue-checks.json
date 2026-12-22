@@ -1,0 +1,353 @@
+[
+  {
+    "fact": "MACH's private Amazon Search dataset has 49.46 million products (title rounds to '50M Products') and 70.3 million unique queries",
+    "value": {
+      "products": 49460000,
+      "queries": 70300000,
+      "title_rounding": "50M"
+    },
+    "source_ref": "arxiv:1910.13830",
+    "evidence": "lit/text/medini2019mach.txt — abstract '70 million queries and 49.46 million products'; dataset section 'The dataset has 70.3 M unique queries and 49.46 M products'; intro 'around 50 million products'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "C-HMCNN Table 1: largest label space is Gene Ontology SPO with 4166 classes (SEQ 4130, EXPR/GASCH2 4128, CELLCYCLE/GASCH1 4122, DERISI 4116, EISEN 3570); the Sect. 5.4 prose 'from 56 to 4130' is inconsistent with the table (min 46 = IMCLEF07D, max 4166 = SPO)",
+    "value": {
+      "max_classes": 4166,
+      "max_dataset": "SPO (GO)",
+      "prose_claim": "56 to 4130",
+      "table_min": 46
+    },
+    "source_ref": "arxiv:2010.10151",
+    "evidence": "lit/text/giunchiglia2020coherent.txt lines 493–527 (Table 1 and Sect. 5.4)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "FEAST / FoodEx2 MTX_12: 4,367 base-term classes; 28 facet categories; 28,675 facet descriptors (largest facet F01 = 19,744; smallest F26 = 2); observed in the dataset: 1,726/4,367 base terms and 1,508/28,675 descriptors before preprocessing, 1,650 and 1,355 after",
+    "value": {
+      "base_terms": 4367,
+      "facet_categories": 28,
+      "facet_descriptors": 28675,
+      "largest_facet_F01": 19744,
+      "observed_base_terms_before": 1726,
+      "observed_base_terms_after": 1650,
+      "observed_descriptors_before": 1508,
+      "observed_descriptors_after": 1355
+    },
+    "source_ref": "arxiv:2603.03176",
+    "evidence": "lit/text/molfetta2025feast.txt Sect. 2 and Table 1 (lines 160–177)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Silla & Freitas (2011) hierarchical-classification survey: Data Mining and Knowledge Discovery 22(1-2):31–72, online 7 April 2010, print January 2011",
+    "value": {
+      "volume": 22,
+      "issue": "1-2",
+      "pages": "31-72",
+      "online": "2010-04-07",
+      "print": "2011-01"
+    },
+    "source_ref": "doi:10.1007/s10618-010-0175-9",
+    "evidence": "Crossref https://api.crossref.org/works/10.1007/s10618-010-0175-9 (volume 22, issue 1-2, page 31-72, published-online 2010-04-07, published-print 2011-01)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Dagstuhl Seminar 18291 report 'Extreme Classification' is DataCite-registered (not Crossref): Dagstuhl Reports 8(7):62–80, 2019 (created 2019-01-22), creators Bengio, Dembczynski, Joachims, Kloft, Varma; DOI display form 10.4230/DagRep.8.7.62; doi.org resolves to drops.dagstuhl.de",
+    "value": {
+      "doi": "10.4230/DagRep.8.7.62",
+      "registry": "DataCite",
+      "volume": 8,
+      "issue": 7,
+      "pages": "62-80",
+      "year": 2019,
+      "created": "2019-01-22",
+      "pdf": "https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume08/issue07/18291/DagRep.8.7.62/DagRep.8.7.62.pdf"
+    },
+    "source_ref": "key:bengio2019extreme",
+    "evidence": "DataCite API https://api.datacite.org/dois/10.4230/DagRep.8.7.62; publisher page citation_* meta tags; Crossref 404; doi.org HEAD 302 → drops.dagstuhl.de (200)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Wei & Li 'Does Tail Label Help for Large-Scale Multi-Label Learning?' print citation: IEEE TNNLS 31(7):2315–2324, July 2020; early access 10 Sept 2019; Crossref still carries the early-access stub (pp. 1-10, no volume)",
+    "value": {
+      "volume": 31,
+      "issue": 7,
+      "pages": "2315-2324",
+      "print_date": "2020-07",
+      "epub": "2019-09-10"
+    },
+    "source_ref": "doi:10.1109/TNNLS.2019.2935143",
+    "evidence": "PubMed esummary id 31514160 (volume 31, issue 7, pages 2315-2324, pubdate 2020 Jul, epubdate 2019 Sep 10); OpenAlex W2972798154 biblio volume 31 issue 7",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "CRAFTML (ICML 2018) per PMLR v80: authors Wissam Siblini, Pascale Kuntz, Frank Meyer (in that order); pages 4664–4673; DBLP conf/icml/SibliniMK18 disagrees (pp. 4671-4680; order Siblini, Meyer, Kuntz)",
+    "value": {
+      "pmlr_pages": "4664-4673",
+      "pmlr_author_order": [
+        "Siblini",
+        "Kuntz",
+        "Meyer"
+      ],
+      "dblp_pages": "4671-4680",
+      "dblp_author_order": [
+        "Siblini",
+        "Meyer",
+        "Kuntz"
+      ]
+    },
+    "source_ref": "key:siblini2018craftml",
+    "evidence": "https://proceedings.mlr.press/v80/siblini18a.html meta tags + BibTeX; PDF byline; DBLP search API hit conf/icml/SibliniMK18",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Koller & Sahami (1997) 'Hierarchically Classifying Documents Using Very Few Words': ICML 1997 (14th ICML, Nashville, TN, July 1997), pp. 170–178, Morgan Kaufmann; DBLP key conf/icml/KollerS97; ACM legacy id 10.5555/645526.657130; author-hosted PDF at ai.stanford.edu",
+    "value": {
+      "pages": "170-178",
+      "venue": "ICML 1997, Nashville",
+      "dblp": "conf/icml/KollerS97",
+      "acm_legacy_id": "10.5555/645526.657130"
+    },
+    "source_ref": "key:koller1997hierarchically",
+    "evidence": "https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf header 'In Proceedings of the Fourteenth International Conference on Machine Learning (ML-97), pages 170-178, Nashville, Tennessee, July 1997'; web search listing of https://dblp.org/rec/conf/icml/KollerS97.html (DBLP itself challenge-walled)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Bertalis et al. exists in two versions: arXiv 2411.13687 (v1 2024-11-20, v3 2026-01-26) 'Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free', authors Bertalis, Granse, Gül, Hauss, Menkel, Schüler, Speier, Galke, Scherp; and DocEng '26 short paper DOI 10.1145/3820755.3832808 'On the Transferability Between Extreme Multi-Label and Hierarchical Text Classification', authors Hauss, Speier, Bertalis, Granse, Gül, Menkel, Schüler, Galke Poech, Scherp, pp. 1–4, Fribourg, published 2026-08-18",
+    "value": {
+      "arxiv_first_author": "Bertalis",
+      "doceng_first_author": "Hauss",
+      "doceng_pages": "1-4",
+      "doceng_published": "2026-08-18",
+      "doceng_event": "DocEng '26, Fribourg, Switzerland"
+    },
+    "source_ref": "doi:10.1145/3820755.3832808",
+    "evidence": "Crossref record 10.1145/3820755.3832808; arXiv API id_list=2411.13687; OpenAlex W7203664559 (normalises the author to 'Lukas Galke')",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "'Galke Poech, Lukas' is the current registered name of the author formerly publishing as 'Lukas Galke' (ORCID 0000-0001-6124-1092: family name 'Galke Poech', given names 'Lukas Paul Achatius', other names 'Lukas Galke', 'Lukas Galke Poech', 'Lukas Poech'; affiliations include University of Southern Denmark)",
+    "value": {
+      "orcid": "0000-0001-6124-1092",
+      "family_name": "Galke Poech",
+      "other_names": [
+        "Lukas Paul Achatius Galke",
+        "Lukas Galke",
+        "Lukas Galke Poech",
+        "Lukas Poech"
+      ]
+    },
+    "source_ref": "key:bertalis2024xmc",
+    "evidence": "ORCID public API https://pub.orcid.org/v3.0/expanded-search/?q=family-name:Galke* AND given-names:Lukas",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Jiang et al. 'Uncertainty in Extreme Multi-label Classification' (arXiv 2210.10160): third author is Jiong Zhang (Amazon Search, [e-mail redacted]) per the PDF byline; the arXiv metadata 'Jiong Zhong' is a typo; still a preprint (no Crossref/OpenReview record)",
+    "value": {
+      "third_author": "Zhang, Jiong",
+      "arxiv_metadata": "Jiong Zhong",
+      "status": "preprint"
+    },
+    "source_ref": "arxiv:2210.10160",
+    "evidence": "https://arxiv.org/pdf/2210.10160v1 page 1 (pdftotext); arXiv API author list; Crossref/OpenReview searches negative",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "DEXML (ICLR 2024) second author is printed as 'Devvrit Khatri' in the camera-ready PDF and the arXiv record; OpenReview shows 'Fnu Devvrit' and DBLP the mononym 'Devvrit'",
+    "value": {
+      "printed_name": "Devvrit Khatri",
+      "openreview_form": "Fnu Devvrit",
+      "dblp_form": "Devvrit"
+    },
+    "source_ref": "arxiv:2310.10636",
+    "evidence": "lit/text/gupta2024dexml.txt byline; arXiv API id_list=2310.10636 (journal_ref 'ICLR 2024 camera-ready publication')",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "HASTE (arXiv 2606.01117) is an accepted ICML 2026 regular-track paper (OpenReview PAOhstVuIt, venueid ICML.cc/2026/Conference); as of 2026-09-07 proceedings.mlr.press lists no ICML 2026 volume (latest ICML volume v267 = ICML 2025; newest volumes up to v339)",
+    "value": {
+      "openreview_id": "PAOhstVuIt",
+      "venue": "ICML 2026 regular",
+      "pmlr_volume": null
+    },
+    "source_ref": "arxiv:2606.01117",
+    "evidence": "OpenReview API v2 notes/search hit; https://proceedings.mlr.press/ index",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "TARA (arXiv 2603.00431) appears in CVPR 2026 proceedings, pp. 31124–31134 (CVF Open Access); no IEEE DOI in Crossref yet",
+    "value": {
+      "pages": "31124-31134",
+      "venue": "CVPR 2026",
+      "ieee_doi": null
+    },
+    "source_ref": "arxiv:2603.00431",
+    "evidence": "CVF Open Access BibTeX He_2026_CVPR; Crossref bibliographic search negative",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "MAPLE (arXiv 2603.29784) was an accepted poster (#75) at the 1st REO workshop (Advances in Representation Learning for Earth Observation) at EurIPS 2025, Copenhagen, 7 December 2025; papers hosted at github.com/REO-workshop/2025-EurIPS-REO-workshop (papers/MAPLE_Koloski.pdf); arXiv v1 posted 2026-03-31; the 2nd REO workshop (REO-2) is co-located with NeurIPS 2026 (Paris)",
+    "value": {
+      "workshop": "REO @ EurIPS 2025",
+      "date": "2025-12-07",
+      "poster": 75,
+      "github_pdf": "papers/MAPLE_Koloski.pdf",
+      "arxiv_v1": "2026-03-31"
+    },
+    "source_ref": "arxiv:2603.29784",
+    "evidence": "https://sites.google.com/view/reoeurips; GitHub API contents of REO-workshop/2025-EurIPS-REO-workshop/papers; https://reo-workshop.org/2026/ (search result)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Kähler et al. 'Does generative AI supersede supervised XMLC?' (arXiv 2607.14882) is accepted at KONVENS 2026 (Hamburg, 14–17 Sept 2026): Paper #14, Oral Session 6 on 17 Sept 2026; notification date was 10 July 2026; the arXiv v2 comment still says 'Submitted'; ACL Anthology has KONVENS volumes 2021–2025 only",
+    "value": {
+      "status": "accepted (oral)",
+      "conference_dates": "2026-09-14/17",
+      "session": "Oral Session 6, 2026-09-17",
+      "anthology_volume": null
+    },
+    "source_ref": "arxiv:2607.14882",
+    "evidence": "https://konvens2026.uni-hamburg.de/index.php/dates-program/ (WebFetch); https://aclanthology.org/venues/konvens/; arXiv API comment",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "MERIT (arXiv 2608.28931): acceptance to EMNLP 2026 rests solely on the arXiv author comment (2026-08-28); the ACL Anthology lists no EMNLP 2026 volume and Crossref has no record as of 2026-09-07",
+    "value": {
+      "status": "accepted per author comment; proceedings pending"
+    },
+    "source_ref": "arxiv:2608.28931",
+    "evidence": "arXiv API; https://aclanthology.org/venues/emnlp/; Crossref search negative",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Menon et al. 'Long-tail learning via logit adjustment' = ICLR 2021 spotlight; OpenReview forum id 37nvvqkCo5",
+    "value": {
+      "openreview_id": "37nvvqkCo5",
+      "presentation": "spotlight"
+    },
+    "source_ref": "arxiv:2007.07314",
+    "evidence": "https://iclr.cc/virtual/2021/spotlight/3516 and https://iclr.cc/virtual/2021/poster/2675 (both link openreview.net/forum?id=37nvvqkCo5); OpenReview API challenge-walled",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Ge et al. 'Embedding Semantic Hierarchy in Discrete Optimal Transport for Risk Minimization' = ICASSP 2021, pp. 2835–2839, DOI 10.1109/ICASSP39728.2021.9414891; a Neurocomputing 2023 extension exists (Xie et al., DOI 10.1016/j.neucom.2023.01.093)",
+    "value": {
+      "doi": "10.1109/ICASSP39728.2021.9414891",
+      "pages": "2835-2839"
+    },
+    "source_ref": "arxiv:2105.00101",
+    "evidence": "Crossref bibliographic search (top hit) + arXiv comment",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Tian et al. 'Hybrid Losses for Hierarchical Embedding Learning' = ICASSP 2025, pp. 1–5, DOI 10.1109/ICASSP49660.2025.10889639",
+    "value": {
+      "doi": "10.1109/ICASSP49660.2025.10889639",
+      "pages": "1-5"
+    },
+    "source_ref": "arxiv:2501.12796",
+    "evidence": "Crossref bibliographic search (top hit) + arXiv comment 'Accepted to ICASSP 2025'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Xu et al. 2022 (DOI 10.1007/978-3-031-00129-1_23) is in DASFAA 2022 Proceedings Part III (27th Int. Conf., Virtual Event, 11–14 April 2022), LNCS, Springer, pp. 289–296; catalogue listings give the series volume as LNCS 13247",
+    "value": {
+      "conference": "DASFAA 2022",
+      "part": "III",
+      "pages": "289-296",
+      "lncs_volume": 13247
+    },
+    "source_ref": "doi:10.1007/978-3-031-00129-1_23",
+    "evidence": "Crossref chapter + book records (subtitle 'Proceedings, Part III'); LNCS 13247 from Springer/Amazon catalogue listing via web search only",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "All six Curran/proceedings.com NeurIPS DOIs in the index resolve in Crossref and via doi.org: ELIAS 10.52202/068431-1439 pp. 19798–19809; CascadeXML 10.52202/068431-0151 pp. 2074–2087; DSI 10.52202/068431-1587 pp. 21831–21843; Valmadre 10.52202/068431-1311 pp. 18034–18045; Schultheis 2023 10.52202/075280-0978 pp. 22269–22303; Goren 2024 10.52202/079017-3526 pp. 111047–111073. NeurIPS ≤2021 papers (MACH 2019, C-HMCNN 2020, Liu 2021) have no 10.52202 DOI",
+    "value": {
+      "resolving": 6,
+      "registrant": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+      "landing": "www.proceedings.com",
+      "pre2022_dois": 0
+    },
+    "source_ref": "doi:10.52202/068431-1439",
+    "evidence": "Crossref works API for each DOI (HTTP 200); doi.org HEAD chain 302 → proceedings.com (200); Crossref prefix:10.52202 searches for the three older titles negative",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Dasgupta et al. 'Review of Extreme Multilabel Classification' arXiv 2302.05971 v3 (2025-05-15, 63 pages) lists seven authors: Dasgupta, Lamba, Kushwaha, Ravish, Katyan, Das, Kumar; no published version found",
+    "value": {
+      "authors_v3": 7,
+      "updated": "2025-05-15"
+    },
+    "source_ref": "arxiv:2302.05971",
+    "evidence": "arXiv API id_list=2302.05971; Crossref search negative",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Wei et al. 'A Survey on Extreme Multi-label Learning' (arXiv 2210.03968) has no journal or conference version as of 2026-09-07 (arXiv v1 only, 'A preliminary version'; Semantic Scholar venue arXiv.org; DBLP journals/corr only; Crossref none)",
+    "value": {
+      "status": "preprint"
+    },
+    "source_ref": "arxiv:2210.03968",
+    "evidence": "arXiv API; Semantic Scholar search API (HTTP 200); Crossref bibliographic search",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "HOMER (Tsoumakas, Katakis, Vlahavas 2008): venue string on the authors' AUTH Intelligent Systems Lab page is 'Proc. ECML/PKDD 2008 Workshop on Mining Multidimensional Data (MMD'08), Antwerp, Belgium, 2008'; no page numbers given there; the author-hosted PDF carries no venue header; no DBLP/Crossref/OpenAlex record",
+    "value": {
+      "venue": "MMD'08 @ ECML/PKDD 2008, Antwerp",
+      "pages": null
+    },
+    "source_ref": "key:tsoumakas2008homer",
+    "evidence": "https://intelligence.csd.auth.gr/publication/conference-papers/effective-and-efficient-multilabel-classification-in-domains-with-large-number-of-labels/; http://lpis.csd.auth.gr/publications/tsoumakas-mmd08.pdf (HTTP 200)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Li et al. 'Hierarchy-Aware Fine-Tuning of Vision-Language Models' (arXiv 2512.21529) remains a preprint as of 2026-09-07 (no Crossref/OpenReview record; web search shows arXiv only)",
+    "value": {
+      "status": "preprint"
+    },
+    "source_ref": "arxiv:2512.21529",
+    "evidence": "arXiv API; Crossref and OpenReview searches negative; WebSearch",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Registry availability on 2026-09-07: DBLP (dblp.org, dblp.uni-trier.de, dblp.dagstuhl.de) served an Anubis bot challenge or 503 for all but one query; OpenAlex returned 429 'Insufficient budget … Resets at midnight UTC' after ~4 calls; Semantic Scholar 429 for most searches; OpenReview API v1/v2 id lookups returned 403 ChallengeRequiredError (only notes/search worked)",
+    "value": {
+      "dblp": "blocked",
+      "openalex": "daily budget exhausted",
+      "semanticscholar": "429",
+      "openreview": "search only"
+    },
+    "source_ref": "key:r2-venue-checks",
+    "evidence": "observed HTTP responses during this run",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  }
+]

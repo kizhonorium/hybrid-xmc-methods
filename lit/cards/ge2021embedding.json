@@ -1,0 +1,179 @@
+{
+ "key": "ge2021embedding",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Full softmax over N classes at each level; inference uses only the leaf-level branch with argmax (§2.2/§3, pp. 3–4); no candidate narrowing.",
+  "G": "'The ground distance matrix can be pre-defined following a priori of hierarchical semantic risk' (Abstract); TIE computed on the datasets' semantic trees (WordNet ImageNet with |V|=19, Stanford Cars Make→Model→Year) (§3, p. 3).",
+  "R": "The hierarchy enters the loss as the numeric ground metric of a discrete optimal-transport loss: with a one-hot target the loss degenerates to L = Σ_i s_i f(d_{i,j*}) with d = tree induced error (eq. 2, §2.1, p. 3) — an explicit structure-weighted penalty over the flat softmax; per-level branches with information-gain weights λ_l (eq. 3) add further structure-weighted terms. No factorisation / constrained decoding (leaf argmax), so not R=2/4.",
+  "W": "No tail mechanism; random 50/30/20 splits averaged over 10 trials (§3, p. 4).",
+  "M": "Image classification: PASCAL VOC, Stanford Cars, Caltech256, ImageNet 1k, ImageNet 10K (§3, p. 3; Table 4, p. 4)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed; max_L index 1000 = §3, p. 3 (ImageNet 10K used in Table 4 but its class count is not printed). Internal inconsistency: D described as pre-defined TIE yet the text says the ground metric 'is adaptively learned' on the training set (§2.1, p. 2; §3, p. 4) without describing how — coded on the described TIE mechanism, flagged in notes.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 1000,
+ "max_L_source": "§3 Datasets, p. 3: 'ImageNet 1k (1321167 samples, 1000 leafs, |V|=19)'. L_unit: leaves. ImageNet 10K also used (Table 4, p. 4) but its number of classes is not printed.",
+ "datasets": [
+  {
+   "name": "PASCAL VOC",
+   "L": 20,
+   "N": 34828,
+   "source": "§3, p. 3",
+   "depth": 5
+  },
+  {
+   "name": "Stanford Cars",
+   "L": 196,
+   "N": 16185,
+   "source": "§3, p. 3",
+   "depth": 3
+  },
+  {
+   "name": "Caltech256",
+   "L": 256,
+   "N": 30607,
+   "source": "§3, p. 3",
+   "depth": 3
+  },
+  {
+   "name": "ImageNet 1k",
+   "L": 1000,
+   "N": 1321167,
+   "source": "§3, p. 3",
+   "depth": 19
+  },
+  {
+   "name": "ImageNet 10K (LMM protocol)",
+   "L": null,
+   "N": null,
+   "source": "Table 4, p. 4 (counts not printed)",
+   "depth": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "TIE (tree induced error) L_dij (HSRM 2.798; TSS 3.287)",
+   "value": 2.71,
+   "dataset": "ImageNet 1k",
+   "source": "Table 1, p. 3"
+  },
+  {
+   "metric": "TIE Softmax+CE baseline (L_dij 2.710)",
+   "value": 3.522,
+   "dataset": "ImageNet 1k",
+   "source": "Table 2, p. 3"
+  },
+  {
+   "metric": "TIE L_dij (HSRM 1.840; Softmax+CE 2.358)",
+   "value": 1.722,
+   "dataset": "PASCAL VOC",
+   "source": "Table 1–2, p. 3"
+  },
+  {
+   "metric": "TIE L_dij (HSRM 2.732)",
+   "value": 2.637,
+   "dataset": "Stanford Cars",
+   "source": "Table 1, p. 3"
+  },
+  {
+   "metric": "TIE L_dij (HSRM 1.498)",
+   "value": 1.365,
+   "dataset": "Caltech256",
+   "source": "Table 1, p. 3"
+  },
+  {
+   "metric": "TIE L_dij leaf-only (info-gain multi-task 2.710; equal weights 2.729)",
+   "value": 2.735,
+   "dataset": "ImageNet 1k",
+   "source": "Table 1, p. 3"
+  },
+  {
+   "metric": "Top-1 accuracy (%) L_dij (HSRM 57.85; RMGA 57.38)",
+   "value": 58.83,
+   "dataset": "ImageNet 1k",
+   "source": "Table 3, p. 4"
+  },
+  {
+   "metric": "Top-1 accuracy (%) L_dij (HSRM 84.01)",
+   "value": 85.32,
+   "dataset": "Caltech256",
+   "source": "Table 3, p. 4"
+  },
+  {
+   "metric": "Top-1 error (%) L_dij (Vanilla softmax+CE 70.30; LMM 69.50)",
+   "value": 68.22,
+   "dataset": "ImageNet 10K",
+   "source": "Table 4, p. 4"
+  },
+  {
+   "metric": "Top-10 error (%) L_dij (Vanilla 39.20; LMM 38.07)",
+   "value": 37.1,
+   "dataset": "ImageNet 10K",
+   "source": "Table 4, p. 4"
+  }
+ ],
+ "complexity": {
+  "train": "exact OT solution with one-hot target O(N) per example (§2.1, p. 3) — same order as CE; multi-task adds one FC branch per hierarchy level",
+  "inference": "leaf-level branch argmax only — 'the same inference speed as the vanilla CE-loss version' (§3, p. 4)",
+  "memory": "ground matrix D ∈ R^{N×N} (eq. 1, p. 2) — O(N²) if materialised; not discussed",
+  "source": "§2.1, p. 3; §3, p. 4"
+ },
+ "hier_loss": {
+  "penalty_source": "discrete optimal-transport loss whose ground metric is the tree induced error d_ij (number of edges between nodes) or an increasing function f(d_ij); with one-hot target reduces to Σ_i s_i f(d_{i,j*}) (eq. 2, p. 3); per-level DOT branches combined with information-gain weights λ_l (eq. 3, p. 3)",
+  "uses_tree_distance_in_loss": true,
+  "uses_label_frequency": false,
+  "label_setting": "single-label",
+  "max_L": 1000,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "TIE (tree induced error, ↓) plus top-1 accuracy; top-k error on ImageNet 10K (Tables 1–4, pp. 3–4)"
+ },
+ "quotes": [
+  {
+   "text": "the CE loss can essentially ignore the risk of misclassification",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "The ground distance matrix can be pre-defined following a priori of hierarchical semantic risk",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "The exact solution of Eq. (2) can be computed with a complexity of O(N)",
+   "loc": "§2.1, p. 3"
+  },
+  {
+   "text": "our DOT only uses the leaf level branch in the testing stage",
+   "loc": "§3, p. 4"
+  }
+ ],
+ "sections": [
+  "7.8",
+  "8",
+  "8.4",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": false,
+ "notes": "Single-label image classification; the tree distance (TIE) is used directly as the OT ground metric in the training loss — with a one-hot target the loss is the expected tree distance under the softmax (eq. 2), i.e. a training-time analogue of the CRM risk. Not a partition pipeline; no tail mechanism. Caveats: (1) text says the ground metric 'is adaptively learned' (§2.1, p. 2; §3, p. 4) while the method defines it from TIE — adaptation mechanism never described; (2) weight formula λ_l = log|V^l| − log|V| with |V^l| = |V| − l (eq. 3) yields negative values as printed — likely a notational error; (3) random 50/30/20 splits (10 trials) make ImageNet numbers non-comparable to standard protocols; ImageNet 10K class count and backbone not printed. Journal extension by Xie et al. (Neurocomputing 2023) not merged. Cited by liang2023inducing as [18]. No code link."
+}

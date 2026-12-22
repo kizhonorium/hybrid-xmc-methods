@@ -1,0 +1,75 @@
+{
+ "key": "schwalbe2026vlmhierarchy",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 3,
+ "W": "none",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Binary tree from agglomerative clustering (cosine, average linkage) of leaf-class centroids — every leaf on exactly one path (Alg. 1, p. 4). Index hint 'learned-index' not adopted: the tree is built by clustering, not trained (Parabel precedent → disjoint).",
+  "G": "Hierarchy is induced from VLM embeddings (§4.1, pp. 4-5); given ontologies (WordNet concept bank; SUMO/OpenCyc/Yago) serve only for node naming, verification and as alignment targets (§5.1, p. 7) — secondary given-taxonomy.",
+  "R": "The only trained component, the post-hoc alignment (§4.4, p. 6), uses an explicit structure-weighted objective: UMAP targets pull pairwise embedding distances toward class distances in the target tree T′ (β_onto), anchored to original geometry (α_orig) — d_T in the loss. Secondary: tree-traversal inference with UAES uses the tree as an index (R=1) and can return an internal node as the answer (R=4-like).",
+  "W": "No tail mechanism; UAES returning super-categories for unknown classes is the only related behaviour (§4.2, p. 5).",
+  "M": "13 VLMs with text and image encoders compared separately and averaged under one ontology; 'modality alignment' task maps the image-induced tree to the text one (§5.4, p. 8)."
+ },
+ "conflict_resolution": "Index hint P=learned-index → disjoint (clustering tree, no trained index parameters); G=learned kept with given ontologies as verification/alignment targets; R=3 confirmed (alignment loss uses tree class distances). Table 3 dataset not stated in caption — recorded.",
+ "hybrid": true,
+ "hybrid_components": ["embedding", "tree"],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": true,
+ "max_L": 1000,
+ "max_L_source": "§5.1, p. 7 (ImageNet with 10/100/1000 leaves; L_unit: leaves; binary tree adds 999 internal nodes → 1,999 all-nodes)",
+ "datasets": [
+  {"name": "CIFAR-10", "L": 10, "N": null, "source": "§5.1, pp. 6-7"},
+  {"name": "CIFAR-100", "L": 100, "N": null, "source": "§5.1, pp. 6-7"},
+  {"name": "ImageNet (10/100/1000-leaf subsets)", "L": 1000, "N": null, "source": "§5.1, p. 7"},
+  {"name": "CUB", "L": 200, "N": null, "source": "§5.1, p. 7"}
+ ],
+ "metrics": [
+  {"metric": "Faithfulness (avg over models/encoders), CIFAR-10", "value": 94.2, "dataset": "CIFAR-10", "source": "Table 1; §5.2, p. 7 (± 6.8)"},
+  {"metric": "Faithfulness (avg over models/encoders), ImageNet-1000", "value": 26, "dataset": "ImageNet", "source": "Table 1; §5.2, p. 7 (± 15)"},
+  {"metric": "Soft tree-traversal accuracy, CIFAR-10 → ImageNet", "value": 38, "dataset": "ImageNet", "source": "§5.2, p. 7 (89 → 38)"},
+  {"metric": "Last-correct-node distance, early stop (vanilla 4.3 ± 1.0)", "value": 2.47, "dataset": "ImageNet", "source": "Table 2, p. 7"},
+  {"metric": "Last-correct-node distance, early stop (vanilla 1.66 ± 0.60)", "value": 1.11, "dataset": "CUB", "source": "Table 2, p. 7"},
+  {"metric": "Modality gap: image vs text leaf embeddings, zero-shot & faithfulness (pp)", "value": 22, "dataset": "3 datasets × 13 VLMs", "source": "§5.3, pp. 7-8 (+22 ± 13)"},
+  {"metric": "Modality gap: text vs image plausibility (hierarchical consistency)", "value": 0.015, "dataset": "3 datasets × 13 VLMs", "source": "§5.3, pp. 7-8 (+0.015 ± 0.032, p < 0.002)"},
+  {"metric": "Pearson r, zero-shot vs hierarchical consistency (SUMO)", "value": -0.45, "dataset": "all models", "source": "§5.3, p. 8 (r < −0.45, p < 0.006)"},
+  {"metric": "nUTED of two random binary trees over 1000 leaves", "value": 0.54, "dataset": "—", "source": "§5.1, p. 7"},
+  {"metric": "Alignment (2 swapped leaves): nUTED, CLIP ViT-L/14@336", "value": 0.098, "dataset": "Table 3 (dataset not stated)", "source": "Table 3, p. 9"},
+  {"metric": "Alignment: ZS_UMAP midp vs Orig ZS midp, CLIP ViT-L/14@336", "value": 0.858, "dataset": "Table 3 (dataset not stated)", "source": "Table 3, p. 9 (0.858 vs 0.958)"},
+  {"metric": "Alignment: ZS_UMAP midp vs Orig ZS midp, SigLIP-224", "value": 0.837, "dataset": "Table 3 (dataset not stated)", "source": "Table 3, p. 9 (0.837 vs 0.931)"}
+ ],
+ "complexity": {
+  "train": "extraction: agglomerative clustering of L class centroids + dictionary matching per internal node (Alg. 1, p. 4); alignment: UMAP (N_UMAP = 250) on train embeddings + 2-layer DNN transformation (§4.4, p. 6; Table 3, p. 9)",
+  "inference": "tree traversal root→leaf with UAES threshold per node (Alg. 2, p. 5); vanilla zero-shot as reference",
+  "memory": null,
+  "source": "Alg. 1 p. 4; Alg. 2 p. 5; §4.4 p. 6"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (binary agglomerative tree over leaf classes)",
+  "similarity_source": "cosine between leaf-class centroids of VLM embeddings (text, image, or mean of both), average linkage (Alg. 1, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none (agglomerative clustering, no balance constraint)",
+  "overlap_degree_m": "1",
+  "build_cost": "agglomerative clustering over L centroids (not stated); 156 main experiments over 13 VLMs × 4 datasets × 3 encodings (§5.1, p. 6)",
+  "tail_effect": "not measured; faithfulness of tree-traversal inference collapses from 94.2 (10 leaves) to 26 (1000 leaves) (§5.2, p. 7)"
+ },
+ "quotes": [
+  {"text": "image encoders are more discriminative, while text encoders induce hierarchies that better match human taxonomies", "loc": "Abstract, p. 1"},
+  {"text": "a higher number of leaf nodes considerably decreases faithfulness", "loc": "§5.2, p. 7"},
+  {"text": "zero-shot performance has little predictive value about the plausibility", "loc": "§5.3, p. 8"},
+  {"text": "we initialize the UMAP mapping with the identity", "loc": "§4.4, p. 6"},
+  {"text": "with only moderate loss on zero-shot accuracy", "loc": "§7, p. 9"}
+ ],
+ "sections": ["8.3", "8.4", "8.5", "8.6", "10", "12", "13"],
+ "tables": ["T6", "T8", "T9", "T12"],
+ "year": 2026,
+ "code_available": true,
+ "notes": "Three-part post-hoc pipeline: (1) extract a binary hierarchy by agglomerative clustering of class centroids in a VLM embedding space and name internal nodes via a WordNet concept bank; (2) verify — faithfulness (tree-traversal vs vanilla zero-shot agreement), UAES early stopping (0.01-quantile threshold), hierarchical consistency S_onto against SUMO/OpenCyc/Yago with one-level-skip tolerance (γ=0.5), nUTED to closest valid tree; (3) align — UMAP-guided targets from class distances in a target tree + 2-layer DNN transform. 13 VLMs (CLIP ×9 backbones, ALIGN, FLAVA, SigLIP v2 224/384), CIFAR-10/100, ImageNet 10/100/1000, CUB-200. Findings: faithfulness of tree inference collapses with L (94→26 from 10 to 1000 leaves); image encoders +22 pp more discriminative, text encoders slightly more plausible (+0.015); zero-shot accuracy and plausibility negatively correlated (r ≤ −0.45 on SUMO). Alignment fixes swapped leaves (nUTED ≈ 0.07–0.10) at a zero-shot cost of 0.10–0.21 (Table 3, dataset unstated). No cross-taxonomy transfer; ante-hoc ontology insertion named as future work."
+}

@@ -1,0 +1,177 @@
+{
+ "key": "wu2020distribution",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "image",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Flat one-vs-all sigmoid classifier over C = 20 / 80 classes on a ResNet-50 backbone (§4.2, p. 9); no partitioning of the label space.",
+  "G": "No taxonomy; the label co-occurrence matrix n_{i∩j} (eq. 1, p. 5) is a data statistic used to compute weights, not a label structure used as a graph or tree. Структура міток не використовується.",
+  "R": "Label structure plays no role in training or inference (inferred from absence).",
+  "W": "Two loss-level weightings on top of class-aware re-sampling: (1) re-balanced weight r_i^k = P_i^C(x^k)/P^I(x^k) with P_i^C=(1/C)(1/n_i), P^I=(1/C)Σ_{y_i^k=1}1/n_i, smoothed r̂=α+σ(β(r−μ)) (eq. 2–4, p. 5) applied to both BCE terms (eq. 5); (2) negative-tolerant regularisation: negative term log(1+e^{λ(z_i−ν_i)})/λ with class bias ν_i=−κ·b̂_i, b̂_i=−log(1/p_i−1), p_i=n_i/N (eq. 7–9, p. 7); DB = both (eq. 10, p. 7).",
+  "M": "Long-tailed multi-label image benchmarks VOC-MLT and COCO-MLT (§4.1, p. 8)."
+ },
+ "conflict_resolution": "No conflict: index hint ⟨none, none, 0, loss-reweighting (co-occurrence-aware re-balancing + negative-tolerant regularisation), image⟩ matches. Multi-label (multilabel=true), scale ≤80 classes → mechanism donor for XMC, not an XMC method.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 80,
+ "max_L_source": "§4.1, p. 8 (COCO-MLT, 80 classes; L_unit: flat labels)",
+ "datasets": [
+  {
+   "name": "VOC-MLT (Pareto-subsampled VOC2012 train-val, α=6)",
+   "L": 20,
+   "N": 1142,
+   "source": "§4.1, p. 8 (max 775 / min 4 images per class; test VOC2007, 4,952 images)",
+   "tail_share": "8 of 20 classes (40%) have <20 training images; head 6 (>100), medium 6 (20–100) (§4.2, p. 9; §4.3, p. 10)"
+  },
+  {
+   "name": "COCO-MLT (Pareto-subsampled COCO-2017, α=6)",
+   "L": 80,
+   "N": 1909,
+   "source": "§4.1, p. 8 (max 1,128 / min 6 images per class; test COCO2017, 5,000 images)",
+   "tail_share": "25 of 80 classes (31%) have <20 training images; head 22, medium 33 (§4.3, p. 10)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "mAP total/head/medium/tail (ERM = plain BCE)",
+   "value": "70.86/68.91/80.20/65.31",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (RW inverse-frequency)",
+   "value": "74.70/67.58/82.81/73.96",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (RS-Focal, best baseline)",
+   "value": "76.45/72.05/83.42/74.52",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (CB-Focal, Cui 2019)",
+   "value": "75.24/70.30/83.53/72.74",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (R-BCE)",
+   "value": "76.34/71.40/82.76/75.22",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (DB)",
+   "value": "78.65/73.16/84.11/78.66",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (DB-Focal)",
+   "value": "78.94/73.22/84.18/79.30",
+   "dataset": "VOC-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (ERM)",
+   "value": "41.27/48.48/49.06/24.25",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (RW)",
+   "value": "42.27/48.62/45.80/32.02",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (RS-Focal)",
+   "value": "51.14/48.90/54.79/48.30",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (CB-Focal)",
+   "value": "49.06/47.91/53.01/44.85",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (R-BCE-Focal)",
+   "value": "52.75/50.20/56.52/50.02",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (DB)",
+   "value": "52.53/50.25/56.33/49.54",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP total/head/medium/tail (DB-Focal)",
+   "value": "53.55/51.13/57.05/51.06",
+   "dataset": "COCO-MLT",
+   "source": "Table 1, p. 10"
+  }
+ ],
+ "complexity": {
+  "train": "Same as BCE with class-aware re-sampling: per-instance weights from precomputed n_i (eq. 2–4) and a class bias ν_i from priors (eq. 9); ResNet-50 pretrained on ImageNet (§4.2, p. 9); no big-O given",
+  "inference": "unchanged flat sigmoid classifier",
+  "memory": "unchanged",
+  "source": "§3, pp. 4–7; §4.2, p. 9"
+ },
+ "quotes": [
+  {
+   "text": "the co-occurrence of labels and the dominance of negative labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "re-sampling instances from one specific class will inevitably influence the sample numbers",
+   "loc": "§3.1, p. 4"
+  },
+  {
+   "text": "the class imbalance is not necessarily eliminated and may even be exaggerated",
+   "loc": "§3.1, p. 4"
+  },
+  {
+   "text": "suffers from over-suppression for negative labels because of the dominance of negative classes",
+   "loc": "§3.2, p. 6"
+  },
+  {
+   "text": "NTR is especially beneficial for the tail classes",
+   "loc": "§4.3, p. 10"
+  }
+ ],
+ "sections": [
+  "3.4",
+  "9",
+  "10",
+  "12"
+ ],
+ "tables": [
+  "T6"
+ ],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Структура міток не використовується (co-occurrence matrix is a weighting statistic only). Source of the DB/NTR mechanism later ported to text by huang2021balancing. Two multi-label-specific effects formalised: re-sampling in multi-label drags head labels along with tail ones (post-resampling class distribution p̂_i=(1/C)Σ_j n_{i∩j}/n_j, eq. 1, p. 5), and OvA-BCE over-suppresses negatives, biasing tail classifiers. Hyper-parameters: α=0.1, β=10, μ=0.3 (VOC)/0.2 (COCO); λ=5 (VOC)/2 (COCO), κ=0.05 (§4.3, p. 10); validation protocol not described. Inter-table discrepancy: RS [31] on COCO-MLT = 46.97/47.58/50.55/41.7 in Table 1 (p. 10) but 47.7/46.44/51.93/43.23 in Table 2 (p. 13); CB-Focal COCO 49.06 (Table 1) vs RS+CB-Focal 50.07 (Table 2). On VOC-MLT tail mAP exceeds head because VOC tail classes mostly appear single-label (p. 10). DB without focal is below R-BCE-Focal on COCO (52.53 vs 52.75). Datasets are tiny Pareto subsamples (1,142 / 1,909 images). Text = arXiv v4; page numbers refer to it (ECCV pp. 162–178).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "re-sampling instances from one specific class will inevitably influence the sample numbers of the other classes",
+   "new": "re-sampling instances from one specific class will inevitably influence the sample numbers"
+  }
+ ]
+}

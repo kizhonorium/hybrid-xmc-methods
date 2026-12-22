@@ -1,0 +1,55 @@
+{
+ "key": "ostapuk2024hector",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "disjoint",
+ "G": "given-taxonomy",
+ "R": 4,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "The given label tree partitions labels by parent node, each label on one root-to-leaf path (index taxonomy hint; index.abstract 'in a given label tree'); would become overlapping if the MAG taxonomy is a DAG with multiple parents — unverified without full text.",
+  "G": "'predicts root-to-leaf paths in a given label tree' (index.abstract); dataset is the MAG taxonomy per the secondary source ('the same dataset as that in [Ostapuk et al., 2024]', chen2025hmg §5, p. 4).",
+  "R": "The output itself is a structural entity — a path root→leaf ('uses Transformer architecture to predict paths within a label hierarchy', chen2025hmg §2, p. 2; index.abstract). Secondary R=2: tree-constrained decoding where each next label must be a descendant of the previous one (chen2025hmg §6.6, p. 7). Index's alternative R=1 rejected: the path is the decoded target, not a candidate filter.",
+  "W": "No tail mechanism mentioned in the abstract; unknown.",
+  "M": "Semantic text tagging (title); MAG paper/patent texts per chen2025hmg (§5.1, p. 4)."
+ },
+ "conflict_resolution": "Full text unavailable (no arXiv version; ACM PDF behind cookie wall — index.notes). Coding follows the index hint ⟨disjoint, given-taxonomy, 4, none, text⟩ with R=4 primary / R=2 secondary (index flagged 'arguably also R=1' — rejected). All numeric values come from the secondary source chen2025hmg (HECTOR re-run as a baseline on MAG-CS), not from HECTOR's own tables. max_L null: not in abstract; chen2025hmg's 'almost 700 thousand labels' (§6, p. 5) refers to chen's MAG levels 2–5, not necessarily HECTOR's split. Abstract claims >10% gains over XML-completion baselines (facts:r2-add-missing #5, confidence medium), whereas chen2025hmg Table 1 shows HECTOR only 0.3–3.3 pp above AttentionXML at P@1 on the classification task — different task/baselines, do not merge in T13.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [
+  {"name": "three real-world datasets incl. MAG-CS (105 top CS conferences, 1990–2020) and a label-refinement setting", "L": null, "N": null, "source": "index.abstract; chen2025hmg §5.1, p. 4 (secondary)", "depth": "6 levels for MAG per chen2025hmg §3.2, p. 3 (secondary)"}
+ ],
+ "metrics": [
+  {"metric": "claimed gain over XML-completion baselines on several metrics (abstract claim)", "value": null, "dataset": "3 datasets", "source": "index.abstract; facts:r2-add-missing #5 ('>10%', confidence medium)"},
+  {"metric": "P@1 at L=5, HECTOR as baseline (chen2025hmg 0.9125; AttentionXML 0.8612)", "value": 0.8946, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "micro-F1 at L=5, HECTOR as baseline (chen2025hmg 0.8305; AttentionXML 0.7530)", "value": 0.7848, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "macro-F1 at L=5, HECTOR as baseline (chen2025hmg 0.6707)", "value": 0.6516, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "P@1 at L=2, HECTOR as baseline (chen2025hmg 0.9021)", "value": 0.8917, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "micro-F1 at L=2, HECTOR as baseline (AttentionXML 0.7522 is higher)", "value": 0.7416, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "N@5 at L=5, HECTOR as baseline (chen2025hmg 0.9557)", "value": 0.937, "dataset": "MAG-CS", "source": "chen2025hmg Table 1, p. 5 (secondary source)"},
+  {"metric": "avg generated labels at level 0, HECTOR (ground truth MAG 0.80; chen2025hmg 0.98)", "value": 2.1, "dataset": "MAG-Paper", "source": "chen2025hmg Table 4, p. 6 (secondary source)"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "uses Transformer architecture to predict paths within a label hierarchy", "loc": "chen2025hmg §2, p. 2 (about HECTOR; secondary source)"},
+  {"text": "may suffer from error propagation during path prediction", "loc": "chen2025hmg §2, p. 2 (about HECTOR; secondary source)"},
+  {"text": "could not precisely control the output of the model", "loc": "chen2025hmg §3.1, p. 3 (about HECTOR; secondary source)"},
+  {"text": "the same dataset as that in [Ostapuk et al., 2024]", "loc": "chen2025hmg §5, p. 4 (secondary source)"}
+ ],
+ "sections": ["6", "7.3", "7.7", "8.1", "8.3", "11", "12", "13"],
+ "tables": ["T6", "T10", "T13"],
+ "year": 2024,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — provisional card from index abstract, facts:r2-add-missing #5 and the secondary source chen2025hmg (which re-runs HECTOR on MAG-CS). HECTOR = Transformer decoding root-to-leaf paths in a given label tree for extreme multi-label completion (incl. refinement of coarse top-level labels to fine ones); abstract claims >10% over XML-completion baselines on 3 datasets. Per chen2025hmg: path following suffers error propagation and cannot control output level/count; HECTOR over-generates labels (2.10 vs 0.80 true at level 0, Table 4) and trails chen's level-masked generator at every level of MAG-CS (Table 1) while beating AttentionXML/XR-Transformer on P@1. Needs verification from the ACM PDF: tree vs DAG (P), any explicit hierarchical loss (R=3?), L/N/depth of the three datasets, code availability. Same group as TAMLEC (index). Core for §8.3: given taxonomy as the decoded target, not an index."
+}

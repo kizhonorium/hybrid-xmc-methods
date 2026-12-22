@@ -1,0 +1,226 @@
+[
+  {
+    "ref": "key:eu2002cpvregulation",
+    "field": "venue",
+    "value": "Official Journal of the European Union, L 340, 16.12.2002, pp. 1-562 (CELEX 32002R2195)",
+    "evidence": "CELLAR tree notice https://publications.europa.eu/resource/celex/32002R2195 (Accept: application/xml;notice=tree): OFFICIAL-JOURNAL_NUMBER 340, OFFICIAL-JOURNAL_YEAR 2002, OFFICIAL-JOURNAL_CLASS R, DATE_PUBLICATION 2002-12-16, MANIFESTATION_OFFICIAL-JOURNAL_PART_PAGE_FIRST 0001, _PAGE_LAST 0562, _PAGES_TOTAL 562, _SECTION_OJ L1; OJ resource JOL_2002_340_R_0001_01",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:eu2002cpvregulation",
+    "field": "notes_add",
+    "value": "OJ reference retrieved 2026-09-07 from the CELLAR tree notice: OJ L 340, 16.12.2002, p. 1-562 (562 pages); WORK_DATE_DOCUMENT 2002-11-05; RESOURCE_LEGAL_DATE_ENTRY-INTO-FORCE 2003-12-16; RESOURCE_LEGAL_IN-FORCE true; consolidated versions 02002R2195-20031220, -20080915, -20090807, -20220710. The ДК 021:2015 preface cites it as «Регламентом ЄС № 2195/2002 Європейського Парламенту і Ради».",
+    "evidence": "same tree notice; rada f451914n23.doc preface",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:eu2008cpvregulation",
+    "field": "venue",
+    "value": "Official Journal of the European Union, L 74, 15.3.2008, pp. 1-375 (CELEX 32008R0213)",
+    "evidence": "CELLAR tree notice https://publications.europa.eu/resource/celex/32008R0213: OFFICIAL-JOURNAL_NUMBER 074, OFFICIAL-JOURNAL_YEAR 2008, CLASS R, DATE_PUBLICATION 2008-03-15, MANIFESTATION_OFFICIAL-JOURNAL_PART_PAGE_FIRST 0001, _PAGE_LAST 0375, _PAGES_TOTAL 375, _SECTION_OJ L1 (22 manifestations agree); OJ resource JOL_2008_074_R_0001_01",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:eu2008cpvregulation",
+    "field": "max_L_source",
+    "value": "counted: 9454 unique codes in the 'MAIN VOCABULARY' section of Annex I as served by CELLAR (English xhtml manifestation cellar/b7d0d765-8773-4697-bc96-c9699407d297.0006.02/DOC_1) and, identically, in SIMAP cpv_2008.xml (https://ted.europa.eu/documents/d/ted/cpv_2008_xml, file dated 2008-08-14): 45 divisions, 272 groups, 1002 classes, 2379 categories, 5756 sub-categories; as a tree 45 roots, 6531 leaves, max depth 7",
+    "evidence": "GET https://publications.europa.eu/resource/celex/32008R0213 with Accept: application/xhtml+xml, Accept-Language: eng (HTTP 200, 6.8 MB) parsed with Python; SIMAP zip parsed with Python; both sets identical",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:eu2008cpvregulation",
+    "field": "notes_add",
+    "value": "Retrieved 2026-09-07 from CELLAR: OJ L 74, 15.3.2008, p. 1-375; document date 2007-11-28; entry into force 2008-04-04; applicable from 2008-09-15 (TED/SIMAP says 'in use since 17/09/2008'); in force. Corrigenda listed in the work RDF: OJ L 198 (2008) p. 74, OJ L 256 (2010) p. 34, OJ L 322 (2010) p. 50 (resource ids JOL_2008_198_R_0074_02_REG_2008_213_74, JOL_2010_256_R_0034_01_REG_2008_213_34, JOL_2010_322_R_0050_02_REG_2008_213_50). The act's own English text served by CELLAR contains 79970000-6 in a range expression of Annex V ('79970000-6 to 79980000-7'), whereas the main vocabulary has 79970000-4 'Publishing services' — count only the MAIN VOCABULARY section. Annexes: I Common Procurement Vocabulary (main + supplementary), II CPV-CPC prov., III CPV-NACE Rev. 1, IV CPV-CN, V-VII category tables.",
+    "evidence": "CELLAR tree notice + RDF + xhtml manifestation; TED page https://ted.europa.eu/en/simap/cpv",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonomrozvytku2015dk021",
+    "field": "max_L",
+    "value": 9458,
+    "evidence": "Official text f451914n23.doc (edition 24.04.2020) linked from https://zakon.rada.gov.ua/rada/show/v1749731-15 (https://zakon.rada.gov.ua/rada/file/text/80/f451914n23.zip): section '3. ОСНОВНИЙ СЛОВНИК' lists 9458 unique codes; identical to ProzorroUKR/standards classifiers/dk021_uk.json (9458 keys) and to the KSE CEP count (Меметова & Шаповал 2017: 9458)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonomrozvytku2015dk021",
+    "field": "max_L_source",
+    "value": "counted in the official text (rada file f451914n23.doc, edition of 24.04.2020, section '3. ОСНОВНИЙ СЛОВНИК'): 9458 codes = 9454 CPV 2008 main-vocabulary codes + 3 national additions (60173000-1 «Прокат пасажирських транспортних засобів без водія», 60184000-1 «Прокат вантажних та промислових транспортних засобів без водія для перевезення товарів», 77620000-2 «Послуги з тимчасової ізоляції тварин») + catch-all 99999999-9 «Не відображене в інших розділах»; per level 45/272/1003/2381/5757 (last figure incl. 99999999-9); identical set in ProzorroUKR/standards classifiers/dk021_uk.json",
+    "evidence": "as above; SIMAP cpv_2008.xml used for the 9454 subset",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonom2015dk021",
+    "field": "max_L",
+    "value": 9458,
+    "evidence": "Official text f451914n23.doc (edition 24.04.2020) linked from https://zakon.rada.gov.ua/rada/show/v1749731-15 (https://zakon.rada.gov.ua/rada/file/text/80/f451914n23.zip): section '3. ОСНОВНИЙ СЛОВНИК' lists 9458 unique codes; identical to ProzorroUKR/standards classifiers/dk021_uk.json (9458 keys) and to the KSE CEP count (Меметова & Шаповал 2017: 9458)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonom2015dk021",
+    "field": "max_L_source",
+    "value": "counted in the official text (rada file f451914n23.doc, edition of 24.04.2020, section '3. ОСНОВНИЙ СЛОВНИК'): 9458 codes = 9454 CPV 2008 main-vocabulary codes + 3 national additions (60173000-1 «Прокат пасажирських транспортних засобів без водія», 60184000-1 «Прокат вантажних та промислових транспортних засобів без водія для перевезення товарів», 77620000-2 «Послуги з тимчасової ізоляції тварин») + catch-all 99999999-9 «Не відображене в інших розділах»; per level 45/272/1003/2381/5757 (last figure incl. 99999999-9); identical set in ProzorroUKR/standards classifiers/dk021_uk.json",
+    "evidence": "as above; SIMAP cpv_2008.xml used for the 9454 subset",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonomrozvytku2015dk021",
+    "field": "notes_add",
+    "value": "Verified 2026-09-07 against the official text (f451914n23.doc, 283 pp., last saved 2020-05-12): ПЕРЕДМОВА — «ПРИЙНЯТО ТА НАДАНО ЧИННОСТІ: наказ Мінекономрозвитку України від 23.12.2015 р. № 1749 з 2016-01-01»; «Національний класифікатор відповідає європейському закупівельному словнику Common Procurement Vocabulary (CPV), затвердженому Регламентом ЄС № 2195/2002 Європейського Парламенту і Ради та поправок згідно з Регламентом Комісії ЄС № 213/2008»; «НА ЗАМІНУ: ДК 021:2007». ЗАГАЛЬНІ ПОЛОЖЕННЯ: «перші дві цифри визначають розділ (XX000000-Y); перші три цифри визначають групу (XXX00000-Y); перші чотири цифри визначають клас (XXXX0000-Y); перші п’ять цифр визначають категорію (XXXXX000-Y). Останні три цифри коду дають більший ступінь деталізації в межах кожної категорії. Дев’ята цифра — контрольна.» The text also carries section «4. ДОДАТКОВИЙ СЛОВНИК» (translated supplementary vocabulary) although Prozorro does not use it. The current edition results from Зміна № 3 (наказ Мінекономіки № 783 від 24.04.2020, rada v0783915-20), which only renamed 33692300-0 («Препарати для ентерального харчування» → «Ентеральне харчування»); no code was added or removed, so the 9458-code set is stable at least since the 2017 KSE count. Machine-readable copy: ProzorroUKR/standards classifiers/dk021_uk.json (see key prozorroukr2024standardsdk021).",
+    "evidence": "rada .doc text; WebFetch of https://zakon.rada.gov.ua/rada/show/v0783915-20; GitHub commit 43484e8e patch",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonom2015dk021",
+    "field": "alias_of",
+    "value": "minekonomrozvytku2015dk021",
+    "evidence": "Both records describe the same act (наказ Мінекономрозвитку від 23.12.2015 № 1749, rada v1749731-15, same URL); the review-method-normative record differs only in the longer title and venue wording",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:prozorro2026openprocurementapi",
+    "field": "notes_add",
+    "value": "Per-tender schema inspected 2026-09-07 on the alias host https://public-api.prozorro.gov.ua/api/2.5/: data.items[].classification = {scheme, id, description} (docs also allow uri); items[].additionalClassifications[] carries the same fields. Values: scheme \"ДК021\" on all 20 items of the 10 most recently modified tenders (e.g. UA-2026-07-21-011712-a: {\"scheme\":\"ДК021\",\"id\":\"34223100-7\",\"description\":\"Напівпричепи\"}); scheme \"CPV\" on the first tender of the feed UA-2015-02-16-000001 ({\"scheme\":\"CPV\",\"id\":\"14410000-8\",\"description\":\"Сіль кам'яна \"}, additionalClassifications scheme \"ДКПП\" id 08.93.1). Sampled tenders show the switch CPV→ДК021 between 2017-05-22 and about 2017-06-06 (both values coexist for two weeks); ids are always 8 digits + hyphen + check digit, i.e. ДК 021:2015 codes, throughout. Docs (https://prozorro-api-docs.readthedocs.io/en/latest/standard/item.html): 'It is mandatory for classification.scheme to be CPV or ДК021. The classification.id should be valid CPV or ДК021 code.' Item fields: id, description, classification, additionalClassifications, unit, quantity, deliveryDate, deliveryAddress, deliveryLocation, relatedLot (+ category on current tenders). The list call returns {data:[{dateModified,id}], next_page:{offset,path,uri}} with a numeric offset cursor (e.g. 1424685600.75601.1.42dbe9e1…).",
+    "evidence": "live curl calls (HTTP 200, header server: Prozorro) on 2026-09-07; WebFetch of the docs page",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:oecd2025governing",
+    "field": "title",
+    "value": "Governing with Artificial Intelligence: The State of Play and Way Forward in Core Government Functions",
+    "evidence": "Crossref 10.1787/795de142-en: title 'Governing with Artificial Intelligence', subtitle 'The State of Play and Way Forward in Core Government Functions'; PDF p. 4 'Please cite this publication as' block",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:oecd2025governing",
+    "field": "pdf_url",
+    "value": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/governing-with-artificial-intelligence_398fa287/795de142-en.pdf",
+    "evidence": "curl with a browser User-Agent: HTTP 200, application/pdf, 5,581,859 bytes, 306 pages, PDF title 'Governing with Artificial Intelligence (EN)', created 2025-09-15",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:oecd2025governing",
+    "field": "venue",
+    "value": "OECD Publishing, Paris, 2025 (306 pp.; CC BY 4.0); Chapter 5 «Deep dive: The current status and future potential of AI in government» (p. 167), section «AI in public procurement» (p. 204); ProZorro/CPV sentence on p. 205 with Box 5.23 «Ukraine's ProZorro e-Procurement System»",
+    "evidence": "PDF text (running headers give printed pages; ToC on PDF pp. 8-9)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:oecd2025governing",
+    "field": "notes_add",
+    "value": "CONFIRMED from the full PDF (2026-09-07), printed p. 205 (PDF p. 207), subsection 'Streamlining operational tasks': «For example, Ukraine's ProZorro e-Procurement system uses a ML solution to predict the correct Common Procurement Vocabulary (CPV) code for products and services (Box 5.23).» Quotable ≤15-word fragment: “uses a ML solution to predict the correct Common Procurement Vocabulary (CPV) code” (p. 205). Caveat: Box 5.23 itself does not mention CPV or ML classification — it describes 'AI and advanced analytics', BI ProZorro (49 dashboards), ProBI, over 30 000 users annually, EUR 21 billion of transactions in 2023, EUR 250 million savings since 2021 and 'AI-driven risk assessments', with 'Source: https://prozorro.gov.ua'; the CPV definition sentence cites (EC, 2020[66]). Report 'approved and declassified by the Public Governance Committee on 05/09/2025'; Crossref issued 2025-09-18; ISBN 978-92-64-81828-6 (print), 978-92-64-68405-8 (PDF), 978-92-64-43767-8 (HTML). Do not confuse with OECD (2026) 'Public Governance Review of Ukraine' (DOI 10.1787/7810f059-en, Crossref issued 2026-06-23), which has a chapter also titled 'Governing with artificial intelligence'.",
+    "evidence": "PDF text; Crossref for both DOIs",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:navasloro2022spanish",
+    "field": "max_L_source",
+    "value": "primary: abstract ('assigns CPVs from the 45 top-level CPV categories') and Sect. 2 ('we focus in classifying CPVs at the division level'); Fig. 2 shows the 45 division labels",
+    "evidence": "author-copy PDF https://dgarijo.com/papers/2022_SEPLN_CPV.pdf pp. 1-2, 4",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:navasloro2022spanish",
+    "field": "notes_add",
+    "value": "Original read 2026-09-07 (author copy; journal.sepln.org unreachable — connection timeout). Corpus: Spanish Treasury (Hacienda) open data of 2019 in Atom format, Spanish-only texts (fastText langid), duplicates removed, CPV codes generalised to the division level, 70/30 split: 72,429 training / 31,042 test samples (Table 3); 10% subset 7,243/3,104 (Table 2). Metrics: ROC-AUC, F1, accuracy, LRAP, coverage error. Best: RoBERTa-base-bne fine-tuned, F1 0.79 (t=0.5) / 0.80 (t=0.6), accuracy 0.74, ROC-AUC 0.89, LRAP 0.80, coverage error 10.32; SVM/SVM-rbf F1 0.69; KNN 0.62; Decision Tree 0.63; Random Forest 0.64; AdaBoost 0.60; MKaan multilingual-cpv-sector-classifier at most F1 0.66 (softmax, t=0.3/0.5). Sect. 3 credits the MKaan model with F1 0.68 and cites Suta 2019 and an uData/Deloitte 2020 nested approach. Code: https://github.com/oeg-upm/cpv-classifier. WARNING: Sect. 2 gives '9454 possible codes, grouped into 45 different divisions, 317 groups, 1321 classes and 3704 categories' — the per-level figures are wrong (official: 272/1002/2379); cite only 9454 and 45.",
+    "evidence": "PDF pp. 1-7 read in full",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:suta2019swedishprocurement",
+    "field": "notes_add",
+    "value": "Thesis read 2026-09-07 (DiVA FULLTEXT02, 68 pp.; TRITA-SCI-GRU 2019:089; supervisor at e-Avrop Joakim Poromaa Helger). Data: 'approximately 30 000 public procurements from the e-Avrop website' with title, description and CPV code(s) (Sect. 3.1, p. 22); Fig. 3.1 shows the 45 most general codes. The label space is not a class set: each CPV code is mapped to the 300-d fastText embedding of its description (stop words removed, vectors averaged) and the network regresses that vector with negative cosine proximity (Sect. 3.3-3.4, pp. 26-27) — hence no class count, accuracy or F1 anywhere in the thesis. Single-label subset 16,470 observations, 80/20 split (Sect. 3.6.1, p. 28); five architectures GRU max, LSTM max, LSTM conv, GRU att, LSTM att (Table 3.2, p. 29); the multi-label case is handled by four 'intent' regressors (general / detailed / ties 1 / ties 2; observations with >6 labels dropped), not by one classifier per label as the index abstract says. Reported results: validation-loss curves (Figs 4.1-4.13) and average classification depth (Table 4.1, p. 41: general 2.536 = 36.2% of tree depth, ties 1 2.891, ties 2 2.821, detailed 3.132 = 44.7%). The 'GRU with attention' attribution in Siciliani 2023 refers to the GRU att model used for the multi-label experiments.",
+    "evidence": "PDF pages cited",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kayte2019tender",
+    "field": "notes_add",
+    "value": "Full text read 2026-09-07 (SciTePress PDF, 7 pp.): the number of CPV classes predicted is NOT stated anywhere; the corpus is TED XML from SIMAP converted to CSV, 'approx. 40,000 texts for each year from 2015 to 2019' (Sect. 4, p. 142); pipeline: LSTM generates the tender title from 4-6 seed words, then a linear SVM predicts the 'CPV main code category' (Sect. 5, p. 142); the 97%/95% figures are training accuracies (Sect. 6, p. 144; Fig. 5 'Confusion Matrix training accuracy'), no held-out split is described. max_L stays null.",
+    "evidence": "PDF pp. 141-144",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:sharma2025tender",
+    "field": "notes_add",
+    "value": "Abstract obtained 2026-09-07 (OpenAlex W4413848290; identical T&F meta description): 'This review evaluates the contributions, methodology, and impact of adopting Extreme Multi-Label Text Classification (XMLC) ... Based on the findings, a novel framework has been proposed to optimize the classification of government tenders datasets to improve the accuracy of feature label extraction.' It names no code system (CPV/UNSPSC/other) and reads as a short survey plus a proposed framework rather than an experimental paper. Dates disagree: Crossref issued 2025-08-29, T&F page citation_publication_date 2025/09/30. Full text paywalled (T&F).",
+    "evidence": "OpenAlex + T&F page + Crossref",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:abdullahi2024unspsc",
+    "field": "venue",
+    "value": "International Journal of Procurement Management, 19(4), 445-472",
+    "evidence": "Inderscience article page (artid=137329): 'IJPM 2024 Vol.19 No.4 pp.445 - 472', 'Published online: 12 Mar 2024'; Crossref issue 4; OpenAlex W4392749758 biblio 19(4) 445-472",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:abdullahi2024unspsc",
+    "field": "notes_add",
+    "value": "Canonical DOI confirmed 2026-09-07: 10.1504/IJPM.2024.137329 (version of record, vol. 19 no. 4, pp. 445-472, online 12 Mar 2024, authors Bello Abdullahi; Yahaya Makarfi Ibrahim; Ahmed Doko Ibrahim; Kabir Bala; Yusuf Ibrahim; Muhammad Aliyu Yamusa). DOI 10.1504/ijpm.2023.10056755 is the Inderscience 'in press' placeholder (Crossref: volume 1, issue 1, page '1-thisLastPage', 2023, author order beginning with Yusuf Ibrahim) — treat as an alias, do not cite. Abstract (Inderscience/OpenAlex): Nigerian public procurement; NLP + multiple ML algorithms classify tender titles/descriptions to UNSPSC codes at the segment, family, class and commodity levels; SVM performs best under train-test split and K-fold cross-validation. Keywords: e-procurement; e-tendering; big data; machine learning; natural language processing; NLP.",
+    "evidence": "Crossref records for both DOIs; Inderscience page; OpenAlex",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:moiraghi2024zeroshot",
+    "field": "max_L_source",
+    "value": "Sect. III «CPV taxonomy», p. 3 of arXiv 2405.09983v2 ('The CPV taxonomy is composed of 9454 classes (6531 of which are leaves), belonging to 45 main labels ... maximum depth of 7'); also Sect. I p. 1 ('9454 labels ... maximum depth of seven'); all four figures reproduced exactly from SIMAP cpv_2008.xml",
+    "evidence": "arXiv PDF text; Python count on the SIMAP file (45 roots, 6531 leaves, depth 7)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:moiraghi2024zeroshot",
+    "field": "notes_add",
+    "value": "Exact figures from arXiv v2 (30 May 2024; footnote 1 'Full-length version of the short paper accepted at COMPSAC 2024'): Sect. III p. 3 — 9454 classes, 6531 leaves, 45 main labels, mean children 1.00 ± 1.99, max depth 7; database of 6.7e7 contracts, 492 CPV labels never observed, 5366 labels (more than half) with <100 records affecting about 4.5e6 observations. Table I p. 5: false root label drawn among 44 candidates (P = 0.38%). Sect. V-C p. 7: couple validator 0.9441 on the test set. Sect. V-D p. 7: 22 classes in the test set never seen in training. Table III p. 7 (hierarchical Precision@1, micro/macro/ρ): RF+SVD big-bang .2174/.1190/.2074; RF+SVD top-down .5399/.3246/.3109; LR+SVD per-node .1913/.0647/.3234; RF+SVD+HCE .5334/.3226/.3102; HCE (top-down) .5334/.3274/.2367. Table IV p. 7 (macro hP@1 seen/unseen, p-value): HCE .3273/.3333 (.9593); RF+SVD top-down .3304/.0192 (<1e-4); RF+SVD+HCE .3284/.0192; LR per-node .0647/.0000 (.0227); RF big-bang .1203/.0474 (.0356). Table VI p. 8 (micro seen/unseen by depth): root .5203/.4688, 1 .5964/.5197, 2 .5992/.1828, 3 .5506/.3333, 4 .5342/.3333, 5 .5335/.2143, 6 .5334/.3000. Sect. V p. 6: top-down baselines needed 'more than 400 models ... reaching only 15% of the taxonomy possible sub-trees'. Train/test contract counts are not stated. Crossref: COMPSAC 2024, Osaka, 2-4 July 2024, pp. 273-278, IEEE.",
+    "evidence": "pdftotext -layout of https://arxiv.org/pdf/2405.09983; Crossref 10.1109/compsac61105.2024.00045",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siciliani2023cpv",
+    "field": "max_L",
+    "value": 45,
+    "evidence": "Sect. 4.1 (local text lines 197-200): 'we cast the problem only to classify the divisions that are composed of 45 classes since the model cannot provide reasonable results when the whole set of CPVs is involved' — applies to the discriminative classifiers (Linear SVC, Multinomial NB, BERT); the generative IT5 route emits full codes from the vocabulary retained after the <20-occurrence filter (count not stated)",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:siciliani2023cpv",
+    "field": "max_L_source",
+    "value": "Sect. 4.1: discriminative classifiers cast to the 45 divisions; the generative IT5 model emits full CPV codes (codes with <20 occurrences removed; retained-code count not stated)",
+    "evidence": "local text lit/text/siciliani2023cpv.txt lines 190-215",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:siciliani2023cpv",
+    "field": "notes_add",
+    "value": "Verified 2026-09-07: the Sect. 1 counts (9,454 terms; 45 divisions, 272 groups, 1,002 classes, 2,379 categories, 5,756 sub-categories) match the SIMAP cpv_2008.xml count exactly. Data: ANAC open data (CIG, tender type supplying/service/work, object description, CPV assigned by the RUP); CPV codes occurring <20 times removed; 5 million tenders split 3,200,000 training (64%) / 1,000,000 test (20%) / 800,000 validation (16%) (Table 1); discriminative classifiers Linear SVC and Multinomial NB (spaCy + scikit-learn, grid search) plus BERT (Adam, lr 5e-05, batch 16, 5 epochs) on the 45 divisions; BERT reaches 90% F1 on the most frequent class.",
+    "evidence": "local text lines 96-97, 190-215",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:memetova2017cpv",
+    "field": "notes_add",
+    "value": "The brief's '9458 кодів' is exactly the official ДК 021:2015 main-vocabulary count (verified 2026-09-07 by counting the rada text f451914n23.doc and ProzorroUKR/standards dk021_uk.json): 9454 CPV 2008 codes + 60173000-1, 60184000-1, 77620000-2 (national additions) + 99999999-9 «Не відображене в інших розділах».",
+    "evidence": "counts in lit/facts/r2-applied-cpv.json",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:hrybanovskyi2020cpv4",
+    "field": "max_L_source",
+    "value": "section 'Поточне використання ДК 021:2015 в Prozorro' (9457 codes + the catch-all code, which the brief calls 'Невизначено' but which is officially 99999999-9 «Не відображене в інших розділах»); total 9458 = official ДК 021:2015 count",
+    "evidence": "rada f451914n23.doc section 3 lists 99999999-9 with that name; count 9458 verified",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:hrybanovskyi2020cpv4",
+    "field": "notes_add",
+    "value": "9457 + 1 = 9458 matches the official ДК 021:2015 text and ProzorroUKR/standards dk021_uk.json (verified 2026-09-07); the three non-CPV codes are 60173000-1, 60184000-1, 77620000-2.",
+    "evidence": "as above",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ted2026tenderselectronicdaily",
+    "field": "notes_add",
+    "value": "SIMAP CPV page downloads (verified 2026-09-07): XML https://ted.europa.eu/documents/d/ted/cpv_2008_xml (zip 2,501,504 B: cpv_2008.xml with 9454 codes × 23 language TEXT elements, file dated 2008-08-14; code_cpv_suppl_2008.xml = supplementary vocabulary), ODS .../cpv_2008_ods, XLS .../cpv_2008_xls, guide .../cpv_2008_guide_en, explanatory notes .../cpv_2008_explanatory_notes_en; page sentence: 'The CPV, adopted by Regulation (EC) No. 213/2008 is in use since 17/09/2008'. The XML is the authoritative machine-readable main vocabulary (9454 codes) against which the Ukrainian ДК 021:2015 (9458) was compared.",
+    "evidence": "WebFetch of the page; zip downloaded and parsed",
+    "confidence": "high"
+  }
+]

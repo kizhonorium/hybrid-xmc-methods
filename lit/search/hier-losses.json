@@ -1,0 +1,1115 @@
+[
+  {
+    "key": "bertinetto2020making",
+    "type": "inproceedings",
+    "title": "Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks",
+    "authors": [
+      "Bertinetto, Luca",
+      "Mueller, Romain",
+      "Tertikas, Konstantinos",
+      "Samangooei, Sina",
+      "Lord, Nicholas A."
+    ],
+    "year": 2020,
+    "venue": "CVPR 2020",
+    "arxiv_id": "1912.09393",
+    "doi": "10.1109/CVPR42600.2020.01252",
+    "url": "https://arxiv.org/abs/1912.09393",
+    "pdf_url": "https://arxiv.org/pdf/1912.09393",
+    "verified_how": "arxiv-api",
+    "abstract": "Revives mistake-severity as a training objective: proposes hierarchical cross-entropy (HXE), which factorises the leaf likelihood along the root-to-leaf path and weights each level's term with an exponentially decaying factor, and 'soft labels' whose target mass decays with tree distance from the true class. Evaluated on tieredImageNet-H (608 classes) and iNaturalist'19 (1010 classes) with LCA-height-based severity metrics.",
+    "description_uk": "Канонічна робота про ієрархічно-обізнані втрати: HXE (пошарова факторизація ймовірності листка вздовж шляху до кореня з експоненційно спадними вагами) та м'які мітки, маса яких спадає з відстанню в дереві (exp(-βd)). Використовує відстань LCA і як складник втрат, і як метрику важкості помилки. Для огляду це базова точка порівняння для всіх R=3-механізмів у секції 8.4; постановка однобіткова, поза partition-конвеєром, L≈10^3.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8,
+      12,
+      3
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1010,
+    "max_L_source": "section 4.1 (iNaturalist'19: 1010 classes; tieredImageNet-H: 608 classes)",
+    "notes": "Single-label (multi-class). Uses tree distance (LCA height) explicitly in both losses and in evaluation. Not embedded in any label-space partition pipeline. Conference DOI confirmed via Crossref (CVPR 2020, pp. 12503-12512)."
+  },
+  {
+    "key": "karthik2021nocost",
+    "type": "inproceedings",
+    "title": "No Cost Likelihood Manipulation at Test Time for Making Better Mistakes in Deep Networks",
+    "authors": [
+      "Karthik, Shyamgopal",
+      "Prabhu, Ameya",
+      "Dokania, Puneet K.",
+      "Gandhi, Vineet"
+    ],
+    "year": 2021,
+    "venue": "ICLR 2021",
+    "arxiv_id": "2104.00795",
+    "doi": null,
+    "url": "https://openreview.net/forum?id=193sEnKY1ij",
+    "pdf_url": "https://arxiv.org/pdf/2104.00795",
+    "verified_how": "arxiv-api",
+    "abstract": "Shows that hierarchy-aware training losses (HXE, soft labels) reduce average mistake severity mostly by trading top-1 accuracy for many low-severity errors. Proposes instead Conditional Risk Minimization at inference: given a tree-distance cost matrix and calibrated likelihoods from a plain cross-entropy model, re-rank predictions to minimise expected hierarchical cost, with no retraining.",
+    "description_uk": "Критична відповідь на Bertinetto et al.: показано, що ієрархічні втрати часто зменшують середню важкість помилок ціною top-1 точності. Замість зміни втрат пропонується CRM — мінімізація умовного ризику під час виводу з матрицею вартостей на основі відстані в дереві. Для таксономії огляду це чистий випадок R=4 (структура як ціль виводу), важливий контрапункт до R=3 у секції 8.4 і до методології оцінювання (секція 12).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Single-label. Uses tree-distance cost matrix at inference, not in training. Not in a partition pipeline. Venue ICLR 2021 confirmed via DBLP (conf/iclr/KarthikPDG21) and OpenReview forum 193sEnKY1ij. The prompt's working title 'No cost for hierarchy?' does not exist; the verified title is as given. Datasets are tieredImageNet-H and iNaturalist19 (same protocol as Bertinetto 2020 => 608/1010 classes), but the class counts are not printed in this paper's own text, hence max_L=null."
+  },
+  {
+    "key": "cai2004hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical document categorization with support vector machines",
+    "authors": [
+      "Cai, Lijuan",
+      "Hofmann, Thomas"
+    ],
+    "year": 2004,
+    "venue": "CIKM 2004 (Proceedings of the 13th ACM International Conference on Information and Knowledge Management), pp. 78-87",
+    "arxiv_id": null,
+    "doi": "10.1145/1031171.1031186",
+    "url": "https://doi.org/10.1145/1031171.1031186",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Early structured-output formulation of hierarchical text categorisation: a large-margin (SVM) learner whose discriminant decomposes over the path in the taxonomy and whose margin/loss is scaled by a taxonomy-derived misclassification cost, so that errors between distant categories are penalised more than errors between siblings.",
+    "description_uk": "Генеалогічна точка для ієрархічно-обізнаних втрат у текстовій класифікації: SVM зі структурованим виходом, де дискримінант розкладається за шляхом у таксономії, а втрати масштабуються таксономічною вартістю помилки (cost-sensitive). Це перший ясний приклад R=3 у докорінно-текстовій постановці, з якого виростають сучасні margin-втрати (HiMatch, HBM). У секції 5 маркує покоління 'структуровані SVM'.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "method-review"
+    ],
+    "sections": [
+      8,
+      5
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Full text not accessible (ACM 403); dataset/label counts therefore not verified from text (commonly reported as WIPO-alpha patent taxonomy - unverified here). Multi-class (single-path) hierarchical formulation. Metadata from Crossref DOI record."
+  },
+  {
+    "key": "jiang2025hcal",
+    "type": "inproceedings",
+    "title": "Hierarchy-Consistent Learning and Adaptive Loss Balancing for Hierarchical Multi-Label Classification",
+    "authors": [
+      "Jiang, Ruobing",
+      "Liu, Mengzhe",
+      "Liu, Haobing",
+      "Yu, Yanwei"
+    ],
+    "year": 2025,
+    "venue": "CIKM 2025 (Proceedings of the 34th ACM International Conference on Information and Knowledge Management), pp. 1190-1199",
+    "arxiv_id": "2508.13452",
+    "doi": "10.1145/3746252.3761241",
+    "url": "https://arxiv.org/abs/2508.13452",
+    "pdf_url": "https://arxiv.org/pdf/2508.13452",
+    "verified_how": "arxiv-api",
+    "abstract": "HCAL treats each hierarchy level as a task in a multi-task network with prototype-contrastive heads, enforces consistency by aggregating child features/prototypes into parents, and balances per-level losses adaptively from their convergence rates. Introduces a Hierarchical Violation Rate metric. Experiments on CIFAR-100, FGVC-Aircraft and a Classroom dataset.",
+    "description_uk": "HCAL: багатозадачна мережа з прототипно-контрастивними головами на кожному рівні ієрархії, узгодженість батько-дитина через агрегацію ознак/прототипів знизу вгору та адаптивне зважування втрат за швидкістю збіжності рівнів. Пропонує метрику частки ієрархічних порушень (HVR). Для огляду — приклад R=3 з явним 'балансуванням' доданків, а також джерело метрики узгодженості для секції 12; масштаб малий (L≈10^2).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 104,
+    "max_L_source": "Figure 4 (FGVC-Aircraft hierarchy drawn with 41/70/104 classes per level); Sec. 4.1.1 text says 102 variants",
+    "notes": "'Multi-label' here means one label per level along a single path (multi-level), not a general multi-label set. No tree-distance metric in the loss. Not in a partition pipeline. Exact leaf count ambiguous (figure 104 vs text 102). Crossref confirms CIKM '25 pages 1190-1199."
+  },
+  {
+    "key": "li2025hierarchyaware",
+    "type": "misc",
+    "title": "Hierarchy-Aware Fine-Tuning of Vision-Language Models",
+    "authors": [
+      "Li, Jiayu",
+      "Gangireddy, Rajesh",
+      "Akcay, Samet",
+      "Cheng, Wei",
+      "Hu, Juhua"
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "arxiv_id": "2512.21529",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2512.21529",
+    "pdf_url": "https://arxiv.org/pdf/2512.21529",
+    "verified_how": "arxiv-api",
+    "abstract": "Parameter-efficient (LoRA) adaptation of CLIP-style VLMs to a label taxonomy using two losses in the shared image-text embedding space: Tree-Path KL, which aligns per-level predictions along the ground-truth root-to-leaf path, and Hierarchy-Sibling Smoothed Cross-Entropy, which redistributes target mass among sibling classes. Reports Full-Path Accuracy and Tree-based Inconsistency Error on CUB-200, FGVC-Aircraft, ChestX-ray14 and Butterfly-200.",
+    "description_uk": "Ієрархічно-обізнане донавчання VLM (LoRA): втрата TP-KL узгоджує передбачення вздовж істинного шляху в дереві, а HiSCE — згладжування міток по сиблінгах (варіант ієрархічного label smoothing) у спільному просторі зображень і тексту. Важливо для перетину осей 'ієрархія' та 'модальність' (секція 10): показує, що доданки R=3 переносяться на крос-модальні енкодери; масштаб L≤200.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "metrics"
+    ],
+    "sections": [
+      8,
+      10,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": 200,
+    "max_L_source": "Table 1 (CUB-200-2011 and Butterfly-200: 200 classes)",
+    "notes": "Single label per level (multi-level path). Uses sibling relation and path structure, not a numeric tree-distance metric. Not in a partition pipeline. No conference version found via API (arXiv only, Dec 2025)."
+  },
+  {
+    "key": "koloski2026maple",
+    "type": "misc",
+    "title": "MAPLE: Multi-Path Adaptive Propagation with Level-Aware Embeddings for Hierarchical Multi-Label Image Classification",
+    "authors": [
+      "Koloski, Boshko",
+      "Stoimchev, Marjan",
+      "Levatić, Jurica",
+      "Kocev, Dragi",
+      "Džeroski, Sašo"
+    ],
+    "year": 2026,
+    "venue": "arXiv (arXiv comment: accepted workshop paper, REO: Advances in Representation Learning for Earth Observation @ EurIPS)",
+    "arxiv_id": "2603.29784",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2603.29784",
+    "pdf_url": "https://arxiv.org/pdf/2603.29784",
+    "verified_how": "arxiv-api",
+    "abstract": "MAPLE targets multi-path hierarchical multi-label classification (an image may activate several taxonomy branches): label embeddings are initialised from graph-aware textual descriptions, refined with a GCN over the taxonomy, fused adaptively with visual features, and trained with a level-aware objective that selects a loss per hierarchy level. Evaluated on CORINE-aligned remote-sensing sets and further hierarchical benchmarks (up to 561 leaf labels on ETHEC), with strong few-shot gains.",
+    "description_uk": "MAPLE — гібрид 'ознаки міток + графова структура + адаптивна втрата': текстові описи міток ініціалізують вкладення, GCN поширює їх по таксономії, а рівне-обізнана ціль добирає втрату для кожного рівня. Справжня мультиміткова багатошляхова постановка (кілька гілок таксономії одночасно), із семантичними пріорами з тексту для зображень — прямо на перетині осей ієрархія/модальність/довгий хвіст (few-shot). Секції 8, 10, 9.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "longtail",
+      "hybrid"
+    ],
+    "sections": [
+      8,
+      10,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": 561,
+    "max_L_source": "Table 4 (ETHEC: 561 leaf labels; MLRSNet 60; AID 17)",
+    "notes": "Multi-label, multi-path. No explicit tree-distance metric; structure enters via GCN propagation and per-level loss selection. Not in a partition pipeline. Workshop status taken from arXiv comment field, not independently verified."
+  },
+  {
+    "key": "xu2026improving",
+    "type": "article",
+    "title": "Improving Detection of Rare Nodes in Hierarchical Multi-Label Learning",
+    "authors": [
+      "Xu, Isaac",
+      "Gillis, Martin",
+      "Sharma, Ayushi",
+      "Misiuk, Benjamin",
+      "Brown, Craig J.",
+      "Trappenberg, Thomas"
+    ],
+    "year": 2026,
+    "venue": "Transactions on Machine Learning Research (TMLR), 2026",
+    "arxiv_id": "2602.08986",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2602.08986",
+    "pdf_url": "https://arxiv.org/pdf/2602.08986",
+    "verified_how": "arxiv-api",
+    "abstract": "Addresses the structural rarity of deep hierarchy nodes (children are almost always rarer than parents) with a weighted objective that combines node-wise imbalance weights with focal weighting driven by ensemble-uncertainty estimates, emphasising rare and uncertain nodes rather than rare samples. Reports up to 5x recall gains on FunCat/GO gene-function benchmarks (GO: over 4,000 nodes) and on a benthic-imagery hierarchy.",
+    "description_uk": "Зважена ієрархічна втрата для рідкісних вузлів: повузлове зважування за дисбалансом плюс focal-компонент, керований невизначеністю ансамблю. Прямо адресує зв'язок 'ієрархія ⇒ довгий хвіст' (глибші вузли завжди рідші за батьків) — ключова теза секції 9 і мотивація для CPV-глибоких кодів. Мультиміткова DAG-постановка (GO), L≈4·10^3, без метрики відстані в дереві.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      8,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "reweighting",
+      "M": "image"
+    },
+    "max_L": 4000,
+    "max_L_source": "section 5.1 ('GO contains over 4,000 nodes'; Eisen (GO) uses 3,574) - approximate",
+    "notes": "max_L is approximate ('over 4,000'); exact per-dataset GO node counts are not tabulated in the extracted text. Multi-label; no tree-distance metric; not in a partition pipeline. Datasets: 16 gene-product feature-vector sets (FUN/GO) + BenthicNet-E images, so modality is mixed (tabular + image). TMLR acceptance confirmed via arXiv comment and OpenReview record hf4zEWWIvE ('Accepted by TMLR')."
+  },
+  {
+    "key": "morin2005hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical Probabilistic Neural Network Language Model",
+    "authors": [
+      "Morin, Frederic",
+      "Bengio, Yoshua"
+    ],
+    "year": 2005,
+    "venue": "AISTATS 2005 (PMLR R5), pp. 246-252",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/r5/morin05a.html",
+    "pdf_url": "http://proceedings.mlr.press/r5/morin05a/morin05a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Introduces hierarchical softmax: the next-word distribution over a 10,000-word vocabulary is factorised as a product of binary decisions along a tree derived from WordNet (with clustering), replacing an O(|V|) normalisation with O(log |V|) and giving large speed-ups at a modest perplexity cost.",
+    "description_uk": "Генеалогія ієрархічного softmax: розподіл над словником факторизується у добуток бінарних рішень уздовж дерева, побудованого з WordNet і кластеризації; нормалізація O(|V|)→O(log|V|). Для огляду це прообраз ролі R=1 (структура як індекс швидкості), з якого виростають деревні/розбивні методи XMC (секція 7.3) і сучасні пошарові факторизації втрат (HXE). Однобіткова постановка, L=10^4.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      5,
+      7,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 10000,
+    "max_L_source": "section 5 (Brown corpus, vocabulary reduced to 10,000 words)",
+    "notes": "Single-label (next-word prediction). No tree-distance cost; the tree is a computational device. The tree itself is a partition of the label (word) space, so this is the ancestor of P=disjoint pipelines. Verified from PMLR reprint page metadata (citation_* tags)."
+  },
+  {
+    "key": "garg2022learning",
+    "type": "inproceedings",
+    "title": "Learning Hierarchy Aware Features for Reducing Mistake Severity",
+    "authors": [
+      "Garg, Ashima",
+      "Sani, Depanshu",
+      "Anand, Saket"
+    ],
+    "year": 2022,
+    "venue": "ECCV 2022 (LNCS), pp. 252-267",
+    "arxiv_id": "2207.12646",
+    "doi": "10.1007/978-3-031-20053-3_15",
+    "url": "https://arxiv.org/abs/2207.12646",
+    "pdf_url": "https://arxiv.org/pdf/2207.12646",
+    "verified_how": "arxiv-api",
+    "abstract": "HAF adds a classifier head per hierarchy level on top of a shared backbone and trains them jointly with cross-entropy at the leaf, a soft-label/KL term that ties each coarse head to the marginalised fine prediction, and a geometric consistency term, so that learned features respect the taxonomy. Compared against HXE, soft labels and CRM on CIFAR-100, iNaturalist-19 (1010) and tieredImageNet-H (608).",
+    "description_uk": "HAF: спільний енкодер з головою на кожному рівні ієрархії; втрати поєднують CE на листках, KL-узгодження грубих голів з маргіналізованими тонкими передбаченнями та геометричну узгодженість ознак. Пряме порівняння з HXE, м'якими мітками та CRM на тих самих датасетах робить цю роботу опорною для порівняльної таблиці 8.4 (R=3, однобіткова, без partition-конвеєра).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1010,
+    "max_L_source": "Table 1 (iNaturalist-19: 1010 classes, 8 levels; tieredImageNet-H: 608, 13 levels)",
+    "notes": "Single-label. LCA distance used for evaluation; training exploits level structure (marginalisation), not a numeric tree metric. Not in a partition pipeline. DOI from Crossref (Springer LNCS chapter)."
+  },
+  {
+    "key": "garnot2021leveraging",
+    "type": "inproceedings",
+    "title": "Leveraging Class Hierarchies with Metric-Guided Prototype Learning",
+    "authors": [
+      "Garnot, Vivien Sainte Fare",
+      "Landrieu, Loic"
+    ],
+    "year": 2021,
+    "venue": "BMVC 2021",
+    "arxiv_id": "2007.03047",
+    "doi": "10.5244/C.35.20",
+    "url": "https://arxiv.org/abs/2007.03047",
+    "pdf_url": "https://arxiv.org/pdf/2007.03047",
+    "verified_how": "arxiv-api",
+    "abstract": "Learns class prototypes in an embedding space jointly with the network so that pairwise prototype distances match a cost matrix derived from the class hierarchy (tree metric), adding a metric-regularisation term to the classification loss. Improves hierarchy-aware cost on CIFAR-100, iNaturalist-19 (1010 classes), NYUDv2 and S2-Agri.",
+    "description_uk": "Прототипи класів навчаються так, щоб відстані між ними відтворювали матрицю вартостей з дерева міток (метричний доданок до втрат). Явний приклад використання відстані в дереві як регуляризатора геометрії простору вкладень — містком між 'втратами' (секція 8.4) і 'вбудовуваннями' (7.2); однобіткова постановка, L≈10^3, застосовано до зображень, RGB-D і супутникових часових рядів.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      8,
+      7
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1010,
+    "max_L_source": "Table 1 (iNat-19: 1189 nodes, 1010 leaf classes)",
+    "notes": "Single-label. Uses tree-distance cost matrix explicitly. Not in a partition pipeline. BMVC DOI from Crossref. Also covers non-image modalities (satellite time series), noted in the paper's dataset list."
+  },
+  {
+    "key": "giunchiglia2020coherent",
+    "type": "inproceedings",
+    "title": "Coherent Hierarchical Multi-Label Classification Networks",
+    "authors": [
+      "Giunchiglia, Eleonora",
+      "Lukasiewicz, Thomas"
+    ],
+    "year": 2020,
+    "venue": "NeurIPS 2020",
+    "arxiv_id": "2010.10151",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2010.10151",
+    "pdf_url": "https://arxiv.org/pdf/2010.10151",
+    "verified_how": "arxiv-api",
+    "abstract": "C-HMCNN(h) makes any multi-label network hierarchy-coherent by a max-constraint module (a parent's score is the max over its subtree) and a matching max-constraint loss that prevents the constraint from hurting gradient signal; predictions provably satisfy the hierarchy. Evaluated on 20 datasets with 56 to 4130 classes (FunCat/GO, Enron, Reuters, ImCLEF, Diatoms).",
+    "description_uk": "C-HMCNN: модуль максимуму по піддереву гарантує узгодженість передбачень з ієрархією (жорстке обмеження, R=2), а спеціальна MCLoss не дає обмеженню гасити градієнт (R=3). Це еталон 'ієрархія як жорстке обмеження' для секції 8.2/8.4 і найбільший масштаб серед класичних HMC-бенчмарків (L до 4130, DAG у GO). Мультиміткова постановка без метрики відстані.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "data"
+    ],
+    "sections": [
+      8,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 4130,
+    "max_L_source": "section 5 ('number of classes (from 56 to 4130)')",
+    "notes": "Multi-label. No tree distance. Not in a partition pipeline. Datasets are mostly feature-vector (biological/text) plus image-feature sets, so modality is mixed; 'text' is a placeholder. Venue confirmed on proceedings.neurips.cc (publisher page) in addition to arXiv journal_ref."
+  },
+  {
+    "key": "zhang2022useall",
+    "type": "inproceedings",
+    "title": "Use All The Labels: A Hierarchical Multi-Label Contrastive Learning Framework",
+    "authors": [
+      "Zhang, Shu",
+      "Xu, Ran",
+      "Xiong, Caiming",
+      "Ramaiah, Chetan"
+    ],
+    "year": 2022,
+    "venue": "CVPR 2022",
+    "arxiv_id": "2204.13207",
+    "doi": "10.1109/CVPR52688.2022.01616",
+    "url": "https://arxiv.org/abs/2204.13207",
+    "pdf_url": "https://arxiv.org/pdf/2204.13207",
+    "verified_how": "arxiv-api",
+    "abstract": "HiMulCon/HiMulConE extend supervised contrastive learning to all levels of a label hierarchy: positives are defined per level with a level-dependent penalty weight, and an optional constraint enforces that deeper-level similarities dominate shallower ones. Gains on ImageNet, DeepFashion, iNaturalist and ModelNet40.",
+    "description_uk": "Ієрархічне контрастивне навчання, де позитивні пари визначаються на кожному рівні ієрархії з рівне-залежними штрафами і обмеженням монотонності подібностей. Важливо як представник 'втрат на просторі вкладень' (R=3 без явної відстані в дереві), який легко переносити на двоенкодерні XMC-конвеєри (7.6); підтримувальне джерело для 8.4.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8,
+      7
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Class counts for ImageNet/iNaturalist are not printed in the extracted text, so max_L left null. Multi-level (hierarchical) labels; no tree-distance metric. Not in a partition pipeline. CVPR DOI from Crossref."
+  },
+  {
+    "key": "valmadre2022hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical classification at multiple operating points",
+    "authors": [
+      "Valmadre, Jack"
+    ],
+    "year": 2022,
+    "venue": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35), pp. 18034-18045",
+    "arxiv_id": "2210.10929",
+    "doi": "10.52202/068431-1311",
+    "url": "https://arxiv.org/abs/2210.10929",
+    "pdf_url": "https://arxiv.org/pdf/2210.10929",
+    "verified_how": "arxiv-api",
+    "abstract": "Argues that hierarchical classifiers should be evaluated by operating curves (correctness vs specificity) rather than single points, proposes an efficient Pareto-front algorithm for such curves, and compares training losses (flat softmax, conditional softmax, soft-label variants, etc.) and inference rules on iNat21-Mini (10,000 species) and ImageNet-1k, finding that a well-chosen inference rule matters as much as the loss.",
+    "description_uk": "Методологічна робота: ієрархічні класифікатори треба оцінювати кривими 'правильність–специфічність' на всіх робочих точках, а не однією точкою; наведено ефективний алгоритм Парето-фронту та порівняння втрат і правил виводу на iNat21 (10^4 видів). Ключове джерело для секції 12 і для аргументу, що роль R=4 (вивід) часто важливіша за R=3 (втрати).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "metrics",
+      "scale"
+    ],
+    "sections": [
+      12,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 10000,
+    "max_L_source": "section 5 (iNat21-Mini: 50 examples each for 10,000 biological species)",
+    "notes": "Single-label with set-valued/internal-node predictions. Uses information-content (log |L(y)|) rather than a raw tree distance. Not in a partition pipeline. NeurIPS DOI from Crossref."
+  },
+  {
+    "key": "ramzi2022hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical Average Precision Training for Pertinent Image Retrieval",
+    "authors": [
+      "Ramzi, Elias",
+      "Audebert, Nicolas",
+      "Thome, Nicolas",
+      "Rambour, Clément",
+      "Bitot, Xavier"
+    ],
+    "year": 2022,
+    "venue": "ECCV 2022 (LNCS), pp. 250-266",
+    "arxiv_id": "2207.04873",
+    "doi": "10.1007/978-3-031-19781-9_15",
+    "url": "https://arxiv.org/abs/2207.04873",
+    "pdf_url": "https://arxiv.org/pdf/2207.04873",
+    "verified_how": "arxiv-api",
+    "abstract": "Defines Hierarchical Average Precision (H-AP), a ranking metric whose relevance is graded by the depth of the lowest common ancestor between query and item, and HAPPIER, a smooth surrogate that trains embeddings directly for H-AP. Evaluated on SOP, iNaturalist-2018 (8142 classes, 7-level taxonomy) and DyML.",
+    "description_uk": "Ранжувальна ієрархічна втрата: H-AP градуює релевантність за глибиною спільного предка (LCA) і оптимізується гладким сурогатом HAPPIER. Для XMC це найближчий за духом приклад 'втрати з відстанню в дереві' у ранжувальній (P@k-подібній) постановці з L≈8·10^3 — прямий місток між секцією 8.4 і метриками секції 12.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "metrics",
+      "scale"
+    ],
+    "sections": [
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 8142,
+    "max_L_source": "supplementary (iNaturalist-2018: 461,939 images, 8142 fine-grained classes)",
+    "notes": "Retrieval/ranking setting (single label per image, multi-level relevance). Uses LCA depth as a tree-distance surrogate. Not in a partition pipeline. ECCV DOI from Crossref."
+  },
+  {
+    "key": "wang2022incorporating",
+    "type": "inproceedings",
+    "title": "Incorporating Hierarchy into Text Encoder: a Contrastive Learning Approach for Hierarchical Text Classification",
+    "authors": [
+      "Wang, Zihan",
+      "Wang, Peiyi",
+      "Huang, Lianzhe",
+      "Sun, Xin",
+      "Wang, Houfeng"
+    ],
+    "year": 2022,
+    "venue": "ACL 2022 (Proceedings of the 60th Annual Meeting of the ACL, Volume 1: Long Papers), pp. 7109-7119",
+    "arxiv_id": "2203.03825",
+    "doi": "10.18653/v1/2022.acl-long.491",
+    "url": "https://aclanthology.org/2022.acl-long.491/",
+    "pdf_url": "https://arxiv.org/pdf/2203.03825",
+    "verified_how": "arxiv-api",
+    "abstract": "HGCLR injects the label hierarchy into a BERT encoder at training time only: a Graphormer over the taxonomy guides construction of hierarchy-aware positive samples for a contrastive loss added to the multi-label BCE objective, so no structure encoder is needed at inference. Results on WOS (141), NYT (166) and RCV1-V2 (103).",
+    "description_uk": "HGCLR: ієрархія використовується лише під час навчання — Graphormer над таксономією формує ієрархічно-обізнані позитивні приклади для контрастивного доданка до BCE, а на виводі лишається чистий текстовий енкодер. Ілюструє ролю R=3 'структура як регуляризатор енкодера' в HTC-лінії малого масштабу (L≈10^2), джерело базових бенчмарків WOS/NYT/RCV1 для секції 11.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "data"
+    ],
+    "sections": [
+      8,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 166,
+    "max_L_source": "Table 1 (NYT: 166 classes, depth 8)",
+    "notes": "Multi-label HTC. No tree-distance metric. Not in a partition pipeline. ACL DOI from Crossref."
+  },
+  {
+    "key": "frogner2015learning",
+    "type": "inproceedings",
+    "title": "Learning with a Wasserstein Loss",
+    "authors": [
+      "Frogner, Charlie",
+      "Zhang, Chiyuan",
+      "Mobahi, Hossein",
+      "Araya-Polo, Mauricio",
+      "Poggio, Tomaso"
+    ],
+    "year": 2015,
+    "venue": "NeurIPS 2015 (Advances in Neural Information Processing Systems 28)",
+    "arxiv_id": "1506.05439",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2015/hash/a9eb812238f753132652ae09963a05e9-Abstract.html",
+    "pdf_url": "https://arxiv.org/pdf/1506.05439",
+    "verified_how": "arxiv-api",
+    "abstract": "Proposes training multi-label predictors with an optimal-transport (Wasserstein) loss whose ground metric encodes semantic distance between labels, so that predicting a semantically close wrong label is penalised less; gives statistical guarantees and demonstrates on Flickr tag prediction with 1000 tags using word2vec distances.",
+    "description_uk": "Генеалогічна точка для 'втрат із метрикою між мітками': Wasserstein-втрата з наземною метрикою семантичної відстані між мітками (у роботі — word2vec, у нащадків — відстань у дереві). Це загальніший каркас, у який укладаються HXE/м'які мітки й ОТ-варіанти з таксономічною метрикою; секції 8.4 і 5 (покоління). Мультиміткова постановка, L=10^3.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "method-review"
+    ],
+    "sections": [
+      8,
+      5
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1000,
+    "max_L_source": "section 6.2 (Flickr tag prediction: 1000 descriptive tags)",
+    "notes": "Multi-label. Label metric is an embedding distance, not a taxonomy tree (hence G=learned); tree metrics are a special case. Not in a partition pipeline. Venue confirmed on proceedings.neurips.cc."
+  },
+  {
+    "key": "murty2018hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical Losses and New Resources for Fine-grained Entity Typing and Linking",
+    "authors": [
+      "Murty, Shikhar",
+      "Verga, Patrick",
+      "Vilnis, Luke",
+      "Radovanovic, Irena",
+      "McCallum, Andrew"
+    ],
+    "year": 2018,
+    "venue": "ACL 2018 (Proceedings of the 56th Annual Meeting of the ACL, Volume 1: Long Papers), pp. 97-109",
+    "arxiv_id": "1807.05127",
+    "doi": "10.18653/v1/P18-1010",
+    "url": "https://aclanthology.org/P18-1010/",
+    "pdf_url": "https://arxiv.org/pdf/1807.05127",
+    "verified_how": "dblp",
+    "abstract": "Introduces TypeNet (1,941 hierarchically organised entity types linked to WordNet/Freebase) and a hierarchy-aware training loss for multi-label fine-grained typing that couples each type's score with its ancestors (transitive closure / parent consistency), yielding gains on FIGER and on large-scale Wikipedia typing and linking.",
+    "description_uk": "Ієрархічні втрати для тонкозернистого типування сутностей: мультиміткова постановка, у якій оцінка типу узгоджується з оцінками предків (транзитивне замикання), плюс новий ресурс TypeNet на ~2·10^3 типів. Для огляду — один із найбільших 'текстових' прикладів R=3 (з елементом R=2) до появи трансформерних HTC; секції 8.4 та 11 (номенклатури).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "data"
+    ],
+    "sections": [
+      8,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 1941,
+    "max_L_source": "Table (TypeNet*: 1,941 types, depth 14)",
+    "notes": "Multi-label. No tree-distance metric; uses ancestor structure. Not in a partition pipeline. DBLP record conf/acl/McCallumVVMR18; Crossref DOI 10.18653/v1/p18-1010 also matches."
+  },
+  {
+    "key": "wehrmann2018hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical Multi-Label Classification Networks",
+    "authors": [
+      "Wehrmann, Jonatas",
+      "Cerri, Ricardo",
+      "Barros, Rodrigo"
+    ],
+    "year": 2018,
+    "venue": "ICML 2018 (PMLR 80), pp. 5075-5084",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v80/wehrmann18a.html",
+    "pdf_url": "http://proceedings.mlr.press/v80/wehrmann18a/wehrmann18a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "HMCN-F/HMCN-R combine per-level local outputs with a global output and add a hierarchical-violation penalty to the loss so that a child's probability cannot exceed its parent's. Evaluated on 21 hierarchical multi-label datasets (Enron, Diatoms, ImCLEF, Reuters, FunCat and Gene Ontology up to 4130 classes).",
+    "description_uk": "HMCN: локальні виходи на кожному рівні плюс глобальний вихід і штраф за ієрархічне порушення (ймовірність дитини не вища за батькову) у складі втрат. Класичний приклад м'якого обмеження (R=3) у мультимітковій HMC-постановці на 21 датасеті з L до 4130; базовий метод для C-HMCNN, HCAL і Xu et al. 2026 у таблиці 8.4.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "data"
+    ],
+    "sections": [
+      8,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 4130,
+    "max_L_source": "Table 1 (Gene Ontology / SEQ: 4130 classes)",
+    "notes": "Multi-label. No tree-distance metric. Not in a partition pipeline. Datasets are feature-vector sets (mixed domains); 'text' is a placeholder. Verified from PMLR page metadata (citation_* tags); DBLP was rate-limited."
+  },
+  {
+    "key": "chen2021hierarchyaware",
+    "type": "inproceedings",
+    "title": "Hierarchy-aware Label Semantics Matching Network for Hierarchical Text Classification",
+    "authors": [
+      "Chen, Haibin",
+      "Ma, Qianli",
+      "Lin, Zhenxi",
+      "Yan, Jiangyue"
+    ],
+    "year": 2021,
+    "venue": "ACL-IJCNLP 2021 (Proceedings of the 59th Annual Meeting of the ACL and the 11th IJCNLP, Volume 1: Long Papers), pp. 4370-4379",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2021.acl-long.337",
+    "url": "https://aclanthology.org/2021.acl-long.337/",
+    "pdf_url": "https://aclanthology.org/2021.acl-long.337.pdf",
+    "verified_how": "crossref",
+    "abstract": "HiMatch casts HTC as semantic matching between text and label embeddings in a joint space and adds a hierarchy-aware margin loss: matching distances are ordered so that the target fine label is closest, then its coarse ancestors, then incorrect labels, with margins scaled by hierarchical proximity. Reports results on RCV1-V2 (103), WOS (141) and EURLEX-57K (4271 labels).",
+    "description_uk": "HiMatch: текст і мітки зіставляються у спільному просторі, а ієрархічно-обізнана margin-втрата впорядковує відстані 'цільова тонка мітка < її предки < неправильні мітки' з маржами, що залежать від близькості в ієрархії (грубий аналог відстані в дереві). Один із небагатьох HTC-методів, перевірених на EURLEX-57K (L=4271), тобто вже на межі XMC-масштабу; секції 8.4, 7.5.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8,
+      7
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 4271,
+    "max_L_source": "Table 1 (EURLEX-57K: 4271 target classes, depth 5)",
+    "notes": "Multi-label. Margin tiers are a coarse function of hierarchical proximity rather than a full tree metric. Not in a partition pipeline. No arXiv version found via API."
+  },
+  {
+    "key": "kim2024hierarchyaware",
+    "type": "inproceedings",
+    "title": "Hierarchy-aware Biased Bound Margin Loss Function for Hierarchical Text Classification",
+    "authors": [
+      "Kim, Gibaeg",
+      "Im, SangHun",
+      "Oh, Heung-Seon"
+    ],
+    "year": 2024,
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2024, pp. 7672-7682",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2024.findings-acl.457",
+    "url": "https://aclanthology.org/2024.findings-acl.457/",
+    "pdf_url": "https://aclanthology.org/2024.findings-acl.457.pdf",
+    "verified_how": "crossref",
+    "abstract": "For unit-based HTC models (HPT, HiDEC) that score a parent's children jointly, HBM replaces BCE/ZMLCE with a margin loss whose bounds are learned per unit and biased toward low-confidence (rare) labels, addressing static thresholding and label imbalance. Evaluated on RCV1-v2 (103), NYT (166) and EURLEX57K (4271), including few-shot label analysis.",
+    "description_uk": "HBM: margin-втрата для 'юнітних' HTC-моделей (батько + його діти як одиниця), із динамічними межами замість статичного порога та зміщенням на користь малоймовірних (рідкісних) міток. Пов'язує ієрархічно-обізнану втрату з довгим хвостом (few-shot мітки EURLEX57K) — прямий інтерес для секцій 8.4 і 9; L=4271, мультиміткова.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      8,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "reweighting",
+      "M": "text"
+    },
+    "max_L": 4271,
+    "max_L_source": "Table 1 (EURLEX57K: 4,271 labels, level 6)",
+    "notes": "Multi-label. No tree-distance metric; hierarchy enters via parent-children units. Not in a partition pipeline. OpenReview also lists an earlier version titled 'Hierarchy-aware Biased Bound Loss Function...' (not used as the citable version)."
+  },
+  {
+    "key": "liang2023inducing",
+    "type": "inproceedings",
+    "title": "Inducing Neural Collapse to a Fixed Hierarchy-Aware Frame for Reducing Mistake Severity",
+    "authors": [
+      "Liang, Tong",
+      "Davis, Jim"
+    ],
+    "year": 2023,
+    "venue": "ICCV 2023, pp. 1443-1452",
+    "arxiv_id": "2303.05689",
+    "doi": "10.1109/ICCV51070.2023.00139",
+    "url": "https://arxiv.org/abs/2303.05689",
+    "pdf_url": "https://arxiv.org/pdf/2303.05689",
+    "verified_how": "crossref",
+    "abstract": "Fixes the final linear classifier to a Hierarchy-Aware Frame (HAFrame) whose class vectors are arranged according to hierarchical distances (instead of the simplex ETF that neural collapse produces) and adds a cosine-similarity auxiliary loss pulling penultimate features onto the frame; lowers mistake severity at equal top-1 on FGVC-Aircraft, CIFAR-100, iNaturalist2019 (1010) and tieredImageNet-H (608).",
+    "description_uk": "Замість симплексного ETF-фрейму, до якого 'колапсують' ознаки, класифікатор фіксується на ієрархічно-обізнаному фреймі, побудованому з відстаней у дереві, а допоміжна косинусна втрата стягує ознаки до нього. Приклад R=3, де відстань у дереві задає геометрію класифікатора (спорідненість із Garnot & Landrieu); секція 8.4, однобіткова, L≈10^3.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1010,
+    "max_L_source": "Table 1 (iNaturalist2019: 1010 classes, height 7; tieredImageNet-H: 608, height 12)",
+    "notes": "Single-label. Uses tree distances explicitly to build the frame. Not in a partition pipeline. arXiv DOI record confirmed via DataCite; ICCV DOI via Crossref."
+  },
+  {
+    "key": "peng2021hierarchical",
+    "type": "article",
+    "title": "Hierarchical Taxonomy-Aware and Attentional Graph Capsule RCNNs for Large-Scale Multi-Label Text Classification",
+    "authors": [
+      "Peng, Hao",
+      "Li, Jianxin",
+      "Wang, Senzhang",
+      "Wang, Lihong",
+      "Gong, Qiran",
+      "Yang, Renyu",
+      "Li, Bo",
+      "Yu, Philip S.",
+      "He, Lifang"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Knowledge and Data Engineering, 33(6), pp. 2505-2519",
+    "arxiv_id": "1906.04898",
+    "doi": "10.1109/TKDE.2019.2959991",
+    "url": "https://doi.org/10.1109/TKDE.2019.2959991",
+    "pdf_url": "https://arxiv.org/pdf/1906.04898",
+    "verified_how": "crossref",
+    "abstract": "Combines graph-of-words CNN/RNN encoders with capsule networks for large-scale multi-label text classification and introduces a hierarchical taxonomy-aware weighted margin loss: label embeddings learned by meta-path random walks over the taxonomy give a distance between any two classes, which weights the capsule margin loss so that confusions between distant classes cost more. Evaluated on RCV1 (103) and EUR-Lex (3,956 labels).",
+    "description_uk": "Одна з небагатьох робіт, де таксономічна відстань між мітками (через вкладення міток, навчені випадковими блуканнями по мета-шляхах у таксономії) зважує margin-втрату для великомасштабної мультиміткової класифікації (EUR-Lex, L≈4·10^3). Це найближчий до XMC-режиму приклад 'втрати з відстанню в дереві' у тексті — опорна точка для секцій 8.4 і 7.5 (ознаки міток), а також для CPV-подібних глибоких таксономій.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      8,
+      7
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 3956,
+    "max_L_source": "Table (EUR-Lex: 3,956 labels, 4 levels)",
+    "notes": "Multi-label. Distance is derived from taxonomy embeddings (learned on the given tree), i.e. a soft tree distance. Not in a partition pipeline. TKDE author list (Crossref, 9 authors incl. Renyu Yang) differs from arXiv v1 (8 authors); the journal list is used."
+  },
+  {
+    "key": "chan2026whenlabels",
+    "type": "misc",
+    "title": "When Labels Have Structure: Improving Image Classification with Hierarchy-Aware Cross-Entropy",
+    "authors": [
+      "Chan, April",
+      "D'Ascenzo, Davide",
+      "Cultrera di Montesano, Sebastiano"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "arxiv_id": "2605.06274",
+    "doi": "10.48550/arXiv.2605.06274",
+    "url": "https://arxiv.org/abs/2605.06274",
+    "pdf_url": "https://arxiv.org/pdf/2605.06274",
+    "verified_how": "publisher-page",
+    "abstract": "HACE is a drop-in replacement for cross-entropy that modifies both sides of the loss: predicted probability mass is aggregated upward so every internal node receives the confidence of its subtree, and the one-hot target is replaced by ancestral label smoothing that spreads mass along the path from the leaf to the root. Compared against HXE and structured soft labels on CIFAR-100, FGVC-Aircraft and NABirds (555 leaves), end-to-end and with frozen DINOv2 features.",
+    "description_uk": "HACE: ієрархічно-обізнана крос-ентропія, що змінює обидві сторони втрати — агрегує передбачену масу вгору по дереву і згладжує ціль уздовж шляху від листка до кореня (предкове label smoothing). Найновіший (2026) представник лінії HXE/м'яких міток із прямим порівнянням проти них, у т.ч. у режимі 'заморожений енкодер + лінійна голова', що відповідає щільно-пошуковим XMC-конвеєрам; секція 8.4.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 555,
+    "max_L_source": "Appendix datasets (NABirds: 555 leaf classes; FGVC-Aircraft: 201 nodes)",
+    "notes": "Single-label. Uses ancestor path (depth structure), not a numeric tree-distance matrix. Not in a partition pipeline. arXiv API was rate-limited (HTTP 429) at query time; record verified through the DataCite DOI API for 10.48550/arXiv.2605.06274 (title, authors, year) and the PDF fetched from arxiv.org - hence 'publisher-page'. No conference version found."
+  },
+  {
+    "key": "tian2025hybrid",
+    "type": "misc",
+    "title": "Hybrid Losses for Hierarchical Embedding Learning",
+    "authors": [
+      "Tian, Haokun",
+      "Lattner, Stefan",
+      "McFee, Brian",
+      "Saitis, Charalampos"
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "arxiv_id": "2501.12796",
+    "doi": "10.48550/arXiv.2501.12796",
+    "url": "https://arxiv.org/abs/2501.12796",
+    "pdf_url": "https://arxiv.org/pdf/2501.12796",
+    "verified_how": "publisher-page",
+    "abstract": "Studies hybrid objectives that pair a classification loss with hierarchy-aware embedding losses (generalised triplet / rank-based terms whose target distances come from the taxonomy) for a four-level instrument-sound hierarchy (5/16/35/197 categories), evaluating leaf accuracy, retrieval at higher levels and generalisation to unseen leaf classes.",
+    "description_uk": "Гібридні втрати 'класифікація + ієрархічне вкладення' з цільовими відстанями, узятими з таксономії (лінія rank-based loss Nolasco & Stowell 2022), на 4-рівневій ієрархії звуків інструментів. Підтримувальне джерело для 8.4: показує перенесення деревних метричних втрат на іншу модальність (аудіо) та оцінку узагальнення на небачені листки (зв'язок із хвостом).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "longtail"
+    ],
+    "sections": [
+      8,
+      10
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "other (audio)"
+    },
+    "max_L": 197,
+    "max_L_source": "section 4 (four levels contain 5, 16, 35 and 197 categories)",
+    "notes": "Single-label; audio modality (outside the text/image axis, kept as evidence of transfer). Uses tree distances explicitly. Not in a partition pipeline. Verified via DataCite DOI API (arXiv API rate-limited); conference version (if any) not verified."
+  },
+  {
+    "key": "ge2021embedding",
+    "type": "misc",
+    "title": "Embedding Semantic Hierarchy in Discrete Optimal Transport for Risk Minimization",
+    "authors": [
+      "Ge, Yubin",
+      "Li, Site",
+      "Li, Xuyang",
+      "Fan, Fangfang",
+      "Xie, Wanqing",
+      "You, Jane",
+      "Liu, Xiaofeng"
+    ],
+    "year": 2021,
+    "venue": "arXiv",
+    "arxiv_id": "2105.00101",
+    "doi": "10.48550/arXiv.2105.00101",
+    "url": "https://arxiv.org/abs/2105.00101",
+    "pdf_url": "https://arxiv.org/pdf/2105.00101",
+    "verified_how": "publisher-page",
+    "abstract": "Uses a discrete optimal-transport loss whose ground metric is the semantic tree distance between classes, so the training risk directly reflects hierarchical mistake severity; evaluated on PASCAL VOC, Stanford Cars, Caltech256, ImageNet-1k (1000 leaves, 19-level hierarchy) and ImageNet-10k.",
+    "description_uk": "ОТ-втрата з наземною метрикою = відстань у семантичному дереві класів (пряме продовження Frogner et al. 2015 для таксономій): ризик навчання явно відображає ієрархічну важкість помилки. Підтримувальне джерело для 8.4 як 'транспортна' альтернатива HXE/м'яким міткам; однобіткова, L=10^3 (ImageNet-1k), також ImageNet-10k.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": 1000,
+    "max_L_source": "section 2.2 (ImageNet 1k: 1000 leafs, |V|=19); ImageNet 10k also used but its leaf count is not printed",
+    "notes": "Single-label. Uses tree distance explicitly as OT ground metric. Not in a partition pipeline. Verified via DataCite DOI API (arXiv API rate-limited); a conference version (likely ICASSP 2021) was not verified by API, so venue kept as arXiv."
+  },
+  {
+    "key": "xu2022threestage",
+    "type": "inproceedings",
+    "title": "A Three-Stage Curriculum Learning Framework with Hierarchical Label Smoothing for Fine-Grained Entity Typing",
+    "authors": [
+      "Xu, Bo",
+      "Zhang, Zhengqi",
+      "Sha, Chaofeng",
+      "Du, Ming",
+      "Song, Hui",
+      "Wang, Hongya"
+    ],
+    "year": 2022,
+    "venue": "Lecture Notes in Computer Science (Springer), pp. 289-296",
+    "arxiv_id": null,
+    "doi": "10.1007/978-3-031-00129-1_23",
+    "url": "https://doi.org/10.1007/978-3-031-00129-1_23",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Combines a three-stage curriculum over noisy distant supervision with hierarchical label smoothing, in which the target distribution for a fine-grained entity type is smoothed toward its ancestors/related types in the type hierarchy rather than uniformly, for multi-label fine-grained entity typing.",
+    "description_uk": "Явний випадок 'label smoothing по ієрархії' для тонкозернистого типування сутностей: цільовий розподіл згладжується в бік предків у ієрархії типів, а не рівномірно, у поєднанні з навчанням за навчальним планом на зашумлених даних. Короткий, але прямий доказ, що ієрархічне згладжування живе і в мультимітковій текстовій постановці; підтримувальне для 8.4.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Full text paywalled (Springer); mechanism summarised from title/abstract-level information, datasets and type counts not verified. Crossref gives container 'Lecture Notes in Computer Science' only; the conference (probably DASFAA 2022) is not confirmed by API."
+  },
+  {
+    "key": "plaud2024revisiting",
+    "type": "inproceedings",
+    "title": "Revisiting Hierarchical Text Classification: Inference and Metrics",
+    "authors": [
+      "Plaud, Roman",
+      "Labeau, Matthieu",
+      "Saillenfest, Antoine",
+      "Bonald, Thomas"
+    ],
+    "year": 2024,
+    "venue": "CoNLL 2024 (Proceedings of the 28th Conference on Computational Natural Language Learning), pp. 231-242",
+    "arxiv_id": "2410.01305",
+    "doi": "10.18653/v1/2024.conll-1.18",
+    "url": "https://aclanthology.org/2024.conll-1.18/",
+    "pdf_url": "https://arxiv.org/pdf/2410.01305",
+    "verified_how": "crossref",
+    "abstract": "Argues that HTC should be evaluated with hierarchy-aware metrics and inference rules rather than flat F1, introduces a new hard dataset (HWV) and a logit-adjusted conditional-softmax loss that models each node given its parent and corrects for long-tailed label frequencies; shows that simple conditional models rival sophisticated HTC architectures once evaluated properly. Uses WOS (141), RCV1 (103), BGC (146) and HWV.",
+    "description_uk": "Методологічний перегляд HTC: ієрархічно-обізнані метрики та правила виводу замість плоского F1, новий складний датасет HWV і умовний softmax 'вузол за батьком' з logit-корекцією на частоту міток (довгий хвіст). Показує, що прості умовні моделі при правильному оцінюванні не поступаються складним HTC-архітектурам — аргумент для секцій 12 і 9, а також для ролі R=4.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "metrics",
+      "longtail",
+      "data"
+    ],
+    "sections": [
+      12,
+      9,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "reweighting",
+      "M": "text"
+    },
+    "max_L": 146,
+    "max_L_source": "Table 1 (BGC: 146 labels; WOS 141; RCV1 103)",
+    "notes": "Multi-label HTC (single-path per level in the conditional model). No tree-distance metric. Not in a partition pipeline. HWV label count not extracted."
+  },
+  {
+    "key": "bertalis2024extreme",
+    "type": "misc",
+    "title": "Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free",
+    "authors": [
+      "Bertalis, Nerijus",
+      "Granse, Paul",
+      "Gül, Ferhat",
+      "Hauss, Florian",
+      "Menkel, Leon",
+      "Schüler, David",
+      "Speier, Tom",
+      "Galke, Lukas",
+      "Scherp, Ansgar"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2411.13687",
+    "doi": "10.48550/arXiv.2411.13687",
+    "url": "https://arxiv.org/abs/2411.13687",
+    "pdf_url": "https://arxiv.org/pdf/2411.13687",
+    "verified_how": "publisher-page",
+    "abstract": "Cross-evaluates HTC models (e.g. HBGL) and XMC models (e.g. CascadeXML) on each other's benchmarks: HTC datasets (WOS, NYT, RCV1) get their hierarchies fed to XMC models, while XMC datasets (Wiki10-31K, AmazonCat-13K, Amazon-670K with 670,091 labels) get synthetic label trees; XMC methods transfer well to HTC, whereas HTC models cannot scale beyond a few hundred labels.",
+    "description_uk": "Пряма перевірка тези огляду про розрив між HTC (L≈10^2, явна ієрархія у втратах) і XMC (L до 6.7·10^5, ієрархія лише як індекс): XMC-моделі 'безкоштовно' розв'язують HTC, тоді як HTC-моделі не масштабуються навіть до AmazonCat-13K. Позиціонує, чому ієрархічно-обізнані втрати з таблиці 8.4 ще не доведені на XMC-масштабі; секції 7.8, 8, 11, 12.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "hybrid",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      7,
+      8,
+      11,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 670091,
+    "max_L_source": "Table 2 (Amazon-670K: 670,091 labels)",
+    "notes": "Not a loss paper; included as the scale-gap evidence for the hierarchical-loss table (largest L in this file). Multi-label. XMC side (CascadeXML) is a partition/multi-resolution pipeline (R=1). Verified via DataCite DOI API (arXiv API rate-limited); no conference version verified."
+  }
+]

@@ -1,0 +1,48 @@
+{
+ "key": "bodyanskiy2015multilayer",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "All m classes handled in parallel by per-class blocks of the first hidden layer; no label-space partitioning (§3, pp. 41-43).",
+  "G": "No taxonomy; classes given a priori as a flat list (§1, p. 40).",
+  "R": "No structure in training.",
+  "W": "Class relative frequencies p_j = N_j/N enter the Bayesian output (p. 43) as priors, not as a tail mechanism; class imbalance (100/80/70/20 docs, Table 1) not discussed.",
+  "M": "Text: 20 Newsgroups subset, 61,118-term feature vectors (§4, p. 43)."
+ },
+ "conflict_resolution": "No index hints. N discrepancy inside the paper: §4 (p. 43) says 150 documents were selected, Table 1 (p. 44) sums to 270 (100+80+70+20) — both recorded. max_L: corpus has 20 groups but the experiment uses 4 classes -> max_L=4.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 4,
+ "max_L_source": "Table 1, p. 44: four 20-Newsgroups classes (comp.graphics, comp.os.ms-windows.misc, comp.sys.ibm.pc.hardware, comp.sys.mac.hardware); corpus itself has 20 groups (§4, p. 43) but only 4 are used",
+ "datasets": [
+  {"name": "20 Newsgroups (comp.* subset of 4 classes)", "L": 4, "N": 270, "source": "Table 1, p. 44 (100+80+70+20 documents; §4 p. 43 says 150 documents; 60/40 train/test split); 61,118 terms", "depth": null, "tail_share": "smallest class 20 documents (Table 1)"}
+ ],
+ "metrics": [
+  {"metric": "Precision / Recall, comp.graphics: FPNN -> AFPNN", "value": "0.73 -> 0.81 / 0.78 -> 0.83", "dataset": "20NG comp.*", "source": "Table 1, p. 44"},
+  {"metric": "Precision / Recall, comp.os.ms-windows.misc: FPNN -> AFPNN", "value": "0.65 -> 0.69 / 0.71 -> 0.79", "dataset": "20NG comp.*", "source": "Table 1, p. 44"},
+  {"metric": "Precision / Recall, comp.sys.ibm.pc.hardware: FPNN -> AFPNN", "value": "0.63 -> 0.67 / 0.69 -> 0.76", "dataset": "20NG comp.*", "source": "Table 1, p. 44"},
+  {"metric": "Precision / Recall, comp.sys.mac.hardware (20 docs): FPNN -> AFPNN", "value": "0.60 -> 0.61 / 0.64 -> 0.72", "dataset": "20NG comp.*", "source": "Table 1, p. 44"},
+  {"metric": "Feature dimensionality (terms)", "value": 61118, "dataset": "20NG comp.*", "source": "§4, p. 43"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "относить один экземпляр текстового документа к разным классам с различной степенью вероятности", "loc": "Abstract, p. 39"},
+  {"text": "большинство известных методов классификации относят текстовый документ к одному из четко различимых классов", "loc": "Introduction, p. 40"},
+  {"text": "Для эксперимента было выбрано 150 документов из различных категорий", "loc": "§4, p. 43"}
+ ],
+ "sections": ["1", "5", "7.4", "12"],
+ "tables": ["T6"],
+ "year": 2015,
+ "code_available": false,
+ "notes": "Ukrainian (Kharkiv neuro-fuzzy school) pre-deep example of soft multi-class membership for online text classification: output is a probability/membership vector over all m classes (Table 2), ground truth is single-label 20 Newsgroups; multilabel=true only in the 'soft multi-membership' sense — no thresholding/ranking for multi-label prediction. 'Neurons at data points' = O(N) example memory; 61,118-D sparse term features. Scale claim ('large arrays, high dimensionality', abstract) untested: 4 classes, ≤270 documents, no timing. Text in Russian; Crossref year 2014 (online 2014-12-22), cited as 2015 per issue. Not for T10 (not XMC). Role in survey: §1.1/§5/§7.4 positioning of domestic literature versus deep XMC encoders."
+}

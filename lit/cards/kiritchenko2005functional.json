@@ -1,0 +1,45 @@
+{
+ "key": "kiritchenko2005functional",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "One global model over all Gene Ontology terms ('global hierarchical learning approach', index: abstract); no label-space partitioning.",
+  "G": "Gene Ontology as the class hierarchy (index: abstract) — an external DAG taxonomy.",
+  "R": "By analogy with the sibling LNCS-2006 paper (read in full): ancestor-closure of training targets + AdaBoost.MH + consistency post-processing = path-consistency hard constraint, flat loss otherwise → R=2. Silla 2011 (pp. 18–19) describes 'Kiritchenko et al (2005, 2006)' jointly as casting the hierarchical problem as multi-label with post-processing. Index hint R=3 rejected but flagged: the 2005 text was not read.",
+  "W": "AdaBoost reweighting is difficulty-driven, not tail-driven; rare GO terms not known to be addressed.",
+  "M": "Biomedical literature (Medline abstracts) per index abstract."
+ },
+ "conflict_resolution": "Index taxonomy hint ⟨none, given-taxonomy, 3, none, text⟩ vs card ⟨none, given-taxonomy, 2, none, text⟩: R re-coded from 3 to 2 by analogy with kiritchenko2006learning (same three-step scheme; no structure-weighted loss term) and Silla 2011's description; unresolved until the 2005 PDF is read — flagged for the coding pass. No local text, no facts. max_L null: the 2006 datasets (Medline P/F/C 1025/1078/331) are NOT transferred without an address in the 2005 text.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not read; index max_L null (2006 sibling reports Medline F = 1078 GO categories, not attributable to the 2005 version)",
+ "datasets": [
+  {"name": "Medline abstracts × Gene Ontology (SGD annotations) — details unverified for the 2005 version", "L": null, "N": null, "source": "index: abstract", "depth": null, "tail_share": null}
+ ],
+ "metrics": [],
+ "complexity": null,
+ "metric_profile": {
+  "name": "hierarchical evaluation measure (origin of hP/hR/hF)",
+  "definition": "per index abstract: credits partially correct predictions, discriminates errors by distance and depth in the hierarchy; formal micro-averaged ancestor-expansion definition given in kiritchenko2006learning (§6, p. 404)",
+  "assumptions": "given tree/DAG (GO is a DAG); multi-label",
+  "metric_sees": "tree-distance + depth; rarity: no",
+  "genealogy": "Kiritchenko, Matwin & Famili 2004 (EWDMTMB workshop, per Costa 2007) / 2005 BioLINK (this) → 2006 LNCS (formal hP/hR/hF) → Costa 2007 review → Silla 2011 recommendation (attributes formulas to 2005, p. 27) → Kosmopoulos 2015 critique (LCA variants)"
+ },
+ "quotes": [],
+ "sections": ["8.2", "8.4", "12"],
+ "tables": ["T6", "T8", "T12"],
+ "year": 2005,
+ "code_available": false,
+ "notes": "INDEX-ONLY CARD (full text unavailable; accepted-version PDF reportedly downloaded in a prior session but absent from lit/pdf). BioLINK SIG at ISMB 2005 (Detroit, 24 June 2005), NRC 48063, 6 pages, no DOI. Origin of the hierarchical measure later formalised as hP/hR/hF (2006); global hierarchical AdaBoost over GO. Coded ⟨none, given-taxonomy, 2, none, text⟩ by analogy with the 2006 paper — index hint R=3 rejected, flagged. Cite 2005 for the measure's origin and 2006 for the definition; Costa 2007 pushes the genealogy back to a 2004 workshop paper. Action: fetch the NRC accepted PDF, pdftotext, rebuild."
+}

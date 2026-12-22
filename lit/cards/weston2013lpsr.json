@@ -1,0 +1,162 @@
+{
+ "key": "weston2013lpsr",
+ "is_method": true,
+ "full_text": "full",
+ "P": "overlapping",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "image",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Instance-partition base (k-means / hierarchical k-means over inputs, P parts) plus an independent per-partition assignment of C labels optimised for precision@k, so a label can sit in many partitions: 'importance of labels appearing in multiple partitions, which is a feature of our method' (§4.1).",
+  "G": "Both the input partition (k-means in Wsabie latent space) and the label assignment (relaxed P@k objective, SGD, eq. 9–10) are learned from data; WordNet, the source of ImageNet labels, is never used as structure (§4.1).",
+  "R": "Base label scorer is trained beforehand and unchanged ('improves testing time, not training time', §1); the learned partition+assignment only restricts candidates to |L| << |D| at inference (§3) — speed index.",
+  "W": "No tail mechanism; w(R) weights suppress badly-ranked examples, not rare labels; labels never relevant inside a partition receive no positive gradient and are not assigned (§3.2).",
+  "M": "ImageNet with colour/texton histogram features → KPCA 1024-d (§4.1); second task is video recommendation from 2069 user-topic features (§4.2); no text experiment."
+ },
+ "conflict_resolution": "Index hint ⟨overlapping, learned, 1, none, text⟩ with note 'M=text nominal'; text shows image features (ImageNet) and recsys features (video) → M=image. Index max_L=null; §4.2 states |D| = the million most popular videos → max_L=1,000,000 (proprietary). Rubric rule 'instance clustering → P=none' does not apply because LPSR adds an explicit overlapping LABEL assignment to each instance partition.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 1000000,
+ "max_L_source": "§4.2 ('The million most popular videos are considered as the set D'); ImageNet §4.1: 15,589 labels",
+ "datasets": [
+  {
+   "name": "ImageNet Spring 2010 (annotation, 15,589 labels)",
+   "L": 15589,
+   "N": 9000000,
+   "source": "§4.1 ('about 9M images', 80% train)"
+  },
+  {
+   "name": "Video recommendation (proprietary, 1M videos)",
+   "L": 1000000,
+   "N": null,
+   "source": "§4.2 ('100s of millions of examples'; 0.5M val, 1M test)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (Wsabie baseline, linear time)",
+   "value": 8.32,
+   "dataset": "ImageNet",
+   "source": "§4.1"
+  },
+  {
+   "metric": "P@1 (LP-k-means, P=2048, C=250), speedup 6.3x",
+   "value": 8.12,
+   "dataset": "ImageNet",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (k-means, P=512, C=250), speedup 21.0x",
+   "value": 8.03,
+   "dataset": "ImageNet",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (k-means, P=512, C=500), speedup 15.7x",
+   "value": 8.26,
+   "dataset": "ImageNet",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (LP-Hier-k-means, P=1024, C=250), speedup 61.4x",
+   "value": 7.67,
+   "dataset": "ImageNet",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (LSH + spilling, 1000 labels)",
+   "value": 4.32,
+   "dataset": "ImageNet",
+   "source": "§4.1"
+  },
+  {
+   "metric": "R@5 (Wsabie vs LPSR 2048/250: 19.7 vs 18.3)",
+   "value": 18.3,
+   "dataset": "ImageNet",
+   "source": "§4.1"
+  },
+  {
+   "metric": "P@10 relative gain (%), LP-Hier-k-means P=10000, C=1000, speedup 990x",
+   "value": 13.0,
+   "dataset": "Video recommendation",
+   "source": "Table 2"
+  },
+  {
+   "metric": "P@10 relative gain (%), P=10000, C=10000, speedup 99x",
+   "value": 11.1,
+   "dataset": "Video recommendation",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Online CTR / watch-duration gain (%)",
+   "value": 2.0,
+   "dataset": "Video recommendation (fielded)",
+   "source": "§4.2"
+  }
+ ],
+ "complexity": {
+  "train": "base scorer (unchanged) + k-means over inputs + P independent SGD label-assignment problems over 2C candidate labels each, parallel via MapReduce; 'not faster to train' (§1, §3.2)",
+  "inference": "partition lookup (hash / tree) + base scorer on |L| << |D| labels; measured speedups 6.3–61.4x (ImageNet, Table 1), 99–990x (video, Table 2)",
+  "memory": "not analysed (parameter set per partition reduced to 2C labels, §3.2)",
+  "source": "§1, §3, §3.2, Tables 1–2"
+ },
+ "partition_scheme": {
+  "disjoint": false,
+  "overlap_mechanism": "inputs partitioned (k-means / hierarchical k-means, typically one partition per input, §3.1); each partition independently receives C labels chosen by maximising a relaxed precision@k objective over the base scorer's rankings (eq. 9–10, §3.2) — a label may be assigned to many partitions",
+  "similarity_source": "supervised & scorer-aware: base ranker's rankings of labels on the partition's training examples; input clustering in Wsabie latent space ('weighted embedded partitioner', §3.1); no label-label similarity",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "fixed C labels per partition (|α| = C, top-C by α); no balance constraint on input partitions",
+  "overlap_degree_m": "not printed; derived upper bound on mean multiplicity P·C/|D| ≈ 33 (ImageNet 2048×250/15,589) and ≈ 10 (video 10,000×1,000/10^6)",
+  "build_cost": "k-means + P independent SGD problems (parallel, MapReduce); full rebuild on change; 'not faster to train'",
+  "tail_effect": "not evaluated; labels never relevant within a partition get no positive gradient and are dropped (§3.2); counting heuristic favours frequent labels and is consistently beaten (Tables 1–2)"
+ },
+ "quotes": [
+  {
+   "text": "learning an input partition and a label assignment to each partition",
+   "loc": "Abstract"
+  },
+  {
+   "text": "our method improves testing time, not training time",
+   "loc": "§1"
+  },
+  {
+   "text": "each input only maps to a single partition, but this is not required",
+   "loc": "§3.1"
+  },
+  {
+   "text": "importance of labels appearing in multiple partitions, which is a feature of our method",
+   "loc": "§4.1"
+  },
+  {
+   "text": "The million most popular videos are considered as the set D",
+   "loc": "§4.2"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8.5",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2013,
+ "code_available": null,
+ "notes": "First explicit partition + ranker hybrid with OVERLAPPING label assignment (origin of the P=overlapping pole). Rival named by FastXML. ImageNet labels come from WordNet yet the hierarchy is ignored — evidence for T9 'given taxonomy: no'. Video dataset proprietary: only relative P@10 gains reported (footnote 1)."
+}

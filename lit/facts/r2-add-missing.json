@@ -1,0 +1,187 @@
+[
+  {
+    "fact": "LSHTC2 Large DBpedia (Track 3; reused as LSHTC3 Track 1 and LSHTC4 'Very Large Supervised Learning' on Kaggle) has 325,056 categories, 2,365,436 training instances, 452,167 test instances, 1,617,899 stems, 3.26 categories per instance on average, and a deepest leaf at depth 14; its hierarchy contains cycles",
+    "value": {
+      "categories": 325056,
+      "train": 2365436,
+      "test": 452167,
+      "stems": 1617899,
+      "avg_labels": 3.26,
+      "max_depth": 14
+    },
+    "source_ref": "arxiv:1503.08581",
+    "evidence": "Table 3 'Statistics regarding each dataset of LSHTC2' and Sect. 2.1.3-2.1.4 of the arXiv v1 PDF",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "LSHTC2 DMOZ (multi-label, tree hierarchy) has 27,875 categories, 394,754 training and 104,263 test instances, 1.02 categories per instance, depth 5; LSHTC2 Medium DBpedia has 36,504 categories, 456,886 train / 81,262 test, 1.86 categories per instance, depth 10 (DAG after cleaning)",
+    "value": {
+      "dmoz": {
+        "categories": 27875,
+        "train": 394754,
+        "test": 104263,
+        "avg_labels": 1.02,
+        "max_depth": 5
+      },
+      "medium_dbpedia": {
+        "categories": 36504,
+        "train": 456886,
+        "test": 81262,
+        "avg_labels": 1.86,
+        "max_depth": 10
+      }
+    },
+    "source_ref": "arxiv:1503.08581",
+    "evidence": "Table 3 of the arXiv v1 PDF; Sect. 2.1.3 states Track 2's hierarchy was cleaned to a DAG",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "LSHTC1 (single-label DMOZ, tree, leaf-only classification) main dataset: 12,294 categories, 93,805 training / 34,905 validation / 34,880 test instances; dry-run subset 1,139 categories",
+    "value": {
+      "categories": 12294,
+      "train": 93805,
+      "validation": 34905,
+      "test": 34880,
+      "dryrun_categories": 1139
+    },
+    "source_ref": "arxiv:1503.08581",
+    "evidence": "Table 2 'Statistics regarding each dataset of the first LSHTC' and Sect. 2.1.2 of the arXiv v1 PDF",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "The LSHTC paper motivates the scale of the problem with DMOZ containing 'over one million categories' and Wikipedia 'more than 20,000 categories' related by different relationship types (these are motivational figures, not released dataset sizes)",
+    "value": {
+      "dmoz_claim": 1000000,
+      "wikipedia_claim": 20000
+    },
+    "source_ref": "arxiv:1503.08581",
+    "evidence": "Introduction (Sect. 1) of the arXiv v1 PDF",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Bogatinovski et al. (2022) compare 26 multi-label classification methods on 42 benchmark datasets using 20 evaluation measures under a time-budgeted protocol",
+    "value": {
+      "methods": 26,
+      "datasets": 42,
+      "measures": 20
+    },
+    "source_ref": "doi:10.1016/j.eswa.2022.117215",
+    "evidence": "arXiv 2102.07113 abstract (arXiv API); Crossref confirms ESWA 203:117215 (2022)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "HECTOR (Ostapuk et al., WWW 2024) predicts paths in the label tree rather than individual labels and, in the abstract's claim, frequently outperforms prior XML-completion methods by more than 10% on multiple metrics across three datasets, including label refinement from coarse top levels",
+    "value": ">10% (abstract claim, 3 datasets)",
+    "source_ref": "doi:10.1145/3589334.3645558",
+    "evidence": "Abstract as indexed by Semantic Scholar (DOI record) and OpenAlex W4396757547; Crossref confirms WWW '24 pp. 2094-2105",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "SPANN is an inverted-index memory–disk hybrid ANN system: posting-list centroids in memory, posting lists on SSD; published in Advances in Neural Information Processing Systems 34 (NeurIPS 2021), pp. 5199-5212",
+    "value": {
+      "volume": 34,
+      "pages": "5199-5212"
+    },
+    "source_ref": "url:https://papers.nips.cc/paper_files/paper/2021/hash/299dc35e747eb77177d9cea10a802da2-Abstract.html",
+    "evidence": "citation_* meta tags and abstract on the papers.nips.cc page; arXiv 2111.08566 comment 'Accepted to NeurIPS 2021'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Distribution-Balanced Loss modifies binary cross-entropy in two ways: re-balanced per-label weights that account for label co-occurrence, and a negative-tolerant regularisation against over-suppression of negative labels; evaluated on long-tailed Pascal VOC and COCO splits",
+    "value": "2 modifications of BCE",
+    "source_ref": "doi:10.1007/978-3-030-58548-8_10",
+    "evidence": "arXiv 2007.09654 v4 abstract (arXiv API); Crossref confirms ECCV 2020 LNCS chapter pp. 162-178",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Class-Balanced Loss weights each class by the inverse of its effective number of samples (1-beta^n)/(1-beta), n = class sample count, beta in [0,1)",
+    "value": "(1-beta^n)/(1-beta)",
+    "source_ref": "doi:10.1109/CVPR.2019.00949",
+    "evidence": "arXiv 1901.05555 abstract (arXiv API); Crossref confirms CVPR 2019 pp. 9260-9269",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Kang et al. (ICLR 2020) find that class imbalance is not necessarily harmful for representation learning and that adjusting only the classifier on top of instance-balanced representations yields strong long-tailed recognition on ImageNet-LT, Places-LT and iNaturalist",
+    "value": "decoupling representation vs classifier",
+    "source_ref": "arxiv:1910.09217",
+    "evidence": "arXiv v2 abstract and journal_ref 'Published as a conference paper at ICLR 2020' (arXiv API)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "OAK (ICML 2024) trains in three stages — a document-to-auxiliary-data linker, an enriched document encoder fusing retrieved auxiliary-knowledge embeddings, and the final classifiers — and appears in PMLR 235, pp. 36012-36028",
+    "value": {
+      "stages": 3,
+      "pmlr_volume": 235,
+      "pages": "36012-36028"
+    },
+    "source_ref": "url:https://proceedings.mlr.press/v235/mohan24a.html",
+    "evidence": "PMLR v235 page: citation_firstpage/lastpage meta and abstract",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Costa, Lorena, Carvalho & Freitas (2007) 'A review of performance evaluation measures for hierarchical classifiers' appeared in the AAAI-2007 Workshop 'Evaluation Methods for Machine Learning II' (AAAI Technical Report WS-07-05), pp. 1-6, ISBN 978-1-57735-332-4",
+    "value": {
+      "report": "WS-07-05",
+      "pages": "1-6"
+    },
+    "source_ref": "url:https://kar.kent.ac.uk/14562/",
+    "evidence": "Kent Academic Repository eprints meta (publication, pagerange, isbn, editors); AAAI CDN PDF https://cdn.aaai.org/Workshops/2007/WS-07-05/WS07-05-001.pdf returns 200 application/pdf",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Kiritchenko, Matwin & Famili (2005) introduced a hierarchical evaluation measure that credits partially correct classification and discriminates errors by both distance and depth in the class hierarchy, in the BioLINK SIG proceedings at ISMB 2005 (Detroit, 24 June 2005), NRC report NRCC 48063",
+    "value": {
+      "nrc_number": "NRCC 48063",
+      "event_date": "2005-06-24"
+    },
+    "source_ref": "url:https://nrc-publications.canada.ca/eng/view/object/?id=4681be12-118e-43be-8014-31379eb5aa98",
+    "evidence": "NRC Publications Archive record page (abstract, conference, date, NRC number) and cover sheet of the archived 6-page PDF",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "ZNO-Vision comprises over 4,300 expert-crafted multimodal questions spanning 12 academic disciplines derived from the Ukrainian standardised university entrance exam (ZNO); the paper also reports the first Ukrainian caption-generation evaluation on Multi30K-UK",
+    "value": {
+      "questions": ">4300",
+      "disciplines": 12
+    },
+    "source_ref": "doi:10.18653/v1/2025.unlp-1.2",
+    "evidence": "ACL Anthology abstract at https://aclanthology.org/2025.unlp-1.2/; Crossref confirms UNLP 2025 pp. 14-26",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Seq2Tree (SIGIR 2022, pp. 1865-1869) is a 5-page short paper; its author list differs between sources: 3 authors on Crossref/OpenAlex (Yu, Shen, Mao) vs 4 on arXiv 2204.00811 and Semantic Scholar (adds Longjun Cai)",
+    "value": {
+      "crossref_authors": 3,
+      "arxiv_authors": 4
+    },
+    "source_ref": "doi:10.1145/3477495.3531765",
+    "evidence": "Crossref work record vs arXiv API entry 2204.00811v2 and S2 DOI record; ACM DL page returned 403",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "Kholodna & Vysotska (2023) occupies pp. 114-140 of RIC 2023(1); Bodyanskiy, Ryabova & Zolotukhin (2015) occupies pp. 39-45 of RIC 2015(1) — Crossref/journal metadata give only the first page (or none)",
+    "value": {
+      "kholodna2023": "114-140",
+      "bodyanskiy2015": "39-45"
+    },
+    "source_ref": "doi:10.15588/1607-3274-2023-1-12",
+    "evidence": "Running page numbers extracted with pdftotext from https://ric.zp.edu.ua/article/download/274608/269744 (27 pages) and https://ric.zp.edu.ua/article/download/45115/41392 (7 pages)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  }
+]

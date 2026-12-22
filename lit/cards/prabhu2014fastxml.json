@@ -1,0 +1,289 @@
+{
+ "key": "prabhu2014fastxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "instance-partition: 'FastXML learns a hierarchy, not over the label space ... but rather over the feature space' (§3.1, p. 3); each node splits its data points by a linear separator w; active labels of a region are the union of labels of its points (§3.1, p. 3), so labels overlap across leaves (11–69 avg labels per leaf at MaxLeaf=10, Table 6, p. 8). Batch convention (jain2016extreme / NGAME): P=none.",
+  "G": "No label taxonomy used; WikiLSHTC treated as a flat label set (Table 1, p. 7); authors explicitly separate their goal from 'exploiting a pre-existing multi-label hierarchy [7, 9, 27]' (§2, p. 3).",
+  "R": "The tree ensemble IS the classifier (leaf label distributions averaged over T=50 trees); the node-level nDCG@L objective ranks labels for the instances in each child (eq. 5, p. 4) and is not a structure over labels; there is no separate structure-blind label loss whose candidates the tree narrows. Secondary reading R=1 ('prediction ... O(T D log L)', §3.3, p. 5) noted but rejected for the same reason as MLRF.",
+  "W": "No frequency reweighting or propensity; nDCG@L is a ranking objective, not a tail mechanism (PfastreXML 2016 adds propensity later).",
+  "M": "Bag-of-words TF-IDF text (WikiLSHTC, RCV1-X, BibTeX, Delicious, Bing Ads query expansions; §5, p. 8); MediaMill video features included but the method is modality-agnostic."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) P=disjoint/G=learned/R=1 reads the tree as a label partition; the text (§3.1, p. 3) states the hierarchy is over feature space with union label sets → re-coded to the instance-partition convention P=none, G=none, R=0. max_L: index null ('more than a million') → text 1,082,898 (Table 1, p. 7, Ads-1M).",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 1082898,
+ "max_L_source": "Table 1, p. 7 (Ads-1M: L=1,082,898; L_unit: flat labels; largest public: WikiLSHTC 325,056)",
+ "datasets": [
+  {
+   "name": "BibTeX",
+   "L": 159,
+   "N": 4880,
+   "source": "Table 1, p. 7 (D=1,836; test 2,515; avg 2.40 lbl/pt, 111.71 pt/lbl)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Delicious",
+   "L": 983,
+   "N": 12920,
+   "source": "Table 1, p. 7 (D=500; test 3,185; avg 19.02 lbl/pt, 311.61 pt/lbl)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "MediaMill",
+   "L": 101,
+   "N": 30993,
+   "source": "Table 1, p. 7 (D=120; test 12,914; avg 4.38 lbl/pt, 1902.16 pt/lbl)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "RCV1-X",
+   "L": 2456,
+   "N": 781265,
+   "source": "Table 1, p. 7 (D=47,236; test 23,149; avg 4.61 lbl/pt, 1510.13 pt/lbl; labels expanded from pairs of RCV1 labels, §5 p. 8)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "WikiLSHTC (2014 split)",
+   "L": 325056,
+   "N": 1892600,
+   "source": "Table 1, p. 7 (D=1,617,899; test 472,835; avg 3.26 lbl/pt, 23.74 pt/lbl) — N_train differs from later 1,778,351 split",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Ads-430K (proprietary, Bing)",
+   "L": 434594,
+   "N": 1118084,
+   "source": "Table 1, p. 7 (D=87,890; test 502,926; avg 2.10 lbl/pt, 7.86 pt/lbl)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Ads-1M (proprietary, Bing)",
+   "L": 1082898,
+   "N": 3917928,
+   "source": "Table 1, p. 7 (D=164,592; test 1,563,137; avg 1.96 lbl/pt, 7.07 pt/lbl)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 FastXML",
+   "value": 49.78,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "P@3 FastXML",
+   "value": 33.06,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "P@5 FastXML",
+   "value": 24.4,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "P@1 LPSR-NB (baseline)",
+   "value": 27.91,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "Training time (h), FastXML, single core (LPSR-NB 1.59)",
+   "value": 9.14,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "Test time (min) for full test set, FastXML (LPSR-NB 3.52)",
+   "value": 5.1,
+   "dataset": "WikiLSHTC",
+   "source": "Table 3a, p. 7"
+  },
+  {
+   "metric": "P@1 FastXML (LPSR-NB 19.69)",
+   "value": 27.24,
+   "dataset": "Ads-430K",
+   "source": "Table 3b, p. 7"
+  },
+  {
+   "metric": "P@5 FastXML (LPSR-NB 9.70)",
+   "value": 11.91,
+   "dataset": "Ads-430K",
+   "source": "Table 3b, p. 7"
+  },
+  {
+   "metric": "Training time (h), FastXML, single core",
+   "value": 1.81,
+   "dataset": "Ads-430K",
+   "source": "Table 3b, p. 7"
+  },
+  {
+   "metric": "P@1 FastXML (LPSR-NB 17.08)",
+   "value": 23.45,
+   "dataset": "Ads-1M",
+   "source": "Table 3c, p. 7"
+  },
+  {
+   "metric": "P@3 FastXML",
+   "value": 14.21,
+   "dataset": "Ads-1M",
+   "source": "Table 3c, p. 7"
+  },
+  {
+   "metric": "P@5 FastXML (LPSR-NB 8.83)",
+   "value": 10.41,
+   "dataset": "Ads-1M",
+   "source": "Table 3c, p. 7"
+  },
+  {
+   "metric": "Training time (h), FastXML, single core (LPSR-NB 3.78)",
+   "value": 8.09,
+   "dataset": "Ads-1M",
+   "source": "Table 3c, p. 7"
+  },
+  {
+   "metric": "Test time (min), FastXML (LPSR-NB 19.32)",
+   "value": 6.26,
+   "dataset": "Ads-1M",
+   "source": "Table 3c, p. 7"
+  },
+  {
+   "metric": "P@1 FastXML (MLRF 67.86, LPSR 65.55, 1-vs-All 65.42)",
+   "value": 69.65,
+   "dataset": "Delicious",
+   "source": "Table 2b, p. 7"
+  },
+  {
+   "metric": "P@5 FastXML (MLRF 57.59, LPSR 53.99, 1-vs-All 53.72)",
+   "value": 59.36,
+   "dataset": "Delicious",
+   "source": "Table 2b, p. 7"
+  },
+  {
+   "metric": "P@1 FastXML (MLRF 87.66, LPSR 90.04, 1-vs-All 90.18)",
+   "value": 91.23,
+   "dataset": "RCV1-X",
+   "source": "Table 2d, p. 7"
+  },
+  {
+   "metric": "P@1 FastXML (MLRF 86.83, 1-vs-All 82.31)",
+   "value": 87.35,
+   "dataset": "MediaMill",
+   "source": "Table 2c, p. 7"
+  },
+  {
+   "metric": "Training time (h) on 16 cores (13.22x speed-up)",
+   "value": 1.27,
+   "dataset": "WikiLSHTC",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "Training time (h) on 16 cores (12.10x)",
+   "value": 1.02,
+   "dataset": "Ads-1M",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "Tree balance (1 = perfectly balanced), FastXML",
+   "value": 1.01,
+   "dataset": "WikiLSHTC",
+   "source": "Table 6, p. 8"
+  },
+  {
+   "metric": "Avg labels per leaf (MaxLeaf=10)",
+   "value": 13.36,
+   "dataset": "WikiLSHTC",
+   "source": "Table 6, p. 8"
+  },
+  {
+   "metric": "P@1 ablation FastXML-nDCG5 (FastXML 63.26)",
+   "value": 51.75,
+   "dataset": "BibTeX",
+   "source": "Table 7a, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "per node and iteration: w via l1-regularised logistic regression (newGLMNET/Liblinear) O(n D̂) per pass, ≤10 passes (§4, p. 6); δ update O(n D̂ + n log L) → O(n log L) with caching (p. 5); r± ranking O(n log L + L̂ log L̂) (eq. 11, p. 5); Theorem 1: finite termination (p. 6). No closed total formula given; empirically 8–9 h on ~1M labels on a single core, individual trees ~10 min (§5, p. 9); T=50 trees, 1 iteration (§5, p. 9); 16 cores → 13.22x (Table 4, p. 7)",
+  "inference": "O(T D H + T L̂ + L̂ log L̂), H = avg path length, L̂ = non-zeros of summed leaf distributions; dominated by O(T D H); balanced trees H = log N ≈ log L → O(T D log L) (§3.3, p. 5); measured 5.10 min for 472,835 WikiLSHTC test points (Table 3a, p. 7)",
+  "memory": "no formula given; single machine with 8 GB RAM used for all single-core runs (§5, p. 9)",
+  "source": "§3.3, p. 5; §4, pp. 5–6; §5, p. 9; Tables 3–4, p. 7"
+ },
+ "quotes": [
+  {
+   "text": "FastXML learns a hierarchy, not over the label space",
+   "loc": "§3.1, p. 3"
+  },
+  {
+   "text": "rather over the feature space",
+   "loc": "§3.1, p. 3"
+  },
+  {
+   "text": "such a hierarchy is unavailable in many applications",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "directly optimizing an nDCG based ranking loss function",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the union of the labels of all training points present in that region",
+   "loc": "§3.1, p. 3"
+  },
+  {
+   "text": "the overall cost of prediction becomes O(T D log L)",
+   "loc": "§3.3, p. 5"
+  },
+  {
+   "text": "a balancing term does not need to be added",
+   "loc": "§3.3, p. 5"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8.5",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2014,
+ "code_available": true,
+ "notes": "Canonical instance-partition tree ensemble (feature-space hierarchy, union label sets in leaves, implicit balance). Ablation Table 7 (p. 8): replacing Gini by nDCG inside MLRF (MLRF-nDCG) is NOT enough — linear separators also needed; nDCG@L → nDCG@5 or P@5 hurts. Large-scale baselines limited to LPSR-NB (Naive Bayes base) since MLRF/1-vs-All infeasible on a desktop (§5, p. 9); embedding methods excluded from comparison. WikiLSHTC split here has N_train=1,892,600 (later works 1,778,351). L_unit: flat labels; LSHTC hierarchy unused. Code public (§6, p. 9).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "H = log N ≈ log L and the overall cost of prediction becomes O(T D log L)",
+   "new": "the overall cost of prediction becomes O(T D log L)"
+  }
+ ]
+}

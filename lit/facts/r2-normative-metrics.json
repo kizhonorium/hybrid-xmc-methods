@@ -1,0 +1,297 @@
+[
+  {
+    "fact": "ДСТУ 8302:2015 — Поправка: назва, статус і дати за карткою каталогу online.budstandart.com id_doc=69729",
+    "value": {
+      "title": "ДСТУ 8302:2015 Інформація та документація. Бібліографічне посилання. Загальні положення та правила складання. Поправка",
+      "status": "Діючий",
+      "effective_from": "01.12.2016",
+      "adopted": "01.12.2016",
+      "doc_type": "ДСТУ",
+      "developer": "ДП «Український науково-дослідний і навчальний центр проблем стандартизації, сертифікації та якості» (ДП «УкрНДНЦ»)",
+      "ips_number_on_card": null
+    },
+    "source_ref": "key:ukrndnc2015dstu8302",
+    "evidence": "https://online.budstandart.com/ua/catalog/doc-page.html?id_doc=69729 (HTTP 200): 'Дата початку дії: 01.12.2016', 'Дата прийняття: 01.12.2016', 'Статус: Діючий', 'Розробник: ДП «УкрНДНЦ»'; no ІПС number anywhere on the card",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "ДСТУ 8302:2015 — основний стандарт: прийнято наказом ДП «УкрНДНЦ» від 22.06.2015 № 61; чинний від 01.07.2016 (дату перенесено наказом від 04.03.2016 № 65 з 01.07.2017); розробник — Книжкова палата України ім. Івана Федорова; ТК 101; 27 сторінок",
+    "value": {
+      "adoption_order": "№ 61 від 22.06.2015",
+      "effective_from": "01.07.2016",
+      "date_change_order": "№ 65 від 04.03.2016 (з 01.07.2017 на 01.07.2016)",
+      "developer": "ДНУ «Книжкова палата України імені Івана Федорова»",
+      "technical_committee": "ТК 101",
+      "total_pages": 27,
+      "uknd": "01.140.40"
+    },
+    "source_ref": "key:ukrndnc2015dstu8302",
+    "evidence": "budstandart id_doc=64411 ('Дата прийняття: 22.06.2015', 'Затверджуючий документ: Наказ від 22.06.2015 № 61', 'Дата початку дії: 01.07.2016', 'Дата набуття чинності перенесена на 01.07.2016 згідно з наказом ДП УкрНДНЦ від 04.03.2016 № 65'); uas.gov.ua catalogue record id 4905 (validity_from 2016-07-01, decree_number_of_acceptance '№ 61 від 2015-06-22 2016-03-04 № 65(зміна до № 61)', technical_committee 'ТК 101', file_parameter total_pages 27)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Номер ІПС Поправки до ДСТУ 8302:2015: офіційний каталог ДП «УкрНДНЦ» (uas.gov.ua) показує для ДСТУ 8302:2015 у стовпчику «Зміни» значення '12-2016*' (поле available_changes; те саме у публічному API як products/20021.changes), а стовпчик «Номер ІПС» (iis_number) порожній. Це узгоджується з публікацією Поправки в ІПС № 12-2016 (дата чинності 01.12.2016), але напис «ІПС №» і значення зірочки на сторінці не розшифровані — прямого підтвердження «ІПС № 12-2016» жодне джерело не дає",
+    "value": {
+      "uas_available_changes": "12-2016*",
+      "uas_iis_number": "",
+      "inferred_ips_issue": "12-2016",
+      "directly_confirmed": false
+    },
+    "source_ref": "key:ukrndnc2015dstu8302",
+    "evidence": "https://uas.gov.ua/standards-catalog/search?search=8302 (SSR __NUXT_DATA__ record id 4905, code_value 'ДСТУ 8302:2015', available_changes '12-2016*', has_changes true, iis_number ''); https://api.uas.gov.ua/items/products/20021 (changes '12-2016*'); budstandart id_doc=69729/64411 carry no ІПС number; a WebSearch snippet 'ІПС № 5-2016' was checked on budstandart id_doc=114974 and belongs to ДСТУ 1.7:2015, not to 8302",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "Webster & Watson (2002): DOI 10.2307/4132319; MIS Quarterly 26(2), pp. xiii–xxiii; issued 2002-06-01; AISeL copy misq/vol26/iss2/3 (article 3 of the issue, online 2008-12-09)",
+    "value": {
+      "doi": "10.2307/4132319",
+      "volume": 26,
+      "issue": 2,
+      "pages": "xiii-xxiii",
+      "issued": "2002-06-01",
+      "issn": [
+        "0276-7783",
+        "2162-9730"
+      ],
+      "aisel": "https://aisel.aisnet.org/misq/vol26/iss2/3"
+    },
+    "source_ref": "doi:10.2307/4132319",
+    "evidence": "Crossref works API record (page 'xiii-xxiii'); AISeL page meta bepress_citation_* (volume 26, issue 2, date 2002, pdf_url viewcontent.cgi?article=2625&context=misq)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Kitchenham & Charters (2007) EBSE-2007-01 has no DOI; canonical Elsevier URL www.elsevier.com/__data/promis_misc/525444systematicreviewsguide.pdf now 301-redirects to legacyfileshare.elsevier.com/promis_misc/525444systematicreviewsguide.pdf (HTTP 200, application/pdf, Last-Modified 2023-11-02); the original EBSE host copy www.dur.ac.uk/ebse/resources/guidelines/Systematic-reviews-5-8.pdf is 404 live but archived (Wayback 2012-08-24); both PDFs are Version 2.3, dated 9 July 2007, 65 pages",
+    "value": {
+      "doi": null,
+      "canonical_url": "https://www.elsevier.com/__data/promis_misc/525444systematicreviewsguide.pdf",
+      "redirects_to": "https://legacyfileshare.elsevier.com/promis_misc/525444systematicreviewsguide.pdf",
+      "wayback_durham": "http://web.archive.org/web/20120824125118/http://www.dur.ac.uk:80/ebse/resources/guidelines/Systematic-reviews-5-8.pdf",
+      "wayback_elsevier": "http://web.archive.org/web/20231120172304/https://www.elsevier.com/__data/promis_misc/525444systematicreviewsguide.pdf",
+      "pages": 65,
+      "version": "2.3",
+      "date": "9 July 2007"
+    },
+    "source_ref": "key:kitchenham2007guidelines",
+    "evidence": "curl -I redirect chain; Wayback availability API; pdfinfo (Pages: 65) and pdftotext page 1 of both downloads (title page identical: 'Version 2.3 / EBSE Technical Report EBSE-2007-01 / Keele University … University of Durham / 9 July, 2007 / © Kitchenham, 2007'); Crossref bibliographic query found no matching DOI",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Petersen et al. (2008) 'Systematic Mapping Studies in Software Engineering': DOI 10.14236/ewic/EASE2008.8 — Crossref: BCS Learning & Development, Electronic Workshops in Computing (ISSN 1477-9358), event EASE 12th, issued 2008-06, no page range; page range 68–77 is given only by Semantic Scholar (DBLP key conf/ease/PetersenFMM08)",
+    "value": {
+      "doi": "10.14236/ewic/EASE2008.8",
+      "publisher": "BCS Learning & Development",
+      "issued": "2008-06",
+      "pages_crossref": null,
+      "pages_semantic_scholar": "68-77",
+      "landing": "https://scienceopen.com/hosted-document?doi=10.14236/ewic/EASE2008.8 (HTTP 403 for bots)"
+    },
+    "source_ref": "doi:10.14236/ewic/EASE2008.8",
+    "evidence": "Crossref works API; doi.org 302 to ScienceOpen (403); api.semanticscholar.org graph v1 (journal.pages '68-77')",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "ACM Computing Surveys Author Guidelines (Wayback snapshot 2026-07-11 10:59:13 UTC, HTTP 200 on 2026-09-07) — verbatim length limits",
+    "value": {
+      "long_survey": "Long survey papers must not exceed 35 pages, including references, when formatted using the Surveys style.",
+      "excess": "Manuscripts of excessive length may be rejected without review.",
+      "short_survey": "Shorter survey papers should be self-contained and not exceed 15pp in length including references when formatted using the Surveys style.",
+      "abstract": "The abstract should be at most 100 words long and consist of short, direct sentences.",
+      "scope": "The ACM Computing Surveys publishes surveys of and tutorials on areas of computing research or practice. See the Editorial Charter for further details.",
+      "paper_types": [
+        "Long Survey Paper",
+        "Short Survey paper",
+        "Tutorial Paper"
+      ],
+      "supplement": "When justified, additional material may be considered or published in an electronic supplement …"
+    },
+    "source_ref": "key:acm2026csurguidelines",
+    "evidence": "http://web.archive.org/web/20260711105913/https://dl.acm.org/journal/csur/author-guidelines — page title 'ACM COMPUTING SURVEYS Author Guidelines | ACM Digital Library', Wayback banner 'FILE ARCHIVED ON 10:59:13 Jul 11, 2026'; sentences copied from the extracted text",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "ACM Computing Surveys Editorial Charter (Wayback snapshot 2025-04-28 12:24:25 UTC, HTTP 200 on 2026-09-07; CDX digest R73QPGQWBMDLTXSK36EPCEVK4PQB7HHJ) — verbatim scope statements",
+    "value": {
+      "frequency": "This journal is published 9 times per year.",
+      "guided_tours": "Computing Surveys publishes comprehensive, readable tutorials and survey papers that give guided tours through the literature and explain topics to those who seek to learn the basics of areas outside their specialties.",
+      "survey_vs_tutorial": "The main difference between a survey and a tutorial is emphasis. A survey article assumes a general knowledge of the area; it emphasizes the classification of the existing literature, developing a perspective on the area, and evaluating trends. A tutorial assumes its audience is inexpert; it emphasizes the basic concepts of the field and provides concrete examples that embody these concepts.",
+      "framework": "Both surveys and tutorials must develop a framework or overall view of an area that integrates the existing literature.",
+      "no_new_research": "Computing Surveys focuses on surveys and tutorials that integrate the existing literature and put its results in context."
+    },
+    "source_ref": "key:acm2026csurguidelines",
+    "evidence": "http://web.archive.org/web/20250428122425/https://dl.acm.org/journal/csur/editorial-charter — page title 'ACM COMPUTING SURVEYS Charter | ACM Digital Library', banner '12:24:25 Apr 28, 2025'; CDX query from=20250428&to=20250428 lists exactly this capture with statuscode 200",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Live dl.acm.org/journal/csur/author-guidelines and /editorial-charter return HTTP 403 to non-browser clients (2026-09-07 15:14 GMT); Wayback availability API reports the 2026-07-11 snapshot for author-guidelines but an EMPTY archived_snapshots for editorial-charter even though the CDX index holds captures from 2020-01-03 onward",
+    "value": {
+      "live_status": 403,
+      "availability_author_guidelines": "20260711105913",
+      "availability_editorial_charter": "{} (empty)",
+      "cdx_first_capture_charter": "20200103151631"
+    },
+    "source_ref": "key:acm2026csurguidelines",
+    "evidence": "curl -I dl.acm.org (HTTP/2 403); archive.org/wayback/available for both URLs; web.archive.org/cdx/search/cdx?url=dl.acm.org/journal/csur/editorial-charter",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Наказ МОН від 12.01.2017 № 40 «Про затвердження Вимог до оформлення дисертації» (z0155-17): чинний; поточна редакція — від 12.07.2019 (підстава z0640-19); зареєстровано в Мін'юсті 03.02.2017 за № 155/30023; зміни внесено наказом МОН від 31.05.2019 № 759",
+    "value": {
+      "status": "чинний",
+      "current_edition": "12.07.2019",
+      "edition_basis": "z0640-19",
+      "minjust_registration": "03 лютого 2017 р. за № 155/30023",
+      "amending_order": "Наказ МОН № 759 від 31.05.2019"
+    },
+    "source_ref": "key:mon2017vymohy",
+    "evidence": "WebFetch zakon.rada.gov.ua/laws/show/z0155-17 (card: 'Редакція від 12.07.2019, підстава - z0640-19', 'чинний') and …/z0155-17/print (verbatim 'Зареєстровано в Міністерстві юстиції України 03 лютого 2017 р. за № 155/30023'; 'Із змінами, внесеними згідно з Наказом Міністерства освіти і науки № 759 від 31.05.2019')",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Постанова КМУ від 12.01.2022 № 44 (Порядок присудження ступеня доктора філософії …) (44-2022-п): чинний; поточна редакція — від 08.05.2024 (підстава 507-2024-п)",
+    "value": {
+      "status": "чинний",
+      "current_edition": "08.05.2024",
+      "edition_basis": "507-2024-п"
+    },
+    "source_ref": "key:kmu2022poriadok",
+    "evidence": "WebFetch zakon.rada.gov.ua/laws/show/44-2022-п card: 'Постанова; Порядок від 12.01.2022 № 44', 'чинний', 'Редакція від 08.05.2024, підстава - 507-2024-п'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Постанова КМУ від 24.07.2013 № 567 «Про затвердження Порядку присудження наукових ступенів» (567-2013-п): втратила чинність 01.01.2022 (підстава 567-2016-п)",
+    "value": {
+      "status": "втратив чинність",
+      "loss_of_force": "01.01.2022",
+      "basis": "567-2016-п"
+    },
+    "source_ref": "key:kmu2013poriadok",
+    "evidence": "WebFetch zakon.rada.gov.ua/laws/show/567-2013-п card: 'втратив чинність', 'Втрата чинності від 01.01.2022, підстава - 567-2016-п'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Наказ Мінекономрозвитку від 23.12.2015 № 1749 (ДК 021:2015) (v1749731-15): поточна редакція — від 24.04.2020 (підстава v0783915-20); рядок статусу (чинний/нечинний) на картці не відображається; дата введення класифікатора в дію у шапці відсутня",
+    "value": {
+      "current_edition": "24.04.2020",
+      "edition_basis": "v0783915-20",
+      "status_line_shown": false
+    },
+    "source_ref": "key:minekonom2015dk021",
+    "evidence": "WebFetch zakon.rada.gov.ua/rada/show/v1749731-15 card: 'Мінекономрозвитку України; Наказ, Класифікатор від 23.12.2015 № 1749', 'Редакція від 24.04.2020, підстава - v0783915-20'",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Ahmia, Béchet & Marteau (LREC 2018) now has a DOI: 10.63317/53r8rnqbanag, registered by ELRA on 2026-05-05 (retrospective), resolving to https://lrec.elra.info/lrec2018-main-583",
+    "value": {
+      "doi": "10.63317/53r8rnqbanag",
+      "registrant": "European Language Resources Association (ELRA)",
+      "created": "2026-05-05",
+      "resource": "https://lrec.elra.info/lrec2018-main-583",
+      "event": "LREC 11, Miyazaki, 2018-05-07..12"
+    },
+    "source_ref": "doi:10.63317/53r8rnqbanag",
+    "evidence": "Crossref works API record (created 2026-05-05T12:36:33Z; resource.primary.URL lrec.elra.info/lrec2018-main-583, which returned HTTP 200 with the paper title)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Navas-Loro, Garijo & Corcho (2022) has DOI 10.26342/2022-69-6 registered with mEDRA (not Crossref): Procesamiento del Lenguaje Natural 69, pp. 73–82, 2022, publisher SEPLN; the DOI resolves to journal.sepln.org …/pln/article/view/6429",
+    "value": {
+      "doi": "10.26342/2022-69-6",
+      "ra": "mEDRA",
+      "journal": "Procesamiento del Lenguaje Natural",
+      "volume": 69,
+      "pages": "73-82",
+      "year": 2022
+    },
+    "source_ref": "doi:10.26342/2022-69-6",
+    "evidence": "doi.org/ra lookup (RA 'mEDRA'); doi.org 302 to article/view/6429; api.medra.org/metadata ONIX record (TitleText, contributors, FirstPageNumber 73, LastPageNumber 82). journal.sepln.org timed out on 2026-09-07",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Siblini, Kuntz & Meyer (ICML 2018, CRAFTML): author order on the paper is Siblini – Kuntz – Meyer; PMLR v80 page states pp. 4664–4673 (the index notes cite DBLP pp. 4671–4680 — unresolved discrepancy)",
+    "value": {
+      "authors": [
+        "Wissam Siblini",
+        "Pascale Kuntz",
+        "Frank Meyer"
+      ],
+      "pages_pmlr": "4664-4673",
+      "pages_dblp_per_index": "4671-4680"
+    },
+    "source_ref": "key:siblini2018craftml",
+    "evidence": "PMLR PDF page 1 header 'Wissam Siblini 1 2 Pascale Kuntz 1 Frank Meyer 2'; PMLR page meta citation_firstpage 4664 / citation_lastpage 4673",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "Buvanesh et al. (ICLR 2024, LEVER): ICLR proceedings page hash 7c818dd40651b420873af70b8a790e3f, 13 authors, pp. 28878–28910 (proceedings numbering), publication date 2024-05-31, PDF 655392 bytes; OpenReview forum/API/PDF are challenge-walled for non-browser clients",
+    "value": {
+      "proceedings_hash": "7c818dd40651b420873af70b8a790e3f",
+      "pages": "28878-28910",
+      "publication_date": "2024-05-31",
+      "pdf_bytes": 655392,
+      "openreview_status": "403/challenge"
+    },
+    "source_ref": "key:buvanesh2024enhancing",
+    "evidence": "proceedings.iclr.cc abstract page meta tags; HEAD of the -Paper-Conference.pdf (200, application/pdf, Content-Length 655392); api.openreview.net and api2.openreview.net → 403 ChallengeRequiredError",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Jain et al. (MLSys 2023, Renee): Proceedings of Machine Learning and Systems 5, pp. 646–665, published 2023-03-18; PDF at proceedings.mlsys.org …/c62748872b8c4c49799fc0fa0878515f-Paper-mlsys2023.pdf",
+    "value": {
+      "volume": 5,
+      "pages": "646-665",
+      "publication_date": "2023-03-18"
+    },
+    "source_ref": "key:jain2023renee",
+    "evidence": "MLSys proceedings page meta citation_volume/firstpage/lastpage/publication_date/pdf_url",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Koller & Sahami (ICML 1997): author-hosted PDF at ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf (9 pages) carries the header 'In Proceedings of the Fourteenth International Conference on Machine Learning (ML-97), pages 170-178, Nashville, Tennessee, July 1997'; the Sahami copy robotics.stanford.edu/users/sahami/papers-dir/ml97-hier.{ps,pdf} is 404 live but archived (Wayback 2023-11-14 / 2024-04-20); no DOI",
+    "value": {
+      "pages": "170-178",
+      "venue": "ICML 1997 (ML-97), Nashville",
+      "author_copy": "https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf",
+      "wayback_pdf": "http://web.archive.org/web/20240420052739/http://robotics.stanford.edu/users/sahami/papers-dir/ml97-hier.pdf"
+    },
+    "source_ref": "key:koller1997hierarchically",
+    "evidence": "curl + pdftotext of the ai.stanford.edu PDF; curl -I of robotics.stanford.edu (301→https, then 404); Wayback availability API",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "None of the 22 DOI-less records checked has a DOI registered by its publisher of record (JMLR, PMLR, NeurIPS/papers.nips.cc, MLSys, CEUR-WS, ICLR proceedings, Morgan Kaufmann 1997), except two retro-registered ones found here: Ahmia 2018 (ELRA, 10.63317/53r8rnqbanag) and Navas-Loro 2022 (mEDRA, 10.26342/2022-69-6); all canonical landing pages returned HTTP 200 on 2026-09-07 (OpenReview excepted — challenge wall)",
+    "value": {
+      "checked": 22,
+      "new_dois": 2,
+      "landing_200": 21,
+      "challenge_walled": [
+        "openreview.net"
+      ],
+      "servers_down": [
+        "journal.sepln.org"
+      ]
+    },
+    "source_ref": "key:koller1997hierarchically",
+    "evidence": "scratchpad r2norm/pages/*.html (citation_* meta tags), Crossref works?query.bibliographic for each DOI-less title, doi.org RA lookups",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  }
+]

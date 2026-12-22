@@ -1,0 +1,36 @@
+{"key": "singh2026graphconstrained", "is_method": true, "full_text": "full",
+ "P": "disjoint", "G": "given-taxonomy", "R": 4, "W": "none", "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {"P": "задане дерево ICD-10-CM, кожен код в одній гілці; top-down спуск по рівнях = диз'юнктне розбиття кандидатів (Sec. IV-A/B, p. 3–4)", "G": "ICD-10-CM — зовнішня задана таксономія, обрізана до gold-кодів та їх предків до рівня розділу (p. 2)", "R": "4 головна — політика навчається (SFT) емітувати траєкторію root→leaf, вихід = шлях у графі; співрівна 2 — середовище дає невалідним дітям нульову ймовірність 'by construction' (p. 1); також 1 — O(Σ|C_ℓ|) замість O(|L|)", "W": "none — жодного зважування/пропенсіті; приріст на рідкісних кодах приписано декомпозиції (Abstract p. 1)", "M": "text — клінічні виписки MIMIC-IV"},
+ "conflict_resolution": "Індекс: hier-htc/nomenclatures R=4, xmc-dense-llm R=2. Текст підтримує обидва: навчання на gold-траєкторіях (ієрархія = об'єкт генерації, стан/дія MDP) і жорстка валідація вибору середовищем. Обрано R=4 як головну (структура є ціллю виводу), R=2 — у justification. Арбітраж на фазі 2 може замінити на 2, якщо T6 трактує 'top-down з маскуванням' як обмеження.",
+ "hybrid": true, "hybrid_components": ["tree", "llm"], "uses_tree_distance": false, "uses_given_taxonomy": true, "multilabel": true, "partition_pipeline": true,
+ "max_L": 15761, "max_L_source": "Table II, p. 2 (All: 15,761 leaves, 26,413 nodes, 21 chapters); Abstract p. 1",
+ "datasets": [
+  {"name": "MIMIC-IV ICD-10-CM (All)", "L": 15761, "N": 6000, "source": "Table II, p. 2 (2,000 SFT + 3,000 continuation + 1,000 test; +500 val p. 2; когорта 122,197 нотаток p. 2)"},
+  {"name": "MIMIC-IV ICD-10-CM (Frequent-50)", "L": 50, "N": 6000, "source": "Table II, p. 2 (146 nodes, 11 chapters, avg 5.3 gold/note)"}
+ ],
+ "metrics": [
+  {"metric": "micro-F1 (SFT-1+)", "value": 0.5266, "dataset": "MIMIC-IV All (15,761)", "source": "Table III, p. 6"},
+  {"metric": "macro-F1 (SFT-1+)", "value": 0.2562, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "micro-F1 (LAAT)", "value": 0.4829, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "macro-F1 (LAAT)", "value": 0.0988, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "macro-F1 (CAML)", "value": 0.0018, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "macro-F1 (PLM-ICD)", "value": 0.0018, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "path-F1 micro (SFT-1+)", "value": 0.6225, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "micro-F1 (SFT-3+ cascade)", "value": 0.5126, "dataset": "MIMIC-IV All", "source": "Table III, p. 6"},
+  {"metric": "micro-F1 (SFT-1+)", "value": 0.7090, "dataset": "MIMIC-IV Frequent-50", "source": "Table III, p. 6"},
+  {"metric": "macro-F1 (SFT-1+)", "value": 0.6514, "dataset": "MIMIC-IV Frequent-50", "source": "Table III, p. 6"},
+  {"metric": "micro-F1 (LAAT)", "value": 0.6951, "dataset": "MIMIC-IV Frequent-50", "source": "Table III, p. 6"},
+  {"metric": "micro-F1 (GRPO-1)", "value": 0.6878, "dataset": "MIMIC-IV Frequent-50", "source": "Table III, p. 6 (vs SFT-1 .6874, p=0.892 n.s., Table IV p. 7)"},
+  {"metric": "Δ macro-F1 SFT-1+ vs LAAT", "value": 0.157, "dataset": "MIMIC-IV All", "source": "Abstract p. 1 (Table III: .2562 − .0988)"},
+  {"metric": "cascade L3 truncation rate", "value": "28–32%", "dataset": "MIMIC-IV All", "source": "p. 4; p. 6"}
+ ],
+ "complexity": {"train": "QLoRA r=16 на Qwen3-4B-Instruct-2507; SFT на 2,000 (+3,000) gold-траєкторіях (Sec. IV, p. 4; Table II p. 2)", "inference": "O(Σ_ℓ |C_ℓ|) замість O(|L|) (Sec. I, p. 1); 5–7 рівнів ≈ 12–14 ходів LLM на нотатку (p. 4); каскад — 3 виклики, але L3-промпт перевищує 32,000 токенів на 28–32% нотаток (p. 4)", "memory": null, "source": "Sec. I p. 1; Sec. IV-B p. 4"},
+ "quotes": [
+  {"text": "structurally invalid codes receive zero probability by construction", "loc": "Sec. I, p. 1"},
+  {"text": "graph-constrained decomposition mitigates the rare-code bottleneck", "loc": "Abstract, p. 1"},
+  {"text": "GRPO reinforcement learning provides no benefit over supervised continuation under matched data", "loc": "Abstract, p. 1"}
+ ],
+ "sections": ["6", "7.7", "7.8", "8.2", "8.6", "9", "11", "12", "13"], "tables": ["T6", "T7", "T10", "T12"],
+ "year": 2026, "code_available": null,
+ "notes": "LLM-політика top-down обходу обрізаного дерева ICD-10-CM з валідацією середовищем. Хвіст: без зважування macro-F1 .2562 vs LAAT .0988, CAML/PLM-ICD .0018 на L=15,761 (Table III p. 6). Каскад із 3 спеціалістів не кращий за одну політику (SFT-3 vs SFT-1 n.s.) і втрачає 28–32% нотаток через переповнення контексту. GRPO ≈ SFT при однакових даних. Бейзлайни — власні перевчені реалізації на 2,000/3,000/1,000 розбитті; когорта 122,197 нотаток. path-F1 (ієрархічний частковий кредит) — лише метрика. Код у тексті не знайдено."}

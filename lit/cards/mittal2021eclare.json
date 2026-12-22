@@ -1,0 +1,93 @@
+{
+ "key": "mittal2021eclare",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Shortlister uses 'a balanced partitioning of the L labels into K clusters' (§3.4, p. 5), K = 2^17, from balanced hierarchical binary clustering of graph-augmented centroids for 17 levels (p. 6); GAME re-ranks clusters via G_M = MᵀGM but does not change membership; head labels (>500 points) are clustered separately (Fig. 5, p. 4).",
+  "G": "Label correlation graph is 'inferred … using the ground-truth label vectors … themselves' by random walks with restarts (Algorithm 1, §3.2, pp. 3–4; walk length 400, restart 80%); clusters learned from ĉ_l = Σ_j G_lj c_j (p. 6). No given taxonomy: 'label taxonomies' appear only in related work (§2, p. 2); graph is built 'from ground truth data alone' (§5, p. 9).",
+  "R": "Partition fixes the meta-classifier training targets (meta-XC problem with K meta-labels, Modules I–II, p. 6) and the factorised inference score s_l = r_l · p_m (§3.5, p. 6) — shallow PLT as in DECAF/AttentionXML → R=2. The label graph is NOT a loss term (loss is plain BCE, p. 6): it enters the classifier architecture (GALE convolution ẑ_l2 = E_G(Σ_m G_lm ẑ_m0), §3.3), the refinement-vector initialisation (Module III, p. 6) and the candidate/negative selection (GAME, §3.4 → secondary R=1). R=3 not supported by the text.",
+  "W": "Classifier w_l combines label-text embedding (LTE), graph-augmented label embedding (GALE) and a refinement vector under label-wise attention (§3.3, pp. 4–5); tail-oriented graph normalisation G = A^{-1/2} G_c B^{-1/2} 'to favor edges to/from rare labels' and head-label disconnection (p. 4); no reweighting or propensity term in the loss.",
+  "M": "Short-text product/webpage titles (Table 1, p. 7)."
+ },
+ "conflict_resolution": "Index hint R=1 and batch focus suggested R=3 ('soft targets/aggregation'). Text shows the loss is BCE with no graph-weighted term; the graph acts architecturally (GALE), in initialisation, and as an index (GAME). Coded R=2 on the partition (meta-label targets + product scoring), R=1 secondary; R=3 rejected — flagged for the coding pass. max_L: index null → 9,550,772 (LF-P2PTitles-10M, Table 1, p. 7). G: confirmed learned from ground-truth label vectors only (Algorithm 1), not from any taxonomy.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder",
+  "label-graph"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 9550772,
+ "max_L_source": "Table 1, p. 7 (LF-P2PTitles-10M, proprietary Bing; largest public = LF-AmazonTitles-1.3M, 1,305,265)",
+ "datasets": [
+  {"name": "LF-AmazonTitles-131K", "L": 131073, "N": 294805, "source": "Table 1, p. 7", "tail_share": "60–80% labels have <5 training points (Fig. 1, p. 1); avg 5.15 points/label"},
+  {"name": "LF-WikiSeeAlsoTitles-320K", "L": 312330, "N": 693082, "source": "Table 1, p. 7", "tail_share": "60–80% labels have <5 training points (Fig. 1, p. 1); avg 4.68 points/label"},
+  {"name": "LF-WikiTitles-500K", "L": 501070, "N": 1813391, "source": "Table 1, p. 7"},
+  {"name": "LF-AmazonTitles-1.3M", "L": 1305265, "N": 2248619, "source": "Table 1, p. 7"},
+  {"name": "LF-P2PTitles-2M (proprietary, Bing)", "L": 1640898, "N": 2539009, "source": "Table 1, p. 7"},
+  {"name": "LF-P2PTitles-10M (proprietary, Bing)", "L": 9550772, "N": 6849451, "source": "Table 1, p. 7"}
+ ],
+ "metrics": [
+  {"metric": "PSP@1 (ECLARE; DECAF 30.85)", "value": 33.51, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (ECLARE; DECAF 41.42)", "value": 44.7, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (ECLARE; DECAF 38.40)", "value": 40.74, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 8"},
+  {"metric": "R@10 (ECLARE; DECAF 51.20)", "value": 54.11, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (ECLARE; DECAF 16.73)", "value": 22.01, "dataset": "LF-WikiSeeAlsoTitles-320K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (ECLARE; DECAF 21.01)", "value": 26.27, "dataset": "LF-WikiSeeAlsoTitles-320K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (ECLARE; DECAF 25.14)", "value": 29.35, "dataset": "LF-WikiSeeAlsoTitles-320K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (ECLARE; DECAF 22.07)", "value": 23.43, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (ECLARE; DECAF 50.67 — DECAF higher)", "value": 50.14, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 2, p. 8"},
+  {"metric": "Prediction time ms (DECAF 0.16)", "value": 0.32, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (ECLARE; DECAF 19.29)", "value": 21.58, "dataset": "LF-WikiTitles-500K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (ECLARE; DECAF 36.65)", "value": 41.97, "dataset": "LF-P2PTitles-2M", "source": "Table 3, p. 8"},
+  {"metric": "P@1 (ECLARE; DECAF 40.27)", "value": 43.79, "dataset": "LF-P2PTitles-2M", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (ECLARE; DECAF 20.51; Parabel 19.99)", "value": 35.52, "dataset": "LF-P2PTitles-10M", "source": "Table 3, p. 8"},
+  {"metric": "P@1 (ECLARE; DECAF 28.30; Parabel 30.22)", "value": 43.14, "dataset": "LF-P2PTitles-10M", "source": "Table 3, p. 8"},
+  {"metric": "R@10 (ECLARE; DECAF 20.90)", "value": 35.82, "dataset": "LF-P2PTitles-10M", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 Parabel + GAME (vanilla 23.27)", "value": 24.81, "dataset": "LF-AmazonTitles-131K", "source": "Table 4, p. 8"},
+  {"metric": "PSP@1 ECLARE-NoGraph (full 33.51)", "value": 30.49, "dataset": "LF-AmazonTitles-131K", "source": "Table 5, p. 9"},
+  {"metric": "PSP@1 ECLARE-Cooc plain co-occurrence graph (full 33.51)", "value": 32.82, "dataset": "LF-AmazonTitles-131K", "source": "Table 5, p. 9"},
+  {"metric": "PSP@1 ECLARE-PPR personalised-PageRank negatives (full 33.51)", "value": 12.51, "dataset": "LF-AmazonTitles-131K", "source": "Table 5, p. 9"},
+  {"metric": "PSP@1 ECLARE-8K small fanout (full 33.51)", "value": 29.98, "dataset": "LF-AmazonTitles-131K", "source": "Table 5, p. 9"},
+  {"metric": "PSP@1 ECLARE-NoGraph (full 22.01)", "value": 18.44, "dataset": "LF-WikiSeeAlsoTitles-320K", "source": "Table 5, p. 9"},
+  {"metric": "PSP@1 ECLARE-8K small fanout (full 22.01)", "value": 13.42, "dataset": "LF-WikiSeeAlsoTitles-320K", "source": "Table 5, p. 9"}
+ ],
+ "complexity": {
+  "train": "OvA training on positives + shortlisted negatives O(N D log L) (§3.4, p. 5; §3.6, p. 6); random-walk graph construction: L walks of length 400 (p. 4)",
+  "inference": "shortlist of L·B/K labels, B ≈ 30–50, K = 2^17 (§3.4, p. 5); 0.10–0.32 ms per document (Table 2, p. 8)",
+  "memory": "not reported",
+  "source": "§3.4–3.6, pp. 5–6; Table 2, p. 8"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none in the partition; overlap enters only the shortlist via cluster re-ranking p = G_M·p̃ (GAME, §3.4, p. 5) which 'can bring in clusters with rare labels missed by the one-vs-all models'",
+  "similarity_source": "graph-augmented label centroids ĉ_l = Σ_j G_lj c_j with c_l = Σ_{i:y_il=+1} x_i (raw TF-IDF in Module I, learned E x_i in Module II) — corrects poor centroids of rare labels caused by missing labels (p. 6)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced hierarchical binary clustering for 17 levels → K = 2^17; head labels (>500 training points) clustered separately into head meta-labels (Fig. 5, p. 4)",
+  "overlap_degree_m": "1",
+  "build_cost": "random walks (L × 400 steps) + Parabel-style balanced clustering; not given as a formula",
+  "tail_effect": "GAME alone adds +0.7–1.5 PSP@1 to Parabel/AttentionXML (Table 4, p. 8); removing the graph costs 3.0–3.6 PSP@1 (ECLARE-NoGraph, Table 5, p. 9); fanout 8K instead of 2^17 costs 3.5–8.6 PSP@1 (Table 5); Fig. 7 caption (p. 9) notes the P@5 lead comes mostly from popular labels"
+ },
+ "quotes": [
+  {"text": "60–80% labels have < 5 training points", "loc": "Fig. 1 caption, p. 1"},
+  {"text": "XC applications often fail to provide label correlation graphs directly as an input", "loc": "§3.2, p. 3"},
+  {"text": "using label co-occurrence alone yields fractured correlations", "loc": "§3.2, p. 3"},
+  {"text": "labels with > 500 training points are forcibly disconnected from the label correlation graph", "loc": "Fig. 5 caption, p. 4"},
+  {"text": "can bring in clusters with rare labels missed by the one-vs-all models", "loc": "§3.4, p. 5"},
+  {"text": "The creation of label correlation graphs from ground truth data alone", "loc": "§5, p. 9"}
+ ],
+ "sections": ["7.3", "7.5", "8.5", "8.6", "9", "11", "12"],
+ "tables": ["T6", "T9", "T10", "T12"],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Label graph is learned from ground-truth label vectors by random walks with restarts (Algorithm 1) — NOT from a given taxonomy; plain co-occurrence (ECLARE-Cooc) and PPR variants are worse (Table 5). Graph roles: GALE convolution in the classifier, refinement-vector init, graph-augmented centroids for clustering, GAME re-ranking for shortlist/negatives/inference. Loss is plain BCE — no hierarchy-aware loss term (so R=3 not applicable; T8 excluded). Tail datum for T10: 60–80% labels <5 points on LF-AmazonTitles-131K / LF-WikiSeeAlsoTitles-320K (Fig. 1). Gains over DECAF are systematic on PSP@1/R@10 but not on P@k for 1.3M and PSP@5/P@5 for WikiTitles-500K (Table 2). L_unit: leaves (flat label set)."
+}

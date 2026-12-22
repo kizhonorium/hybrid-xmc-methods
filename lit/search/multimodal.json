@@ -1,0 +1,640 @@
+[
+  {
+    "key": "mittal2022mufin",
+    "type": "inproceedings",
+    "title": "Multi-modal Extreme Classification",
+    "authors": [
+      "Mittal, Anshul",
+      "Dahiya, Kunal",
+      "Malani, Shreya",
+      "Ramaswamy, Janani",
+      "Kuruvilla, Seba",
+      "Ajmera, Jitendra",
+      "Chang, Keng-hao",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2022,
+    "venue": "CVPR 2022 (pp. 12383–12392)",
+    "arxiv_id": "2309.04961",
+    "doi": "10.1109/CVPR52688.2022.01207",
+    "url": "https://doi.org/10.1109/CVPR52688.2022.01207",
+    "pdf_url": "https://arxiv.org/pdf/2309.04961",
+    "verified_how": "crossref",
+    "abstract": "MUFIN recasts multi-modal categorisation (product-to-product recommendation, bid-query prediction) as an extreme classification problem in which both data points and labels carry visual and textual descriptors. A cross-modal-attention encoder is trained modularly (pre-training, then positive/negative mining) with classifiers whose training and inference cost grows logarithmically in the number of labels; the paper releases the MM-AmazonTitles-300K dataset.",
+    "description_uk": "Перша робота, що переносить парадигму XMC (класифікатори + логарифмічний за кількістю міток вивід) у мультимодальний режим: і запити, і мітки мають зображення та текст, злиті крос-модальною увагою. Показано, що чисто вбудовувальні мультимодальні методи поступаються гібриду «вбудовування + мітко-специфічні класифікатори» на мільйонах міток. Для огляду це опорна точка осі модальності: ієрархія міток явно не використовується, тож MUFIN задає базовий рівень, від якого відлічуються ієрархічно-обізнані мультимодальні методи; датасет MM-AmazonTitles-300K — базовий бенчмарк для секції 11.2.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "modality",
+      "scale",
+      "data"
+    ],
+    "sections": [
+      10,
+      11.2,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index (ANNS shortlist over multimodal embeddings; no taxonomy)",
+      "G": "none",
+      "R": 1,
+      "W": "label-features (visual+textual label descriptors)",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": 300000,
+    "max_L_source": "abstract (MM-AmazonTitles-300K: 'over 300K products'; proprietary bid-query task described as 'several millions of products', exact figure not seen)",
+    "notes": "Crossref record for the DOI matches the arXiv metadata (arxiv-api also queried: journal_ref = CVPR 2022, DOI identical). arXiv posting (2023-09) postdates the conference. No explicit taxonomy is used; M = cross-modal-in-domain (same e-commerce domain, two modalities on both sides)."
+  },
+  {
+    "key": "ortego2026vixml",
+    "type": "inproceedings",
+    "title": "Large Language Models Meet Extreme Multi-label Classification: Scaling and Multi-modal Framework",
+    "authors": [
+      "Ortego, Diego",
+      "Rodríguez, Marlon",
+      "Almagro, Mario",
+      "Dahiya, Kunal",
+      "Jimenez, David",
+      "SanMiguel, Juan C."
+    ],
+    "year": 2026,
+    "venue": "AAAI 2026 (Proceedings of the AAAI Conference on Artificial Intelligence, 40(29), pp. 24630–24638)",
+    "arxiv_id": "2511.13189",
+    "doi": "10.1609/aaai.v40i29.39647",
+    "url": "https://doi.org/10.1609/aaai.v40i29.39647",
+    "pdf_url": "https://arxiv.org/pdf/2511.13189",
+    "verified_how": "crossref",
+    "abstract": "The paper studies two levers for embedding-based XMC posed as maximum-inner-product search: replacing small encoder-only text encoders with billion-parameter decoder-only LLMs, and adding visual information. The ViXML framework pools a single embedding per image from a frozen vision foundation model so that multi-modality adds little compute; image-enhanced versions of four public text-only XMC datasets are released, and ViXML with small encoders often beats a text-only decoder.",
+    "description_uk": "Сучасний (AAAI 2026) мультимодальний XMC-фреймворк: до текстового двоенкодерного XMC додається одне зображення-вбудовування на об'єкт із замороженої візуальної фундаментальної моделі, що дає приріст до +8.21% P@1 на найбільшому датасеті при контрольованій обчислювальній вартості. Важливо для огляду як (а) підтвердження, що модальність — самостійна вісь, ортогональна масштабу (декодер на мільярди параметрів vs зображення), та (б) джерело нових мультимодальних версій стандартних XMC-бенчмарків для секції 11.2. Явна таксономія міток не використовується.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "modality",
+      "scale",
+      "data"
+    ],
+    "sections": [
+      10,
+      11.2,
+      7.6,
+      7.7
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index (MIPS over embeddings)",
+      "G": "none",
+      "R": 1,
+      "W": "label-features (label text; visual metadata where available)",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv ID found via arxiv-api title search (comment: 'To appear at AAAI 2026'); Crossref abstract read in full. The +8.21% P@1 figure and 'four public text-only datasets' come from the Crossref abstract; the dataset names were not read. No taxonomy; M = cross-modal-in-domain."
+  },
+  {
+    "key": "he2026tara",
+    "type": "inproceedings",
+    "title": "Taxonomy-Aware Representation Alignment for Hierarchical Visual Recognition with Large Multimodal Models",
+    "authors": [
+      "He, Hulingxiao",
+      "Tan, Zhi",
+      "Peng, Yuxin"
+    ],
+    "year": 2026,
+    "venue": "CVPR 2026",
+    "arxiv_id": "2603.00431",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2603.00431",
+    "pdf_url": "https://arxiv.org/pdf/2603.00431",
+    "verified_how": "arxiv-api",
+    "abstract": "TARA injects taxonomic knowledge into large multimodal models for hierarchical visual recognition, where the model must output a consistent coarse-to-fine label path, including for novel categories with few or no images. Intermediate visual representations are aligned with those of biology foundation models trained by hierarchical contrastive learning, and the first answer token is aligned with the ground-truth label.",
+    "description_uk": "Генеративний (LMM) підхід до ієрархічного розпізнавання зображень: модель видає шлях міток у таксономічному дереві, а таксономічна структура вноситься через вирівнювання проміжних представлень із біологічними фундаментальними моделями, навченими ієрархічним контрастним навчанням. Для огляду це приклад R=4 (ієрархія як ціль виводу) у мультимодальному генеративному режимі та перенос структури з іншої (біологічної) моделі — межа між осями ієрархії, модальності й переносу. Використовує явну таксономію (given-taxonomy).",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "longtail"
+    ],
+    "sections": [
+      10,
+      7.7,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "transfer (biology foundation-model representations; few/zero-shot novel categories)",
+      "M": "image (LMM input image, generated textual label path)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Venue taken from the arXiv comment 'Published as a conference paper at CVPR 2026'; as of 2026-09 DBLP lists only the CoRR record and Crossref has no IEEE DOI — a CVPR DOI may appear later. R could also be coded 3 (alignment loss); coded 4 because the hierarchy is the prediction target."
+  },
+  {
+    "key": "li2025hierarchyaware",
+    "type": "misc",
+    "title": "Hierarchy-Aware Fine-Tuning of Vision-Language Models",
+    "authors": [
+      "Li, Jiayu",
+      "Gangireddy, Rajesh",
+      "Akcay, Samet",
+      "Cheng, Wei",
+      "Hu, Juhua"
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "arxiv_id": "2512.21529",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2512.21529",
+    "pdf_url": "https://arxiv.org/pdf/2512.21529",
+    "verified_how": "arxiv-api",
+    "abstract": "A parameter-efficient (LoRA) fine-tuning scheme that adapts a VLM to a label taxonomy with two structural losses in the shared image-text embedding space: Tree-Path KL divergence aligns predictions along the ground-truth root-to-leaf path, and Hierarchy-Sibling Smoothed Cross-Entropy encourages consistency among sibling classes. Gains are reported in Full-Path Accuracy and Tree-based Inconsistency Error.",
+    "description_uk": "Ієрархічно-обізнане донавчання VLM: дві функції втрат (уздовж шляху в дереві та між сусідами-сиблінгами) працюють у спільному просторі вбудовувань зображень і тексту, а адаптуються лише LoRA-параметри. Для огляду — чистий приклад R=3 (ієрархія як доданок втрат) у мультимодальній моделі та джерело метрик узгодженості (Full-Path Accuracy, Tree-based Inconsistency Error) для секції 12. Явна таксономія використовується.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "metrics"
+    ],
+    "sections": [
+      10,
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "image (VLM shared embedding; textual class prompts)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Preprint only: no venue found in DBLP/Crossref as of 2026-09. Benchmarks and label counts not read."
+  },
+  {
+    "key": "xia2025hgclip",
+    "type": "inproceedings",
+    "title": "HGCLIP: Exploring Vision-Language Models with Graph Representations for Hierarchical Understanding",
+    "authors": [
+      "Xia, Peng",
+      "Yu, Xingtong",
+      "Hu, Ming",
+      "Ju, Lie",
+      "Wang, Zhiyong",
+      "Duan, Peibo",
+      "Ge, Zongyuan"
+    ],
+    "year": 2025,
+    "venue": "COLING 2025 (pp. 269–280)",
+    "arxiv_id": "2311.14064",
+    "doi": null,
+    "url": "https://aclanthology.org/2025.coling-main.19/",
+    "pdf_url": "https://arxiv.org/pdf/2311.14064",
+    "verified_how": "dblp",
+    "abstract": "HGCLIP builds the class hierarchy as a graph whose nodes hold textual or image features of each category and passes it through a graph encoder, so that text features absorb hierarchical structure while image features are sharpened by attention over class prototypes. Improvements are reported on 11 visual recognition benchmarks at multiple granularities.",
+    "description_uk": "Ієрархію класів кодовано графовою нейромережею поверх CLIP-вбудовувань міток і прототипів зображень, що дає ієрархічно-обізнані текстові ознаки міток без зміни функції втрат. Для огляду це представник лінії «структура → ознаки міток» у VLM (споріднено з 7.5 label-features) і приклад того, як явну таксономію можна використати в моделі, а не лише в індексі. Використовує явну таксономію.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      10,
+      8,
+      7.5
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features (graph-encoded class text/prototypes)",
+      "M": "image (CLIP; textual class nodes)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv ID verified via arxiv-api (comment 'COLING 2025'); DBLP confirms conf/coling 2025, pp. 269–280, ACL Anthology 2025.coling-main.19. R is borderline: the hierarchy enters via a graph encoder on label representations rather than as a loss term or hard constraint — coder may prefer a distinct 'representation' role."
+  },
+  {
+    "key": "koloski2026maple",
+    "type": "misc",
+    "title": "MAPLE: Multi-Path Adaptive Propagation with Level-Aware Embeddings for Hierarchical Multi-Label Image Classification",
+    "authors": [
+      "Koloski, Boshko",
+      "Stoimchev, Marjan",
+      "Levatić, Jurica",
+      "Kocev, Dragi",
+      "Džeroski, Sašo"
+    ],
+    "year": 2026,
+    "venue": "arXiv (accepted workshop paper, REO: Advances in Representation Learning for Earth Observation, EurIPS)",
+    "arxiv_id": "2603.29784",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2603.29784",
+    "pdf_url": "https://arxiv.org/pdf/2603.29784",
+    "verified_how": "arxiv-api",
+    "abstract": "MAPLE targets hierarchical multi-label image classification in remote sensing where one image can activate several taxonomic branches. It initialises label embeddings from graph-aware textual descriptions, encodes the hierarchy with GCNs, fuses semantic priors with visual evidence adaptively, and selects a loss per hierarchy level; gains of up to +42% in few-shot regimes are reported on CORINE-aligned datasets with 2.6% extra parameters.",
+    "description_uk": "Ієрархічна мультиміткова класифікація зображень (Earth observation) з багатошляховими мітками: текстові описи вузлів таксономії CORINE ініціалізують вбудовування міток, GCN кодує структуру, а рівнево-адаптивна ціль обирає втрати для кожного рівня. Для огляду це мультимодальний (текст описів міток + зображення) приклад поєднання R=3 і ознак міток у режимі малих даних, дотичний до довгого хвоста через few-shot. Використовує явну таксономію.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "longtail"
+    ],
+    "sections": [
+      10,
+      8,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features (textual node descriptions) / few-shot",
+      "M": "cross-modal-in-domain (image input; textual label semantics fused)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Workshop paper per arXiv comment ('accepted workshow [sic] paper at EurIPS'); no DOI in Crossref as of 2026-09. Label space is small (remote-sensing scene taxonomies), so it is outside the XMC scale regime — included for the hierarchy×modality mechanism only."
+  },
+  {
+    "key": "radford2021clip",
+    "type": "inproceedings",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "authors": [
+      "Radford, Alec",
+      "Kim, Jong Wook",
+      "Hallacy, Chris",
+      "Ramesh, Aditya",
+      "Goh, Gabriel",
+      "Agarwal, Sandhini",
+      "Sastry, Girish",
+      "Askell, Amanda",
+      "Mishkin, Pamela",
+      "Clark, Jack",
+      "Krueger, Gretchen",
+      "Sutskever, Ilya"
+    ],
+    "year": 2021,
+    "venue": "ICML 2021 (PMLR 139, pp. 8748–8763)",
+    "arxiv_id": "2103.00020",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v139/radford21a.html",
+    "pdf_url": "http://proceedings.mlr.press/v139/radford21a/radford21a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "CLIP learns image and text encoders jointly by predicting which caption matches which image over 400M web pairs, then uses natural-language class names for zero-shot transfer to over 30 downstream vision datasets, often matching fully supervised baselines.",
+    "description_uk": "Базова двоенкодерна модель «зображення ↔ текст», на якій побудовано майже всі ієрархічно-обізнані VLM-методи огляду (HGCLIP, ProTeCt, hierarchy-aware fine-tuning) і візуальні гілки мультимодального XMC (ViXML). Для огляду важлива як спільний простір вбудовувань, що робить текстову назву мітки універсальним «інтерфейсом» між модальностями, — передумова для узагальнення таксономії з тексту на зображення. Явної таксономії не використовує.",
+    "relevance": "positioning",
+    "axes": [
+      "modality"
+    ],
+    "sections": [
+      10,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "transfer (zero-shot via language)",
+      "M": "cross-modal-in-domain"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arxiv-api confirmed title/authors; PMLR page confirmed ICML 2021, volume 139, pages 8748–8763. Crossref has no DOI for PMLR volumes."
+  },
+  {
+    "key": "ridnik2021imagenet21k",
+    "type": "inproceedings",
+    "title": "ImageNet-21K Pretraining for the Masses",
+    "authors": [
+      "Ridnik, Tal",
+      "Ben-Baruch, Emanuel",
+      "Noy, Asaf",
+      "Zelnik-Manor, Lihi"
+    ],
+    "year": 2021,
+    "venue": "NeurIPS 2021 Datasets and Benchmarks Track",
+    "arxiv_id": "2104.10972",
+    "doi": null,
+    "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/98f13708210194c475687be6106a3b84-Abstract-round1.html",
+    "pdf_url": "https://arxiv.org/pdf/2104.10972",
+    "verified_how": "dblp",
+    "abstract": "The paper makes ImageNet-21K pretraining accessible through a preprocessing pipeline and a 'semantic softmax' training scheme that exploits the WordNet hierarchy of the label set, showing gains for many architectures (including ViT and Mixer) and downstream tasks, with code and weights released.",
+    "description_uk": "Практична схема донавчання на ImageNet-21K, у якій ієрархія WordNet стає частиною функції втрат (semantic softmax) для простору ~21 тис. класів. Для огляду — найбільший загальнодоступний образний бенчмарк із заданою таксономією (секція 11.2) та приклад R=3 в уні-модальному образному режимі, що є природною «образною» парою для ієрархічних текстових колекцій.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "data",
+      "scale"
+    ],
+    "sections": [
+      11.2,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (WordNet)",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP: NeurIPS Datasets and Benchmarks 2021 (author name rendered 'Lihi Zelnik' in the DBLP conference record, 'Zelnik-Manor' on arXiv). Class count (~21K) is implied by the dataset name only; exact figure not read, so max_L left null."
+  },
+  {
+    "key": "bertinetto2020mistakes",
+    "type": "inproceedings",
+    "title": "Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks",
+    "authors": [
+      "Bertinetto, Luca",
+      "Mueller, Romain",
+      "Tertikas, Konstantinos",
+      "Samangooei, Sina",
+      "Lord, Nicholas A."
+    ],
+    "year": 2020,
+    "venue": "CVPR 2020 (pp. 12503–12512)",
+    "arxiv_id": "1912.09393",
+    "doi": "10.1109/CVPR42600.2020.01252",
+    "url": "https://doi.org/10.1109/CVPR42600.2020.01252",
+    "pdf_url": "https://arxiv.org/pdf/1912.09393",
+    "verified_how": "crossref",
+    "abstract": "Revisits mistake severity in image classification: rather than treating all wrong classes as equally wrong, two simple modifications of cross-entropy (hierarchical cross-entropy and hierarchy-derived soft labels) exploit graph distances in the class taxonomy, evaluated on tieredImageNet and iNaturalist'19.",
+    "description_uk": "Класична робота про «кращі помилки»: ієрархія класів входить у функцію втрат і в метрики (середня відстань помилки в дереві) на образних бенчмарках із глибокою таксономією — tieredImageNet (WordNet) та iNaturalist'19. Для огляду це джерело ієрархічних метрик (секція 12), опорних образних датасетів для 11.2 і приклад R=3 у чисто образній модальності, з яким порівнюються VLM-методи (ProTeCt, HAPrompts).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "metrics",
+      "data"
+    ],
+    "sections": [
+      8,
+      12,
+      11.2
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (WordNet / iNaturalist taxonomy)",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref bibliographic query returned the CVPR 2020 record (DOI, pages) with the identical author list to arXiv. Class counts of tieredImageNet/iNaturalist'19 not read."
+  },
+  {
+    "key": "li2026crossdomainhtc",
+    "type": "article",
+    "title": "Your Next State-of-the-Art Could Come from Another Domain: A Cross-Domain Analysis of Hierarchical Text Classification",
+    "authors": [
+      "Li, Nan",
+      "Kang, Bo",
+      "De Bie, Tijl"
+    ],
+    "year": 2026,
+    "venue": "Machine Learning, 115(4), article 80",
+    "arxiv_id": null,
+    "doi": "10.1007/s10994-025-06993-w",
+    "url": "https://doi.org/10.1007/s10994-025-06993-w",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A unified framework translates hierarchical text classification methods developed in separate application domains (ICD coding, IPC patent tagging, EUROVOC legal descriptors, etc.) into a common architectural language, benchmarks them across domains, and synthesises a new state-of-the-art HTC model by combining submodules from the medical and legal domains.",
+    "description_uk": "Крос-доменний аналіз ієрархічної текстової класифікації: методи з медичної (ICD), патентної (IPC) та правової (EUROVOC) сфер зведено до спільної архітектурної мови, проведено крос-доменний бенчмарк і показано, що комбінація модулів із різних доменів дає новий SOTA. Для огляду це найближчий аналог нашої матриці покриття (секція 4) і аргумент, що перенос між доменами стосується архітектурних компонентів, а не лише даних; водночас «домен» тут — прикладна сфера, а не модальність, що треба чітко розмежувати в секції 10.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      10,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (ICD/IPC/EUROVOC)",
+      "R": null,
+      "W": null,
+      "M": "text (cross-domain = across application domains, single modality)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Found via web search, verified by Crossref DOI (journal 'Machine Learning', vol. 115, issue 4, article 80, issued 2026-04; Crossref lists online 2025). arXiv preprint not checked. R/W left null: it is a survey/benchmark, not a single method."
+  },
+  {
+    "key": "ai2026hierars",
+    "type": "article",
+    "title": "HieraRS: A Hierarchical Segmentation Paradigm for Remote Sensing Enabling Multigranularity Interpretation and Cross-Domain Transfer",
+    "authors": [
+      "Ai, Tianlong",
+      "Liu, Tianzhu",
+      "Jiang, Haochen",
+      "Gu, Yanfeng"
+    ],
+    "year": 2026,
+    "venue": "IEEE Transactions on Geoscience and Remote Sensing, 64, pp. 1–19",
+    "arxiv_id": "2507.08741",
+    "doi": "10.1109/TGRS.2026.3673962",
+    "url": "https://doi.org/10.1109/TGRS.2026.3673962",
+    "pdf_url": "https://arxiv.org/pdf/2507.08741",
+    "verified_how": "crossref",
+    "abstract": "HieraRS replaces flat land-cover/land-use classification with hierarchical multi-level prediction enforced by a bidirectional hierarchical consistency constraint, and introduces TransLU, a dual-branch cross-domain transfer framework that shares knowledge and aligns semantics between datasets whose label hierarchies differ; a large multi-modal hierarchical land-use dataset (MM-5B) is released.",
+    "description_uk": "Єдина знайдена робота, де перенос між доменами явно оперує ГЕТЕРОГЕННИМИ ієрархіями міток: TransLU встановлює семантичні відповідності між деревами класів джерела й цілі та переносить модель під іншу таксономію. Для огляду це найближчий існуючий прецедент «переносу структури міток» (секція 10), хоч і в сегментації дистанційного зондування, а не в класифікації документів; ієрархія використовується як жорстке обмеження узгодженості (R=2) поверх заданої таксономії.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      10,
+      8,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (heterogeneous per domain)",
+      "R": 2,
+      "W": "transfer",
+      "M": "cross-domain (image→image, different label hierarchies; multi-sensor imagery)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv page (v3, 2026-03) title reads 'Multi-Granularity'; the TGRS record (Crossref, vol. 64, pp. 1–19, 2026) reads 'Multigranularity' — the journal title is used here. 'Multi-modal' in MM-5B refers to remote-sensing modalities, not text; task is segmentation, so it is outside XMC proper and included only as the located instance of cross-domain label-hierarchy transfer."
+  },
+  {
+    "key": "gong2022tacs",
+    "type": "inproceedings",
+    "title": "TACS: Taxonomy Adaptive Cross-Domain Semantic Segmentation",
+    "authors": [
+      "Gong, Rui",
+      "Danelljan, Martin",
+      "Dai, Dengxin",
+      "Paudel, Danda Pani",
+      "Chhatkuli, Ajad",
+      "Yu, Fisher",
+      "Van Gool, Luc"
+    ],
+    "year": 2022,
+    "venue": "ECCV 2022 (LNCS, pp. 19–35)",
+    "arxiv_id": "2109.04813",
+    "doi": "10.1007/978-3-031-19830-4_2",
+    "url": "https://doi.org/10.1007/978-3-031-19830-4_2",
+    "pdf_url": "https://arxiv.org/pdf/2109.04813",
+    "verified_how": "crossref",
+    "abstract": "Introduces the taxonomy-adaptive cross-domain setting in which source and target datasets use inconsistent label taxonomies (open, coarse-to-fine, implicitly overlapping), and addresses it jointly at the image level (uncertainty-rectified contrastive learning) and the label level (bilateral mixed sampling plus relabelling to unify and align label spaces).",
+    "description_uk": "Формалізує задачу адаптації між доменами, коли простори міток джерела й цілі описані РІЗНИМИ таксономіями (зокрема «груба → тонка»), і поєднує адаптацію на рівні зображень з узгодженням просторів міток. Для огляду це концептуальна рамка для того, як може виглядати перенос таксономії між доменами/номенклатурами (напр., між класифікаторами закупівель), навіть якщо сама робота — про сегментацію; варіант «coarse-to-fine taxonomy» безпосередньо відповідає ієрархічному сценарію.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      10,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (source and target differ)",
+      "R": 2,
+      "W": "transfer",
+      "M": "cross-domain (image→image, inconsistent taxonomies)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Recalled from memory, then confirmed: arXiv abstract page (comment 'Accepted by ECCV 2022') and Crossref DOI record (LNCS 'Computer Vision – ECCV 2022', pp. 19–35, same seven authors). Later follow-ups seen in search but NOT verified: DynAlign (arXiv 2501.16410), 'Cross-Domain Semantic Segmentation on Inconsistent Taxonomy using VLMs' (arXiv 2408.02261), 'Taxonomy Adaptive Cross-Domain Adaptation in Medical Imaging via Optimization Trajectory Distillation'."
+  },
+  {
+    "key": "gross2025crossplatform",
+    "type": "inproceedings",
+    "title": "Cross-Platform E-Commerce Product Categorization and Recategorization: A Multimodal Hierarchical Classification Approach",
+    "authors": [
+      "Gross, Lotte",
+      "Walter, Rebecca",
+      "Zoppi, Nicole",
+      "Justus, Adrien",
+      "Gambetti, Alessandro",
+      "Han, Qiwei",
+      "Kaiser, Maximilian"
+    ],
+    "year": 2025,
+    "venue": "IEEE International Conference on Big Data (BigData) 2025 (pp. 2549–2554)",
+    "arxiv_id": "2508.20013",
+    "doi": "10.1109/BigData66926.2025.11402414",
+    "url": "https://doi.org/10.1109/BigData66926.2025.11402414",
+    "pdf_url": "https://arxiv.org/pdf/2508.20013",
+    "verified_how": "dblp",
+    "abstract": "On 271,700 fashion products from 40 e-commerce platforms, the authors compare early, late and attention fusion of RoBERTa text, ViT image and CLIP joint embeddings inside a hierarchical classifier with dynamic masking for taxonomic consistency; CLIP embeddings with MLP late fusion give the best hierarchical F1, and a self-supervised clustering pipeline discovers finer sub-types. Simpler fusion generalises better to unseen platforms.",
+    "description_uk": "Прикладне дослідження мультимодальної ієрархічної категоризації товарів із 40 платформ: текст + зображення + CLIP, ієрархічний класифікатор із динамічним маскуванням, що забороняє таксономічно неузгоджені прогнози, і перевірка узагальнення на невидимі платформи. Для огляду це найближчий за постановкою аналог класифікації тендерів за CPV (товарна номенклатура, кілька модальностей, перенос між джерелами даних), хоча простір міток невеликий; дає емпіричний сигнал, що прості схеми злиття стійкіші при переносі між доменами. Використовує явну таксономію.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "data"
+    ],
+    "sections": [
+      10,
+      11.2
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "cross-modal-in-domain (text+image; cross-platform generalisation within e-commerce)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv page (comment 'Accepted at IEEE BigData 2025') and DBLP conference record with IEEE DOI agree on authors. Dataset size 271,700 is from the abstract; number of categories/levels not read, so max_L null. Hierarchical F1 98.59% quoted in abstract."
+  },
+  {
+    "key": "chen2025taxonomyllm",
+    "type": "inproceedings",
+    "title": "Leveraging Taxonomy and LLMs for Improved Multimodal Hierarchical Classification",
+    "authors": [
+      "Chen, Shijing",
+      "Bouadjenek, Mohamed Reda",
+      "Naseem, Usman",
+      "Suleiman, Basem",
+      "Jameel, Shoaib",
+      "Salim, Flora D.",
+      "Hacid, Hakim",
+      "Razzak, Imran"
+    ],
+    "year": 2025,
+    "venue": "COLING 2025 (pp. 6244–6254)",
+    "arxiv_id": "2501.06827",
+    "doi": null,
+    "url": "https://aclanthology.org/2025.coling-main.417/",
+    "pdf_url": "https://arxiv.org/pdf/2501.06827",
+    "verified_how": "dblp",
+    "abstract": "Proposes a taxonomy-embedded, LLM-agnostic 'transitional' framework for multi-level hierarchical classification of multimodal inputs, whose central property is enforcing consistency of predictions across hierarchy levels instead of using independent per-level output heads; evaluated on the multimodal e-commerce product dataset MEP-3M.",
+    "description_uk": "LLM-орієнтований підхід до багаторівневої ієрархічної класифікації мультимодальних товарів (MEP-3M), де таксономію вбудовано у сам ланцюжок переходів між рівнями, щоб виключити неузгоджені прогнози «батько–нащадок». Для огляду це приклад R=2 (жорстке обмеження узгодженості) у мультимодальному генеративному/LLM режимі (секція 7.7 × 10) і ще один товарний бенчмарк з ієрархією для 11.2. Використовує явну таксономію.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "data"
+    ],
+    "sections": [
+      10,
+      7.7,
+      8,
+      11.2
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "none",
+      "M": "cross-modal-in-domain (MEP-3M image+text)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Author order follows the DBLP/ACL Anthology conference record; the arXiv listing orders Jameel before Naseem. MEP-3M label count and hierarchy depth not read. Mechanism details beyond the abstract ('transitional' framework) not verified."
+  },
+  {
+    "key": "wu2024protect",
+    "type": "inproceedings",
+    "title": "ProTeCt: Prompt Tuning for Taxonomic Open Set Classification",
+    "authors": [
+      "Wu, Tz-Ying",
+      "Ho, Chih-Hui",
+      "Vasconcelos, Nuno"
+    ],
+    "year": 2024,
+    "venue": "CVPR 2024 (pp. 16531–16540)",
+    "arxiv_id": "2306.02240",
+    "doi": "10.1109/CVPR52733.2024.01564",
+    "url": "https://doi.org/10.1109/CVPR52733.2024.01564",
+    "pdf_url": "https://arxiv.org/pdf/2306.02240",
+    "verified_how": "crossref",
+    "abstract": "Shows that few-shot prompt tuning of CLIP produces predictions that are correct at the leaf level yet inconsistent at coarser taxonomy levels, defines the taxonomic open-set setting with two consistency metrics (Hierarchical Consistent Accuracy and Mean Treecut Accuracy), and proposes ProTeCt, a prompt-tuning regulariser that calibrates predictions across label-set granularities without hurting leaf accuracy.",
+    "description_uk": "Виявляє, що донавчання підказок CLIP не гарантує узгодженості прогнозів між рівнями таксономії, вводить метрики HCA та MTA і калібрувальний доданок втрат ProTeCt, сумісний з існуючими методами prompt tuning. Для огляду — ключове джерело метрик ієрархічної узгодженості для VLM (секція 12) та приклад R=3 у мультимодальній моделі; показує, що ієрархічні вимоги не «безкоштовні» навіть за наявності спільного текст-образ простору.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "modality",
+      "metrics"
+    ],
+    "sections": [
+      10,
+      8,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "transfer (few-shot prompt tuning of CLIP)",
+      "M": "image (CLIP; textual prompts per class)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv page (comment 'Accepted to CVPR 2024') and Crossref CVPR 2024 record (DOI, pages 16531–16540) agree. Datasets used not read."
+  }
+]

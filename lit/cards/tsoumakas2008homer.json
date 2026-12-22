@@ -1,0 +1,145 @@
+{
+ "key": "tsoumakas2008homer",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "At every node the node's labels 'are distributed into k disjoint subsets', recursively down to singleton leaves, so each label lies in exactly one leaf/path (§2, p. 3).",
+  "G": "Partition produced by the new balanced k-means over binary label-by-example incidence vectors (Euclidean distance to mean centroids, §3, p. 6); no external taxonomy is used anywhere.",
+  "R": "Children meta-labels are the training targets of the node classifier h_n and inference forwards x to child c only if µ_c is predicted by the parent — a top-down hard constraint (§2, pp. 2–3); the same tree secondarily acts as a speed index (O(log_k|L|), §2.1) → R=1 secondary.",
+  "W": "No tail mechanism; balance of cluster sizes is motivated by 'a more balanced example distribution' (Abstract) but is structural, not reweighting; no PSP.",
+  "M": "delicious = web-page text (500 discrete attributes); mediamill = 120 numeric video-annotation features (Table 1, p. 7); coded by the primary text collection."
+ },
+ "conflict_resolution": "Index hints: hier-htc ⟨disjoint, learned, R=1, none, 'text/video'⟩ vs partition-ann ⟨disjoint, learned, R=2, none, text⟩. Resolved from text: R=2 because meta-labels are per-node training targets and inference is parent-gated (§2); M=text (mediamill is video features, noted). Index axis 'hybrid' not adopted: by the rubric definition HOMER is tree + naive-Bayes BR only → hybrid=false.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 983,
+ "max_L_source": "Table 1, p. 7 (delicious: 983 labels; mediamill: 101)",
+ "datasets": [
+  {
+   "name": "delicious",
+   "L": 983,
+   "N": 12920,
+   "source": "Table 1, p. 7 (train 12,920 / test 3,185)"
+  },
+  {
+   "name": "mediamill",
+   "L": 101,
+   "N": 30993,
+   "source": "Table 1, p. 7 (train 30,993 / test 12,914)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Hamming loss (BR baseline)",
+   "value": 0.282,
+   "dataset": "delicious",
+   "source": "§5.1, p. 8"
+  },
+  {
+   "metric": "micro-F (BR baseline)",
+   "value": 0.081,
+   "dataset": "delicious",
+   "source": "§5.1, p. 8"
+  },
+  {
+   "metric": "Hamming loss (BR baseline)",
+   "value": 0.331,
+   "dataset": "mediamill",
+   "source": "§5.1, p. 8"
+  },
+  {
+   "metric": "micro-F (BR baseline)",
+   "value": 0.157,
+   "dataset": "mediamill",
+   "source": "§5.1, p. 8"
+  },
+  {
+   "metric": "Training time BR (min)",
+   "value": 24.6,
+   "dataset": "delicious",
+   "source": "§5.2, p. 10"
+  },
+  {
+   "metric": "Testing time BR (min, 983 classifiers)",
+   "value": 69.4,
+   "dataset": "delicious",
+   "source": "§5.3, p. 11"
+  },
+  {
+   "metric": "HOMER variants vs BR",
+   "value": null,
+   "dataset": "delicious / mediamill",
+   "source": "§5.1, pp. 8–9: all HOMER variants beat BR on both metrics; ordering B>R>K on delicious, K>B>R on mediamill (values only in Fig. 3–4)"
+  }
+ ],
+ "complexity": {
+  "train": "O(f(|L|) + |L|), f = balanced-clustering cost; balanced k-means O(|L_n||D_n| + |L_n|^2) per node; (|L|-1)/(k-1) internal nodes",
+  "inference": "O(log_k |L|) under sparse-output assumptions",
+  "memory": "not analysed",
+  "source": "§2.1, p. 4; §3.1, p. 6"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none: k disjoint label subsets per node, recursive to singleton leaves",
+  "similarity_source": "label co-occurrence: each label = binary incidence vector over the node's examples D_n; Euclidean distance to mean centroid (§3, p. 6)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "hard size cap ≈|L_n|/k per cluster; furthest label cascades to next-nearest cluster (§3, pp. 5–6); variants HOMER-R (random even) and HOMER-K (unconstrained k-means) as ablations (§4)",
+  "overlap_degree_m": 1,
+  "build_cost": "O(|L_n||D_n| + |L_n|^2) per node, O(f(|L|)) overall via geometric series (§2.1, §3.1); static tree, no rebuild",
+  "tail_effect": "indirect only: balancing meant to counter per-label imbalance; HOMER-B best on delicious (983 labels) but HOMER-K best on mediamill (101) — 'balancing is more important as the number of labels increase' (§5.1, p. 9); no per-label tail metric"
+ },
+ "quotes": [
+  {
+   "text": "linear training and logarithmic testing complexities with respect to |L|",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the labels of the current node are distributed into k disjoint subsets",
+   "loc": "§2, p. 3"
+  },
+  {
+   "text": "labels should be evenly distributed to k subsets",
+   "loc": "§2, p. 3"
+  },
+  {
+   "text": "HOMER retains the complexity of the balanced clustering algorithm",
+   "loc": "§2.1, p. 4"
+  },
+  {
+   "text": "balancing is more important as the number of labels increase",
+   "loc": "§5.1, p. 9"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2008,
+ "code_available": null,
+ "notes": "Genealogical root of learned disjoint label-space partitioning (→ Parabel balanced 2-means, Bonsai k-means, PECOS indexer, iHOMER online). Pre-XMC scale (983 labels), Hamming loss / micro-F protocol. Venue string 'MMD'08' not confirmed by the PDF header; no registry record. Balanced clustering there = hard size cap, unlike Bonsai's unconstrained k-means; similarity = label co-occurrence (same space as Bonsai's 'label co-occurrence' option), unlike Parabel's feature-space label centroids."
+}

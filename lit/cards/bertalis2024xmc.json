@@ -1,0 +1,41 @@
+{"key": "bertalis2024xmc", "is_method": false, "full_text": "full",
+ "P": null, "G": null, "R": null, "W": null, "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {"P": "не метод; порівнювані XML-системи (XR-Transformer, CascadeXML) — disjoint k-means дерево над ознаками міток (Sec. 2, p. 3); HTC-системи (HGCLR, HBGL) — none", "G": "XML-сторона — learned (k-means, Table 1 p. 4); HTC-сторона — given-taxonomy датасетів WoS/NYT/RCV1", "R": "XML-сторона — 1 (дерево лише скорочує кандидатів); HTC-сторона — 3 (ієрархія в контрастивній втраті/графовому кодуванні)", "W": "none — жодного механізму хвоста не досліджено", "M": "text"},
+ "conflict_resolution": "Індекс: hier-htc 'compares none vs learned-index', hier-losses 'disjoint/given-taxonomy/R=1', xmc-dense-llm 'disjoint/learned/R=1'. Текст: XML-дерево будується k-means над ознаками міток (learned), кожна мітка в одному кластері (disjoint), роль — індекс (R=1); 'given-taxonomy' стосується лише HTC-датасетів. Стаття є протоколом перехресної оцінки, тому is_method=false, P..M=null; коди порівнюваних систем — у coding_justification.",
+ "hybrid": false, "hybrid_components": [], "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": true, "partition_pipeline": false,
+ "max_L": 670091, "max_L_source": "Table 2, p. 5 (Amazon-670K: 670,091 labels)",
+ "datasets": [
+  {"name": "WoS", "L": 141, "N": 46985, "source": "Table 2, p. 5 (30,070 train / 7,518 val / 9,397 test; avg 2.00 labels)"},
+  {"name": "NYT", "L": 166, "N": 36471, "source": "Table 2, p. 5 (23,345 / 5,834 / 7,292; avg 7.60)"},
+  {"name": "RCV1-v2", "L": 103, "N": 804414, "source": "Table 2, p. 5 (20,833 / 2,316 / 781,265; avg 3.24)"},
+  {"name": "Wiki10-31K", "L": 30938, "N": 20762, "source": "Table 2, p. 5 (14,146 train / 6,616 test; avg 18.64)"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1493021, "source": "Table 2, p. 5 (1,186,239 / 306,782; avg 5.04)"},
+  {"name": "Amazon-670K", "L": 670091, "N": 643474, "source": "Table 2, p. 5 (490,449 / 153,025; avg 5.45)"}
+ ],
+ "metrics": [
+  {"metric": "R-Precision (CascadeXML)", "value": 84.61, "dataset": "NYT", "source": "Table 3 top, p. 5"},
+  {"metric": "R-Precision (HGCLR)", "value": 84.22, "dataset": "NYT", "source": "Table 3 top, p. 5"},
+  {"metric": "R-Precision (HBGL** synthetic tree)", "value": 77.72, "dataset": "NYT", "source": "Table 3 top, p. 5"},
+  {"metric": "R-Precision (HBGL native taxonomy)", "value": 75.93, "dataset": "NYT", "source": "Table 3 top, p. 5"},
+  {"metric": "R-Precision (HGCLR)", "value": 86.44, "dataset": "WoS", "source": "Table 3 middle, p. 5"},
+  {"metric": "R-Precision (XR-Transformer)", "value": 38.93, "dataset": "Wiki10-31K", "source": "Table 4 top, p. 6"},
+  {"metric": "R-Precision (HBGL)", "value": 26.83, "dataset": "Wiki10-31K", "source": "Table 4 top, p. 6"},
+  {"metric": "R-Precision (CascadeXML)", "value": 83.13, "dataset": "AmazonCat-13K", "source": "Table 4 middle, p. 6"},
+  {"metric": "R-Precision (HBGL)", "value": 54.67, "dataset": "AmazonCat-13K", "source": "Table 4 middle, p. 6"},
+  {"metric": "P@1 (XR-Transformer)", "value": 49.17, "dataset": "Amazon-670K", "source": "Table 4 bottom, p. 6"},
+  {"metric": "R-Precision (XR-Transformer)", "value": 39.91, "dataset": "Amazon-670K", "source": "Table 4 bottom, p. 6"},
+  {"metric": "P@1 (CascadeXML)", "value": 47.86, "dataset": "Amazon-670K", "source": "Table 4 bottom, p. 6"},
+  {"metric": "R-Precision, HBGL/HGCLR", "value": null, "dataset": "Amazon-670K", "source": "Table 4 bottom, p. 6 (†: не отримано; HBGL — навіть на 30k підвибірці, p. 7)"},
+  {"metric": "R-Precision Leaf-Runs (CascadeXML)", "value": 74.32, "dataset": "NYT", "source": "Table 5, p. 6"},
+  {"metric": "R-Precision Leaf-Runs (HBGL)", "value": 8.94, "dataset": "RCV1-V2", "source": "Table 5, p. 6"}
+ ],
+ "complexity": {"train": "HGCLR: O(n²) за числом міток n у графовому кодуванні та контрастивному навчанні (щільна увага) — не завершив жодного XML-експерименту (Sec. 5.2, p. 6)", "inference": null, "memory": "HGCLR — переповнення пам'яті GPU уже при L=13,330; HBGL — відмова при L=670,091 навіть на 30k підвибірці (Sec. 5.2 p. 6; Sec. 6 p. 7)", "source": "Sec. 5.2 p. 6; Sec. 6 p. 7"},
+ "quotes": [
+  {"text": "XML models, with their internally constructed hierarchy, are very effective HTC models", "loc": "Abstract, p. 1"},
+  {"text": "HTC methods are not designed to deal with extremely large label spaces", "loc": "Sec. 5.2, p. 6"},
+  {"text": "does not produce results on the Amazon-670K dataset, even on a 30k subset", "loc": "Sec. 6, p. 7"}
+ ],
+ "sections": ["4", "5", "7.3", "7.8", "8.1", "8.6", "11", "12"], "tables": ["T7", "T10", "T12", "T13"],
+ "year": 2024, "code_available": true,
+ "notes": "Протокол перехресної оцінки HTC↔XML (HGCLR, HBGL vs XR-Transformer, CascadeXML) на 3+3 колекціях. Ключові факти для 8.6: (1) XML-моделі зі штучним k-means деревом конкурентні як HTC — CascadeXML найкращий на NYT (R-Prec 84.61 vs HGCLR 84.22, Table 3 p. 5); (2) синтетичне дерево замість рідної таксономії ПОКРАЩУЄ HBGL на NYT (+1.79 R-Prec, +2.05 P@1, p. 5); (3) межа масштабу HTC: HGCLR O(n²) — жодного XML-результату; HBGL R-Prec 26.83 на Wiki10-31K і 54.67 на AmazonCat-13K (відрив 28.46 від CascadeXML), відмова на Amazon-670K навіть із 30k підвибіркою (p. 6–7). T12: пропонують P@k + R-Precision як спільну метрику; F1 у Table 6 p. 10. T13: числа CascadeXML з оригінальної статті не відтворено (−3.76 на Amazon-670K, p. 7). Хвіст/PSP не вимірювали. Код: 'Source code is available on EasyChair' (Abstract, p. 1). Synthetic-tree branching factors Table 1 p. 4: Wiki10-31K 512/8/7.6; AmazonCat-13K 256/8/6.3; Amazon-670K 1024/8/8/10.2."}

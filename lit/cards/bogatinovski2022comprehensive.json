@@ -1,0 +1,180 @@
+{
+ "key": "bogatinovski2022comprehensive",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (empirical benchmark); the only label-space partitioning among compared methods is HOMER's learned balanced-clustering tree (§3.1, p. 7) and RAkEL's random label subsets",
+  "G": "not a method; no given taxonomy in any of the 42 datasets as used; hierarchies appear only as learned structures (HOMER, PCT)",
+  "R": "not a method; no hierarchical loss or structure-aware objective is part of the study; no hierarchical evaluation measure",
+  "W": "not a method; tail/rarity not treated ('rare' 0 hits, 'imbalanc' 2, propensity 0)",
+  "M": "not a method; multi-domain feature-vector datasets — biology (GO/localisation), text (news topics, medical reports, review tags), multimedia (image scenes, audio genre/emotion), medicine, chemistry (§2.1, p. 3); no cross-modal transfer"
+ },
+ "conflict_resolution": "No taxonomy hints. Index counts 26/42/20 (from arXiv abstract) confirmed; §6 (p. 18) refines 20 = 18 predictive measures + 2 efficiency criteria. Year: index says 2022 (ESWA); text read is arXiv v2 (Feb 2021) — page numbers refer to the preprint. max_L: '983 labels' stated as the one exception (§2.1, p. 3) without naming the dataset in the read passage; not identified further.",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": null,
+ "max_L": 983,
+ "max_L_source": "§2.1, p. 3: 'The number of labels ranges from 4 to 374, with one dataset being an exception, containing 983 labels' (dataset name not printed in the read passage)",
+ "datasets": [
+  {
+   "name": "42 MLC benchmark datasets (biology, text, multimedia, medicine, chemistry)",
+   "L": null,
+   "N": null,
+   "source": "§2.1, p. 3: L from 4 to 374, one exception 983; features 19–9844; label cardinality mostly < 1.5",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "delicious",
+   "L": null,
+   "N": null,
+   "source": "§2.1, pp. 3–4: label cardinality ≈19",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "cal500",
+   "L": null,
+   "N": null,
+   "source": "§2.1, pp. 3–4: label cardinality ≈26",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Number of MLC methods compared",
+   "value": 26,
+   "dataset": "n/a",
+   "source": "Abstract, p. 1; §6, p. 18"
+  },
+  {
+   "metric": "Number of datasets",
+   "value": 42,
+   "dataset": "n/a",
+   "source": "Abstract, p. 1; §6, p. 18"
+  },
+  {
+   "metric": "Number of evaluation measures (18 predictive + 2 efficiency)",
+   "value": 20,
+   "dataset": "n/a",
+   "source": "Abstract, p. 1; §6, p. 18"
+  },
+  {
+   "metric": "Maximum number of labels across datasets",
+   "value": 983,
+   "dataset": "unnamed exception dataset",
+   "source": "§2.1, p. 3"
+  },
+  {
+   "metric": "Typical label range (upper bound of the predominant range)",
+   "value": 53,
+   "dataset": "n/a",
+   "source": "§2.1, p. 3 ('from 4 until 53')"
+  },
+  {
+   "metric": "Hyper-parameter tuning time budget (unit truncated at column edge)",
+   "value": 12,
+   "dataset": "n/a",
+   "source": "§4.3, p. 12"
+  },
+  {
+   "metric": "Number of bibliography entries ([n] count)",
+   "value": 48,
+   "dataset": "n/a",
+   "source": "References, pp. 19–21"
+  },
+  {
+   "metric": "Latest cited year",
+   "value": 2020,
+   "dataset": "n/a",
+   "source": "References"
+  }
+ ],
+ "complexity": {
+  "train": "per-method asymptotic training complexity tabulated for all 26 methods (notation n_tr, f = features, number of labels, FM)",
+  "inference": "per-method asymptotic test complexity tabulated",
+  "memory": null,
+  "source": "TABLE 1, p. 10 ('Computational complexity of the multi-label methods'); efficiency measured as training/test time (Fig. 6, p. 13)"
+ },
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": false,
+   "hierarchy": false,
+   "long_tail": false,
+   "modality": "multi-domain vector datasets (text, image scenes, audio, biology, medicine, chemistry) — no cross-modal transfer"
+  },
+  "mentions_xmc": "only as a sub-area listed in the relayed review [15] (p. 2); Jain et al. 2016 [60] cited; no XMC method or dataset evaluated",
+  "mentions_plt": false,
+  "mentions_ann_hybrids": false,
+  "mentions_hierarchy": "only learned hierarchies inside methods (HOMER balanced clustering tree, PCT cluster hierarchies; §3, p. 7); no given taxonomy, no hierarchical measure",
+  "own_taxonomy_axes": [
+   "problem transformation vs algorithm adaptation (+ ensemble variants) (§3, Fig. 2–4)",
+   "task properties addressed: label dependencies, high-dimensional label space (§3.3, §6)",
+   "evaluation-measure taxonomy: bipartition-based {example-based, label-based(macro/micro)}, ranking-based, threshold-independent, efficiency (Fig. 6, p. 13)"
+  ],
+  "latest_cited_year": 2020,
+  "num_references": 48,
+  "num_works_classified": 26,
+  "quantitative_comparison_tables": true,
+  "comparison_table_note": "results reported as average-rank diagrams (Fig. 7–14) with corrected Friedman + post-hoc Nemenyi tests (§4.5, p. 13); best methods RFPCT, RFDTBR, ECCJ48, EBRJ48, AdaBoost.MH (Abstract)",
+  "recommended_metric": "none single; argues ranking depends on the measure (ECCJ48 strong on recall, weak on precision — reversed for AdaBoost.MH; §6, p. 18) and recommends measure-specific baseline subsets",
+  "hierarchical_metrics_mentioned": false,
+  "metric_sees": "neither (all flat measures; macro-averaged measures are class-frequency-sensitive but rarity is not discussed)"
+ },
+ "quotes": [
+  {
+   "text": "our study evaluates 26 methods on 42 benchmark datasets using 20 evaluation measures",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "The number of labels ranges from 4 to 374, with one dataset being an exception",
+   "loc": "§2.1, p. 3"
+  },
+  {
+   "text": "the constructed hierarchy is not utilized in problems with a smaller number",
+   "loc": "§3.1, p. 7 (on HOMER)"
+  },
+  {
+   "text": "RFPCT and RFDTBR are clearly the top-performing methods",
+   "loc": "§6, p. 18"
+  },
+  {
+   "text": "this makes it difficult to select an optimal method",
+   "loc": "§6, p. 18"
+  }
+ ],
+ "sections": [
+  "4",
+  "7.8",
+  "12",
+  "12.5"
+ ],
+ "tables": [
+  "T4",
+  "T5",
+  "T7",
+  "T12"
+ ],
+ "year": 2022,
+ "code_available": null,
+ "notes": "Largest non-extreme MLC benchmark: 26 methods × 42 datasets × 20 measures (18 predictive + 2 efficiency), time-budgeted tuning, Friedman/Nemenyi. T4: all four of our axes absent as axes — L ≤ 983 (predominantly 4–53), no given hierarchy (HOMER/PCT learned trees only), no tail treatment, multi-domain vectors without cross-modality; XMC only name-checked via review [15] and Jain et al. 2016 [60]; PLT/ANN hybrids: none. Quantitative comparison tables: yes (main contribution; rank diagrams Fig. 7–14). 48 refs, latest 2020. T5: classic Tsoumakas dichotomy (problem transformation / algorithm adaptation) + two task properties (label dependencies, high-dimensional label space ≤ 10^3) — orthogonal to our P/G/R. T12/§12.5: evidence that method ranking flips with the measure (ECCJ48 vs AdaBoost.MH) — motivates explicit metric×assumption table for XMC; measure taxonomy (Fig. 6) reusable. T7: TABLE 1 complexity table format. Caveats: page numbers from arXiv v2; time-budget unit truncated ('12'); the 983-label dataset unnamed in the read passage; 'tail' hits are 'detail'.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

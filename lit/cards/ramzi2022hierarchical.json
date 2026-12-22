@@ -1,0 +1,204 @@
+{
+ "key": "ramzi2022hierarchical",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Retrieval ranks the whole gallery by cosine similarity of embeddings (§3, p. 5); no label-space partition or candidate narrowing. The only 'partition' is of retrieved instances into relevance sets Ω^(l) relative to a query (§3, p. 4).",
+  "G": "'we assume that we have access to a hierarchical tree defining semantic similarities' (§3, p. 4): SOP 2 levels, iNaturalist-2018 full biological taxonomy 7 levels, DyML 3 levels (§4.1, p. 9).",
+  "R": "The hierarchy enters the training loss as a numeric relevance rel(k)=(l/L)^α/|Ω^(l)| graded by the level of the closest shared ancestor (eq. 4, p. 7) inside the H-rank/H-AP surrogate (eq. 2–3, p. 6; §3.2, pp. 7–8) — an explicit structure-weighted ranking penalty over binary AP (R=3). No factorisation/hard constraint (not R=2); inference is flat cosine ranking (not R=4).",
+  "W": "No propensity or reweighting; class-balanced batch sampling (4 instances per class, Appendix B, p. 30) is standard metric-learning practice, not a tail mechanism.",
+  "M": "Image retrieval: SOP, iNaturalist-2018, DyML-Vehicle/Animal/Product with ResNet-50/34 (§4.1, p. 9)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed. max_L conflict: index gives 8,142 (iNat-2018, 7-level semantic taxonomy), but the same supplementary lists DyML-Vehicle with 36,301 fine train classes (Table 8, p. 30) and SOP with 22,634 object Ids (B.1, p. 28). Recorded 36,301 as max_L with unit caveat (instance-ID retrieval labels); 8,142 kept as the largest semantic taxonomy in datasets[].",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 36301,
+ "max_L_source": "Table 8, p. 30 (supplementary B.1): DyML-Vehicle train, 36,301 fine classes. L_unit: fine-grained retrieval labels (instance IDs), not semantic classes; largest semantic taxonomy is iNat-2018 with 8,142 species and 7 levels (B.1, p. 29) — the value the index recorded.",
+ "datasets": [
+  {
+   "name": "Stanford Online Products (SOP)",
+   "L": 22634,
+   "N": 120053,
+   "source": "Appendix B.1, p. 28 (22,634 object Ids in 12 coarse categories)",
+   "depth": 2
+  },
+  {
+   "name": "iNaturalist-2018 (iNat-base 2 levels / iNat-full 7 levels)",
+   "L": 8142,
+   "N": 461939,
+   "source": "Appendix B.1, p. 29; §4.1, p. 9",
+   "depth": 7
+  },
+  {
+   "name": "DyML-Vehicle",
+   "L": 36301,
+   "N": 343100,
+   "source": "Table 8, p. 30 (train: 36,301 fine / 89 middle / 5 coarse; test 8,183 / 127 / 6)",
+   "depth": 3
+  },
+  {
+   "name": "DyML-Animal",
+   "L": 495,
+   "N": 407800,
+   "source": "Table 8, p. 30 (train: 495 / 28 / 5; test 162 / 17 / 5)",
+   "depth": 3
+  },
+  {
+   "name": "DyML-Product",
+   "L": 1609,
+   "N": 747100,
+   "source": "Table 8, p. 30 (train: 1,609 / 169 / 36; test 315 / 37 / 6)",
+   "depth": 3
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "H-AP HAPPIER (best fine-only ROADMAP 43.3; CSL 52.8)",
+   "value": 59.4,
+   "dataset": "SOP",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "ASI HAPPIER (CSL 57.9)",
+   "value": 65.9,
+   "dataset": "SOP",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "NDCG HAPPIER (CSL 88.1)",
+   "value": 91.5,
+   "dataset": "SOP",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "H-AP HAPPIER (Smooth-AP 41.3; CSL 50.1)",
+   "value": 54.3,
+   "dataset": "iNat-base",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "H-AP HAPPIER (Smooth-AP 37.2; ΣNSM 46.9)",
+   "value": 47.9,
+   "dataset": "iNat-full",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "ASI HAPPIER (Smooth-AP 60.1; ΣTLSH 85.5)",
+   "value": 87.2,
+   "dataset": "iNat-full",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "mAP HAPPIER (ΣNSM 32.0)",
+   "value": 37.0,
+   "dataset": "DyML-Vehicle",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "R@1 HAPPIER (ΣNSM 60.8)",
+   "value": 63.7,
+   "dataset": "DyML-Product",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "R@1 fine HAPPIER (ROADMAP 82.2; HAPPIER_F 81.8)",
+   "value": 81.0,
+   "dataset": "SOP",
+   "source": "Table 3, p. 11"
+  },
+  {
+   "metric": "AP coarse HAPPIER (ROADMAP 12.9; HAPPIER_F 36.0)",
+   "value": 58.4,
+   "dataset": "SOP",
+   "source": "Table 3, p. 11"
+  },
+  {
+   "metric": "R@1 species HAPPIER (NSM 70.2; HAPPIER_F 70.8)",
+   "value": 70.2,
+   "dataset": "iNat-full",
+   "source": "Table 4, p. 12"
+  },
+  {
+   "metric": "AP Kingdom level HAPPIER (NSM 63.0; CSL 91.3)",
+   "value": 94.4,
+   "dataset": "iNat-full",
+   "source": "Table 4, p. 12"
+  },
+  {
+   "metric": "Ablation H-AP: neither loss 52.3 -> surrogate only 53.1 -> + L_clust",
+   "value": 54.3,
+   "dataset": "iNat-base",
+   "source": "Table 5, p. 12"
+  },
+  {
+   "metric": "H-AP when trained on ΣwAP instead of H-AP (H-AP-trained 53.1)",
+   "value": 52.0,
+   "dataset": "iNat-base",
+   "source": "Table 6, p. 12"
+  }
+ ],
+ "complexity": null,
+ "hier_loss": {
+  "penalty_source": "graded relevance rel(k)=(l/L)^α/|Ω^(l)| by level l of the closest ancestor shared with the query (eq. 4, p. 7), plugged into hierarchical rank H-rank (eq. 2) and H-AP (eq. 3, p. 6); smooth upper-bound surrogate of 1−H-AP (§3.2, p. 8) plus proxy-NCA clustering loss on the fine class (eq. 6, p. 8)",
+  "uses_tree_distance_in_loss": true,
+  "uses_label_frequency": false,
+  "label_setting": "single fine label per image; multi-level (non-binary) relevance in a ranking/retrieval objective",
+  "max_L": 36301,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "H-AP, ASI, NDCG (SOP/iNat); per-level AP; mAP/ASI/R@1 averaged over levels (DyML) (§4.1, p. 9)"
+ },
+ "quotes": [
+  {
+   "text": "those metrics, are limited to binary labels and do not take into account errors' severity",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "min(rel(k), rel(j)) corresponds to seeking the closest ancestor shared by instance k and j",
+   "loc": "§3.1, p. 6"
+  },
+  {
+   "text": "H-AP is equal to the AP in the binary setting (L = 1)",
+   "loc": "§3.1, p. 7"
+  },
+  {
+   "text": "the hierarchical tree is not available on the test set",
+   "loc": "§4.1, p. 9 (DyML)"
+  },
+  {
+   "text": "the tree complexity depends only on the number of classes and not of examples",
+   "loc": "Appendix, p. 28"
+  }
+ ],
+ "sections": [
+  "7.2",
+  "7.6",
+  "8",
+  "8.4",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Ranking/retrieval hierarchical loss: H-AP generalises AP with LCA-level graded relevance (coincides with AP for L=1; weighted sum of per-level APs is a special case, p. 7). Tree structure is used numerically INSIDE the loss (relevance by LCA level), so uses_tree_distance=true. Not a partition pipeline; no tail mechanism. max_L discrepancy vs index (8,142): DyML-Vehicle has 36,301 fine train classes (Table 8, p. 30) and SOP 22,634 Ids (p. 28) — these are instance-ID labels; iNat-2018 (8,142 species, 7 levels) is the largest semantic taxonomy. Trade-off inside the paper: HAPPIER slightly below ROADMAP on SOP fine R@1/AP (81.0/60.4 vs 82.2/62.5) while gaining +45.5 pt coarse AP; HAPPIER_F (α>1) recovers fine performance at the cost of coarse AP (Table 3, p. 11). Table 6: each metric is best when trained on itself (+1.1 pt H-AP) — caution for cross-paper number reconciliation. H-AP/NDCG cannot be computed on DyML test sets (no tree). CSL numbers on DyML exceed those in the CSL paper; validated with CSL authors (footnote 2, p. 10; Table 9). Code: github.com/elias-ramzi/HAPPIER."
+}

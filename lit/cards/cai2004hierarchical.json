@@ -1,0 +1,58 @@
+{
+ "key": "cai2004hierarchical",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Single global structured classifier over the whole taxonomy; no label-space partition (index.json abstract; gopal2013recursive §1, p. 2: 'jointly learned to minimize a global loss over the hierarchy').",
+  "G": "Given document taxonomy (patents per index.json notes, unverified; mao2019hilap §5, p. 9 cites it for 'categories of laws and patents').",
+  "R": "Loss/margin scaled by a taxonomy-derived misclassification cost so distant errors cost more than sibling errors (index.json abstract) — the 'taxonomy margin' exemplar of rubric R=3. Secondary R=2: discriminant decomposes over the root-to-node path ('contributions from all nodes along the path to the root', gopal2013recursive §1, p. 2).",
+  "W": "No evidence of reweighting or tail handling in any available source.",
+  "M": "Text documents (index.json abstract/notes)."
+ },
+ "conflict_resolution": "Primary text unavailable (ACM 403); no facts files. Index hint ⟨none, given-taxonomy, 3, none, text⟩ adopted unchanged; coding_source=inferred. uses_tree_distance=true rests solely on the index abstract ('errors between distant categories are penalised more than errors between siblings') and must be verified against the original. Dataset (WIPO-alpha) and L unverified → max_L=null.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [
+  {"name": "WIPO-alpha (patent taxonomy) — unverified", "L": null, "N": null, "source": "index.json notes ('commonly reported as WIPO-alpha … unverified here')"}
+ ],
+ "metrics": [],
+ "complexity": {
+  "train": "not available from primary text; family evidence: structured-margin HSVM/OT in Gopal & Yang 2013 train only on CLEF (87) and LSHTC-small (1,563), ~86x slower than HR-SVM on LSHTC-small and 'could not even be trained successfully' on larger sets (gopal2013recursive §5.2, p. 7; Tables 3–4, pp. 8–9)",
+  "inference": "not available",
+  "memory": "not available",
+  "source": "secondary: gopal2013recursive §5.2, p. 7"
+ },
+ "hier_loss": {
+  "penalty_source": "taxonomy-derived misclassification cost scaling the SVM margin/loss (cost-sensitive structured margin) — per index abstract, unverified",
+  "uses_d_T": true,
+  "uses_n_l": false,
+  "label_setting": "single-label (multi-class, single-path per index notes)",
+  "max_L": null,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "unknown (primary text unavailable)"
+ },
+ "quotes": [
+  {"text": "the discriminant functions take the contributions from all nodes along the path to the root", "loc": "secondary: gopal2013recursive §1, p. 2 (on [6] et al.)"},
+  {"text": "discriminant functions that are structured in a way that mirrors the label hierarchy", "loc": "secondary: mao2019hilap §5, p. 9"},
+  {"text": "Hierarchical-SVM only supports balanced tree", "loc": "secondary: mao2019hilap §5, p. 9"},
+  {"text": "often make unrealistic assumptions (Cai and Hofmann, 2004)", "loc": "secondary: mao2019hilap §1, p. 2"}
+ ],
+ "sections": ["5", "7.1", "8", "8.2", "8.4"],
+ "tables": ["T6", "T8", "T13"],
+ "year": 2004,
+ "code_available": false,
+ "notes": "Genealogical origin of hierarchy-aware losses in text categorisation: structured-output SVM whose discriminant decomposes along the taxonomy path and whose margin is rescaled by a taxonomy-derived cost. Everything here is secondary (index abstract + citing passages in Gopal & Yang 2013 [6] and Mao et al. 2019); successors characterise it as balanced-tree-only, single-path, and non-scalable because of margin constraints between correct/incorrect paths (Gopal §2, p. 3). No numbers, no L, no dataset verified — flag any T8/T10 entry as unverified."
+}

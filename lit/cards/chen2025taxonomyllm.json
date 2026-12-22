@@ -1,0 +1,60 @@
+{
+ "key": "chen2025taxonomyllm",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "reweighting",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "One linear head per level over all classes of that level (z = W·a + b, §3 p. 4); no label-space partition.",
+  "G": "Binary transition matrices M[ℓi,ℓi+1] encode 'subclass-of' relations of the given MEP-3M taxonomy (§3, p. 4); nothing about the structure is learned.",
+  "R": "The taxonomy is embedded in the factorisation of the output: m[ℓi+1] = ŷ[ℓi] × M (eq. 1, p. 5) and ŷ[ℓi+1] = softmax(z[ℓi+1] ⊙ m[ℓi+1]) (eq. 2, p. 5), through which the per-level CE (eq. 3, p. 6) is trained — top-down structural constraint. It is SOFT (multiplicative on logits, z·0 = 0 not −∞), so consistency is not guaranteed: measured Consistency with TTC 0.63–0.85 (Table 2, p. 7). Secondary R=3 via per-level importance factors π[ℓi].",
+  "W": "Class-balanced resampling for the LoRA fine-tuning stage: 1,000 entries per ℓ2 label, 40,000 total (§4.1, p. 6) — closest rubric category; no tail metric reported. Index hint 'none' revised.",
+  "M": "Input pair (image 220×220, product text) through a multimodal LLM producing a joint feature; single e-commerce taxonomy (MEP-3M) (§4.1, p. 6)."
+ },
+ "conflict_resolution": "Index hint R=2 confirmed but qualified as soft gating (consistency ≤ 0.85). Index W=none → reweighting (balanced resampling in §4.1). Level counts contradict inside the paper: '4 second-level sub-classes' vs '1,000 per ℓ2 label (40,000 in total)' vs Fig. 3 showing ≥5 ℓ2 categories — both recorded, max_L taken from ℓ3 = 40.",
+ "hybrid": false,
+ "hybrid_components": ["llm", "taxonomy-transition-matrix-head"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 40,
+ "max_L_source": "§4.1, p. 6 (MEP-3M food subset: 1 / 4 / 40 classes at ℓ1/ℓ2/ℓ3; L_unit: classes at the finest level; depth 3; TTC trained on ℓ2–ℓ3 only)",
+ "datasets": [
+  {"name": "MEP-3M (full)", "L": null, "N": 3000000, "source": "§4, p. 5 ('over 3 million entries')", "depth": 3},
+  {"name": "MEP-3M food subset with ℓ3 labels", "L": 40, "N": 177195, "source": "§4 p. 5; §4.1 p. 6 (train 141,756 / test 35,439)", "depth": 3, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "HF1, Llama-7B without / with TTC", "value": 0.9016, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.8979 → 0.9016)"},
+  {"metric": "Exact Match, Llama-7B without / with TTC", "value": 0.6024, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.5926 → 0.6024)"},
+  {"metric": "Consistency, Llama-7B without / with TTC", "value": 0.8033, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.5510 → 0.8033)"},
+  {"metric": "Accuracy@ℓ3, Llama-7B without / with TTC", "value": 0.7903, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.7004 → 0.7903)"},
+  {"metric": "Exact Match, mPLUG-Owl-7B without / with TTC", "value": 0.6218, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.3881 → 0.6218)"},
+  {"metric": "Consistency, OpenFlamingo-9B without / with TTC", "value": 0.8485, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.4903 → 0.8485)"},
+  {"metric": "Consistency, MiniGPT-4 without / with TTC", "value": 0.7309, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.4952 → 0.7309)"},
+  {"metric": "HF1, LLaVA-1.5-13B without / with TTC (drop)", "value": 0.8003, "dataset": "MEP-3M food", "source": "Table 2, p. 7 (0.8356 → 0.8003)"},
+  {"metric": "Share of ℓ3-misclassified images correct at ℓ1 or ℓ2 (%)", "value": 16.06, "dataset": "MEP-3M sample", "source": "§1, p. 2 (Fig. 1b)"}
+ ],
+ "complexity": {
+  "train": "two stages: LoRA (r=8) fine-tuning of the multimodal LLM on 40,000 balanced samples, then TTC heads trained with backbone frozen (lr 1e-4, batch 32, AdamW) (§4.1, p. 6; Table 1, p. 6)",
+  "inference": "one LLM forward + per-level linear heads with an |ℓi|×|ℓi+1| matrix product (eq. 1-2, p. 5)",
+  "memory": null,
+  "source": "§4.1, p. 6; Table 1, p. 6"
+ },
+ "quotes": [
+  {"text": "enforce consistency across hierarchical levels", "loc": "Abstract, p. 1"},
+  {"text": "an LLM-agnostic output layer that can be used in conjunction with any LLM", "loc": "§1, p. 2"},
+  {"text": "1 top-level class, 4 second-level sub-classes, and 40 third-level sub-sub-classes", "loc": "§4.1, p. 6"},
+  {"text": "we sampled 1,000 data entries from each ℓ2 label (40,000 in total)", "loc": "§4.1, p. 6"},
+  {"text": "the TTC also consists of 2 levels of classifiers", "loc": "§4.1, p. 6"}
+ ],
+ "sections": ["7.7", "8", "8.2", "8.4", "10", "11.2", "12"],
+ "tables": ["T6", "T8", "T10", "T12"],
+ "year": 2025,
+ "code_available": false,
+ "notes": "Multimodal LLM backbone (8 models: LLaVA-1.5-13B, VisualBert, mPLUG-Owl-7B, OpenFlamingo-9B, Fuyu-8B, InstructBLIP-7B, MiniGPT-4, Llama-7B+ResNet) + LLM-agnostic Taxonomy-based Transitional Classifier: per-level linear heads, parent probabilities × binary transition matrix give multiplicative 'attention' on child logits before softmax; loss = Σ_levels π_i·CE. Soft, not hard: consistency after TTC 0.63–0.85; HF1 sometimes drops (LLaVA, Fuyu) while Consistency/EM/Acc@ℓ3 rise. Metrics: hierarchical F1 (Kosmopoulos 2015), Exact Match, Consistency, Acc@ℓ2/ℓ3; strong positive correlation Consistency↔Acc@ℓ3 (Fig. 6). Dataset MEP-3M (>3M entries), food subset 177,195 with 3-level taxonomy, ℓ3 = 40 — toy scale for XMC but a product taxonomy (CPV-like data type). Internal contradiction on ℓ2 count (4 vs 40). No paper code link found. No cross-taxonomy transfer claimed."
+}

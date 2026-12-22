@@ -1,0 +1,50 @@
+{
+ "key": "jiang2024xmred",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "augmentation",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Abstract: 'Entities are first clustered at different scales to form a label tree' — hierarchical clustering of the entity/label space (PECOS/XR-Linear style) → each entity in one cluster per level = disjoint. Index hint learned-index rejected because the rubric reserves it for ELIAS/Slice-HNSW/ASTRA-type indices; low confidence without text.",
+  "G": "Tree built by clustering entities, not taken from a KB ontology (no Wikipedia categories mentioned).",
+  "R": "'multi-scale entity retrievers over the label tree' — per-level retrievers trained over the learned tree (top-down / XR-Linear factorisation) = hard structural constraint; cross-encoder re-ranker is structure-free. Matches index hint R=2.",
+  "W": "Only rare/zero-shot mechanism mentioned: 'zero-shot entity retriever with auxiliary data' pre-training → nearest category augmentation; alternative none. No frequency reweighting, propensity, or label features in the abstract.",
+  "M": "Text mentions and entity descriptions (AIDA-CoNLL + five zero-shot sets)."
+ },
+ "conflict_resolution": "No text: index hint ⟨learned-index, learned, 2, descriptive, text-only⟩ → P recoded to disjoint (clustering tree, PECOS lineage) with learned-index as the alternative if the tree serves only as an ANN shortlist; W=augmentation provisional (auxiliary pre-training data). max_L null (KB size not printed in accessible sources). multilabel=false: one gold entity per mention, cast as XMR ranking.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree (multi-scale learned label tree over entities via clustering)",
+  "linear retrievers per tree level (PECOS/XR-Linear type, 'linear models')",
+  "neural-encoder (deep cross-encoder re-ranker)"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": true,
+ "max_L": null,
+ "max_L_source": "not printed in accessible sources; L = knowledge-base entity count (Wikipedia-scale) — needs full text",
+ "datasets": [
+  {"name": "AIDA-CoNLL (in-domain)", "L": null, "N": null, "source": "abstract (index)", "depth": null, "tail_share": null},
+  {"name": "five zero-shot ED test datasets (unnamed in abstract)", "L": null, "N": null, "source": "abstract (index)", "depth": null, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "Recall@10 (in-domain, %)", "value": 98, "dataset": "AIDA-CoNLL", "source": "abstract (index)"},
+  {"metric": "Recall@10 (zero-shot, %, over)", "value": 95, "dataset": "five zero-shot datasets", "source": "abstract (index)"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "the retrieval process can be considered as an extreme multi-label ranking (XMR) task", "loc": "abstract (index)"},
+  {"text": "Entities are first clustered at different scales to form a label tree", "loc": "abstract (index)"},
+  {"text": "98% and over 95% recall scores for in-domain and zero-shot datasets", "loc": "abstract (index)"}
+ ],
+ "sections": ["3.4", "7.2", "7.3", "8.3", "8.5", "9", "12"],
+ "tables": ["T6", "T9", "T12"],
+ "year": 2024,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card from index (OpenReview abstract, description_uk, notes) and facts:r2-sweep-2024-2026 (found only via api2.openreview.net; venue 'TheWebConf24 Oral', forum BZeQmMsYLg; no arXiv; ACM DOI not established, dl.acm.org 403). XMRED: entity disambiguation candidate retrieval cast as XMR by the PECOS group (Chang, Zhang, Yu): entities clustered at multiple scales into a learned label tree, linear multi-scale retrievers over the tree (high recall), deep cross-encoder re-ranker (precision); zero-shot retriever pre-trained with auxiliary data. Recall@10 98% in-domain (AIDA-CoNLL), >95% on five zero-shot sets. Hybrid tree + linear + neural; partition pipeline; single-label per mention. No given taxonomy, no tree distance, no frequency weighting — zero-shot entities handled via auxiliary-data pre-training (provisional W=augmentation). P disjoint vs learned-index and tree parameters (k, depth, balance, cost) unresolved without text — T9 entry only as 'PECOS-style, details n/a'. Code availability unknown."
+}

@@ -1,0 +1,190 @@
+{
+ "key": "molfetta2025feast",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "given-taxonomy",
+ "R": 1,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "простір міток розкладено за заданими ієрархіями FoodEx2: базовий термін (етап I) / 28 категорій (II) / дескриптори лише обраних категорій (III) — кожна мітка в одному підпросторі (Fig. 2, p. 4)",
+  "G": "FoodEx2 MTX_12 — зовнішня задана мульти-ієрархія (Sec. 3, p. 2)",
+  "R": "1 — ієрархія задає РОЗПОДІЛ жорстких негативів: сиблінги C_pa(t), d_hop через LCA (d_hop = d_T, Eq. 2), перекриття неявних фасетів, S=(1+o)/(1+d_hop), p(v|t) ∝ S (Eq. 1–5, p. 3–4); сама втрата MNR без структури (Eq. 6) — прецедент Slice (адюдикація 2026-09-07). Рішення автора 2026-12-07: d_T у доборі негативів зараховано як штраф, що залежить від d_T (uses_tree_distance = true), R лишається 1",
+  "W": "label-features — описи міток ('ID + descr.') кодуються енкодером, пошук по них дає покриття рідкісних/нових кодів (Fig. 2, p. 4)",
+  "M": "text — описи їжі з багатомовними вкрапленнями (Sec. 3.2, p. 3)"
+ },
+ "conflict_resolution": "Індекс: hier-htc ⟨disjoint, given, 2, label-features⟩, nomenclatures ⟨disjoint, given, 3, label-features⟩, xmc-dense-llm ⟨disjoint, given, 2, none⟩; max_L 28,675 vs 4,367. Текст: 'leveraging the system's hierarchical structure to guide training and performing deep metric learning' (Abstract p. 1) + явна таксономічна вибірка негативів з d_hop (Eq. 2–6) ⇒ R=3; описи міток кодуються ⇒ W=label-features (не none). max_L: 4,367 = базові терміни (етап I, single-label); 28,675 = усі фасетні дескриптори (етап III, multi-label; F01 = 19,744); спостережено 1,650/1,355 ⇒ max_L=28,675 з поясненням.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "embedding",
+  "ann",
+  "neural-encoder",
+  "llm"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 28675,
+ "max_L_source": "Table 1, p. 3 (facet descriptors 28,675; F01 alone 19,744, Sec. 3 p. 2); базові терміни 4,367 (Sec. 3 p. 2) — етап I single-label; спостережено після передобробки 1,650 base terms / 1,355 descriptors (Table 1 p. 3); повнокаталожна індексація на етапі III — inferred",
+ "datasets": [
+  {
+   "name": "FoodEx2 MTX_12 — base terms",
+   "L": 4367,
+   "N": null,
+   "source": "Sec. 3, p. 2"
+  },
+  {
+   "name": "FoodEx2 MTX_12 — facet categories",
+   "L": 28,
+   "N": null,
+   "source": "Sec. 3, p. 2"
+  },
+  {
+   "name": "FoodEx2 MTX_12 — facet descriptors",
+   "L": 28675,
+   "N": null,
+   "source": "Table 1, p. 3 (2 in F26 … 19,744 in F01, Sec. 3 p. 2)"
+  },
+  {
+   "name": "FoodEx2 tender dataset (multilingual food descriptions)",
+   "L": 1355,
+   "N": 28648,
+   "source": "Sec. 3.1, p. 3 (72,197 → 28,648); Table 1, p. 3 (1,650 base terms, 1,355 descriptors observed); test 991 / val 926 (Sec. 3.3, p. 3)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Retriever Acc@1 (ModernBERT)",
+   "value": 96.57,
+   "dataset": "Task I base term",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Retriever Rec@5 (ModernBERT)",
+   "value": 99.91,
+   "dataset": "Task I base term",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Retriever Acc@1 (ModernBERT)",
+   "value": 98.9,
+   "dataset": "Task III descriptor",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Reranker Acc@1 (DeBERTa-v3-large)",
+   "value": 91.01,
+   "dataset": "Task I base term",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Reranker Acc@1 (DeBERTa-v3-large)",
+   "value": 96.03,
+   "dataset": "Task III descriptor",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Bi-encoder classifier Acc@1 (DeBERTa-v3-b)",
+   "value": 73.03,
+   "dataset": "Task II facet category",
+   "source": "Table 4, p. 6"
+  },
+  {
+   "metric": "Multi-label classifier macro-F1 (DeBERTa-v3-base, τ=0.35)",
+   "value": 54.0,
+   "dataset": "Task II facet category",
+   "source": "Table 5, p. 6"
+  },
+  {
+   "metric": "Multi-label classifier micro-F1 (DeBERTa-v3-base, τ=0.35)",
+   "value": 87.77,
+   "dataset": "Task II facet category",
+   "source": "Table 5, p. 6"
+  },
+  {
+   "metric": "LLaMA-3.1-8B F1 (val)",
+   "value": 99.18,
+   "dataset": "Task I",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "LLaMA-3.1-8B F1 (val)",
+   "value": 78.82,
+   "dataset": "Task II",
+   "source": "Table 6, p. 7 (EM 55.65)"
+  },
+  {
+   "metric": "LLaMA-3.1-8B F1 (val)",
+   "value": 99.82,
+   "dataset": "Task III",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "FEAST accuracy vs EFSA CNN baseline",
+   "value": "91.01 / 96.39 / 96.03 vs 83 / 87 / 87",
+   "dataset": "Tasks I / II / III",
+   "source": "Sec. 8, p. 7"
+  },
+  {
+   "metric": "F1 gain on rare classes vs CNN baseline (claimed)",
+   "value": "12–38%",
+   "dataset": "rare classes",
+   "source": "Abstract, p. 1 (таблиці з цими числами в тексті не знайдено)"
+  }
+ ],
+ "complexity": {
+  "train": "ретривери (довжина 64, MNR з таксономічними негативами) і реранкери на 1×RTX3090 24 GB; LLaMA-3.1-8B LoRA r=32 на A100 80 GB, 1 епоха (Sec. 6.2–6.3, p. 6–7)",
+  "inference": "триетапний конвеєр: пошук top-K → переранжування → класифікація категорій → пошук/переранжування дескрипторів у межах категорій (Fig. 2, p. 4); формальної оцінки немає",
+  "memory": null,
+  "source": "Sec. 6.2–6.3, p. 6–7"
+ },
+ "quotes": [
+  {
+   "text": "Each description must be associated with precisely one base term (4,367 possible ones)",
+   "loc": "Sec. 3, p. 2"
+  },
+  {
+   "text": "from as few as 2 (for facet F26) to as many as 19,744",
+   "loc": "Sec. 3, p. 2"
+  },
+  {
+   "text": "underrepresented facet categories exhibiting lower classification performance, even achieving a zero F1 score",
+   "loc": "Sec. 8, p. 7"
+  }
+ ],
+ "sections": [
+  "6",
+  "7.3",
+  "7.6",
+  "7.7",
+  "8",
+  "8.3",
+  "8.4",
+  "9",
+  "10",
+  "11"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2025,
+ "code_available": false,
+ "notes": "Мульти-ієрархічна номенклатура FoodEx2: 1 базовий термін (4,367) + 28 фасетних категорій з 28,675 дескрипторами (F01 = 19,744); у даних лише 37.78% термінів і 4.73% дескрипторів (Table 1 p. 3). T8: штраф через таксономічну вибірку негативів (сиблінги; d_hop через LCA; перекриття неявних фасетів; Eq. 1–6 p. 3–4) у MNR/BCE — uses_tree_distance=true; n_l не враховано; single-label (I) + multi-label (II–III); у partition-конвеєрі; метрики приросту Acc@k/NDCG/MRR (Table 3 p. 6), macro/micro-F1 (Table 5 p. 6). Порівняння з CNN EFSA лише за accuracy (91.01/96.39/96.03 vs 83/87/87, Sec. 8 p. 7); заявлений приріст 12–38% F1 на рідкісних класах (Abstract) без знайденої таблиці. Застереження: реранкер Acc@1 < ретривер Acc@1 (91.01 vs 96.57, Table 3); LLM-числа на валідації; дані та ваги непублічні (p. 7).",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R",
+    "uses_tree_distance"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "key": "zhou2020hiagm",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "All C nodes are scored by a flat BCE over the full label space after 'flattening the hierarchy by taking all nodes as leaf nodes' (§4.4, p. 1111); no candidate narrowing.",
+  "G": "Predefined hierarchies of RCV1-V2, WOS, NYT (§4.1, p. 1108; Table 1, p. 1111); edge weights are corpus-estimated prior probabilities N_j/N_i but edges come from the given taxonomy.",
+  "R": "Explicit structure-weighted loss term λ·L_r with L_r = Σ_i Σ_j∈child(i) ½||w_i − w_j||² (recursive regularisation of Gopal & Yang 2013) in L_m = L_c + λ·L_r (§4.4, p. 1111) → rubric R=3. Caveat: the main mechanism is an architectural prior (Tree-LSTM/GCN structure encoder driven by prior probabilities, §4.1–4.3), for which the rubric has no code; ablation 'GCN w/o Rec' 83.95/63.23 vs 83.96/63.35 shows L_r is 'complementary but not necessary' (Table 2, §5.2, p. 1112). Flagged for the coding pass.",
+  "W": "No reweighting/propensity; claimed relief of 'imbalanced data' and gains 'especially on the low-frequency labels' (§1, p. 1107; §7, p. 1114) come from the structure encoder and are evidenced only by Macro-F1 and per-level Micro-F1 (Fig. 5, p. 1114).",
+  "M": "Text only: RCV1-V2, WOS, NYT (Table 1, p. 1111)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, text⟩ and max_L=166 confirmed by Table 1 (p. 1111). Index note 'R=3 is a coarse fit' upheld: an explicit L_r term exists (§4.4), so R=3 is literally satisfied, but the primary hierarchy use is an architectural representation prior not covered by R=0–4; L_r contributes ≈0.1 pt (Table 2). L_unit = all-nodes (RCV1=103) vs Gopal 2013's 137 leaves-after-spawning for the same collection.",
+ "hybrid": false,
+ "hybrid_components": ["neural-encoder"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 166,
+ "max_L_source": "Table 1, p. 1111 (NYT |L|=166; RCV1-V2 103; WOS 141); L_unit: all-nodes (§4.4, p. 1111)",
+ "datasets": [
+  {"name": "RCV1-V2", "L": 103, "N": 20833, "source": "Table 1, p. 1111", "depth": 4, "avg_labels": 3.24, "val": 2316, "test": 781265},
+  {"name": "WOS (Web-of-Science, single-path)", "L": 141, "N": 30070, "source": "Table 1, p. 1111", "depth": 2, "avg_labels": 2.0, "val": 7518, "test": 9397},
+  {"name": "NYT (multi-path)", "L": 166, "N": 23345, "source": "Table 1, p. 1111", "depth": 8, "avg_labels": 7.6, "val": 5834, "test": 7292}
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (HiAGM-TP GCN, best)", "value": 83.96, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 (HiAGM-TP GCN, best)", "value": 63.35, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Micro-F1 (HiAGM-LA TreeLSTM)", "value": 82.54, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 (HiAGM-LA TreeLSTM)", "value": 61.9, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 (HiAGM-TP GCN w/o recursive regularization)", "value": 63.23, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Micro-F1 (HiLAP-RL, Mao 2019)", "value": 83.3, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 (HiLAP-RL, Mao 2019)", "value": 60.1, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 (TextRCNN baseline)", "value": 59.25, "dataset": "RCV1-V2", "source": "Table 2, p. 1112"},
+  {"metric": "Macro-F1 gain over SOTA (%)", "value": 3.25, "dataset": "RCV1-V2", "source": "§1, p. 1107"},
+  {"metric": "Micro-F1 gain over SOTA (%)", "value": 0.66, "dataset": "RCV1-V2", "source": "§1, p. 1107"},
+  {"metric": "Micro-F1 (HiAGM-TP GCN; TextRCNN 83.55)", "value": 85.82, "dataset": "WOS", "source": "Table 4, p. 1113"},
+  {"metric": "Macro-F1 (HiAGM-TP GCN; TextRCNN 76.99)", "value": 80.28, "dataset": "WOS", "source": "Table 4, p. 1113"},
+  {"metric": "Micro-F1 (HiAGM-TP GCN; TextRCNN 70.83)", "value": 74.97, "dataset": "NYT", "source": "Table 4, p. 1113"},
+  {"metric": "Macro-F1 (HiAGM-TP GCN; TextRCNN 56.18)", "value": 60.83, "dataset": "NYT", "source": "Table 4, p. 1113"},
+  {"metric": "Relative inference time per epoch, HiAGM-TP TreeLSTM (LA-TreeLSTM = 1.0x)", "value": 3.2, "dataset": "RCV1-V2", "source": "Table 3, p. 1112"},
+  {"metric": "Relative inference time per epoch, HiAGM-TP GCN", "value": 1.1, "dataset": "RCV1-V2", "source": "Table 3, p. 1112"},
+  {"metric": "Macro-F1 with propagation between ALL nodes (hierarchy constraint removed; constrained 63.35)", "value": 62.86, "dataset": "RCV1-V2", "source": "Table 5, p. 1114"}
+ ],
+ "complexity": {
+  "train": "not reported in absolute terms; bi-GRU(64)+3 CNN text encoder, Adam batch 64 (Implementation Details, p. 1111); HiAGM-TP projects text to C×d_v node inputs and runs the structure encoder over all C nodes per sample (§4.3, p. 1111) — O(C) per sample",
+  "inference": "only relative per-epoch time on RCV1-V2: LA-TreeLSTM 1.0x, LA-GCN 0.9x, TP-TreeLSTM 3.2x, TP-GCN 1.1x (Table 3, p. 1112); HiAGM-TP runs the structure encoder at inference too (§4.3, p. 1111)",
+  "memory": "not reported",
+  "source": "Table 3, p. 1112; §4.3, p. 1111"
+ },
+ "hier_loss": {
+  "penalty_source": "Euclidean distance between parent and child weight vectors of the final FC layer (recursive regularisation, Gopal & Yang 2013), plus corpus prior probabilities N_j/N_i as GCN edge weights (architectural, not a loss)",
+  "uses_d_T": false,
+  "uses_n_l": false,
+  "label_setting": "multi-label (RCV1-V2, NYT multi-path; WOS single-path)",
+  "max_L": 166,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro-F1 / Macro-F1; L_r itself adds ≈0.1 pt (Table 2, p. 1112)"
+ },
+ "quotes": [
+  {"text": "There is so far no global method that encodes the holistic label structure", "loc": "§1, p. 1106"},
+  {"text": "Note that the hierarchy ensures U_k given that v_child(k) occurs", "loc": "§4.1, p. 1108"},
+  {"text": "We flatten the hierarchy by taking all nodes as leaf nodes for multi-label classification", "loc": "§4.4, p. 1111"},
+  {"text": "the recursive regularization is complementary but not necessary with our proposed architecture", "loc": "§5.2, p. 1112"},
+  {"text": "a better performance than the baseline on all levels, especially among deep levels", "loc": "§5.4, p. 1114"}
+ ],
+ "sections": ["5", "7.4", "8.1", "8.2", "8.4", "8.6", "9", "11", "12"],
+ "tables": ["T6", "T7", "T8", "T10", "T12", "T13"],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Defining 'global' HTC model of the GCN/Tree-LSTM generation: L ∈ {103,141,166}, depth 2–8, N_train 20–30K. Hierarchy enters (a) as an architectural prior — structure encoder with corpus prior probabilities N_j/N_i — and (b) as an explicit recursive-regularisation term that ablation shows adds ≈0.1 pt. Cost reported only as relative inference time (TP-TreeLSTM 3.2x LA). Tail claim ('low-frequency labels') supported only by Macro-F1 and per-level Micro-F1 (Fig. 5), no frequency buckets. Code: github.com/Alibaba-NLP/HiAGM. Successors HiMatch (2021) and HiTIN (2023) reuse the same three benchmarks."
+}

@@ -1,0 +1,1140 @@
+{
+ "bertinetto2020making": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1912.09393",
+  "pdf_bytes": 899020,
+  "text_chars": 84231,
+  "error": ""
+ },
+ "jiang2025hcal": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2508.13452",
+  "pdf_bytes": 5669991,
+  "text_chars": 89951,
+  "error": ""
+ },
+ "li2025hierarchyaware": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2512.21529",
+  "pdf_bytes": 3317139,
+  "text_chars": 70128,
+  "error": ""
+ },
+ "koloski2026maple": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2603.29784",
+  "pdf_bytes": 2090382,
+  "text_chars": 120691,
+  "error": ""
+ },
+ "xu2026improving": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2602.08986",
+  "pdf_bytes": 1191021,
+  "text_chars": 113474,
+  "error": ""
+ },
+ "liu2021label": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2106.12751",
+  "pdf_bytes": 747091,
+  "text_chars": 64847,
+  "error": ""
+ },
+ "ortego2026vixml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2511.13189",
+  "pdf_bytes": 334162,
+  "text_chars": 89058,
+  "error": ""
+ },
+ "bertalis2024xmc": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2411.13687",
+  "pdf_bytes": 214051,
+  "text_chars": 75290,
+  "error": ""
+ },
+ "kharbanda2024gandalf": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2405.04545",
+  "pdf_bytes": 3041869,
+  "text_chars": 90140,
+  "error": ""
+ },
+ "wang2025raexmc": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2502.10615",
+  "pdf_bytes": 1264328,
+  "text_chars": 74449,
+  "error": ""
+ },
+ "dahiya2025prototypical": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2410.20401",
+  "pdf_bytes": 529942,
+  "text_chars": 89294,
+  "error": ""
+ },
+ "mittal2022mufin": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2309.04961",
+  "pdf_bytes": 6971555,
+  "text_chars": 114398,
+  "error": ""
+ },
+ "audiffren2025tamlec": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2412.13809",
+  "pdf_bytes": 252419,
+  "text_chars": 84112,
+  "error": ""
+ },
+ "moiraghi2024zeroshot": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2405.09983",
+  "pdf_bytes": 516858,
+  "text_chars": 72455,
+  "error": ""
+ },
+ "singh2026graphconstrained": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2607.11954",
+  "pdf_bytes": 344098,
+  "text_chars": 89793,
+  "error": ""
+ },
+ "molfetta2025feast": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2603.03176",
+  "pdf_bytes": 2196245,
+  "text_chars": 74578,
+  "error": ""
+ },
+ "schultheis2022missing": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2207.13186",
+  "pdf_bytes": 1164921,
+  "text_chars": 112041,
+  "error": ""
+ },
+ "schultheis2023generalized": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2311.05081",
+  "pdf_bytes": 1480407,
+  "text_chars": 238512,
+  "error": ""
+ },
+ "khandagale2020bonsai": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1904.08249",
+  "pdf_bytes": 1169587,
+  "text_chars": 78467,
+  "error": ""
+ },
+ "yu2022pecos": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2010.05878",
+  "pdf_bytes": 1038079,
+  "text_chars": 143633,
+  "error": ""
+ },
+ "you2019attentionxml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1811.01727",
+  "pdf_bytes": 909445,
+  "text_chars": 76642,
+  "error": ""
+ },
+ "mehta2024astra": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2409.20156",
+  "pdf_bytes": 645904,
+  "text_chars": 97037,
+  "error": ""
+ },
+ "neves2025ihomer": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2507.20894",
+  "pdf_bytes": 579263,
+  "text_chars": 86642,
+  "error": ""
+ },
+ "kahler2026generative": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2607.14882",
+  "pdf_bytes": 663331,
+  "text_chars": 100428,
+  "error": ""
+ },
+ "wydmuch2018extremetext": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1810.11671",
+  "pdf_bytes": 319648,
+  "text_chars": 94791,
+  "error": ""
+ },
+ "wei2022survey": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2210.03968",
+  "pdf_bytes": 1484612,
+  "text_chars": 162791,
+  "error": ""
+ },
+ "dasgupta2023review": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2302.05971",
+  "pdf_bytes": 984806,
+  "text_chars": 247041,
+  "error": ""
+ },
+ "lin2024space": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2410.09554",
+  "pdf_bytes": 1069002,
+  "text_chars": 75203,
+  "error": ""
+ },
+ "onishi2025closedform": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2501.10179",
+  "pdf_bytes": 521630,
+  "text_chars": 30627,
+  "error": ""
+ },
+ "tabatabaei2025llmhmc": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2412.05137",
+  "pdf_bytes": 575574,
+  "text_chars": 62995,
+  "error": ""
+ },
+ "babbar2017dismec": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1609.02521",
+  "pdf_bytes": 469178,
+  "text_chars": 65938,
+  "error": ""
+ },
+ "zhang2021xrtransformer": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2110.00685",
+  "pdf_bytes": 516614,
+  "text_chars": 71798,
+  "error": ""
+ },
+ "kharbanda2022cascadexml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2211.00640",
+  "pdf_bytes": 302790,
+  "text_chars": 82374,
+  "error": ""
+ },
+ "gupta2022elias": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2210.08410",
+  "pdf_bytes": 4087632,
+  "text_chars": 89512,
+  "error": ""
+ },
+ "dahiya2023ngame": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2207.04452",
+  "pdf_bytes": 1857650,
+  "text_chars": 135660,
+  "error": ""
+ },
+ "gupta2024dexml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2310.10636",
+  "pdf_bytes": 3450216,
+  "text_chars": 125461,
+  "error": ""
+ },
+ "medini2019mach": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1910.13830",
+  "pdf_bytes": 606407,
+  "text_chars": 73847,
+  "error": ""
+ },
+ "karthik2021nocost": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2104.00795",
+  "pdf_bytes": 3728655,
+  "text_chars": 45366,
+  "error": ""
+ },
+ "giunchiglia2020coherent": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2010.10151",
+  "pdf_bytes": 6101559,
+  "text_chars": 67480,
+  "error": ""
+ },
+ "galke2022progress": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2204.03954",
+  "pdf_bytes": 1062042,
+  "text_chars": 212552,
+  "error": ""
+ },
+ "wydmuch2021propensity": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2110.10803",
+  "pdf_bytes": 659145,
+  "text_chars": 73778,
+  "error": ""
+ },
+ "zhang2025systematic": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2408.00483",
+  "pdf_bytes": 3890290,
+  "text_chars": 256730,
+  "error": ""
+ },
+ "zhang2023deep": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2110.04596",
+  "pdf_bytes": 5376383,
+  "text_chars": 198340,
+  "error": ""
+ },
+ "prabhu2018parabel": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/prabhu18b.pdf",
+  "pdf_bytes": 2069518,
+  "text_chars": 106193,
+  "error": ""
+ },
+ "jain2019slice": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/jain19.pdf",
+  "pdf_bytes": 736284,
+  "text_chars": 96166,
+  "error": ""
+ },
+ "jain2016extreme": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/jain16.pdf",
+  "pdf_bytes": 577510,
+  "text_chars": 101726,
+  "error": ""
+ },
+ "prabhu2014fastxml": {
+  "status": "cached",
+  "source": "http://manikvarma.org/pubs/prabhu14.pdf",
+  "pdf_bytes": 543853,
+  "text_chars": 87573
+ },
+ "amigo2022evaluating": {
+  "status": "ok",
+  "source": "https://aclanthology.org/2022.acl-long.399.pdf",
+  "pdf_bytes": 341715,
+  "text_chars": 61242,
+  "error": ""
+ },
+ "siciliani2023cpv": {
+  "status": "ok",
+  "source": "https://ceur-ws.org/Vol-3596/paper45.pdf",
+  "pdf_bytes": 1099631,
+  "text_chars": 44982,
+  "error": ""
+ },
+ "weston2013lpsr": {
+  "status": "ok",
+  "source": "http://proceedings.mlr.press/v28/weston13.pdf",
+  "pdf_bytes": 508705,
+  "text_chars": 54264,
+  "error": ""
+ },
+ "tsoumakas2008homer": {
+  "status": "ok",
+  "source": "http://lpis.csd.auth.gr/publications/tsoumakas-mmd08.pdf",
+  "pdf_bytes": 251939,
+  "text_chars": 48584,
+  "error": ""
+ },
+ "bhatia2015sleec": {
+  "status": "ok",
+  "source": "https://proceedings.neurips.cc/paper_files/paper/2015/file/35051070e572e47d2c26c241ab88307f-Paper.pdf",
+  "pdf_bytes": 397614,
+  "text_chars": 47753,
+  "error": ""
+ },
+ "dahiya2021siamesexml": {
+  "status": "ok",
+  "source": "http://proceedings.mlr.press/v139/dahiya21a/dahiya21a.pdf",
+  "pdf_bytes": 1224238,
+  "text_chars": 87271,
+  "error": ""
+ },
+ "ye2024matchxml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2308.13139",
+  "pdf_bytes": 845021,
+  "text_chars": 108433,
+  "error": ""
+ },
+ "kharbanda2025unidec": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2405.03714",
+  "pdf_bytes": 1279533,
+  "text_chars": 96712,
+  "error": ""
+ },
+ "wehrmann2018hmcn": {
+  "status": "ok",
+  "source": "http://proceedings.mlr.press/v80/wehrmann18a/wehrmann18a.pdf",
+  "pdf_bytes": 395892,
+  "text_chars": 63521,
+  "error": ""
+ },
+ "kosmopoulos2015evaluation": {
+  "status": "cached",
+  "source": "https://export.arxiv.org/pdf/1306.6802",
+  "pdf_bytes": 370459,
+  "text_chars": 115475
+ },
+ "babbar2013flat": {
+  "status": "ok",
+  "source": "https://papers.nips.cc/paper_files/paper/2013/file/cbb6a3b884f4f88b3a8e3d44c636cbd8-Paper.pdf",
+  "pdf_bytes": 331426,
+  "text_chars": 42444,
+  "error": ""
+ },
+ "silla2011survey": {
+  "status": "cached",
+  "source": "https://www.cs.kent.ac.uk/people/staff/aaf/pub_papers.dir/DMKD-J-2010-Silla.pdf",
+  "pdf_bytes": 331033,
+  "text_chars": 146566
+ },
+ "tagami2017annexml": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "jain2023renee": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "dahiya2023dexa": {
+  "status": "ok",
+  "source": "https://dl.acm.org/doi/pdf/10.1145/3580305.3599301",
+  "pdf_bytes": 1301789,
+  "text_chars": 102097,
+  "error": ""
+ },
+ "kiritchenko2006learning": {
+  "status": "ok",
+  "source": "https://nrc-publications.canada.ca/eng/view/accepted/?id=290b8fca-ac33-4d67-ae83-8b68e53bc240",
+  "pdf_bytes": 372666,
+  "text_chars": 42114,
+  "error": ""
+ },
+ "cesabianchi2006incremental": {
+  "status": "ok",
+  "source": "http://jmlr.org/papers/volume7/cesa-bianchi06a/cesa-bianchi06a.pdf",
+  "pdf_bytes": 183489,
+  "text_chars": 88943,
+  "error": ""
+ },
+ "zhou2020hiagm": {
+  "status": "ok",
+  "source": "https://aclanthology.org/2020.acl-main.104.pdf",
+  "pdf_bytes": 2699370,
+  "text_chars": 65488,
+  "error": ""
+ },
+ "chen2021himatch": {
+  "status": "ok",
+  "source": "https://aclanthology.org/2021.acl-long.337.pdf",
+  "pdf_bytes": 1875074,
+  "text_chars": 67650,
+  "error": ""
+ },
+ "xia2025hgclip": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2311.14064",
+  "pdf_bytes": 1401382,
+  "text_chars": 121976,
+  "error": ""
+ },
+ "liu2023recent": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2307.16265",
+  "pdf_bytes": 186383,
+  "text_chars": 39253,
+  "error": ""
+ },
+ "zangari2024hierarchical": {
+  "status": "unavailable",
+  "source": null,
+  "error": "HTTP Error 403: Forbidden",
+  "tried": [
+   "https://www.mdpi.com/2079-9292/13/7/1199/pdf?version=1711370387"
+  ]
+ },
+ "gopal2013recursive": {
+  "status": "ok",
+  "source": "https://www.cs.cmu.edu/~sgopal1/papers/KDD13.pdf",
+  "pdf_bytes": 283065,
+  "text_chars": 67216,
+  "error": ""
+ },
+ "liu2005support": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "xue2008deep": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "cai2004hierarchical": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "garg2022learning": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2207.12646",
+  "pdf_bytes": 7394478,
+  "text_chars": 88605,
+  "error": ""
+ },
+ "garnot2021leveraging": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2007.03047",
+  "pdf_bytes": 7076648,
+  "text_chars": 106531,
+  "error": ""
+ },
+ "valmadre2022hierarchical": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2210.10929",
+  "pdf_bytes": 1800115,
+  "text_chars": 81731,
+  "error": ""
+ },
+ "murty2018hierarchical": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1807.05127",
+  "pdf_bytes": 391195,
+  "text_chars": 71112,
+  "error": ""
+ },
+ "kim2024hierarchyaware": {
+  "status": "ok",
+  "source": "https://aclanthology.org/2024.findings-acl.457.pdf",
+  "pdf_bytes": 758498,
+  "text_chars": 57995,
+  "error": ""
+ },
+ "liang2023inducing": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2303.05689",
+  "pdf_bytes": 2863953,
+  "text_chars": 92080,
+  "error": ""
+ },
+ "peng2021hierarchical": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1906.04898",
+  "pdf_bytes": 3254611,
+  "text_chars": 126753,
+  "error": ""
+ },
+ "chan2026whenlabels": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2605.06274",
+  "pdf_bytes": 1411642,
+  "text_chars": 64552,
+  "error": ""
+ },
+ "plaud2024revisiting": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2410.01305",
+  "pdf_bytes": 762377,
+  "text_chars": 112389,
+  "error": ""
+ },
+ "qaraei2021convex": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2007.00237",
+  "pdf_bytes": 382355,
+  "text_chars": 76808,
+  "error": ""
+ },
+ "babbar2019data": {
+  "status": "ok",
+  "source": "https://link.springer.com/content/pdf/10.1007/s10994-019-05791-5.pdf",
+  "pdf_bytes": 696602,
+  "text_chars": 84492,
+  "error": ""
+ },
+ "wei2019does": {
+  "status": "ok",
+  "source": "https://www.ijcai.org/proceedings/2018/0395.pdf",
+  "pdf_bytes": 315203,
+  "text_chars": 76357,
+  "error": ""
+ },
+ "zhang2023longtailed": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2204.00958",
+  "pdf_bytes": 544046,
+  "text_chars": 84762,
+  "error": ""
+ },
+ "buvanesh2024enhancing": {
+  "status": "unavailable",
+  "source": "https://openreview.net/pdf?id=6ARlSgun7J",
+  "error": "HTTP Error 403: Forbidden"
+ },
+ "ullah2024labels": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2411.04276",
+  "pdf_bytes": 1413901,
+  "text_chars": 288078,
+  "error": ""
+ },
+ "he2026tara": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2603.00431",
+  "pdf_bytes": 7677099,
+  "text_chars": 67949,
+  "error": ""
+ },
+ "malkov2020hnsw": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1603.09320",
+  "pdf_bytes": 2636958,
+  "text_chars": 137102,
+  "error": ""
+ },
+ "jegou2011pq": {
+  "status": "ok",
+  "source": "https://inria.hal.science/inria-00514462/document",
+  "pdf_bytes": 674335,
+  "text_chars": 103346
+ },
+ "agrawal2013mlrf": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/agrawal13.pdf",
+  "pdf_bytes": 1092538,
+  "text_chars": 82733
+ },
+ "yu2014leml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1307.5101",
+  "pdf_bytes": 889353,
+  "text_chars": 157312,
+  "error": ""
+ },
+ "jasinska2016plt": {
+  "status": "ok",
+  "source": "http://proceedings.mlr.press/v48/jasinska16.pdf",
+  "pdf_bytes": 719895,
+  "text_chars": 94145,
+  "error": ""
+ },
+ "yen2016pdsparse": {
+  "status": "ok",
+  "source": "http://proceedings.mlr.press/v48/yenb16.pdf",
+  "pdf_bytes": 515452,
+  "text_chars": 64271,
+  "error": ""
+ },
+ "liu2017xmlcnn": {
+  "status": "unavailable",
+  "source": "http://nyc.lti.cs.cmu.edu/yiming/Publications/jliu-sigir17.pdf",
+  "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+ },
+ "prabhu2018swiftxml": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/prabhu18.pdf",
+  "pdf_bytes": 2582374,
+  "text_chars": 67786,
+  "error": ""
+ },
+ "franca2025xcoretriev": {
+  "status": "unavailable",
+  "source": null,
+  "error": "HTTP Error 403: Forbidden",
+  "tried": [
+   "https://dl.acm.org/doi/pdf/10.1145/3726302.3730052"
+  ]
+ },
+ "jung2023xlgen": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2302.09150",
+  "pdf_bytes": 2605855,
+  "text_chars": 110267,
+  "error": ""
+ },
+ "zhu2024icxml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2311.09649",
+  "pdf_bytes": 736876,
+  "text_chars": 68964,
+  "error": ""
+ },
+ "zhang2025lmtx": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2406.09288",
+  "pdf_bytes": 1657988,
+  "text_chars": 97937,
+  "error": ""
+ },
+ "chen2025hmg": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2505.03775",
+  "pdf_bytes": 1537289,
+  "text_chars": 68573,
+  "error": ""
+ },
+ "chang2020xtransformer": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1905.02331",
+  "pdf_bytes": 1540842,
+  "text_chars": 71360,
+  "error": ""
+ },
+ "jiang2021lightxml": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2101.03305",
+  "pdf_bytes": 403447,
+  "text_chars": 55148,
+  "error": ""
+ },
+ "mittal2021decaf": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2108.00368",
+  "pdf_bytes": 3961106,
+  "text_chars": 142207,
+  "error": ""
+ },
+ "mittal2021eclare": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2108.00261",
+  "pdf_bytes": 4498460,
+  "text_chars": 113587,
+  "error": ""
+ },
+ "jasinskakobus2020plt": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2009.11218",
+  "pdf_bytes": 897970,
+  "text_chars": 260595,
+  "error": ""
+ },
+ "mao2019hilap": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1908.10419",
+  "pdf_bytes": 792427,
+  "text_chars": 98512,
+  "error": ""
+ },
+ "im2023hidec": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2111.11104",
+  "pdf_bytes": 633792,
+  "text_chars": 56864,
+  "error": ""
+ },
+ "golde2026llmrefined": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2601.18375",
+  "pdf_bytes": 2883988,
+  "text_chars": 71622,
+  "error": ""
+ },
+ "zhang2022useall": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2204.13207",
+  "pdf_bytes": 32203968,
+  "text_chars": 94846,
+  "error": ""
+ },
+ "ramzi2022hierarchical": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2207.04873",
+  "pdf_bytes": 7887202,
+  "text_chars": 106829,
+  "error": ""
+ },
+ "wang2022incorporating": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2203.03825",
+  "pdf_bytes": 411624,
+  "text_chars": 65635,
+  "error": ""
+ },
+ "tian2025hybrid": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2501.12796",
+  "pdf_bytes": 2915287,
+  "text_chars": 35978,
+  "error": ""
+ },
+ "ge2021embedding": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2105.00101",
+  "pdf_bytes": 710659,
+  "text_chars": 38221,
+  "error": ""
+ },
+ "xu2022threestage": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "schultheis2024consistent": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2401.16594",
+  "pdf_bytes": 1492092,
+  "text_chars": 161464,
+  "error": ""
+ },
+ "huang2021balancing": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2109.04712",
+  "pdf_bytes": 694401,
+  "text_chars": 45758,
+  "error": ""
+ },
+ "ridnik2021imagenet21k": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2104.10972",
+  "pdf_bytes": 650832,
+  "text_chars": 76086,
+  "error": ""
+ },
+ "gross2025crossplatform": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2508.20013",
+  "pdf_bytes": 1357412,
+  "text_chars": 67645,
+  "error": ""
+ },
+ "chen2025taxonomyllm": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2501.06827",
+  "pdf_bytes": 966656,
+  "text_chars": 86457,
+  "error": ""
+ },
+ "subramanya2019diskann": {
+  "status": "ok",
+  "source": "https://proceedings.neurips.cc/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf",
+  "pdf_bytes": 1972220,
+  "text_chars": 45809
+ },
+ "johnson2021faiss": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1702.08734",
+  "pdf_bytes": 1233821,
+  "text_chars": 108252,
+  "error": ""
+ },
+ "douze2024faiss": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2401.08281",
+  "pdf_bytes": 1519889,
+  "text_chars": 181694,
+  "error": ""
+ },
+ "shrivastava2014alsh": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1405.5869",
+  "pdf_bytes": 640563,
+  "text_chars": 82422,
+  "error": ""
+ },
+ "guo2019glas": {
+  "status": "ok",
+  "source": "https://proceedings.neurips.cc/paper_files/paper/2019/file/78f7d96ea21ccae89a7b581295f34135-Paper.pdf",
+  "pdf_bytes": 528693,
+  "text_chars": 58449,
+  "error": ""
+ },
+ "saini2021galaxc": {
+  "status": "ok",
+  "source": "http://manikvarma.org/pubs/saini21.pdf",
+  "pdf_bytes": 3120266,
+  "text_chars": 108525,
+  "error": ""
+ },
+ "ostapuk2024hector": {
+  "status": "unavailable",
+  "source": null,
+  "error": "HTTP Error 403: Forbidden",
+  "tried": [
+   "https://dl.acm.org/doi/pdf/10.1145/3589334.3645558"
+  ]
+ },
+ "partalas2015lshtc": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1503.08581",
+  "pdf_bytes": 302611,
+  "text_chars": 24612,
+  "error": ""
+ },
+ "dong2020learning": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1901.08544",
+  "pdf_bytes": 2025933,
+  "text_chars": 64004,
+  "error": ""
+ },
+ "chen2021spann": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2111.08566",
+  "pdf_bytes": 756701,
+  "text_chars": 75301,
+  "error": ""
+ },
+ "wu2020distribution": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2007.09654",
+  "pdf_bytes": 5563285,
+  "text_chars": 56833,
+  "error": ""
+ },
+ "kang2020decoupling": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1910.09217",
+  "pdf_bytes": 757521,
+  "text_chars": 70491,
+  "error": ""
+ },
+ "cui2019classbalanced": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1901.05555",
+  "pdf_bytes": 878513,
+  "text_chars": 83753,
+  "error": ""
+ },
+ "mohan2024oak": {
+  "status": "ok",
+  "source": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/mohan24a/mohan24a.pdf",
+  "pdf_bytes": 668165,
+  "text_chars": 108012,
+  "error": ""
+ },
+ "qi2017joint": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1703.07519",
+  "pdf_bytes": 903420,
+  "text_chars": 130378,
+  "error": ""
+ },
+ "dodge2019show": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/1909.03004",
+  "pdf_bytes": 526202,
+  "text_chars": 87562,
+  "error": ""
+ },
+ "costa2007review": {
+  "status": "ok",
+  "source": "https://cdn.aaai.org/Workshops/2007/WS-07-05/WS07-05-001.pdf",
+  "pdf_bytes": 299059,
+  "text_chars": 44409,
+  "error": ""
+ },
+ "kiritchenko2005functional": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "bogatinovski2022comprehensive": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2102.07113",
+  "pdf_bytes": 966478,
+  "text_chars": 179350,
+  "error": ""
+ },
+ "zhu2023hitin": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2305.15182",
+  "pdf_bytes": 917372,
+  "text_chars": 76574,
+  "error": ""
+ },
+ "ji2023hierverb": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2305.16885",
+  "pdf_bytes": 1260304,
+  "text_chars": 110488,
+  "error": ""
+ },
+ "yu2022seq2tree": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2204.00811",
+  "pdf_bytes": 469702,
+  "text_chars": 48382,
+  "error": ""
+ },
+ "liang2025haprompts": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2503.02248",
+  "pdf_bytes": 7842795,
+  "text_chars": 86132,
+  "error": ""
+ },
+ "xu2024benchmarking": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2306.16048",
+  "pdf_bytes": 6713169,
+  "text_chars": 77522,
+  "error": ""
+ },
+ "paniv2025znovision": {
+  "status": "ok",
+  "source": "https://aclanthology.org/2025.unlp-1.2.pdf",
+  "pdf_bytes": 212080,
+  "text_chars": 64703,
+  "error": ""
+ },
+ "kholodna2023technology": {
+  "status": "unavailable",
+  "source": null,
+  "error": "not a PDF (text/html; charset=utf-8)",
+  "tried": [
+   "https://doi.org/10.15588/1607-3274-2023-1-12"
+  ]
+ },
+ "bodyanskiy2015multilayer": {
+  "status": "ok",
+  "source": "http://ric.zntu.edu.ua/article/download/45115/41392",
+  "pdf_bytes": 593145,
+  "text_chars": 74614,
+  "error": ""
+ },
+ "bhatia2016repository": {
+  "status": "ok",
+  "source": "https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf",
+  "pdf_bytes": 597923,
+  "text_chars": 296220,
+  "error": ""
+ },
+ "minekonomrozvytku2015dk021": {
+  "status": "unavailable",
+  "source": null,
+  "error": "not a PDF (text/html; charset=utf-8)",
+  "tried": [
+   "https://zenodo.org/record/7847797"
+  ]
+ },
+ "prozorro2026openprocurementapi": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "ted2026tenderselectronicdaily": {
+  "status": "unavailable",
+  "source": null,
+  "error": "not a PDF (text/html)",
+  "tried": [
+   "http://hdl.handle.net/11250/2474870"
+  ]
+ },
+ "naik2018largescale": {
+  "status": "unavailable",
+  "source": null,
+  "error": "",
+  "tried": []
+ },
+ "yan2023text2tree": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2311.16650",
+  "pdf_bytes": 2742725,
+  "text_chars": 74068,
+  "error": ""
+ },
+ "wang2024hiadv": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2402.18825",
+  "pdf_bytes": 491435,
+  "text_chars": 68131,
+  "error": ""
+ },
+ "zhang2025gkiicd": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2505.18708",
+  "pdf_bytes": 647089,
+  "text_chars": 59239,
+  "error": ""
+ },
+ "yadav2024emmett": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2606.25237",
+  "pdf_bytes": 1779168,
+  "text_chars": 1243449,
+  "error": ""
+ },
+ "franca2025rankfusion": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2507.03761",
+  "pdf_bytes": 510919,
+  "text_chars": 72653,
+  "error": ""
+ },
+ "tan2026llmbottleneck": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2505.24840",
+  "pdf_bytes": 5416369,
+  "text_chars": 172926,
+  "error": ""
+ },
+ "schwalbe2026vlmhierarchy": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2603.26798",
+  "pdf_bytes": 1191385,
+  "text_chars": 179008,
+  "error": ""
+ },
+ "liang2024mhe": {
+  "status": "ok",
+  "source": "https://export.arxiv.org/pdf/2412.10182",
+  "pdf_bytes": 1883058,
+  "text_chars": 194578,
+  "error": ""
+ },
+ "jiang2024xmred": {
+  "status": "unavailable",
+  "source": null,
+  "error": "HTTP Error 403: Forbidden",
+  "tried": [
+   "https://openreview.net/pdf?id=BZeQmMsYLg"
+  ]
+ },
+ "narushynska2025pig": {
+  "status": "unavailable",
+  "source": null,
+  "error": "not a PDF (text/html; charset=utf-8)",
+  "tried": [
+   "https://doi.org/10.15587/1729-4061.2025.321273"
+  ]
+ },
+ "narushynska2025entropy": {
+  "status": "unavailable",
+  "source": null,
+  "error": "HTTP Error 403: Forbidden",
+  "tried": [
+   "https://www.mdpi.com/2504-2289/9/3/65/pdf"
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "key": "liang2025haprompts",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 0,
+ "W": "label-features",
+ "M": "cross-modal-in-domain",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "All leaf classes scored by one cosine product between the image embedding and ensembled class text embeddings (§3.1, p. 4); no partition.",
+  "G": "Dataset label hierarchies are taken as given (ImageNet from WordNet, height 13; SUN-324 = SUN-397 minus 73 multi-parent leaves; Table 1 p. 5, §4 p. 5); the authors even build HieT to give the hierarchy to HIE for comparison (§4, p. 6).",
+  "R": "'Our approach is training-free' (§1, p. 2): no parameter is trained; the hierarchy only shapes LLM prompts (label features) and the evaluation metrics Severity/HD@1.",
+  "W": "Classifiers are LLM-generated class descriptions (comparative + path-based prompts, eq. 2 p. 5) encoded by the frozen CLIP text encoder; no tail handling.",
+  "M": "Frozen CLIP ViT-L/14@336px image encoder + text descriptions of classes; one hierarchy per dataset (§4, p. 6)."
+ },
+ "conflict_resolution": "Index hints P=none, G=given, R=0 confirmed; W 'LLM-generated hierarchy-aware label prompts' mapped to label-features; M 'image+text (CLIP)' mapped to cross-modal-in-domain per batch convention. ImageNet hierarchy height 13 here vs level 17 in xu2024benchmarking — different hierarchy constructions, recorded.",
+ "hybrid": false,
+ "hybrid_components": ["neural-encoder", "llm"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 998,
+ "max_L_source": "Table 1, p. 5 (ImageNet-1k with 'sunglass' and 'projectile' removed: 998 leaf classes; hierarchy height 13; L_unit: leaves)",
+ "datasets": [
+  {"name": "Food-101", "L": 101, "N": 50500, "source": "Table 1, p. 5 (val 25,250 / test 25,250)", "depth": 4},
+  {"name": "UCF-101", "L": 101, "N": 13320, "source": "Table 1, p. 5 (val 9,537 / test 3,783)", "depth": 3},
+  {"name": "CUB-200", "L": 200, "N": 9794, "source": "Table 1, p. 5 (val 4,000 / test 5,794)", "depth": 3},
+  {"name": "SUN-324", "L": 324, "N": 24300, "source": "Table 1, p. 5 (val 8,100 / test 16,200)", "depth": 4},
+  {"name": "ImageNet-1k (998 leaves)", "L": 998, "N": 49900, "source": "Table 1, p. 5 (val 24,950 / test 24,950)", "depth": 13}
+ ],
+ "metrics": [
+  {"metric": "Top1 (%), HAPrompts (CLIP 76.58, CuPL 76.53, HieC 68.46)", "value": 77.12, "dataset": "ImageNet-1k", "source": "Table 3, p. 7"},
+  {"metric": "Avg mistake severity, HAPrompts (CLIP 5.46, CRM 5.39, HieC 7.11)", "value": 5.38, "dataset": "ImageNet-1k", "source": "Table 3, p. 7"},
+  {"metric": "HD@1, HAPrompts (CLIP 1.28, CRM 1.27, HieC 2.24)", "value": 1.23, "dataset": "ImageNet-1k", "source": "Table 3, p. 7"},
+  {"metric": "Top1 (%), HAPrompts (CLIP 77.50)", "value": 79.78, "dataset": "UCF-101", "source": "Table 3, p. 7"},
+  {"metric": "HD@1, HAPrompts (CLIP 0.36)", "value": 0.32, "dataset": "UCF-101", "source": "Table 3, p. 7"},
+  {"metric": "Top1 (%), HAPrompts (CuPL 66.98)", "value": 66.9, "dataset": "CUB-200", "source": "Table 3, p. 7"},
+  {"metric": "Top1 (%), HAPrompts (CuPL 73.17)", "value": 74.78, "dataset": "SUN-324", "source": "Table 3, p. 7"},
+  {"metric": "Top1 (%), HAPrompts (CLIP 93.86)", "value": 93.86, "dataset": "Food-101", "source": "Table 3, p. 7"},
+  {"metric": "Average Top1 (%) over 5 datasets (CLIP 76.19, CuPL 77.51, HieT 73.51)", "value": 78.49, "dataset": "5 datasets", "source": "Table 3, p. 7"},
+  {"metric": "Average HD@1 over 5 datasets (CLIP 0.55, CuPL 0.53, HieT 0.79)", "value": 0.5, "dataset": "5 datasets", "source": "Table 3, p. 7"},
+  {"metric": "Top1 (%) with Claude instead of ChatGPT (Gemini 76.95)", "value": 76.45, "dataset": "ImageNet-1k", "source": "Table 5, p. 8"},
+  {"metric": "Ablation Top1 (%): P^G only → P^LP ∪ P^G", "value": 77.21, "dataset": "ImageNet-1k (Table 8)", "source": "Table 8, p. 13 (74.32 → 77.21)"}
+ ],
+ "complexity": {
+  "train": "none (training-free); one LLM query per (leaf, related class) prompt — 3 templates × (leaf peers + ancestor peers + path ancestors) per leaf (§3.2, pp. 4-5)",
+  "inference": "standard CLIP zero-shot: one image embedding vs L ensembled class text embeddings (§3.1, p. 4)",
+  "memory": null,
+  "source": "§3.1-3.2, pp. 4-5"
+ },
+ "quotes": [
+  {"text": "our work focuses on \"making better mistakes\"", "loc": "Abstract, p. 1"},
+  {"text": "Our approach is training-free", "loc": "§1, p. 2"},
+  {"text": "Our language prompts are dataset-agnostic", "loc": "§1, p. 2"},
+  {"text": "the height of their lowest common ancestor in the hierarchy", "loc": "§4, p. 6"},
+  {"text": "Our approach reaches the best HD@1 on all five datasets", "loc": "§4.1, p. 6"}
+ ],
+ "sections": ["7.5", "8.6", "10", "12", "13"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Training-free CLIP zero-shot with LLM (ChatGPT gpt-3.5-turbo-0125) descriptions generated from hierarchy-aware language prompts: comparative (leaf peers, ancestor peers) + path-based (leaf–ancestor pairs); embeddings averaged. Hierarchy enters only via prompts and via metrics (Severity, HD@1 = LCA height) — d_T in metric, not in any loss (uses_tree_distance=false because nothing is trained). Baselines: CLIP ensemble, CRM (test-time conditional risk), CuPL, VCD, HIE (HieC learned k-means hierarchy / HieT given hierarchy — both worse than CLIP base). Best HD@1 on all 5 datasets; Top1 within 0.1% of best on Food-101/CUB-200. Prompts transfer across LLMs (Claude −0.67 Top1, Gemini −0.17). No cross-taxonomy transfer claimed. ImageNet hierarchy height 13 vs 17 levels in xu2024benchmarking — not comparable."
+}

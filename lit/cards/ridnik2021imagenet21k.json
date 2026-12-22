@@ -1,0 +1,74 @@
+{
+ "key": "ridnik2021imagenet21k",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partition for candidate narrowing: all 11,221 logits are computed per image; the 11 per-level softmax layers are a loss factorisation along the given taxonomy, not an index (§3.3, p. 6).",
+  "G": "WordNet synsets with hyponym/hypernym relations give the semantic tree; nothing is learned (§2.2, p. 3).",
+  "R": "Primary 3: explicit per-level loss terms L_k weighted by structure-derived factors W_k = 1/Σ_{j<k} N_j (eq. 2–3, p. 6), analogous to per-level terms of HMCN. Secondary 2: factorisation into 11 mutually exclusive per-level softmax layers with activation of levels 0..k only (§3.3, pp. 5–6). Baselines single-label/multi-label are R=0 ('the hierarchical structure there is implicit', §3.3, p. 5).",
+  "W": "No tail mechanism: classes with <500 images are removed (§2.1, p. 3); W_k reweights by hierarchy level, not by label frequency; ASL for the multi-label baseline (Table 6, p. 14) targets positive/negative imbalance. Nearest alternative reading: 'reweighting' (level-wise only).",
+  "M": "ImageNet-21K images; downstream CV datasets (Table 2, p. 7)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy (WordNet), 3, none, image⟩ adopted; R=2 noted as secondary. Index max_L null → text: 21,841 raw classes (§1, p. 1) vs 11,221 classes used in all experiments (§2.1, p. 3); max_L = 11,221 (experiments), raw count kept in datasets. Paper is from the Datasets & Benchmarks track but proposes semantic softmax → is_method=true; data facts serve T10.",
+ "hybrid": false,
+ "hybrid_components": ["neural-encoder"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 11221,
+ "max_L_source": "§2.1, p. 3 (ImageNet-21K-P Fall11 after removing classes with <500 images; raw ImageNet-21K: 21,841 classes, §1 p. 1); L_unit: all-nodes (internal WordNet synsets such as 'furniture' are labels, §1 p. 1)",
+ "datasets": [
+  {"name": "ImageNet-21K (raw, Fall11)", "L": 21841, "N": 14197122, "source": "§1, p. 1; §2.1, p. 3", "depth": null, "tail_share": "'some classes contain only 1-10 samples' (§2.1, p. 3); share not printed"},
+  {"name": "ImageNet-21K-P (Fall11, processed)", "L": 11221, "N": 12358688, "source": "§2.1, p. 3 (validation 50 images/class); 11 hierarchy levels 0–10 (§2.2, p. 4; Fig. 4 App. A, p. 13)", "depth": 11, "tail_share": "48.6% of raw classes had <500 images and were removed ((21,841−11,221)/21,841, computed from §2.1, p. 3); removal cost only 13% of images"},
+  {"name": "ImageNet-21K-P Winter21", "L": null, "N": 11060223, "source": "Appendix I, p. 17 (train 11,060,223; test 522,500; '10% fewer classes and 6% fewer images'; 522,500/50 = 10,450 classes — derived, not printed)", "depth": null, "tail_share": null},
+  {"name": "Open Images v6 (comparison pretraining set)", "L": 9600, "N": 9000000, "source": "Appendix J.1, p. 18 ('9 million training images and 9600 labels')", "depth": null, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "downstream top-1, single-label pretrain", "value": 81.1, "dataset": "ImageNet-1K", "source": "Table 2, p. 7"},
+  {"metric": "downstream top-1, multi-label pretrain", "value": 81.0, "dataset": "ImageNet-1K", "source": "Table 2, p. 7"},
+  {"metric": "downstream top-1, semantic softmax pretrain", "value": 81.4, "dataset": "ImageNet-1K", "source": "Table 2, p. 7"},
+  {"metric": "downstream top-1, semantic softmax + KD", "value": 82.2, "dataset": "ImageNet-1K", "source": "Table 2, p. 7"},
+  {"metric": "downstream mAP, semantic softmax (single 80.8 / multi 80.6 / +KD 82.2)", "value": 81.3, "dataset": "MS-COCO", "source": "Table 2, p. 7"},
+  {"metric": "downstream mAP, semantic softmax (single 88.1 / multi 87.9 / +KD 89.8)", "value": 89.7, "dataset": "Pascal-VOC", "source": "Table 2, p. 7"},
+  {"metric": "downstream top-1, semantic softmax (single 81.9 / multi 81.9 / +KD 84.4)", "value": 83.0, "dataset": "Kinetics 200", "source": "Table 2, p. 7"},
+  {"metric": "upstream single-label top-1 (TResNet-M; top-5 75.2)", "value": 45.3, "dataset": "ImageNet-21K-P", "source": "Table 5, p. 14"},
+  {"metric": "upstream multi-label macro-mAP, ASL (CE 73.9, focal 74.1)", "value": 74.7, "dataset": "ImageNet-21K-P", "source": "Table 6, p. 14"},
+  {"metric": "upstream semantic-softmax accuracy Fall11 (Winter21 77.7)", "value": 75.6, "dataset": "ImageNet-21K-P", "source": "Table 11, p. 17"},
+  {"metric": "downstream top-1 with Open Images pretrain (ImageNet-21K 81.4)", "value": 81.0, "dataset": "ImageNet-1K", "source": "Table 13, p. 18"}
+ ],
+ "complexity": {
+  "train": "semantic softmax: 11 softmax layers instead of one — 'negligible overhead', training time similar to single-label (§3.3, p. 6); multi-label baseline = 11,221 uncoupled losses (§3.3, p. 6)",
+  "inference": null,
+  "memory": "dataset footprint 1.3 TB → 250 GB after 224-px resizing (§2.1, p. 3)",
+  "source": "§2.1, p. 3; §3.3, p. 6"
+ },
+ "hier_loss": {
+  "penalty_source": "per-level softmax cross-entropy (one softmax per WordNet hierarchy level, 11 levels) with structure-derived level weights W_k = 1/Σ_{j<k} N_j (eq. 2–3, p. 6)",
+  "uses_tree_distance": false,
+  "uses_label_frequency": false,
+  "single_or_multi": "single-label per level (single root-to-label path; ancestor closure only)",
+  "max_L": 11221,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "downstream top-1/mAP vs single-label and multi-label pretraining (Table 2, p. 7): better on 6 of 7 datasets"
+ },
+ "quotes": [
+  {"text": "make high-quality efficient pretraining on ImageNet-21K available for everyone", "loc": "Abstract, p. 1"},
+  {"text": "some classes contain only 1-10 samples, while others contain thousands of samples", "loc": "§2.1, p. 3"},
+  {"text": "reduced the number of total classes by half, but removed only 13%", "loc": "§2.1, p. 3"},
+  {"text": "the hierarchical structure there is implicit", "loc": "§3.3, p. 5 (on multi-label training)"},
+  {"text": "We avoid extreme multi-tasking (11, 221 uncoupled losses in multi-label training)", "loc": "§3.3, p. 6"}
+ ],
+ "sections": ["7.4", "8", "8.4", "9", "10", "11.2"],
+ "tables": ["T6", "T8", "T10"],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Datasets & Benchmarks paper that also proposes a method (semantic softmax) → is_method=true; for T10 the data facts: raw ImageNet-21K 21,841 classes / 14,197,122 images; ImageNet-21K-P 11,221 classes / 12,358,688 images; 11 WordNet hierarchy levels (0–10); 48.6% of raw classes (<500 images) dropped while losing only 13% of images (computed from §2.1, p. 3). L_unit = all-nodes (internal synsets are labels). Class-per-level counts appear only as a bar chart (Fig. 4, p. 13) — no numbers cited. Winter21 class count (≈10,450) is derived from 522,500 test images / 50 per class, not printed. Tail is truncated rather than modelled — counter-example for §9. Semantic KD (§3.4) fills missing ancestor labels. Code/weights: github.com/Alibaba-MIIL/ImageNet21K."
+}

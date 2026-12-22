@@ -1,0 +1,141 @@
+{
+ "key": "tian2025hybrid",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "reweighting",
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Full softmax per hierarchy level and cosine ranking in a 256-d embedding space (Fig. 2, §III-C, p. 3); no label-space partition or index.",
+  "G": "Four-level OrchideaSOL taxonomy (instrument family → instrument → playing technique/accessory → fine category) provided with the dataset (§III-A, p. 3).",
+  "R": "Primary R=3: Per-Level loss PL adds a multi-class CE head on every level with >1 node (eq. 5, p. 3) and Binary loss B a sigmoid CE on every non-root node with ancestor labels as targets (eq. 4, p. 2) — explicit structure-derived loss terms beyond leaf CE, without any consistency/factorisation constraint (so not R=2). Secondary R=1: the triplet loss T sees the tree only through sampling (anchor/positive from sibling children, negative outside the LCA, §II-B, p. 2) with a single margin α=0.3 — the loss itself is structure-blind.",
+  "W": "'class weights are set inversely proportional to their sampling frequency' for L, B and PL (§III-C, p. 3) — inverse-frequency reweighting; standard practice, not a claimed contribution. Index hint said none.",
+  "M": "Audio: one-second instrument-note recordings as dB Mel spectrograms (§III-C, p. 3). Outside the rubric's text/image axis; closest rubric value would be 'image' (single non-text modality); recorded as 'other (audio)' as in the index."
+ },
+ "conflict_resolution": "W: index hint none → text shows inverse-frequency class weights (§III-C, p. 3) → coded reweighting, flagged for the coding pass. uses_tree_distance: index note says 'Uses tree distances explicitly', but in the text d(·, LCA) appears only in the evaluation metrics NDCG_sum/NDCG_max (§III-D, p. 4); the triplet loss uses a single margin (authors explicitly depart from per-level margins of [10],[11]) → uses_tree_distance=false. M kept as 'other (audio)' (outside rubric). max_L index 197 = §III-A, p. 3.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 197,
+ "max_L_source": "§III-A, p. 3: 'The four levels contain 5, 16, 35, and 197 categories, respectively' (OrchideaSOL). L_unit: leaves; non-root nodes 5+16+35+197 = 253 (computed, not printed).",
+ "datasets": [
+  {
+   "name": "OrchideaSOL",
+   "L": 197,
+   "N": 13000,
+   "source": "§III-A, p. 3 ('∼13K instances'); split ≈8K train / 1K val / 1K test / 3K prediction (unseen classes), §III-B, p. 3",
+   "depth": 4,
+   "tail_share": "leaves with <10 samples are treated as 'unseen' (excluded from training); 20% of remaining leaves held out per fold (§III-B, p. 3)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "leaf F1 (%) PL+B+T (L 96.4; L+T 96.6; PL 96.9)",
+   "value": 97.2,
+   "dataset": "OrchideaSOL test",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "leaf RP@5 (%) PL+T (L 60.4; L+T 62.3; PL 62.1; PL+B+T 67.2)",
+   "value": 67.1,
+   "dataset": "OrchideaSOL test",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "MNR (%, lower better) PL (L 19.5; L+T 17.3; PL+T 11.7; PL+B+T 13.1)",
+   "value": 11.2,
+   "dataset": "OrchideaSOL test",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "NDCG (%) PL (L 92.4; L+T 93.5; PL+T 96.2)",
+   "value": 96.6,
+   "dataset": "OrchideaSOL test",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "Acc_blind (%) LSA of unseen leaves, PL+B+T (L 58.2; L+T 60.2; PL 62.6; PL+T 65.5)",
+   "value": 65.7,
+   "dataset": "OrchideaSOL prediction set (unseen classes)",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "Acc_blind / Acc_aware (%) PL+B+T (PL 78.9; PL+T 82.7)",
+   "value": 83.2,
+   "dataset": "OrchideaSOL prediction set",
+   "source": "Table I, p. 4"
+  },
+  {
+   "metric": "NDCG (%) prediction set, PL (L 95.8)",
+   "value": 97.7,
+   "dataset": "OrchideaSOL prediction set",
+   "source": "Table I, p. 4"
+  }
+ ],
+ "complexity": null,
+ "hier_loss": {
+  "penalty_source": "PL: multi-class CE on each tree level with >1 node (eq. 5, p. 3); B: binary CE on every non-root node with the leaf's ancestors as positive targets (eq. 4, p. 2); T: triplet loss on generalised triplets sampled from sibling children under each parent with negatives outside the LCA, single margin α=0.3 (eq. 1, §II-B/C, pp. 2–3); uniform loss weighting",
+  "uses_tree_distance_in_loss": false,
+  "uses_label_frequency": true,
+  "label_setting": "single-label at the leaf; B is a multi-label tagging over the ancestor path",
+  "max_L": 197,
+  "in_partition_pipeline": false,
+  "modality": "audio",
+  "gain_metric": "MNR and NDCG_sum/NDCG_max (tree-distance relevance, embedding-space structure), leaf F1, leaf RP@5, Acc_blind/Acc_aware for the Lowest Seen Ancestor of unseen leaves (§III-D, pp. 3–4)"
+ },
+ "quotes": [
+  {
+   "text": "the cross-entropy loss treats all incorrect predictions equally",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "we advocate using a single margin",
+   "loc": "§II-C, p. 2"
+  },
+  {
+   "text": "class weights are set inversely proportional to their sampling frequency",
+   "loc": "§III-C, p. 3"
+  },
+  {
+   "text": "PL alone delivers the best results on the test and prediction sets",
+   "loc": "§IV, p. 4"
+  },
+  {
+   "text": "The binary loss B captures less hierarchical information",
+   "loc": "§IV, p. 4"
+  }
+ ],
+ "sections": [
+  "8",
+  "8.4",
+  "9",
+  "10",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T12"
+ ],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Audio (instrument sounds), single-label leaves, 4-level given taxonomy, L=197. 'Hybrid' in the title means a mixture of losses (per-level CE + per-node binary CE + generalised triplets), NOT a rubric hybrid (no tree/ANN/LLM component) → hybrid=false. Tree distance enters only the evaluation metrics (NDCG relevance 1−d/D_T or 1−d/H_T; MNR over path levels), not the losses (single triplet margin, contrary to the index note). Class weights inverse to sampling frequency → W=reweighting (index said none). Unseen-leaf generalisation protocol (Lowest Seen Ancestor, 20% leaves held out; leaves with <10 samples always unseen) links to the tail axis. Findings: PL alone gives the best global structure (MNR 11.2 vs 19.5 for L), T adds +5 pt leaf RP@5, B adds only +0.1 pt; PL+B+T best leaf F1 but worst MNR among PL variants. Code: github.com/tiianhk/label-metric. || [2026-09-15 verify] M='other (audio)' поза дозволеним переліком рубрики {text,image,cross-modal-in-domain,cross-domain} — датасети аудіо-природи (OrchideaSOL); поле встановлено null, метод виключається зі стовпця M у T6, лишається в T7/T8 за іншими осями.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "M",
+   "old": "other (audio)",
+   "new": null
+  }
+ ]
+}

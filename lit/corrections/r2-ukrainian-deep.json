@@ -1,0 +1,16 @@
+[
+  {
+    "ref": "key:anisimov2025comparative",
+    "field": "notes_add",
+    "value": "[r2-ukrainian-deep] Ukrainian original located and opened: Анісімов А.В., Марченко О.О., Насіров Е.М., Тарануха В.Ю. «Порівняльний аналіз нейромережевих моделей для задач класифікації текстів», Кібернетика та системний аналіз, 2025, т. 61, № 3 (травень–червень), с. 3–13, УДК 004.8, DOI 10.34229/KCA2522-9664.25.3.1 (Crossref title 'Comparative analysis of neural models for text classification problems'). Affiliations: Anisimov, Marchenko - Taras Shevchenko National University of Kyiv; Nasirov, Taranukha - International Research and Training Center for Information Technologies and Systems of NAS and MES of Ukraine. Abstract (UA page): the paper studies fake-message detection and compares neural models for finding and classifying text fragments with false statements, including the effect of model size on training speed, accuracy and adaptation to unseen data - i.e. a binary/small-label task, so relevance stays 'positioning'.",
+    "evidence": "http://www.kibernetika.org/volumes/2025/numbers/03/articles/01/ArticleDetailsUA.html and .../ArticleDetailsEU.html (opened 2026-09-07 over plain HTTP; both show Vol. 61 No. 3 May-June 2025, DOI 10.34229/KCA2522-9664.25.3.1, Ukrainian and English titles and abstracts); Crossref https://api.crossref.org/works/10.34229/kca2522-9664.25.3.1 (pp. 3-13, 2025, ISSN 1019-5262)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:oecd2025governing",
+    "field": "notes_add",
+    "value": "[r2-ukrainian-deep] The Prozorro CPV-prediction sentence is corroborated by an openly readable secondary source: Penna, F. 'AI in public procurement: between experimentation and impact', Open Contracting Partnership, 9 July 2026 (index key penna2026aiprocurement), which states 'ProZorro uses a machine learning model to predict the correct Common Procurement Vocabulary (CPV) code for goods and services submitted to the platform' and cites 'OECD (2025-06)' and 'Deloitte (2020-06)'. The OECD chapter page is https://www.oecd.org/en/publications/governing-with-artificial-intelligence_795de142-en/full-report/ai-in-public-procurement_2e095543.html (HTTP 403 to non-browser fetch on 2026-09-07; still not read directly). A companion OECD chapter exists in 'Public Governance Review of Ukraine' (https://www.oecd.org/en/publications/public-governance-review-of-ukraine_7810f059-en/full-report/governing-with-artificial-intelligence_1a82b789.html, also 403). No technical details (model, data, accuracy) are available from any of these sources.",
+    "evidence": "https://www.open-contracting.org/2026/07/09/ai-in-public-procurement-between-experimentation-and-impact/ (opened 2026-09-07; use-case table entry 28 and the 'Better and more accessible data' section); OECD URLs from search results, not opened (403)",
+    "confidence": "medium"
+  }
+]

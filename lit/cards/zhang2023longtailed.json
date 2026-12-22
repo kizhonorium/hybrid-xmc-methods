@@ -1,0 +1,102 @@
+{
+ "key": "zhang2023longtailed",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space: the dual encoder scores every label; batch negatives are drawn from the sparse SVM ranking plus uniform sampling (§3.3, pp. 4–5); no ANN index or tree is mentioned.",
+  "G": "No external taxonomy and no learned hierarchy; labels are Amazon categories, Wikipedia tags, EUR-Lex descriptors (§3.2, p. 3; Table 1, p. 7).",
+  "R": "Label structure plays no role in training; hard negatives come from the sparse classifier's ranking, not from any tree or cluster.",
+  "W": "Tail mechanism is a richer label representation: label name ⊕ top-k SVM keywords as generated pseudo description, encoded by BERT instead of a free label vector w_l (§3.1–3.3, pp. 3–4) — 'strong inductive bias on tail label prediction'; secondary reading: augmentation of label text. PSP is used only as an evaluation metric (§5.2, p. 7), no reweighting in training.",
+  "M": "Three text collections (Table 1, p. 7)."
+ },
+ "conflict_resolution": "Index hints (longtail vs xmc-dense-llm) differ only in wording of W; both agree with the text → W=label-features. Index max_L=null → text gives 30,938 (Wiki10-31K, Table 1, p. 7). Text read is arXiv v1 (2022) under the earlier title; EACL 2023 Findings version cited — page numbers refer to v1.",
+ "hybrid": true,
+ "hybrid_components": [
+  "sparse BoW classifier (tf-idf linear SVM: pseudo-description generator + hard-negative source)",
+  "embedding (BERT dual-encoder retrieval over label descriptions)",
+  "neural-encoder (BERT OvA classifier fused with retriever in DEPL+c, shared encoder)"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 30938,
+ "max_L_source": "Table 1, p. 7 (Wiki10-31K, L=30,938; L_unit: flat labels/leaves)",
+ "datasets": [
+  {
+   "name": "EURLex-4K",
+   "L": 3956,
+   "N": 15539,
+   "N_test": 3809,
+   "source": "Table 1, p. 7",
+   "depth": null,
+   "tail_share": "2,413 labels with 1–9 positive training instances = 63.48% (Table 1; §5.1, p. 7)"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "N_test": 6616,
+   "source": "Table 1, p. 7",
+   "depth": null,
+   "tail_share": "26,545 labels with 1–9 positive training instances = 88.65% (Table 1; §5.1, p. 7)"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "N_test": 306782,
+   "source": "Table 1, p. 7",
+   "depth": null,
+   "tail_share": "3,936 labels with 1–9 positive training instances = 29.53% (Table 1; §5.1, p. 7)"
+  }
+ ],
+ "metrics": [
+  {"metric": "PSP@1 (DEPL)", "value": 45.60, "dataset": "EURLex-4K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@3 (DEPL)", "value": 52.28, "dataset": "EURLex-4K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@5 (DEPL)", "value": 53.52, "dataset": "EURLex-4K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@5 (DEPL+c)", "value": 54.64, "dataset": "EURLex-4K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (AttentionXML, best baseline)", "value": 44.20, "dataset": "EURLex-4K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (DEPL)", "value": 16.30, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@3 (DEPL)", "value": 16.26, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@5 (DEPL)", "value": 16.27, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (AttentionXML)", "value": 14.49, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (X-Transformer)", "value": 13.52, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (DEPL)", "value": 55.94, "dataset": "AmazonCat-13K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@3 (DEPL)", "value": 70.01, "dataset": "AmazonCat-13K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@5 (DEPL)", "value": 76.87, "dataset": "AmazonCat-13K", "source": "Table 3, p. 8"},
+  {"metric": "PSP@1 (SVM tf-idf)", "value": 11.84, "dataset": "Wiki10-31K", "source": "Table 3, p. 8"},
+  {"metric": "P@1 (DEPL+c)", "value": 86.43, "dataset": "EURLex-4K", "source": "Table 4, p. 9"},
+  {"metric": "P@5 (DEPL+c)", "value": 62.19, "dataset": "EURLex-4K", "source": "Table 4, p. 9"},
+  {"metric": "P@1 (DEPL+c; XLNet-APLC 88.99)", "value": 87.32, "dataset": "Wiki10-31K", "source": "Table 4, p. 9"},
+  {"metric": "P@5 (DEPL+c; XLNet-APLC 69.79)", "value": 67.39, "dataset": "Wiki10-31K", "source": "Table 4, p. 9"},
+  {"metric": "P@1 (DEPL, pure retriever)", "value": 84.54, "dataset": "Wiki10-31K", "source": "Table 4, p. 9"},
+  {"metric": "P@5 (DEPL, pure retriever)", "value": 64.75, "dataset": "Wiki10-31K", "source": "Table 4, p. 9"},
+  {"metric": "P@1 (DEPL+c; X-Transformer 95.75)", "value": 96.16, "dataset": "AmazonCat-13K", "source": "Table 4, p. 9"},
+  {"metric": "P@5 (DEPL+c)", "value": 67.65, "dataset": "AmazonCat-13K", "source": "Table 4, p. 9"},
+  {"metric": "ΔP@5 DE-ret (label name only) vs DEPL", "value": -10.74, "dataset": "Wiki10-31K", "source": "Table 6, p. 10"},
+  {"metric": "ΔPSP@1 DE-ret vs DEPL", "value": -5.43, "dataset": "Wiki10-31K", "source": "Table 6, p. 10"},
+  {"metric": "ΔP@1 w/o pre-train vs DEPL", "value": -6.81, "dataset": "EURLex-4K", "source": "Table 6, p. 10"},
+  {"metric": "ΔP@3 w/o hard negatives vs DEPL", "value": -5.54, "dataset": "Wiki10-31K", "source": "Table 6, p. 10"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "poor performance of XMTC classifiers on tail labels has been largely overlooked", "loc": "§1, p. 1"},
+  {"text": "a neural retrieval framework with generated pseudo label descriptions", "loc": "§3.1, p. 3"},
+  {"text": "providing a strong inductive bias on tail label prediction", "loc": "§3.1, p. 3"},
+  {"text": "the feature extractor is unlikely to encode tail label information", "loc": "§4.1, p. 5"},
+  {"text": "SVM model can outperform all the pre-trained Transformer-based models on the tail label prediction", "loc": "§6.1, p. 8"},
+  {"text": "we uncover a trade-off between the head label and tail label prediction", "loc": "§6.2, p. 9"}
+ ],
+ "sections": ["7.1", "7.5", "7.6", "9", "11", "12"],
+ "tables": ["T6", "T10", "T12", "T13"],
+ "year": 2023,
+ "code_available": false,
+ "notes": "Text read = arXiv v1 (2022-04-02) titled '...with Generated Pseudo Label Descriptions'; page numbers per v1. Mechanism: tf-idf linear SVM → top-20 keywords per label (truncated to 16 tokens) appended to the label name → BERT dual encoder retrieves labels by description; in-batch negatives = positives + 10 SVM hard negatives + random; DEPL+c averages sigmoid of retriever and dense OvA classifier over a shared BERT (eq. 4, p. 5). Theorem 3 (§4) bounds the probability that the neural model errs where the sparse one is right. No label hierarchy, tree, cluster, or tree distance anywhere — tail handled purely via label representation; PSP only as metric. Table 3 caption says 'P@k' but columns are PSP@k (text §6.1 calls it the PSP table) — T13 discrepancy. Head/tail trade-off: on Wiki10-31K DEPL best on PSP and macro-F1 but below XLNet-APLC/LightXML on P@k (§6.2, p. 9). Tail definition = 1–9 positive training instances (share <5 not reported). Macro-F1 values in Figure 3 not reliably extractable. No code link in v1. Complexity not stated formally (in-batch label sampling because all-label embeddings per batch are 'prohibitive', §3.3, p. 4)."
+}

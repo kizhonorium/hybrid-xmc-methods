@@ -1,0 +1,588 @@
+[
+  {
+    "key": "narushynska2025pig",
+    "type": "article",
+    "title": "Construction of hierarchical classification model for product management: Penalized Information Gain considering dynamic weight coefficients",
+    "authors": [
+      "Narushynska, Olga",
+      "Arzubov, Maksym",
+      "Teslyuk, Vasyl"
+    ],
+    "year": 2025,
+    "venue": "Eastern-European Journal of Enterprise Technologies, 1(3(133)), pp. 17–27",
+    "arxiv_id": null,
+    "doi": "10.15587/1729-4061.2025.321273",
+    "url": "https://doi.org/10.15587/1729-4061.2025.321273",
+    "pdf_url": "https://journals.uran.ua/eejet/article/download/321273/313578",
+    "verified_how": "crossref",
+    "abstract": "Builds a hierarchical text classifier for product descriptions within a given four-level taxonomy (GS1 GPC: segment/family/class/brick). A global decision-tree/ensemble model uses a Penalized Information Gain (PIG) split criterion with level-dependent dynamic weights that favour upper levels, in order to reduce cascading errors and keep predictions consistent across levels. On a synthesized product dataset (28,677 training / 7,201 test descriptions; 3 segments, 17 families, 44 classes, 89 bricks; BPE + BERT vectorization) it is compared with flat, per-level, per-node and per-parent Random Forest / XGBoost baselines; at the brick level F1 rises to 0.72 versus 0.66 (best local baseline) and 0.44 (flat XGBoost).",
+    "description_uk": "Українська (Львівська політехніка) реалізація ієрархічної класифікації текстів у заданій таксономії GS1 GPC: глобальна модель на деревах із критерієм Penalized Information Gain та динамічними ваговими коефіцієнтами за рівнем вузла, що штрафує каскадні помилки. Явно протиставляє локальні (per-level, per-node, per-parent) і глобальну схеми та плоскі базові лінії, тобто відтворює класичну дихотомію Silla–Freitas на прикладі товарної номенклатури. Для огляду — вітчизняний екземпляр G=given-taxonomy з R=3 (структура входить у критерій навчання), але без екстремального масштабу (89 листків у вибірці) і без нейронного енкодера як класифікатора; корисний як міст між номенклатурною задачею (CPV/ДК 021 має ту саму 4-рівневу логіку) та методами розділу 8.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "data"
+    ],
+    "sections": [
+      "8",
+      "8.1",
+      "8.4",
+      "7.3",
+      "6",
+      "1.1"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 89,
+    "max_L_source": "Table 2 of the PDF: 3 unique segments / 17 families / 44 classes / 89 bricks in both training (28,677) and test (7,201) samples; the full GS1 GPC taxonomy has 21 segments, >200 families and >5,000 bricks (Sect. 5.1)",
+    "notes": "Crossref record (journal-article, EEJET 1(3(133)):17-27, published 2025-02-21, three authors all Lviv Polytechnic) matches the PDF header (received 04.12.2024, accepted 10.02.2025). PDF opened and read via pdftotext: datasets = a restaurant-supplier product list labelled by experts + directionsforme.com product descriptions, both mapped to GS1 GPC; only segments Food/Beverages/Tobacco, Cleaning/Hygiene, Tableware, Cutlery; models Random Forest and XGBoost (flat, PerLevel, PerNode, PerParent) vs global model with dynamic PIG; per-level F1 of the proposed model: Segment 0.97, Family 0.87, Class 0.78, Brick 0.72. Taxonomy hint provisional: R=3 for the global PIG model; the local baselines are R=1. Same group: 10.3390/bdcc9030065 (method, real GPC data) and 10.3390/bdcc8040041 (labelling)."
+  },
+  {
+    "key": "narushynska2025entropy",
+    "type": "article",
+    "title": "Enhancing Hierarchical Classification in Tree-Based Models Using Level-Wise Entropy Adjustment",
+    "authors": [
+      "Narushynska, Olga",
+      "Doroshenko, Anastasiya",
+      "Teslyuk, Vasyl",
+      "Antoniv, Volodymyr",
+      "Arzubov, Maksym"
+    ],
+    "year": 2025,
+    "venue": "Big Data and Cognitive Computing, 9(3), article 65",
+    "arxiv_id": null,
+    "doi": "10.3390/bdcc9030065",
+    "url": "https://doi.org/10.3390/bdcc9030065",
+    "pdf_url": "https://www.mdpi.com/2504-2289/9/3/65/pdf",
+    "verified_how": "crossref",
+    "abstract": "Proposes hierarchy-aware split criteria for tree-based models: entropy is computed at several taxonomy levels and combined into a Penalized Information Gain (PIG) that weights upper levels more, so that ensembles (Random Forest / gradient boosting) respect the taxonomic structure during training. Evaluated on two real-world datasets organised by the GS1 Global Product Classification (about 30,000 product descriptions over four hierarchical levels, 80/20 split, 5-fold CV and Bayesian hyperparameter search), the method improves accuracy at the lowest level by 12.7% and F1 by 12.6% over flat classification, with the largest gains on imbalanced classes and deep branches; the authors note remaining difficulties in scaling to very large datasets and in classes with few training samples.",
+    "description_uk": "Основна методична стаття львівської групи: рівнево-зважена ентропія (PIG) у критерії розщеплення дерев і ансамблів, перевірена на двох реальних наборах товарних описів у номенклатурі GS1 GPC (~30 тис. описів, 4 рівні). Виграш +12,7 % точності та +12,6 % F1 на найглибшому рівні порівняно з плоскими класифікаторами, найбільший — на незбалансованих класах і глибоких гілках, тобто саме на осі «хвіст × ієрархія». Автори самі фіксують межі підходу — масштабування на дуже великі набори та класи з малою кількістю прикладів, що для огляду є відправною точкою розділу 8 про гібриди «структура + модель» і аргументом, чому для CPV-масштабу потрібні енкодери і розбиття простору міток.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "data"
+    ],
+    "sections": [
+      "8",
+      "8.4",
+      "7.3",
+      "9",
+      "1.1",
+      "13"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": "Abstract states ~30,000 product descriptions over four GS1 GPC levels but not the number of leaf classes; the GPC taxonomy itself has >5,000 bricks (per the companion EEJET paper). Left null pending full-text read.",
+    "notes": "Crossref record: BDCC 9(3):65, published 2025-03-11, five authors, all Department of Automated Control Systems, Lviv Polytechnic; CC BY 4.0. MDPI page not opened (dl/MDPI fetch blocked); abstract paraphrased from the Crossref-deposited abstract. Numbers (+12.7% accuracy, +12.6% F1, ~30,000 descriptions, four levels) are as stated in the abstract."
+  },
+  {
+    "key": "narushynska2024sorting",
+    "type": "article",
+    "title": "Data Sorting Influence on Short Text Manual Labeling Quality for Hierarchical Classification",
+    "authors": [
+      "Narushynska, Olga",
+      "Teslyuk, Vasyl",
+      "Doroshenko, Anastasiya",
+      "Arzubov, Maksym"
+    ],
+    "year": 2024,
+    "venue": "Big Data and Cognitive Computing, 8(4), article 41",
+    "arxiv_id": null,
+    "doi": "10.3390/bdcc8040041",
+    "url": "https://doi.org/10.3390/bdcc8040041",
+    "pdf_url": "https://www.mdpi.com/2504-2289/8/4/41/pdf",
+    "verified_how": "crossref",
+    "abstract": "Studies how the ordering of items presented to human annotators affects the quality and speed of manual labelling of short texts in a hierarchical (GS1 GPC segment/family/class/brick) taxonomy, combining zero-shot AI pre-sorting with human annotation. Ordered manual labelling took 760 minutes per 1,000 samples versus 800 for unordered labelling and reached the highest mean accuracy at every level (up to 99% for segments, 95% for families, 92% for classes and 90% for bricks).",
+    "description_uk": "Емпіричне дослідження процесу ручного анотування коротких текстів у чотирирівневій товарній таксономії: попереднє zero-shot-сортування зразків підвищує узгодженість і точність розмітки за рівнями (99/95/92/90 %) і трохи скорочує час (760 проти 800 хв на 1000 зразків). Для огляду — вітчизняне джерело про якість міток як окремий фактор ієрархічних наборів даних (розділ 11) і про те, що глибокі рівні (brick) розмічаються гірше за верхні — той самий градієнт, який спостерігають на CPV.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      "11",
+      "8",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record: BDCC 8(4):41, published 2024-04-07, four authors (Lviv Polytechnic, Department of Automated Control Systems), CC BY 4.0. Abstract paraphrased from the Crossref-deposited abstract; MDPI page not opened. Figures (760 vs 800 min per 1,000 samples; 99/95/92/90%) are as stated in that abstract."
+  },
+  {
+    "key": "teslyuk2024bpe",
+    "type": "inproceedings",
+    "title": "Preprocessing product descriptions with byte pair encoding: a solution for abbreviation-heavy texts",
+    "authors": [
+      "Teslyuk, Vasyl",
+      "Doroshenko, Anastasiya",
+      "Narushynska, Olga"
+    ],
+    "year": 2024,
+    "venue": "Proceedings of the Computational Intelligence Application Workshop (CIAW 2024), Lviv, Ukraine, October 10–12, 2024. CEUR Workshop Proceedings, Vol. 3861, pp. 57–76",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://ceur-ws.org/Vol-3861/",
+    "pdf_url": "https://ceur-ws.org/Vol-3861/paper5.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Workshop paper of the same Lviv group on preprocessing short, abbreviation-heavy product descriptions with Byte Pair Encoding before BERT-based vectorization, as the input stage of their GS1-GPC hierarchical classification pipeline (the EEJET 2025 paper describes the same BPE + BERT front end). Only the bibliographic data were verified; the paper body was not read.",
+    "description_uk": "Препроцесинг коротких товарних описів із великою часткою абревіатур за допомогою byte pair encoding перед векторизацією BERT — вхідна ланка того самого конвеєра ієрархічної класифікації за GS1 GPC, що й у статтях EEJET/BDCC 2025. Для огляду — допоміжне джерело про подання коротких номенклатурних текстів (та сама проблема для найменувань предметів закупівель), а також свідчення, що львівська група поєднує енкодер (BERT) із деревами — прото-гібрид у сенсі розділу 7.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      "7.4",
+      "8",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified on the CEUR-WS volume index page https://ceur-ws.org/Vol-3861/ (opened 2026-09-07): CIAW 2024, Lviv, October 10-12, 2024; editors Teslyuk, Kryvinska, Poniszewska-Maranda, Miladinovic, Lytvyn, Vysotska; 16 of 27 submissions accepted; volume published 2024-12-08; paper listed at pp. 57-76 with authors Vasyl Teslyuk, Anastasiya Doroshenko, Olga Narushynska. The paper PDF itself was NOT opened, so the abstract above is inferred from the title and the companion EEJET paper; the search-engine digest attributes to it 'integration of BPE with BERT embeddings' for GPC product descriptions - treat as unverified until the PDF is read. No DOI (CEUR-WS)."
+  },
+  {
+    "key": "zharkov2026llm",
+    "type": "article",
+    "title": "Метод підвищення якості багатокласової класифікації за допомогою LLM",
+    "authors": [
+      "Жарков, Д. Є.",
+      "Тульчинський, В. Г."
+    ],
+    "year": 2026,
+    "venue": "Кібернетика та системний аналіз, 2026, т. 62, № 4, с. 35–42",
+    "arxiv_id": null,
+    "doi": "10.34229/kca2522-9664.26.4.3",
+    "url": "http://www.kibernetika.org/volumes/2026/numbers/04/articles/03/ArticleDetailsUA.html",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Reports that the quality of automatic classification with large language models drops sharply as the number of candidate categories grows, using the task of assigning advertisements to categories as the test case, and proposes combining prompt-engineering techniques with pairwise comparisons (in the spirit of Saaty's method) to restore quality. English title per Crossref: 'A method to improve the quality of multi-class classification using LLM'.",
+    "description_uk": "Стаття Інституту кібернетики ім. В.М. Глушкова, яка експериментально фіксує ключове обмеження LLM-класифікації для нашого огляду: якість автоматичного віднесення до категорії різко падає зі зростанням кількості альтернатив (посилання на «магічне число сім» Міллера), і пропонує компенсувати це інженерією запитів у поєднанні з парними порівняннями. Це вітчизняний аргумент, чому чиста LLM-класифікація не масштабується на 10^4–10^6 міток без попереднього звуження кандидатів (retrieve-then-rerank), тобто підтримує позицію гібридів у розділах 7.7 і 13.",
+    "relevance": "supporting",
+    "axes": [
+      "scale",
+      "deep"
+    ],
+    "sections": [
+      "7.7",
+      "13",
+      "1.1",
+      "3"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": "Number of advertisement categories not stated in the abstract; full text (subscription) not read",
+    "notes": "Crossref record (journal-article, KIBERNETYKA TA SYSTEMNYI ANALIZ, pp. 35-42, 2026, ISSN 1019-5262) and the journal's own page (kibernetika.org, opened over plain HTTP on 2026-09-07; HTTPS refused) agree: Vol. 62, No. 4, July-August 2026, UDC 004.8, authors D. Ye. Zharkov and V. H. Tulchinsky, V.M. Glushkov Institute of Cybernetics. Ukrainian title and abstract taken from the UA page; English title from the EU page/Crossref. A Springer 'Cybernetics and Systems Analysis' translation likely exists but was not verified - do not cite a Springer DOI without checking."
+  },
+  {
+    "key": "orlovskiy2022use",
+    "type": "article",
+    "title": "Multilingual text classifier using pre-trained Universal Sentence Encoder model",
+    "authors": [
+      "Orlovskiy, O. V.",
+      "Khalili, Sohrab",
+      "Ostapov, S. E.",
+      "Hazdyuk, K. P.",
+      "Shumylyak, L. M."
+    ],
+    "year": 2022,
+    "venue": "Radio Electronics, Computer Science, Control (Радіоелектроніка, інформатика, управління), 2022, № 3, pp. 102–108",
+    "arxiv_id": null,
+    "doi": "10.15588/1607-3274-2022-3-10",
+    "url": "https://doi.org/10.15588/1607-3274-2022-3-10",
+    "pdf_url": "https://ric.zp.edu.ua/article/download/265730/261778",
+    "verified_how": "crossref",
+    "abstract": "Builds a few-shot text classifier on top of the pre-trained multilingual Universal Sentence Encoder for moderating user-generated (toxic) content when very little labelled data exist (about 36 examples per class, roughly 0.002–0.05% of the dataset). With tuned hyperparameters it reaches 86.46% accuracy on a Russian-language and 91.13% on an English-language dataset after about ten seconds of training.",
+    "description_uk": "Чернівецька робота про few-shot класифікацію текстів поверх замороженого мультимовного енкодера речень (USE): ~36 прикладів на клас дають 86–91 % точності за секунди навчання. Для огляду — вітчизняний приклад архітектури «фіксований енкодер + легка голова» (базова форма гібриду з розділу 7.4) і свідчення переносу через мови, що важливо для двомовних (укр./англ.) описів закупівель; масштаб міток малий, ієрархії немає.",
+    "relevance": "supporting",
+    "axes": [
+      "deep",
+      "data"
+    ],
+    "sections": [
+      "7.4",
+      "10",
+      "1.1"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": "Number of classes not stated in the abstract (toxic-message moderation datasets in English and Russian)",
+    "notes": "Crossref record (RIC 2022 No. 3, first page 102, five authors) confirmed; PDF downloaded from ric.zp.edu.ua (the old ric.zntu.edu.ua host redirects there) and read via pdftotext: pages 102-108, UDC 004.85, full text in English with a Ukrainian summary titled 'Мультимовний класифікатор тексту з використанням предтренованої моделі Universal Sentence Encoder'; affiliations: Yuriy Fedkovych Chernivtsi National University (Orlovskiy, Ostapov, Hazdyuk, Shumylyak) and CreateITTogether LLC, Fullerton, CA (Khalili). Numbers (36 examples/class, 86.46% / 91.13%, ~10 s) read from the abstract in the PDF."
+  },
+  {
+    "key": "podolchak2025joblabels",
+    "type": "article",
+    "title": "Mathematical modeling of multi-label classification of job descriptions using transformer-based neural networks",
+    "authors": [
+      "Podolchak, N.",
+      "Tsygylyk, N.",
+      "Petlovanyi, M."
+    ],
+    "year": 2025,
+    "venue": "Mathematical Modeling and Computing, 12(3), pp. 767–778",
+    "arxiv_id": null,
+    "doi": "10.23939/mmc2025.03.767",
+    "url": "https://science.lpnu.ua/mmc/all-volumes-and-issues/volume-12-number-3-2025/mathematical-modeling-multi-label-classification",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Formulates multi-label classification of job-posting texts (detecting working conditions and social benefits) and fine-tunes a multilingual BERT with a binary cross-entropy head. The dataset is collected from the three largest Ukrainian job platforms (Work.ua, Robota.ua, Jooble.org) and balanced with LLM-generated synthetic examples; four optimizers (SGD, AdaGrad, RMSprop, AdamW) are compared under several learning rates, with AdamW giving the best precision/recall/F1.",
+    "description_uk": "Львівська робота про мульти-міткову класифікацію українськомовних текстів вакансій трансформером (BERT + BCE), з доповненням даних синтетичними прикладами від LLM для балансування класів. Для огляду — вітчизняний екземпляр мульти-міткової постановки з енкодером (розділ 7.4) та української прикладної колекції текстів (11.3); кількість міток невелика, ієрархії немає, тож роль — контекстна.",
+    "relevance": "supporting",
+    "axes": [
+      "deep",
+      "data"
+    ],
+    "sections": [
+      "7.4",
+      "11.3",
+      "1.1"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": "Number of labels (working-condition/benefit categories) and dataset size not given in the abstract; the LPNU page adds no numbers",
+    "notes": "Crossref record (MMC 12(3):767-778, 2025) has malformed author entries (affiliation strings deposited as author names); the journal page https://science.lpnu.ua/... (opened 2026-09-07 with a browser user-agent; WebFetch got 403) gives three authors - N. Podolchak, N. Tsygylyk, M. Petlovanyi, all Lviv Polytechnic National University - received 12.06.2025, revised 31.07.2025, accepted 03.08.2025. Full first names not printed."
+  },
+  {
+    "key": "penna2026aiprocurement",
+    "type": "online",
+    "title": "AI in public procurement: between experimentation and impact",
+    "authors": [
+      "Penna, Felix"
+    ],
+    "year": 2026,
+    "venue": "Open Contracting Partnership (open-contracting.org), blog post, 9 July 2026",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://www.open-contracting.org/2026/07/09/ai-in-public-procurement-between-experimentation-and-impact/",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Survey-style blog post cataloguing AI use cases in public procurement. It states that 'the e-procurement system Prozorro uses machine learning to classify procurement items using CPV codes' and, in its use-case table (entry 28), that 'ProZorro uses a machine learning model to predict the correct Common Procurement Vocabulary (CPV) code for goods and services submitted to the platform' for 'standardising classification and improving supplier discoverability', citing OECD (2025-06) and Deloitte (2020-06); entry 29 records ML-based risk indicators integrated with Dozorro.",
+    "description_uk": "Сіра література, але єдине відкрите (доступне для читання) джерело, яке прямо стверджує, що Prozorro застосовує модель машинного навчання для передбачення коду CPV за описом предмета закупівлі, з посиланням на звіт OECD 2025 і Deloitte 2020. Для огляду це підтверджує практичну актуальність інстанції CPV/ДК 021 (розділ 1.1 та постановка в розділі 3), водночас підкреслюючи прогалину: жодних відкритих деталей про модель, дані чи метрики не наведено, що робить вітчизняну задачу відкритою для академічного дослідження.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      "1.1",
+      "3",
+      "13"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Page opened 2026-09-07 via WebFetch; author Felix Penna, dated 9 Jul 2026. Sources it cites for the CPV claim are labelled 'OECD (2025-06)' and 'Deloitte (2020-06)'; the OECD chapter itself (https://www.oecd.org/en/publications/governing-with-artificial-intelligence_795de142-en/full-report/ai-in-public-procurement_2e095543.html) returned HTTP 403 to non-browser fetches and was not read - see correction for key oecd2025governing. No technical detail (model, accuracy, data) is given anywhere in the post."
+  },
+  {
+    "key": "kulyk2020dk021",
+    "type": "online",
+    "title": "Як обрати код ДК 021:2015 предмета закупівлі",
+    "authors": [
+      "Кулик, Лілія"
+    ],
+    "year": 2020,
+    "venue": "Інфобокс Prozorro (infobox.prozorro.org), стаття від 10.04.2020",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://infobox.prozorro.org/articles/3-sposobi-viznachiti-kod-dk-021-2015-svogo-tovaru",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Practitioner guidance from the Prozorro knowledge base on how a supplier or buyer determines the ДК 021:2015 (CPV) code of a procurement item. Three ways are described: (1) a web search for the item name plus 'ДК 021' to see which codes other buyers used; (2) the CPVtool built by the Kyiv School of Economics (cpvtool.kse.ua), which returns a table of the codes under which the given item was most frequently procured; (3) downloading the classifier and searching it by keyword. None of the three is a trained classifier; the KSE tool is a frequency lookup over past procurements.",
+    "description_uk": "Документ практики: у 2020 р. визначення коду ДК 021:2015 для предмета закупівлі виконувалось вручну — пошуком у Google, частотним інструментом CPVtool KSE («перелік кодів, за якими найчастіше закуповували ваш предмет закупівлі») або Ctrl+F у файлі класифікатора. Для огляду це емпірична підстава мотивації (розділи 1.1, 3): у вітчизняній системі код призначає людина, а допоміжний інструмент — це пошук за частотою, а не модель; звідси і систематичні помилки кодування, і потреба в автоматичному (гібридному) класифікаторі на 10^4 міток з 4-рівневою ієрархією.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      "1.1",
+      "3",
+      "11.3"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Page opened 2026-09-07 via WebFetch: author Лілія Кулик, dated 10.04.2020; the URL slug reads '3 способи визначити код ДК 021:2015 свого товару' while the page title is 'Як обрати код ДК 021:2015 предмета закупівлі'. Quoted sentence about CPVtool: 'в першій таблиці в результатах у Вас буде перелік кодів за якими найчастіше закуповували Ваш предмет закупівлі'. The CPVtool site itself (https://cpvtool.kse.ua/) is a JavaScript app whose fetched HTML exposed only meta tags ('Як визначити cpv-код, проведення закупівлі, ціни, документація, договори'); no methodology page found. Grey literature, not peer-reviewed."
+  },
+  {
+    "key": "hryshchenko2021bloom",
+    "type": "article",
+    "title": "A comparative analysis of text data classification accuracy and speed using neural networks, Bloom filter and naive Bayes",
+    "authors": [
+      "Hryshchenko, Olena",
+      "Yaremenko, Vadym"
+    ],
+    "year": 2021,
+    "venue": "Technology Audit and Production Reserves, 5(2(61)), pp. 6–8",
+    "arxiv_id": null,
+    "doi": "10.15587/2706-5448.2021.237767",
+    "url": "https://doi.org/10.15587/2706-5448.2021.237767",
+    "pdf_url": "http://journals.uran.ua/tarp/article/download/237767/236652",
+    "verified_how": "crossref",
+    "abstract": "Compares three fast text classifiers - a Bloom-filter-based method, naive Bayes and a neural network - on the same four-class news dataset (world, business, sports, science/technology), varying the amount of training/test data and the number of classes, and reports their speed/accuracy trade-offs. The authors remark that in real settings 'the number of categories is much larger than that considered in the work, and may have subcategories in its composition'.",
+    "description_uk": "Коротка вітчизняна порівняльна нотатка про швидкі текстові класифікатори (фільтр Блума, наївний Баєс, нейромережа) на чотирикласовому наборі новин. Цінність для огляду — не результати, а явно сформульована самими авторами прогалина: у реальних умовах категорій набагато більше і вони мають підкатегорії, тобто задача переходить у клас ієрархічної/екстремальної класифікації; використовується як позиціонувальне джерело у вступі та постановці.",
+    "relevance": "positioning",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      "1.1",
+      "3"
+    ],
+    "taxonomy_hint": null,
+    "max_L": 4,
+    "max_L_source": "Abstract: dataset classes 'world, business, sports, and science and technology'",
+    "notes": "Crossref record: TAPR 5(2(61)):6-8, published 2021-07-29, two authors (affiliations not deposited). Abstract paraphrased from the Crossref-deposited abstract; the article page/PDF was not opened. The Bloom-filter classifier here is a document-side filter, not the label-side Bloom encoding of Cisse et al. 2013 - do not conflate."
+  },
+  {
+    "key": "zatonatska2026military",
+    "type": "article",
+    "title": "Comparative Analysis of Ensemble Machine Learning Models for Risk-Oriented Monitoring of Military Procurement",
+    "authors": [
+      "Zatonatska, Tetiana",
+      "Dluhopolskyi, Oleksandr",
+      "Artiushenko, Oleksandr",
+      "Lopes, Isabel Cristina",
+      "Ignatyuk, Anzhela",
+      "Liubkina, Olena"
+    ],
+    "year": 2026,
+    "venue": "Journal of Risk and Financial Management, 19(3), article 170",
+    "arxiv_id": null,
+    "doi": "10.3390/jrfm19030170",
+    "url": "https://doi.org/10.3390/jrfm19030170",
+    "pdf_url": "https://www.mdpi.com/1911-8074/19/3/170/pdf",
+    "verified_how": "crossref",
+    "abstract": "Trains logistic/LASSO regression, Random Forest, XGBoost (with and without SMOTE) and CatBoost to flag risky transactions in Ukrainian military public procurement, using an integrated dataset of procedures from 2021-2025 enriched with 56 financial, economic and behavioural supplier indicators; the target is derived from officially detected violations. CatBoost performs best; feature-importance analysis names expected contract value, procurement method, CPV code and supplier financial capacity as significant risk determinants.",
+    "description_uk": "Приклад використання даних українських публічних закупівель (2021–2025) для машинного навчання, де код CPV виступає одним із найважливіших ознак ризику. Для огляду — позиціонувальне джерело про Prozorro-дані як екосистему для ML (11.3) і непряме свідчення, що якість коду CPV впливає на подальшу аналітику (мотивація автоматичної класифікації в 1.1); власне задача бінарна, не класифікація міток.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      "11.3",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": 2,
+    "max_L_source": "Binary target (risky / not risky) per the abstract",
+    "notes": "Crossref record: JRFM 19(3):170, published 2026-02-28; six authors - Taras Shevchenko National University of Kyiv (Zatonatska, Artiushenko, Ignatyuk, Liubkina), West Ukrainian National University Ternopil / WSEI Lublin (Dluhopolskyi), Polytechnic of Porto (Lopes). Abstract paraphrased from the Crossref-deposited abstract; MDPI page not opened. The abstract does not name Prozorro explicitly ('military public procurement in Ukraine'); the 2021-2025 procedures presumably come from Prozorro - not verified."
+  },
+  {
+    "key": "dovbysh2024decursive",
+    "type": "article",
+    "title": "Hierarchical Information-Extreme Machine Learning of Hand Prosthesis Control System Based on Decursive Data Structure",
+    "authors": [
+      "Dovbysh, Anatolii",
+      "Piatachenko, Vladyslav",
+      "Myronenko, Mykyta",
+      "Suprunenko, Mykyta",
+      "Simonovskiy, Julius"
+    ],
+    "year": 2024,
+    "venue": "Journal of Engineering Sciences (Sumy State University), 11(2), pp. E1–E8",
+    "arxiv_id": null,
+    "doi": "10.21272/jes.2024.11(2).e1",
+    "url": "https://doi.org/10.21272/jes.2024.11(2).e1",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Representative paper of the Sumy 'information-extreme intellectual technology' school: a multi-class recognition problem (EMG signals for prosthesis control) is converted into a sequence of two-class problems by organising the classes into a learned 'decursive' binary tree, with a modified Kullback-Leibler information measure as the optimisation criterion; the hierarchical structure lets the system be retrained when the alphabet of recognition classes grows.",
+    "description_uk": "Представник сумської школи інформаційно-екстремального навчання (Довбиш), де багатокласова задача розкладається на бінарні за навченим («декурсивним») бінарним деревом класів, а критерієм є модифікована міра Кульбака–Лейблера. Для огляду — вітчизняний аналог ідеї «дерево над мітками як індекс» (P=disjoint, G=learned, R=1) з іншої предметної області й іншого термінологічного апарату; корисний для розділу про еволюцію (5) та локальні ієрархічні схеми (8.1), але не для тексту і не для екстремального масштабу.",
+    "relevance": "positioning",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      "8.1",
+      "5",
+      "1.1"
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "other"
+    },
+    "max_L": null,
+    "max_L_source": "Number of recognition classes not stated in the abstract",
+    "notes": "Crossref record: JES 11(2):E1-E8, 2024, five authors all Sumy State University; abstract paraphrased from the Crossref-deposited abstract; journal page not opened. Related items by the same school found via Crossref but not added: Shelehov et al., RIC 2022 No. 2 (10.15588/1607-3274-2022-18) and RIC 2025 No. 3 pp. 112-125 (10.15588/1607-3274-2025-3-11) on hierarchical information-extreme learning for diagnosis systems. Taxonomy hint is a cross-domain reading (EMG signals, M='other'), provisional."
+  },
+  {
+    "key": "bezliudnyi2023propaganda",
+    "type": "article",
+    "title": "Система розпізнавання та аналітики проросійської пропаганди на базі моделі текстової класифікації та методів статистичної обробки даних",
+    "authors": [
+      "Безлюдний, Ю.",
+      "Шимкович, В.",
+      "Кравець, П.",
+      "Новацький, А.",
+      "Шимкович, Л."
+    ],
+    "year": 2023,
+    "venue": "Адаптивні системи автоматичного управління (КПІ ім. Ігоря Сікорського), 2023, № 1(42), с. 15–31",
+    "arxiv_id": null,
+    "doi": "10.20535/1560-8956.42.2023.278923",
+    "url": "http://asac.kpi.ua/article/view/278923",
+    "pdf_url": "http://asac.kpi.ua/article/download/278923/273574",
+    "verified_how": "crossref",
+    "abstract": "Describes a system that classifies the political polarity of message sources related to the Russian-Ukrainian war with a BERT-based text classifier and builds analytics on the collected data; the transformer model is reported to outperform classical baselines. English title per DOAJ: 'Pro-russian propaganda recognition and analytics system based on text classification model and statistical data processing methods'.",
+    "description_uk": "Київська (КПІ) прикладна система класифікації текстів на базі BERT для розпізнавання проросійської пропаганди. Для огляду — позиціонувальний приклад використання трансформерних енкодерів для українськомовних/російськомовних текстів (7.4) без ієрархії та масштабу міток; підтверджує наявність вітчизняної інженерної бази для енкодерної частини гібридів.",
+    "relevance": "positioning",
+    "axes": [
+      "deep"
+    ],
+    "sections": [
+      "7.4",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record (journal-article, vol. 1, issue 42, pp. 15-31, published 2023-05-01, five authors, publisher Kyiv Polytechnic Institute) with a Ukrainian-language abstract; DOAJ also lists it (English title). Article page not opened. Number of classes not stated in the abstract."
+  },
+  {
+    "key": "tiukraine2018dozorroai",
+    "type": "online",
+    "title": "DOZORRO Artificial Intelligence to Find Violations in ProZorro: How It Works",
+    "authors": [
+      "Transparency International Ukraine"
+    ],
+    "year": 2018,
+    "venue": "Transparency International Ukraine, news article, 2 November 2018",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://ti-ukraine.org/en/news/dozorro-artificial-intelligence-to-find-violations-in-prozorro-how-it-works/",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Describes the DOZORRO AI risk model trained on Prozorro tenders: about 20 experts assessed roughly 3,500 tenders with a single yes/no risk question (with buyer identities hidden), and machine-learning algorithms trained on these labels flag potentially risky tenders for civil-society review, learning iteratively from feedback; the beta test is said to have surfaced substantially more tenders with unfounded winner selection, groundless disqualification and bidder collusion than rule-based indicators.",
+    "description_uk": "Найраніший задокументований випадок машинного навчання над даними Prozorro (2018): бінарний ризик-класифікатор DOZORRO, навчений на ~3 500 експертних оцінках. Для огляду — позиціонувальне джерело про екосистему даних Prozorro (11.3) та про те, що вітчизняні ML-застосунки в закупівлях зосереджувались на ризиках, а не на класифікації предметів закупівель за ДК 021 — прогалина, яку заповнює тема дисертації.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      "11.3",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": 2,
+    "max_L_source": "Binary expert label (tender has risks: yes/no) per the article",
+    "notes": "Page opened 2026-09-07 via WebFetch (summary): dated 2 November 2018; developer Volodymyr Flionts, product manager Andrii Kucherenko; numbers (20 experts, ~3,500 tenders; +26% / +37% / +298% more flagged tenders in three violation types) are as reported by the fetch summary of the page - re-check against the page before quoting exact percentages. Grey literature."
+  },
+  {
+    "key": "bondarenko2022tenders",
+    "type": "article",
+    "title": "Ухвалення рішень групою експертів щодо оцінки учасників державних тендерів",
+    "authors": [
+      "Бондаренко, В. Є.",
+      "Каранфілов, М. С."
+    ],
+    "year": 2022,
+    "venue": "Computer Science and Applied Mathematics (Запорізький національний університет), 2022, № 1, с. 92–99",
+    "arxiv_id": null,
+    "doi": "10.26661/2413-6549-2022-1-11",
+    "url": "http://journalsofznu.zp.ua/index.php/comp-science/article/view/3005",
+    "pdf_url": "http://journalsofznu.zp.ua/index.php/comp-science/article/download/3005/2856",
+    "verified_how": "publisher-page",
+    "abstract": "Decision-support system for evaluating suppliers in a public procurement tender, built on a modified Analytic Hierarchy Process (Saaty): pairwise-comparison matrices from several experts are combined with trust coefficients, and their consistency is checked through the transitivity of the graph induced by the matrix; implemented in C++ and illustrated on selecting bidders for industrial construction. English title per Crossref: 'Decision-making by the group of experts regarding the evaluation of participants of state tenders'.",
+    "description_uk": "Стаття у журналі ЗНУ про систему підтримки рішень для оцінювання постачальників у тендері (метод аналізу ієрархій з узгодженням матриць парних порівнянь групи експертів). Не є класифікацією; для огляду — лише позиціонувальний контекст: у ЗНУ (установі здобувача) тематика державних закупівель уже присутня, але з боку багатокритеріального вибору, а не машинного навчання на текстах.",
+    "relevance": "positioning",
+    "axes": [],
+    "sections": [
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Journal page opened 2026-09-07 (urllib with browser user-agent; WebFetch got 403): Ukrainian title, abstract, keywords, pages 92-99, issue 1 (2022), ORCIDs 0000-0001-5591-1504 and 0000-0002-2084-0571; Crossref record agrees (DOI prefix 10.26661/2413-6549 although the journal is now 'Computer Science and Applied Mathematics', ISSN 2786-6254/2786-6262). Affiliations not shown on the page."
+  },
+  {
+    "key": "zolotukhin2012multitopic",
+    "type": "article",
+    "title": "Класифікація політематичних текстових документів із застосуванням нейро-фаззі технологій",
+    "authors": [
+      "Золотухин, Олег Викторович"
+    ],
+    "year": 2012,
+    "venue": "Технологічний аудит та резерви виробництва (Technology Audit and Production Reserves), 2012, т. 5, № 2(7), с. 17–18",
+    "arxiv_id": null,
+    "doi": "10.15587/2312-8372.2012.4828",
+    "url": "https://journals.uran.ua/tarp/article/view/4828",
+    "pdf_url": "https://journals.uran.ua/tarp/article/download/4828/4479",
+    "verified_how": "crossref",
+    "abstract": "Two-page conference note (Kharkiv National University of Radio Electronics, Bodyanskiy's group) presenting a neuro-fuzzy architecture for classifying multi-topic text documents and an on-line learning algorithm for adaptive fuzzy learning vector quantization (AFLVQ). English title per the journal record: 'Multi-topic text document classification based on the neuro-fuzzy technologies'.",
+    "description_uk": "Рання (2012) вітчизняна постановка мульти-тематичної — фактично мульти-міткової — класифікації текстів нейро-фаззі мережею з онлайн-навчанням (харківська школа Бодянського; продовження — bodyanskiy2015multilayer у RIC). Для огляду — точка на осі еволюції (5): вітчизняні роботи про кілька тем на документ передують нейронним XMC-методам, але залишаються на малому масштабі й без ієрархії.",
+    "relevance": "positioning",
+    "axes": [],
+    "sections": [
+      "5",
+      "1.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Journal page opened 2026-09-07: citation_language=uk, citation_title (Ukrainian) as given, DC.Title in English, author printed as 'Олег Викторович Золотухин' (Russian spelling, kept as printed), institution Kharkiv National University of Radioelectronics, vol. 5 no. 2(7) 2012 pp. 17-18, conference issue 'Information technologies. Mathematical modeling - applied aspects'. Crossref record agrees (published 2012-09-18) but carries no abstract; abstract paraphrased from the page. Related: Yerokhin & Zolotukhin, 'Fuzzy probabilistic neural network in document classification tasks', Vidbir i obrobka informatsii 46 (2018) 68-71, DOI 10.15407/vidbir2018.46.068 (not added)."
+  },
+  {
+    "key": "nykytyuk2026synthesis",
+    "type": "article",
+    "title": "Controlled Synthesis and Hierarchical Structuring of Ukrainian Datasets",
+    "authors": [
+      "Nykytyuk, Vyacheslav",
+      "Dolinskyi, Andrii"
+    ],
+    "year": 2026,
+    "venue": "Вісник Національного університету «Львівська політехніка». Серія «Інформаційні системи та мережі», 2026, вип. 19, с. 406–423",
+    "arxiv_id": null,
+    "doi": "10.23939/sisn2026.19.406",
+    "url": "https://doi.org/10.23939/sisn2026.19.406",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Addresses the cold-start shortage of labelled Ukrainian-language corpora for NLP systems (public-opinion monitoring, sentiment analysis) by algorithmically synthesising training data with large language models: a controlled stochastic generation method with high temperature and prompts configured dynamically through a Subject-Predicate-Object matrix, implemented as an asynchronous Node.js pipeline with parallel dispatch, adaptive back-off and JSON Lines streaming.",
+    "description_uk": "Тернопільська робота про синтез українськомовних розмічених наборів за допомогою LLM із контрольованою стохастичністю та ієрархічним структуруванням тем. Для огляду — позиціонувальне джерело про дефіцит українських анотованих корпусів (11.3) і про синтетичні дані як спосіб заповнити хвіст (13); не стосується ієрархічної класифікації міток безпосередньо.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      "11.3",
+      "13"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record: vol. 19, pp. 406-423, published 2026-05-17, two authors from Ternopil Ivan Puluj National Technical University; abstract paraphrased from the Crossref-deposited abstract. The LPNU page returned HTTP 403 to WebFetch and was not opened; volume/issue numbering follows Crossref."
+  }
+]

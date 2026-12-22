@@ -1,0 +1,76 @@
+{
+ "key": "zhang2022useall",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Contrastive representation learning followed by a flat linear classifier on frozen embeddings (§3.1, p. 3); no partition of the label space.",
+  "G": "Label levels are given by the datasets: ImageNet WordNet hierarchy (Robustness library), DeepFashion category/product/variation, iNaturalist genus/species, ModelNet40 category/CAD-ID (§4.1, p. 5).",
+  "R": "Explicit structure-weighted loss terms beyond any factorisation: per-level multiplier lambda_l = F(l) on the contrastive loss of pairs whose lowest common ancestor is at level l (HiMulCon, eq. 4, p. 4) and a sequential constraint that pair loss at level l-1 is never below the max pair loss at level l (HiConE, eq. 6, p. 4); combined in HiMulConE (eq. 7). Inference is a flat classifier.",
+  "W": "No frequency or tail mechanism; hierarchical batch sampling (§3.5, p. 4) balances levels, not rare classes.",
+  "M": "Images (ImageNet, DeepFashion In-Shop, iNaturalist) and CAD renderings (ModelNet40), Table 1, p. 5."
+ },
+ "conflict_resolution": "Index hint <none, given-taxonomy, 3, none, image> confirmed. uses_tree_distance kept false (strict): the penalty is indexed by the LEVEL of the pair's lowest common ancestor via a heuristic F(l), not by a pairwise tree distance; noted in T8 as 'level-of-LCA weight, coarse proxy of d_T'. max_L left null: only ModelNet40's 40 classes are printed (§4.1, p. 5); ImageNet/iNaturalist class counts absent from the text.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not printed for ImageNet/iNaturalist; only ModelNet40 = 40 classes (22 seen / 18 unseen) is printed (§4.1, p. 5; Appendix A)",
+ "datasets": [
+  {"name": "ImageNet (WordNet hierarchy from Robustness library)", "L": null, "N": null, "depth": null, "tail_share": null, "source": "§4.1, p. 5; Table 1, p. 5"},
+  {"name": "DeepFashion In-Shop", "L": null, "N": null, "depth": 3, "tail_share": null, "source": "§1, p. 1; §4.1, p. 5"},
+  {"name": "iNaturalist", "L": null, "N": null, "depth": 2, "tail_share": null, "source": "§4.1, p. 5"},
+  {"name": "ModelNet40", "L": 40, "N": 3183, "depth": 2, "tail_share": null, "source": "§4.1, p. 5 (3,183 CAD models, 40 classes); Appendix A (22 seen / 18 unseen)"}
+ ],
+ "metrics": [
+  {"metric": "Top-1 accuracy (HiMulConE)", "value": 79.14, "dataset": "ImageNet", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (SupCon)", "value": 78.70, "dataset": "ImageNet", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (HiMulConE)", "value": 73.21, "dataset": "DeepFashion", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (HiMulConE)", "value": 59.40, "dataset": "iNaturalist", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (SupCon)", "value": 57.28, "dataset": "iNaturalist", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (HiMulConE)", "value": 88.46, "dataset": "ModelNet40", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 accuracy (SupCon)", "value": 81.60, "dataset": "ModelNet40", "source": "Table 1, p. 5"},
+  {"metric": "Top-1 unseen split (HiMulConE; SupCon 73.93)", "value": 75.29, "dataset": "DeepFashion", "source": "Table 2, p. 6"},
+  {"metric": "Top-1 unseen split (HiMulConE; SupCon 79.28)", "value": 85.37, "dataset": "ModelNet40", "source": "Table 2, p. 6"},
+  {"metric": "Retrieval MAP (HiMulConE; SupCon 31.5)", "value": 35.6, "dataset": "DeepFashion", "source": "Table 4, p. 6"},
+  {"metric": "Retrieval MAP (HiMulConE; SupCon 61.5)", "value": 66.9, "dataset": "iNaturalist", "source": "Table 4, p. 6"},
+  {"metric": "Product NMI (HiMulConE; SupCon 0.68)", "value": 0.81, "dataset": "DeepFashion", "source": "Table 3, p. 6"}
+ ],
+ "complexity": {
+  "train": "SupCon-style two-stage training; per-level N x N pairing masks computed sequentially from the highest level (Algorithm 1, p. 5) so the loss is O(|L| * N^2) per batch; encoder frozen afterwards",
+  "inference": "single encoder + linear classifier (flat)",
+  "memory": "not reported",
+  "source": "§3.1, p. 3; Algorithm 1, p. 5"
+ },
+ "loss": {
+  "form": "contrastive (SupCon generalisation): HiMulCon = sum over levels of lambda_l * level-wise contrastive loss (eq. 4); HiConE = sequential monotonicity constraint on per-level pair losses (eq. 6); HiMulConE = both (eq. 7)",
+  "penalty_source": "level of the lowest common ancestor of the positive pair; lambda_l = F(l), heuristic, scales with l (§3.2, p. 4)",
+  "tree_distance_in_loss": "no (level index, not pairwise d_T; coarse proxy for fixed-depth level labels)",
+  "uses_label_frequency": false,
+  "label_setting": "single-path multi-level labels (one label per level)",
+  "in_partition_pipeline": false,
+  "modality": "image (+ CAD renderings)",
+  "gain_metric": "top-1 accuracy (+0.4 to +6.9 vs SupCon, Table 1), unseen-split accuracy (+1.4 / +6.1, Table 2), retrieval MAP (+4.1 to +5.4, Table 4), NMI (Table 3); no rare-class breakdown"
+ },
+ "quotes": [
+  {"text": "jointly apply a hierarchical penalty to the contrastive loss, and enforce the hierarchy constraint", "loc": "Abstract, p. 1"},
+  {"text": "a fixed penalty for each level in the hierarchy", "loc": "§3.2, p. 4"},
+  {"text": "The supervised contrastive loss is therefore a special case of the HiMulCon", "loc": "§3.2, p. 4"},
+  {"text": "A limitation of our approach is the requirement of hierarchical labels", "loc": "§5, p. 7"}
+ ],
+ "sections": ["7.6", "8", "8.4", "10", "12"],
+ "tables": ["T6", "T8"],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Image-modality representative of embedding-space hierarchical losses (R=3, no d_T). Positives at level l = pairs whose LCA is at level l; lambda_l = F(l) heuristic level penalty; HiConE forces loss(level l-1) >= max loss(level l), computed top-down. 'Multi-label' in the title means multi-LEVEL single-path labels, not XMC multi-label. Hierarchies shallow (2-3 levels); ImageNet uses WordNet hierarchy from the Robustness library. Largest gains on unseen splits and retrieval, small on standard classification. All baselines reproduced by the authors. Code github.com/salesforce/hierarchicalContrastiveLearning."
+}

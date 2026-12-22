@@ -1,0 +1,223 @@
+{
+ "key": "yu2014leml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "No partition of the label space: a single low-rank linear map Z = W H^T (W ∈ R^{d×k}, H ∈ R^{L×k}) scores all L labels densely (§3, p. 6, arXiv v3); no index or candidate narrowing.",
+  "G": "No taxonomy: labels are flat tags (bibtex, delicious, eurlex, nus-wide, wiki; Table 2, p. 12); inter-label dependence is captured only through the low-rank constraint ('relation between labels can be captured by a low rank Z', §5.1, p. 14).",
+  "R": "No structure over labels enters training; the rank constraint / trace-norm is a regulariser, not a structural constraint or index.",
+  "W": "No frequency reweighting or propensity. Closest: ERM only over observed entries Ω (eq. 2, p. 4) handles MISSING labels under a uniform-observation assumption (§4, p. 11; non-uniform in Theorem 6, Appendix B) — a missing-label mechanism, not a tail mechanism; precursor of the propensity line but without weights.",
+  "M": "Main text collections (wiki d=366,932, eurlex, bibtex, delicious; Table 2, p. 12); nus-wide uses low-level image features (d=1,134) and autofood/compphys are d≫L sets; the method is modality-agnostic, the scale experiment is text."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) ⟨none, none, 0, none, text⟩ matches the text — no conflict. max_L: index null ('millions' in abstract is motivation) → largest experiment 213,707 labels (wiki, Table 2, p. 12; §1 p. 3 '881,805 training samples and 213,707 labels'; §5 p. 12 rounds to 'about 1M wikipages and 200K labels'). Page addresses follow arXiv v3 (42 pp.), not the 9-page ICML version.",
+ "hybrid": false,
+ "hybrid_components": [
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 213707,
+ "max_L_source": "Table 2, p. 12 (arXiv v3): wiki L=213,707, n_train=881,805, d=366,932; L_unit: flat labels",
+ "datasets": [
+  {
+   "name": "bibtex",
+   "L": 159,
+   "N": 4880,
+   "source": "Table 2, p. 12 (d=1,836; test 2,515; d̄=68.74, L̄=2.40)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "autofood",
+   "L": 162,
+   "N": 155,
+   "source": "Table 2, p. 12 (d=9,382; test 38; L̄=15.80)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "compphys",
+   "L": 208,
+   "N": 161,
+   "source": "Table 2, p. 12 (d=33,284; test 40; L̄=9.80)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "delicious",
+   "L": 983,
+   "N": 12920,
+   "source": "Table 2, p. 12 (d=500; test 3,185; L̄=19.03)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "eurlex (EURLex-4K)",
+   "L": 3993,
+   "N": 17413,
+   "source": "Table 2, p. 12 (d=5,000; test 1,935; L̄=5.30)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "nus-wide (image features)",
+   "L": 1000,
+   "N": 161789,
+   "source": "Table 2, p. 12 (d=1,134; test 107,859; L̄=5.78)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "wiki (Wiki-213K, curated per Agrawal et al. 2013)",
+   "L": 213707,
+   "N": 881805,
+   "source": "Table 2, p. 12 (d=366,932; test 10,000; d̄=146.78, L̄=7.06); §1 p. 3; §5 p. 12 says 'about 1M wikipages and 200K labels'",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "top-1 accuracy, LEML k=500 (WSABIE 19.20)",
+   "value": 22.83,
+   "dataset": "wiki",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-3 accuracy, LEML k=500 (WSABIE 15.66)",
+   "value": 17.3,
+   "dataset": "wiki",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "average AUC, LEML k=500 (WSABIE 0.9058)",
+   "value": 0.9374,
+   "dataset": "wiki",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "training time (s), LEML k=500, 5 alternating iterations (WSABIE 139,290)",
+   "value": 18072,
+   "dataset": "wiki",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-1 accuracy, LEML k=250 (WSABIE 18.91)",
+   "value": 19.56,
+   "dataset": "wiki",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-1 accuracy, LEML k=500 (WSABIE 31.58)",
+   "value": 56.9,
+   "dataset": "eurlex",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-3 accuracy, LEML k=500 (WSABIE 24.00)",
+   "value": 44.2,
+   "dataset": "eurlex",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "average AUC, LEML k=500 (WSABIE 0.8651)",
+   "value": 0.9456,
+   "dataset": "eurlex",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-1 accuracy, LEML k=50 (WSABIE 14.58)",
+   "value": 20.71,
+   "dataset": "nus-wide",
+   "source": "Table 4, p. 13"
+  },
+  {
+   "metric": "top-3 accuracy at 40% reduction ratio, LEML squared loss (WSABIE 30.05)",
+   "value": 36.53,
+   "dataset": "bibtex",
+   "source": "Table 3, p. 12"
+  },
+  {
+   "metric": "top-3 accuracy at 40% reduction ratio, LEML squared loss (WSABIE 42.05)",
+   "value": 61.23,
+   "dataset": "delicious",
+   "source": "Table 3, p. 12"
+  },
+  {
+   "metric": "top-3 accuracy with 20% observed labels, k=0.4L, LEML (BCS 23.84, BR 25.78)",
+   "value": 28.5,
+   "dataset": "bibtex",
+   "source": "Table 5, p. 14"
+  },
+  {
+   "metric": "average AUC with 20% observed labels, LEML (BCS 0.7871, BR 0.8087)",
+   "value": 0.8332,
+   "dataset": "bibtex",
+   "source": "Table 5, p. 14"
+  },
+  {
+   "metric": "top-3 accuracy with 20% observed labels, LEML (BCS 35.09, BR 62.28)",
+   "value": 67.54,
+   "dataset": "autofood",
+   "source": "Table 5, p. 14"
+  }
+ ],
+ "complexity": {
+  "train": "general twice-differentiable loss with missing labels: gradient / Hessian-vector product in O((|Ω| + nnz(X) + d + L)·k) vs direct O(|Ω| d̄ k) (§3, p. 7; Alg. 1); full labels, general loss: O(nLk + nnz(X)k) per operation (§3.2, p. 9); squared loss, full labels (Alg. 2): O((nnz(Y) + nnz(X))k + (n + L)k²) time per gradient/Hv (§3.2, p. 10); alternating minimisation over W, H with CG (squared) or TRON (logistic/hinge); 5 iterations, 32-core machine, 18,072 s on wiki at k=500 (Table 4, p. 13)",
+  "inference": "not stated as a formula; model f(x) = H W^T x implies O(d̄ k + L k) per point (derived, not from text) — dense scoring of all L labels",
+  "memory": "parameters (d + L)·k for Z = W H^T (§3, p. 6); Alg. 2 uses only O(nk + k²) extra space (§3.2, p. 10); motivation: BR at 10^4 labels × 10^6 features ≈ 100 GB (§1, p. 1)",
+  "source": "§1 p. 1; §3 p. 6–7; §3.2 pp. 9–10; Table 4 p. 13 (arXiv v3 pagination)"
+ },
+ "quotes": [
+  {
+   "text": "memory footprint of around 100 Gigabytes and offer slow predictions",
+   "loc": "§1, p. 1 (arXiv v3)"
+  },
+  {
+   "text": "several recent label-compression based methods which can be derived as special cases",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "most dimension reduction formulations (including CPLST) cannot accommodate missing labels",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "we compute the loss only over the known labels",
+   "loc": "§2, p. 4"
+  },
+  {
+   "text": "trace norm regularization can capture cross label dependencies",
+   "loc": "§4, p. 11"
+  },
+  {
+   "text": "881,805 training samples and 213,707 labels",
+   "loc": "§1, p. 3"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "5",
+  "7.2",
+  "7.8",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12"
+ ],
+ "year": 2014,
+ "code_available": null,
+ "notes": "Global low-rank linear embedding (Z = W H^T) as generic ERM with rank constraint; CPLST recovered as the λ→0 squared-loss special case (Claim 2, pp. 5–6). Formalises missing labels via observed index set Ω and criticises the 'positive-only, absent = negative' convention of Agrawal 2013 / Bucak 2011 (p. 4) — conceptual root of the missing-label/propensity line. Excess-risk bounds: trace-norm O(λ/√(nL)) vs Frobenius O(λ/√n) for isotropic data (§4, p. 11). Largest experiment 213,707 labels (wiki curated per Agrawal 2013; NOT WikiLSHTC-325K nor MLRF's 0.97M Wikipedia) — abstract's 'millions' is motivation only. WSABIE baseline re-implemented by the authors (no public code) and stopped after ~2 days. Text read is arXiv v3 (42 pp.); ICML version pagination differs. Code availability not stated in read sections → null."
+}

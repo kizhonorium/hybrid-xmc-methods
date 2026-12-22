@@ -1,0 +1,194 @@
+{
+ "key": "douze2024faiss",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Coded by the flagship IndexIVF family: each vector in one of K_IVF k-means inverted lists, multi-probe P_IVF (nprobe) on the query side only (§5.1, p. 10); IVF is the structure that reaches 1.5e12 vectors (§7.1, p. 14). Secondary: learned-index for graph indexes IndexHNSW/IndexNSG (§5.2, pp. 11–12) and for the HNSW coarse quantizer; flat = none. Library spans all three.",
+  "G": "All structures (k-means centroids, k-NN graphs, PCA/OPQ transforms) are learned from the vectors; 'data-aware partitioning' explicitly contrasted with random LSH (§2, pp. 2–3); no external taxonomy of items anywhere in the text.",
+  "R": "Speed indexes only; no task loss.",
+  "W": "No notion of item frequency; only the imbalance factor of inverted-list sizes (§5.1, p. 10).",
+  "M": "Benchmarks: BIGANN/SIFT (128-d), Deep1B (96-d), and the Contriever text-embedding set introduced here (768-d, English Wikipedia passages, inner product) (§2, p. 3); applications text retrieval / data mining / content moderation (§7.2–7.4, p. 15)."
+ },
+ "conflict_resolution": "No index hints. Coded P=disjoint by the flagship IVF structure; the toolkit is simultaneously learned-index (HNSW/NSG) and none (flat) — T6 should print 'disjoint | learned-index'; flagged for the coding pass. Text §5.1 says 'set P_IVF proportional to √N' after eq. 18 whose minimum is at K_IVF = √(P_IVF·N) — quoted as printed, read as a K_IVF (nlist) rule. Text is arXiv v4 (2025-10-23, 26 pp.), later than the v1 (2024-01-16) in the index; pages follow v4.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed set N = 1.5e12 vectors, 144-d (§7.1, p. 14); public benchmarks up to 1e9 (BigANN1B, Deep1B, §2, p. 3; §5.1, p. 10)",
+ "datasets": [
+  {
+   "name": "BIGANN / SIFT (BigANN1B; Deep1M-style subset notation)",
+   "L": null,
+   "N": 1000000000,
+   "source": "§2, p. 3; §5.1 Fig. 4, p. 10 (d=128)"
+  },
+  {
+   "name": "Deep1B (Deep1M / Deep10M / Deep100M subsets)",
+   "L": null,
+   "N": 1000000000,
+   "source": "§2, p. 3; §3.3, p. 5; §5.5, p. 13 (d=96)"
+  },
+  {
+   "name": "Contriever1M (text embeddings, inner product; introduced here)",
+   "L": null,
+   "N": 1000000,
+   "source": "§2, p. 3; §4.4 Fig. 3, p. 9 (d=768)"
+  },
+  {
+   "name": "deep-image-96-angular (ann-benchmarks)",
+   "L": null,
+   "N": 10000000,
+   "source": "Figs. 7–8 captions, p. 12 (d=96)"
+  },
+  {
+   "name": "Trillion-scale private collection",
+   "L": null,
+   "N": 1500000000000,
+   "source": "§7.1, p. 14 (d=144 → PCA 72)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "IVF distance computations",
+   "value": "N_distances = K_IVF + P_IVF·N/K_IVF, minimum at K_IVF = √(P_IVF·N)",
+   "dataset": "—",
+   "source": "eq. 18, §5.1, p. 10"
+  },
+  {
+   "metric": "Empirical scaling exponent α in t = t0·N^α at target recall@1 = 0.5 / 0.75 / 0.9 / 0.99",
+   "value": "0.29 / 0.30 / 0.34 / 0.45",
+   "dataset": "BigANN1B (Fig. 4)",
+   "source": "§5.1, p. 10"
+  },
+  {
+   "metric": "Graph index: optimal number of edges per node",
+   "value": "≤64 (more deteriorates)",
+   "dataset": "Deep1M (Fig. 7)",
+   "source": "§5.2, p. 12"
+  },
+  {
+   "metric": "NN-descent k-NN graph build time for 1M vectors (s)",
+   "value": 37,
+   "dataset": "Deep1M",
+   "source": "§5.2, p. 12"
+  },
+  {
+   "metric": "Hyper-parameter grid after Pareto pruning (experiments)",
+   "value": 398,
+   "dataset": "Deep100M (IVFPQ + polysemous + HNSW coarse)",
+   "source": "§3.3, pp. 5–6"
+  },
+  {
+   "metric": "Library comparison (batch, 10-recall@10)",
+   "value": "faster than SCANN; on-par with Vamana",
+   "dataset": "Deep10M",
+   "source": "§5.5, p. 13"
+  },
+  {
+   "metric": "Trillion index: vectors / bytes per vector / coarse centroids / shards / on-disk map",
+   "value": "1.5e12 / 54 (PCAR72,SQ6) / 10M (HNSW) / 2000 id-shards → 100 list-shards / 83 TiB",
+   "dataset": "private",
+   "source": "§7.1, p. 14"
+  },
+  {
+   "metric": "Citations of the GPU paper",
+   "value": 5200,
+   "dataset": "—",
+   "source": "§1, p. 2"
+  }
+ ],
+ "complexity": {
+  "train": "IVF: k-means for K_IVF ∝ √N centroids (or HNSW coarse quantizer when K_IVF → N, §5.1, p. 10); codecs: k-means/PQ/RQ/LSQ training with encoding cost growing with code size (§4, pp. 6–9); graphs: NN-descent k-NN graph 37 s per 1M then NSG/HNSW construction (§5.2, p. 12); trillion index: distributed GPU k-means + 2000/100-machine sharded build (§7.1, p. 14)",
+  "inference": "IVF: N_distances = K_IVF + P_IVF·N/K_IVF (eq. 18), O(√N) at the optimum with exhaustive coarse quantizer; empirically t ∝ N^α, α = 0.29–0.45 (§5.1, p. 10); imbalance factor multiplies expected work; graphs: efSearch / search L traversal steps (§5.2, p. 12); refine: shortlist re-scoring (§3.5, p. 6)",
+  "memory": "per vector: code bytes (e.g. 8 B Deep1M, 64 B Contriever1M regimes, §4.4, p. 9; 54 B at trillion scale) + IVF ids / graph edges (graph memory = vector + outgoing edges, §5.2, p. 11); constant overhead of coarse quantizer becomes the limit as K_IVF → N (§5.1, p. 10); 83 TiB on-disk inverted lists for 1.5e12 (§7.1, p. 14)",
+  "source": "§3.2–3.5, pp. 4–6; §4, pp. 6–9; §5.1–5.2, pp. 10–12; §7.1, p. 14"
+ },
+ "index_scheme": {
+  "index_type": "toolkit: flat | IVF (disjoint k-means lists) | graph (HNSW, NSG) × codec (SQ/PQ/RQ/LSQ) × refine",
+  "disjoint": true,
+  "overlap_mechanism": "query-side nprobe (P_IVF) only for IVF; graphs have no cells",
+  "similarity_source": "k-means centroids in the (PCA/OPQ-transformed) vector space; k-NN graph for NSG; random hub promotion for HNSW",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none enforced; imbalance factor (relative variance of list sizes) only measured and shown to multiply expected distance computations (§5.1, p. 10)",
+  "overlap_degree_m": "1 (database); nprobe on the query side",
+  "build_cost": "k-means on K_IVF ∝ √N centroids; HNSW coarse quantizer with 10M centroids at trillion scale (§7.1, p. 14)",
+  "tail_effect": "not studied"
+ },
+ "taxonomy_axes": {
+  "own_axes": [
+   "compression level / codec (bytes per vector)",
+   "non-exhaustive structure: flat / IVF / graph",
+   "refinement (re-ranking shortlist)",
+   "resource trade-off: accuracy (n-recall@k, MSE) × search time × memory × build time",
+   "database operations: add / remove / filter"
+  ],
+  "covers_scale": true,
+  "covers_hierarchy": false,
+  "covers_tail": false,
+  "covers_modality": "embedding-agnostic (text Contriever + image)",
+  "note": "library paper; number of surveyed works not counted"
+ },
+ "quotes": [
+  {
+   "text": "Faiss is a toolkit of indexing methods and related primitives used to search",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "generally inferior to that of learnt partitions",
+   "loc": "§2, p. 2 (on LSH partitions)"
+  },
+  {
+   "text": "HNSW, currently the most popular indexing method for medium-sized dataset",
+   "loc": "§2, p. 2"
+  },
+  {
+   "text": "the usual recommendation to set P_IVF proportional to √N",
+   "loc": "§5.1, p. 10"
+  },
+  {
+   "text": "α < 0.5, so the run-time dependence on the database size is below √N",
+   "loc": "§5.1, p. 10"
+  },
+  {
+   "text": "we index 1.5 trillion vectors in 144 dimensions",
+   "loc": "§7.1, p. 14"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "6",
+  "7.6",
+  "8.5"
+ ],
+ "tables": [
+  "T5",
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Library/toolkit paper (is_method=true per batch convention; also serves T5 as an index taxonomy: codec × flat/IVF/graph × refine, with accuracy/time/memory/build-time trade-off axes). Not an XMC method: multilabel=false, max_L=null; max scale 1.5e12 (§7.1). Reference formulas for T7: eq. 18 IVF cost, √N rule, empirical α = 0.29–0.45, imbalance factor, graph memory = vector + edges. Uses NO given structure of the items; states LSH (random) partitions are inferior to learnt ones. Coded P=disjoint by flagship IVF; library also has learned-index (HNSW/NSG) and none (flat). Text = arXiv v4 (2025); pages are manuscript pages.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "Faiss is a toolkit of indexing methods and related primitives used to search, cluster, compress and transform vectors",
+   "new": "Faiss is a toolkit of indexing methods and related primitives used to search"
+  }
+ ]
+}

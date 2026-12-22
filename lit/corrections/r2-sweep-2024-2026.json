@@ -1,0 +1,9 @@
+[
+  {
+    "ref": "key:chen2025hmg",
+    "field": "notes_add",
+    "value": "Можливо той самий колектив/робота, що й 'Control Extreme Multi-label Generation via Level-Guided Token Filtering' (Chen, Zhong, Wu, Wang; NLPCC 2025, DOI 10.1007/978-981-95-3346-6_39, Lecture Notes in Computer Science, published 2025-11-23) — ті самі 4 автори (Linqing Chen, Hanmeng Zhong, Wentao Wu, Weilei Wang; порядок імен різний), дуже близька тема (level-guided/level-constraint для extreme/hierarchical multi-label generation), але НАЗВА відрізняється від arXiv-препринту 2505.03775 ('Hierarchical Multi-Label Generation with Probabilistic Level-Constraint'). Не підтверджено як той самий папір (можлива camera-ready перейменована версія АБО окрема, тісно пов'язана робота тієї ж групи) — потребує звірки повного тексту перед злиттям записів чи додаванням venue=NLPCC 2025 до chen2025hmg.",
+    "evidence": "Crossref https://api.crossref.org/works/10.1007/978-981-95-3346-6_39 (title, authors, published-online 2025-11-23, container-title 'Lecture Notes in Computer Science / Natural Language Processing and Chinese Computing'); WebSearch підтвердив venue=NLPCC 2025 (link.springer.com/chapter/10.1007/978-981-95-3346-6_39, dl.acm.org дзеркало запису). Crossref abstract порожній, повний текст не звірявся.",
+    "confidence": "medium"
+  }
+]

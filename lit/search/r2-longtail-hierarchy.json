@@ -1,0 +1,697 @@
+[
+ {
+  "key": "yan2023text2tree",
+  "type": "inproceedings",
+  "title": "Text2Tree: Aligning Text Representation to the Label Tree Hierarchy for Imbalanced Medical Classification",
+  "authors": [
+   "Yan, Jiahuan",
+   "Gao, Haojun",
+   "Zhang, Kai",
+   "Liu, Weize",
+   "Chen, Danny Z.",
+   "Wu, Jian",
+   "Chen, Jintai"
+  ],
+  "year": 2023,
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2023, pp. 7705-7720",
+  "arxiv_id": "2311.16650",
+  "doi": "10.18653/v1/2023.findings-emnlp.517",
+  "url": "https://aclanthology.org/2023.findings-emnlp.517/",
+  "pdf_url": "https://aclanthology.org/2023.findings-emnlp.517.pdf",
+  "verified_how": "crossref",
+  "abstract": "Framework-agnostic training algorithm for imbalanced and scarce medical text classification that uses only the internal label hierarchy: the ICD code tree is embedded into cascade attention modules to learn hierarchy-aware label representations, and two learning schemes - Similarity Surrogate Learning (reusing samples of hierarchically similar labels) and Dissimilarity Mixup Learning (distinguishing samples of dissimilar labels) - exploit the label-representation hierarchy. Reported to stably outperform classical and advanced imbalanced-classification methods on public datasets and real-world medical records.",
+  "description_uk": "Найчистіший знайдений приклад «задана ієрархія як механізм хвоста»: дерево кодів ICD вбудовується в каскадну увагу, а два режими навчання (сурогатна схожість SSL і mixup-розрізнення DML) повторно використовують зразки сусідніх у дереві міток саме для незбалансованих/рідкісних класів. Для огляду — ключове свідчення для 8.4 і 9, що таксономія може працювати як апарат перенесення даних між сусідами по дереву, а не лише як обмеження узгодженості. Масштаб — медична класифікація (не 10^5), тож для осі «масштаб» це нижня межа.",
+  "relevance": "core",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "8",
+   "8.4",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none (flat classifier; hierarchy used in training only)",
+   "G": "given-taxonomy (ICD code tree)",
+   "R": 1,
+   "W": "hierarchy-guided sample reuse/mixup for rare labels (SSL+DML)",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by Crossref search over the ACL prefix 10.18653 (query C5 'hierarchical text classification imbalance rare'); arXiv record 2311.16650 (v1 2023-11-28, comment 'EMNLP 2023 Findings') found by arXiv API ti:Text2Tree. Abstract read from the ACL Anthology page; Crossref gives pages 7705-7720 and lists the third author as 'Kai, Zhang' (surname/given-name order looks swapped in the deposit; written here as 'Zhang, Kai' - verify against the PDF). Label-space size not stated in the abstract (max_L=null)."
+ },
+ {
+  "key": "wang2024hiadv",
+  "type": "inproceedings",
+  "title": "Utilizing Local Hierarchy with Adversarial Training for Hierarchical Text Classification",
+  "authors": [
+   "Wang, Zihan",
+   "Wang, Peiyi",
+   "Wang, Houfeng"
+  ],
+  "year": 2024,
+  "venue": "Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024), pp. 17326-17336",
+  "arxiv_id": "2402.18825",
+  "doi": "10.63317/2g7y5mbmfwfk",
+  "url": "https://doi.org/10.63317/2g7y5mbmfwfk",
+  "pdf_url": "https://arxiv.org/pdf/2402.18825",
+  "verified_how": "crossref",
+  "abstract": "Introduces the 'local hierarchy' - the sub-structure of the ground-truth label set of each document, carrying label co-occurrence information - and the HiAdv framework that plugs into nearly any HTC model, optimising it with the local hierarchy as auxiliary information under adversarial training. Effective on two typical HTC models in all scenarios, especially on complex taxonomies; the authors' analysis attributes the gains to the local hierarchy and finds it beneficial for rare classes with insufficient training data.",
+  "description_uk": "Робота з явною претензією, що локальна ієрархія (підструктура істинних міток документа) допомагає саме рідкісним класам з малою кількістю прикладів. Механізм — адверсарне навчання з локальною ієрархією як допоміжною інформацією, придатне майже для будь-якої HTC-моделі. Для огляду це свідчення, що з таксономії можна отримати сигнал про ко-появу міток, корисний для хвоста, але знову на масштабі HTC (сотні міток).",
+  "relevance": "core",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "8",
+   "8.4",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy",
+   "R": 1,
+   "W": "local-hierarchy auxiliary signal + adversarial training",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query Q11 ('hierarchical text classification' AND rare) and R10; arXiv comment 'Accepted by LREC-COLING 2024'. Crossref record under the new ELRA/ICCL DOI prefix 10.63317 gives pages 17326-17336 and the Turin 2024 event; ACL Anthology id not resolved in this session. Datasets/label counts not stated in the abstract."
+ },
+ {
+  "key": "jain2024higen",
+  "type": "inproceedings",
+  "title": "HiGen: Hierarchy-Aware Sequence Generation for Hierarchical Text Classification",
+  "authors": [
+   "Jain, Vidit",
+   "Rungta, Mukund",
+   "Zhuang, Yuchen",
+   "Yu, Yue",
+   "Wang, Zeyu",
+   "Gao, Mu",
+   "Skolnick, Jeffrey",
+   "Zhang, Chao"
+  ],
+  "year": 2024,
+  "venue": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2024, Volume 1: Long Papers), pp. 1354-1368",
+  "arxiv_id": "2402.01696",
+  "doi": "10.18653/v1/2024.eacl-long.82",
+  "url": "https://aclanthology.org/2024.eacl-long.82/",
+  "pdf_url": "https://aclanthology.org/2024.eacl-long.82.pdf",
+  "verified_how": "crossref",
+  "abstract": "Text-generation framework for HTC (characterised by a label taxonomy and data imbalance) that encodes dynamic, level-dependent document representations with a language model, adds a level-guided loss tying text to label-name semantics, and uses task-specific pretraining that the authors report to significantly help classes with limited examples; introduces a new dataset (ENZYME, from the abstract's description of a new and valuable dataset).",
+  "description_uk": "Генеративний HTC (7.7), де ієрархія задає порядок породження, а рівнево-керована функція втрат і задачно-специфічне донавчання заявлено як засіб для класів з малою кількістю прикладів. Для огляду — приклад, коли механізм хвоста (донавчання на домені) лише супроводжує ієрархічну декомпозицію, а не випливає з таксономії; корисне протиставлення до Text2Tree/HiAdv у 8.6 і 9.",
+  "relevance": "supporting",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "7.7",
+   "8",
+   "8.6",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy",
+   "R": 4,
+   "W": "level-guided loss + task-specific pretraining for low-example classes",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query Q10 ('hierarchical text classification' AND imbalance) and by Crossref ACL query C7. Venue/pages from Crossref (EACL 2024 long); arXiv v2 2024-02-22 carries no venue comment. The new dataset's name is not given in the arXiv abstract text retrieved here - taken from the paper's known contribution; verify in the PDF before citing the name."
+ },
+ {
+  "key": "zhang2026teammix",
+  "type": "inproceedings",
+  "title": "TEAMMix: Taxonomy Enrichment Augmentation and Minority-augmented Mixing Strategy for LLM-enhanced Weak-Supervised Hierarchical Text Classification",
+  "authors": [
+   "Zhang, Jian",
+   "Yang, Zhuohao",
+   "Lei, Songlin",
+   "Liu, Bangli",
+   "Wang, Ziwei",
+   "Weng, Xufeng",
+   "Amaratunga, Gehan",
+   "Lin, Yu",
+   "Wang, Hongwei"
+  ],
+  "year": 2026,
+  "venue": "2026 29th International Conference on Computer Supported Cooperative Work in Design (CSCWD), Fuzhou, China, pp. 1958-1963",
+  "arxiv_id": "2608.11044",
+  "doi": "10.1109/cscwd68734.2026.11582679",
+  "url": "https://doi.org/10.1109/cscwd68734.2026.11582679",
+  "pdf_url": "https://arxiv.org/pdf/2608.11044",
+  "verified_how": "crossref",
+  "abstract": "Weakly supervised HTC framework with LLM-based data augmentation: the label hierarchy is first enriched semantically (keyword generation, corpus mining), then the LLM is guided to generate pseudo-samples to mitigate the long-tail problem, with Gaussian-mixture confidence-based resampling to filter the generated data. Motivated by complex label hierarchies and class imbalance and by the cost of long prompts / loss of structural information in LLM-based HTC.",
+  "description_uk": "Даноцентричний варіант «таксономія проти хвоста»: збагачена таксономія стає підказкою для LLM, яка генерує псевдозразки для міноритарних вузлів, а GMM-фільтр відсіює ненадійні. Для огляду — приклад, коли задана ієрархія використовується не в моделі, а в конвеєрі даних (9, 7.7). Короткий конференційний текст (6 с.), масштаб HTC.",
+  "relevance": "supporting",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "7.7",
+   "8",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy (enriched)",
+   "R": 1,
+   "W": "LLM pseudo-sample generation for minority classes + GMM resampling",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API queries Q9/Q10 (HTC AND long-tail / imbalance). arXiv comment 'Accepted by IEEE CSCWD 2026'; Crossref confirms DOI, pages 1958-1963 and issue date 2026-05-13 (the arXiv v1 is dated 2026-08-11, i.e. posted after the proceedings). IEEE Xplore page not fetched (403 policy)."
+ },
+ {
+  "key": "chen2023rarecodes",
+  "type": "inproceedings",
+  "title": "Rare Codes Count: Mining Inter-code Relations for Long-tail Clinical Text Classification",
+  "authors": [
+   "Chen, Jiamin",
+   "Li, Xuhong",
+   "Xi, Junting",
+   "Yu, Lei",
+   "Xiong, Haoyi"
+  ],
+  "year": 2023,
+  "venue": "Proceedings of the 5th Clinical Natural Language Processing Workshop (ClinicalNLP 2023, at ACL 2023), pp. 403-413",
+  "arxiv_id": null,
+  "doi": "10.18653/v1/2023.clinicalnlp-1.43",
+  "url": "https://aclanthology.org/2023.clinicalnlp-1.43/",
+  "pdf_url": "https://aclanthology.org/2023.clinicalnlp-1.43.pdf",
+  "verified_how": "crossref",
+  "abstract": "Targets the gap between rare and frequent codes in multi-label clinical text classification (automatic ICD coding on MIMIC-III): a relation-enhanced code encoder mines useful relations between codes starting from simple code descriptions, reaching comparable or better performance than models using heavy external knowledge, and improving both overall metrics and rare-code performance; interpretation results are provided.",
+  "description_uk": "Хвіст у кодуванні ICD через відношення між кодами, які модель видобуває з їхніх описів, а не з заданого дерева: важливий контрапункт для 9 і 8 — зв'язки між мітками можна вивчити (G=learned) і при цьому виграти саме на рідкісних кодах. Масштаб MIMIC-III (~10^4 кодів у повному наборі), тобто нижня межа XMC.",
+  "relevance": "supporting",
+  "axes": [
+   "longtail",
+   "hierarchy"
+  ],
+  "sections": [
+   "9",
+   "11"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "learned (inter-code relations mined from code descriptions)",
+   "R": 1,
+   "W": "relation-enhanced code encoder for rare codes",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by Crossref search over prefix 10.18653 (query C9 'extreme multi-label classification tail labels'). Abstract read from the ACL Anthology page; pages 403-413 from Crossref. No arXiv version found (arXiv API ti:'Rare Codes Count' = 0). Exact code count used on MIMIC-III not in the abstract (max_L=null)."
+ },
+ {
+  "key": "zhang2025gkiicd",
+  "type": "inproceedings",
+  "title": "A General Knowledge Injection Framework for ICD Coding",
+  "authors": [
+   "Zhang, Xu",
+   "Zhang, Kun",
+   "Ma, Wenxin",
+   "Wang, Rongsheng",
+   "Wu, Chenxu",
+   "Li, Yingtai",
+   "Zhou, S. Kevin"
+  ],
+  "year": 2025,
+  "venue": "Findings of the Association for Computational Linguistics: ACL 2025, pp. 7180-7189",
+  "arxiv_id": "2505.18708",
+  "doi": "10.18653/v1/2025.findings-acl.374",
+  "url": "https://aclanthology.org/2025.findings-acl.374/",
+  "pdf_url": "https://aclanthology.org/2025.findings-acl.374.pdf",
+  "verified_how": "crossref",
+  "abstract": "GKI-ICD: a general knowledge-injection framework for ICD coding that integrates three kinds of code knowledge - ICD descriptions, ICD synonyms and the ICD hierarchy - without specialised extra modules, motivated by the long-tail code distribution and the lack of code-specific evidence annotations; the three knowledge types are argued to be different yet complementary, and experiments on popular ICD-coding benchmarks are reported.",
+  "description_uk": "Задана ієрархія ICD як один із трьох типів знань (описи, синоніми, ієрархія), що вводяться в модель без спеціальних модулів; довгий хвіст кодів — головна мотивація. Для огляду — найближчий до XMC-масштабу (MIMIC-III, ~10^4 кодів) випадок, де таксономія входить у механізм проти хвоста, і зручний об'єкт для абляції «ієрархія проти описів/синонімів» у 8.4 і 9.",
+  "relevance": "core",
+  "axes": [
+   "hierarchy",
+   "longtail",
+   "scale"
+  ],
+  "sections": [
+   "8",
+   "8.4",
+   "9",
+   "11"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy (ICD hierarchy as injected knowledge)",
+   "R": 1,
+   "W": "description+synonym+hierarchy knowledge injection",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query R12 (hierarchy AND long-tail AND ICD); arXiv comment 'ACL 2025 Findings'. Crossref confirms DOI 10.18653/v1/2025.findings-acl.374 and pages 7180-7189. Benchmarks are named only generically in the abstract ('existing popular ICD coding benchmarks'), so the code count is not recorded (max_L=null)."
+ },
+ {
+  "key": "vo2025synthetic",
+  "type": "misc",
+  "title": "Synthetic Clinical Notes for Rare ICD Codes: A Data-Centric Framework for Long-Tail Medical Coding",
+  "authors": [
+   "Vo, Truong",
+   "Wu, Weiyi",
+   "Ding, Kaize"
+  ],
+  "year": 2025,
+  "venue": "arXiv preprint (4-page short paper)",
+  "arxiv_id": "2511.14112",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2511.14112",
+  "pdf_url": "https://arxiv.org/pdf/2511.14112",
+  "verified_how": "arxiv-api",
+  "abstract": "Data-centric framework against the extreme long tail of ICD codes: realistic multi-label code sets anchored on rare codes are built from real co-occurrence patterns, ICD descriptions, synonyms, the ICD taxonomy and similar clinical notes, and used as structured prompts to generate 90,000 synthetic discharge summaries covering 7,902 ICD codes; PLM-ICD and GKI-ICD are fine-tuned on the original and extended MIMIC-III data.",
+  "description_uk": "Таксономія ICD як складник промпта для синтезу нотаток навколо рідкісних кодів: 90 000 синтетичних документів для 7 902 кодів. Для огляду — даноцентричний механізм хвоста, де задана ієрархія лише структурує генерацію (9, 11); підтверджує тенденцію 2025-2026 переносити боротьбу з хвостом із функції втрат у дані.",
+  "relevance": "supporting",
+  "axes": [
+   "longtail",
+   "hierarchy"
+  ],
+  "sections": [
+   "7.7",
+   "9",
+   "11"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy (ICD taxonomy inside generation prompts)",
+   "R": 0,
+   "W": "synthetic-note generation anchored on rare codes",
+   "M": "text"
+  },
+  "max_L": 7902,
+  "max_L_source": "abstract: '90,000 synthetic notes covering 7,902 ICD codes' (coverage of the synthetic set, not the full label space)",
+  "notes": "Found by arXiv API query Q3 (taxonomy AND long-tail AND multi-label). arXiv v1 2025-11-18, comment '4 page-short paper'; no DOI or venue found via Crossref bibliographic search (2026-09-07). max_L records the number of codes covered by the synthetic corpus, not the MIMIC-III label-space size."
+ },
+ {
+  "key": "ge2024dkec",
+  "type": "inproceedings",
+  "title": "DKEC: Domain Knowledge Enhanced Multi-Label Classification for Diagnosis Prediction",
+  "authors": [
+   "Ge, Xueren",
+   "Satpathy, Abhishek",
+   "Williams, Ronald Dean",
+   "Stankovic, John A.",
+   "Alemzadeh, Homa"
+  ],
+  "year": 2024,
+  "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP 2024), pp. 12798-12813",
+  "arxiv_id": "2310.07059",
+  "doi": "10.18653/v1/2024.emnlp-main.712",
+  "url": "https://aclanthology.org/2024.emnlp-main.712/",
+  "pdf_url": "https://aclanthology.org/2024.emnlp-main.712.pdf",
+  "verified_how": "crossref",
+  "abstract": "Addresses the long-tail label distribution of medical multi-label text classification, noting that prior work used hierarchical label structures to find information for few-shot classes but neglected external medical guidelines: DKEC automatically builds heterogeneous knowledge graphs from three online medical sources and injects them through a label-wise attention mechanism for few-shot classes; evaluated on a real-world Emergency Medical Services dataset and a public EHR dataset against label-wise attention networks and transformers.",
+  "description_uk": "Позиціонування «зовнішній граф знань замість заданої ієрархії міток» для few-shot/хвостових класів у медичній мульти-мітковій класифікації; автори прямо протиставляють свій підхід попереднім, що спиралися на ієрархію міток. Для огляду — свідчення, що механізм хвоста через структуру можна відв'язати від таксономії (9, 8).",
+  "relevance": "supporting",
+  "axes": [
+   "longtail",
+   "hierarchy"
+  ],
+  "sections": [
+   "8",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "none (external heterogeneous knowledge graph instead of the label taxonomy)",
+   "R": 0,
+   "W": "KG-enhanced label-wise attention for few-shot labels",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query R2 (hierarchical AND 'tail labels' AND multi-label). arXiv v2 2024-06-19 carries no venue; Crossref gives EMNLP 2024 main, pages 12798-12813. arXiv author string 'Satpathy Abhishek' normalised to 'Satpathy, Abhishek' per Crossref."
+ },
+ {
+  "key": "zang2025kghtc",
+  "type": "inproceedings",
+  "title": "KG-HTC: Integrating Knowledge Graphs into LLMs for Zero-Shot Hierarchical Text Classification",
+  "authors": [
+   "Zang, Qianbo",
+   "Zgrzendek, Christophe",
+   "Tchappi, Igor",
+   "Khadangi, Afshin",
+   "Sedlmeir, Johannes"
+  ],
+  "year": 2025,
+  "venue": "ECAI 2025, Frontiers in Artificial Intelligence and Applications (IOS Press)",
+  "arxiv_id": "2505.05583",
+  "doi": "10.3233/faia251303",
+  "url": "https://doi.org/10.3233/FAIA251303",
+  "pdf_url": "https://arxiv.org/pdf/2505.05583",
+  "verified_how": "crossref",
+  "abstract": "Zero-shot HTC that retrieves subgraphs of a knowledge graph relevant to the input (RAG-style) to give the LLM structured semantic context about label semantics at every hierarchy level; motivated by the lack of annotated data and by large label spaces with long-tail distributions in HTC.",
+  "description_uk": "Zero-shot HTC з графом знань як контекстом для LLM; довгий хвіст і великий простір міток названо мотивацією, але механізм спрямований на відсутність розмітки, а не на частотність. Для огляду — позиційний приклад межі між «хвіст» і «zero-shot» у 9 і 8.6.",
+  "relevance": "supporting",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "7.7",
+   "8",
+   "8.6",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy + external knowledge graph",
+   "R": 2,
+   "W": "KG subgraph retrieval into LLM prompts",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query Q9 (HTC AND long-tail). Crossref record: book-chapter in 'Frontiers in Artificial Intelligence and Applications / ECAI 2025', issued 2025-10-21, ISBN 9781643686318, no pages; the arXiv title says 'Effective Zero-shot' while Crossref says 'Zero-Shot' (Crossref form kept). Author order differs between arXiv (Zang, Zgrzendek, Tchappi, ...) and Crossref (Zang, Tchappi, Zgrzendek, ...); arXiv order kept."
+ },
+ {
+  "key": "bhambhoria2023strict",
+  "type": "inproceedings",
+  "title": "A Simple and Effective Framework for Strict Zero-Shot Hierarchical Classification",
+  "authors": [
+   "Bhambhoria, Rohan",
+   "Chen, Lei",
+   "Zhu, Xiaodan"
+  ],
+  "year": 2023,
+  "venue": "Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL 2023, Volume 2: Short Papers), pp. 1782-1792",
+  "arxiv_id": "2305.15282",
+  "doi": "10.18653/v1/2023.acl-short.152",
+  "url": "https://aclanthology.org/2023.acl-short.152/",
+  "pdf_url": "https://aclanthology.org/2023.acl-short.152.pdf",
+  "verified_how": "crossref",
+  "abstract": "Proposes refactoring conventional tasks on hierarchical datasets into a more indicative long-tail prediction task, observes that LLMs fail more often there, and uses entailment-contradiction prediction together with LLMs to obtain strong strict zero-shot performance without parameter updates across several datasets.",
+  "description_uk": "Коротка стаття, що переформульовує ієрархічні набори як задачу передбачення довгого хвоста і показує вразливість LLM саме на ній; механізм — entailment-контрадикція без донавчання. Для огляду — позиційне джерело для 9 (хвіст як зріз ієрархічного бенчмарку) і 7.7.",
+  "relevance": "positioning",
+  "axes": [
+   "hierarchy",
+   "longtail"
+  ],
+  "sections": [
+   "7.7",
+   "8",
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy",
+   "R": 2,
+   "W": "entailment-based zero-shot prediction",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API query R4 ('long-tail' AND 'hierarchical classification'); arXiv comment 'Accepted at ACL 2023'. Crossref confirms ACL 2023 short paper, pages 1782-1792."
+ },
+ {
+  "key": "li2024boostxml",
+  "type": "article",
+  "title": "BoostXML: Gradient Boosting for Extreme Multilabel Text Classification With Tail Labels",
+  "authors": [
+   "Li, Fengzhi",
+   "Zuo, Yuan",
+   "Lin, Hao",
+   "Wu, Junjie"
+  ],
+  "year": 2024,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems, 35(11), pp. 15292-15305",
+  "arxiv_id": null,
+  "doi": "10.1109/tnnls.2023.3285294",
+  "url": "https://doi.org/10.1109/TNNLS.2023.3285294",
+  "pdf_url": null,
+  "verified_how": "crossref",
+  "abstract": "ABSTRACT NOT RETRIEVED in this session (IEEE Xplore not fetched per policy; OpenAlex and Semantic Scholar returned HTTP 429 on 2026-09-07). Title-level content: gradient boosting applied to extreme multi-label text classification with explicit attention to tail labels.",
+  "description_uk": "Журнальна робота (TNNLS 2024) про градієнтний бустинг для XMTC з акцентом на хвостові мітки — механізм хвоста без ієрархії. Анотацію не отримано (IEEE 403, OpenAlex/S2 429), тому запис лише позиційний для 9; перед цитуванням потрібно прочитати статтю.",
+  "relevance": "supporting",
+  "axes": [
+   "longtail",
+   "scale"
+  ],
+  "sections": [
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "unknown",
+   "G": "none",
+   "R": 0,
+   "W": "gradient boosting oriented at tail labels",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found via OpenReview v2 search (ids 3UeLVYDJMB / cxQh0cT0dY, venue 'IEEE Trans. Neural Networks Learn. Syst. 2024') and verified by Crossref (vol. 35, issue 11, pp. 15292-15305, issued 2024-11; DOI registered 2023). Abstract field is a flagged placeholder, not paper text."
+ },
+ {
+  "key": "fan2025ccg",
+  "type": "inproceedings",
+  "title": "CCG: Rare-Label Prediction via Neural SEM-Driven Causal Game",
+  "authors": [
+   "Fan, Yijia",
+   "Zhang, Jusheng",
+   "Cai, Kaitong",
+   "Yang, Jing",
+   "Wang, Keze"
+  ],
+  "year": 2025,
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2025, pp. 6243-6256",
+  "arxiv_id": null,
+  "doi": "10.18653/v1/2025.findings-emnlp.331",
+  "url": "https://aclanthology.org/2025.findings-emnlp.331/",
+  "pdf_url": "https://aclanthology.org/2025.findings-emnlp.331.pdf",
+  "verified_how": "crossref",
+  "abstract": "Models multi-label classification as a multi-player cooperative game (Causal Cooperative Game) with explicit causal discovery via neural structural equation models, a counterfactual curiosity reward, a causal-invariance loss for cross-environment generalisation and targeted rare-label enhancement; reports significant rare-label gains and robustness over strong baselines on benchmark datasets.",
+  "description_uk": "Рідкісні мітки через каузальну кооперативну гру (нейронні SEM, контрфактична винагорода, інваріантність) — без ієрархії і не на екстремальному масштабі. Для огляду — позиційний приклад «структурних» механізмів хвоста, що не спираються на таксономію (9).",
+  "relevance": "positioning",
+  "axes": [
+   "longtail"
+  ],
+  "sections": [
+   "9"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "none",
+   "R": 0,
+   "W": "causal-game rare-label enhancement",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found via OpenReview v2 search (WBV3zpvhH9 'EMNLP (Findings) 2025'; ARR submission QALAHMJe7r). Crossref confirms DOI and pages 6243-6256; abstract read from the ACL Anthology page. No arXiv version found (arXiv API title search = 0)."
+ },
+ {
+  "key": "chen2024randomlabelforests",
+  "type": "inproceedings",
+  "title": "Random Label Forests: An Ensemble Method with Label Subsampling For Extreme Multi-Label Problems",
+  "authors": [
+   "Chen, Sheng-Wei",
+   "Lin, Chih-Jen"
+  ],
+  "year": 2024,
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP 2024, pp. 14107-14119",
+  "arxiv_id": null,
+  "doi": "10.18653/v1/2024.findings-emnlp.825",
+  "url": "https://aclanthology.org/2024.findings-emnlp.825/",
+  "pdf_url": "https://aclanthology.org/2024.findings-emnlp.825.pdf",
+  "verified_how": "crossref",
+  "abstract": "Distributed ensemble of tree-based linear models trained on random, overlapping label subsets (each machine handles ~10% of the labels) to cut per-machine memory in extreme multi-label learning while keeping competitive P@k; built on LibMultiLabel/LIBLINEAR and evaluated on six datasets from EUR-Lex-4K to Amazon-3M (2,812,281 labels). Discusses why XML works fix hyper-parameters instead of tuning on a validation split: a uniform validation split misrepresents rare labels.",
+  "description_uk": "Ансамбль дерево-лінійних моделей на випадкових перекривних підмножинах міток (P=overlapping) із групи LibMultiLabel; для огляду цінний двома речами: (1) інстанція перекривного розбиття на масштабі до 2,8 млн міток (6, 7.3, 8.5); (2) явне пояснення, чому в XMC гіперпараметри фіксують, а не добирають на валідації — рівномірний валідаційний зріз спотворює розподіл рідкісних міток (12.5, 9).",
+  "relevance": "supporting",
+  "axes": [
+   "scale",
+   "longtail",
+   "hybrid"
+  ],
+  "sections": [
+   "6",
+   "7.3",
+   "8.5",
+   "12.5"
+  ],
+  "taxonomy_hint": {
+   "P": "overlapping (random label subsets with replacement, 100 subsets x 10% of labels)",
+   "G": "none",
+   "R": 0,
+   "W": "label subsampling ensemble; averaged probability estimates",
+   "M": "text"
+  },
+  "max_L": 2812281,
+  "max_L_source": "Table 7 (Appendix A): amazon-3m has 2,812,281 labels; wiki-500k 501,070; amazon-670k 670,091",
+  "notes": "Found by Crossref search over prefix 10.18653 (queries C1/C8) and OpenReview (W9F6He8lec). PDF read from the ACL Anthology (pdftotext). Table 4 reports +/- values for the four smaller datasets only; the text as extracted does not state how many repetitions produced them. Footnote 3: LibMultiLabel uses a single tree-based model whereas Khandagale et al. (2020) ensemble three trees."
+ },
+ {
+  "key": "lin2023thresholding",
+  "type": "inproceedings",
+  "title": "On the Thresholding Strategy for Infrequent Labels in Multi-label Classification",
+  "authors": [
+   "Lin, Yu-Jen",
+   "Lin, Chih-Jen"
+  ],
+  "year": 2023,
+  "venue": "Proceedings of the 32nd ACM International Conference on Information and Knowledge Management (CIKM 2023), pp. 1441-1450",
+  "arxiv_id": null,
+  "doi": "10.1145/3583780.3614996",
+  "url": "https://doi.org/10.1145/3583780.3614996",
+  "pdf_url": "https://www.csie.ntu.edu.tw/~cjlin/papers/thresholding/smooth_acm.pdf",
+  "verified_how": "crossref",
+  "abstract": "For labels that seldom occur, the default decision threshold is sub-optimal, yet tuning the threshold to optimise F-measure overfits easily; the paper explains why, analyses the FBR heuristic (explaining its success and previously unobserved problems), proposes a more justifiable FBR variant and a new technique that smooths the F-measure during threshold tuning (with theoretical guarantees under proper parameters), plus joint micro-F/macro-F optimisation as a hyper-parameter-free alternative; consistent gains over FBR on text and node classification datasets (RCV1-topics, EUR-Lex, Wiki10-31K, PPI, Flickr, BlogCatalog), results averaged over five random seeds.",
+  "description_uk": "Робота групи LibMultiLabel про пороги для нечастих міток: визначає rare (<10 позитивів), medium (10-100) і frequent (>100) мітки, показує, що підбір порогу за F-мірою перенавчається саме на рідкісних мітках, і пропонує згладжування F-міри. Для огляду — свідчення для 9 і 12.2, що macro-F на хвості чутлива до процедури порогування, а також факт, що в Wiki10-31K 88,6 % міток рідкісні.",
+  "relevance": "supporting",
+  "axes": [
+   "longtail",
+   "metrics"
+  ],
+  "sections": [
+   "9",
+   "12",
+   "12.2"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "none",
+   "R": 0,
+   "W": "per-label threshold tuning with F-measure smoothing (macro-F)",
+   "M": "text"
+  },
+  "max_L": 30938,
+  "max_L_source": "Table 1 (datasets): Wiki10-31K 30,938 labels (88.6% rare / 10.3% medium / 1.06% frequent); EUR-Lex 3,956 labels (63.5/31.5/4.95)",
+  "notes": "Found by Crossref bibliographic search (title) after the arXiv API returned 0 for the title; PDF read from the author's page (https://www.csie.ntu.edu.tw/~cjlin/papers/thresholding/smooth_acm.pdf, ACM camera-ready with the DOI printed). 'Table 2: Results on the test set, averaged over five random seeds.' Rare/medium/frequent thresholds from the introduction."
+ },
+ {
+  "key": "liu2021parameter",
+  "type": "inproceedings",
+  "title": "Parameter Selection: Why We Should Pay More Attention to It",
+  "authors": [
+   "Liu, Jie-Jyun",
+   "Yang, Tsung-Han",
+   "Chen, Si-An",
+   "Lin, Chih-Jen"
+  ],
+  "year": 2021,
+  "venue": "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (ACL-IJCNLP 2021, Volume 2: Short Papers), pp. 825-830",
+  "arxiv_id": "2107.05393",
+  "doi": "10.18653/v1/2021.acl-short.104",
+  "url": "https://aclanthology.org/2021.acl-short.104/",
+  "pdf_url": "https://aclanthology.org/2021.acl-short.104.pdf",
+  "verified_how": "crossref",
+  "abstract": "Opinion paper: in multi-label medical code prediction an influential paper tuned parameters on the full label set but reused them, untuned, on the frequent-label subset that later became a popular benchmark; the authors find that most subsequent 'state-of-the-art' results cannot surpass the original approach once it is properly tuned, so the reported progress is uncertain or illusory.",
+  "description_uk": "Коротка методологічна стаття групи LibMultiLabel: без окремого добору параметрів на підмножині частих кодів (MIMIC-III top-50) «прогрес» наступних робіт зникає. Для огляду — нормативне джерело для 12.5 і 14 про те, що порівняння на хвості/голові вимагають повторного добору параметрів, інакше різниця між методами менша за артефакт протоколу.",
+  "relevance": "positioning",
+  "axes": [
+   "metrics",
+   "longtail"
+  ],
+  "sections": [
+   "2",
+   "12.5",
+   "14"
+  ],
+  "taxonomy_hint": null,
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API title search (2107.05393, comment 'Accepted by ACL-IJCNLP 2021'); Crossref confirms DOI 10.18653/v1/2021.acl-short.104 and pages 825-830. Outside the 2023-2026 window; included for the seed/parameter-variance side task."
+ },
+ {
+  "key": "liu2024xmcagent",
+  "type": "inproceedings",
+  "title": "XMC-Agent: Dynamic Navigation over Scalable Hierarchical Index for Incremental Extreme Multi-label Classification",
+  "authors": [
+   "Liu, Yanjiang",
+   "Zhong, Tianyun",
+   "Lu, Yaojie",
+   "Lin, Hongyu",
+   "He, Ben",
+   "Zhou, Shuheng",
+   "Zhu, Huijia",
+   "Wang, Weiqiang",
+   "Liu, Zhongyi",
+   "Han, Xianpei",
+   "Sun, Le"
+  ],
+  "year": 2024,
+  "venue": "Findings of the Association for Computational Linguistics: ACL 2024, pp. 5659-5672",
+  "arxiv_id": null,
+  "doi": "10.18653/v1/2024.findings-acl.336",
+  "url": "https://aclanthology.org/2024.findings-acl.336/",
+  "pdf_url": "https://aclanthology.org/2024.findings-acl.336.pdf",
+  "verified_how": "crossref",
+  "abstract": "LLM-powered agent framework for XMC that treats prediction as dynamic navigation over a scalable, self-constructed hierarchical label index (to manage a large and growing label set), with an iterative feedback-learning algorithm to adapt the agent; motivated by the static-label assumption of one-vs-all/tree methods and the late-interaction limits of embedding methods; state-of-the-art results on three standard datasets are claimed.",
+  "description_uk": "LLM-агент, що навігує самопобудованим ієрархічним індексом міток (P=learned-index, G=learned) для інкрементального XMC. Не про хвіст, але знайдений протоколом і релевантний осі «ієрархія як індекс» у 6 і 7.6-7.7; позиційне джерело.",
+  "relevance": "positioning",
+  "axes": [
+   "hierarchy",
+   "scale",
+   "hybrid"
+  ],
+  "sections": [
+   "6",
+   "7.6",
+   "7.7"
+  ],
+  "taxonomy_hint": {
+   "P": "learned-index (self-constructed hierarchical label index)",
+   "G": "learned",
+   "R": 3,
+   "W": "iterative feedback learning of the navigating agent",
+   "M": "text"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by Crossref search over prefix 10.18653 (query C1). Abstract from the ACL Anthology page; pages 5659-5672 from Crossref. No arXiv version found (arXiv API ti:'XMC-Agent' = 0). Datasets not named in the abstract."
+ },
+ {
+  "key": "mahfoud2026insect",
+  "type": "misc",
+  "title": "Deep learning-based hierarchical insect classification using camera trap imagery",
+  "authors": [
+   "Mahfoud, Zaki",
+   "Chiavassa, Juan A.",
+   "Walther, Simon",
+   "Haselbeck, Florian",
+   "Yaghoubi, Ehsan"
+  ],
+  "year": 2026,
+  "venue": "arXiv preprint",
+  "arxiv_id": "2607.28005",
+  "doi": null,
+  "url": "https://arxiv.org/abs/2607.28005",
+  "pdf_url": "https://arxiv.org/pdf/2607.28005",
+  "verified_how": "arxiv-api",
+  "abstract": "Hierarchical deep-learning classifier for insect biodiversity monitoring from camera-trap images, trained on a manually curated, long-tailed dataset of about one million insect images across taxonomic levels; the design defaults to higher-confidence coarser taxonomic predictions when uncertain about finer levels, addressing scarce expert annotation and highly imbalanced data.",
+  "description_uk": "Візуальний приклад «задана таксономія × довгий хвіст»: близько мільйона зображень комах з природно незбалансованим розподілом і відкатом до грубшого таксономічного рівня за невпевненості. Для огляду — позиційне джерело для 10 (модальність) і 8.6/9 (ієрархічний відкат як механізм для хвоста), без екстремального простору міток.",
+  "relevance": "positioning",
+  "axes": [
+   "hierarchy",
+   "longtail",
+   "modality"
+  ],
+  "sections": [
+   "8",
+   "9",
+   "10"
+  ],
+  "taxonomy_hint": {
+   "P": "none",
+   "G": "given-taxonomy (biological ranks)",
+   "R": 2,
+   "W": "confidence-based fallback to coarser levels",
+   "M": "image"
+  },
+  "max_L": null,
+  "max_L_source": null,
+  "notes": "Found by arXiv API queries R1/R4 ('class hierarchy'/'hierarchical classification' AND long-tail(ed)). arXiv v1 2026-07-30, no venue comment; number of taxa not given in the abstract (the abstract mentions ~1,000,000 images)."
+ }
+]

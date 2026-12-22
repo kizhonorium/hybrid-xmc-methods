@@ -1,0 +1,39 @@
+{"key": "audiffren2025tamlec", "is_method": true, "full_text": "full",
+ "P": "overlapping", "G": "given-taxonomy", "R": 4, "W": "transfer", "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {"P": "TAT = підмножини міток за шляхами таксономії; для дерев диз'юнктні, для weak-semilattice 'generally not true' (Sec. 3.1, p. 4); усі три таксономії — DAG", "G": "MAG (MAG-CS), MeSH (PubMed), EuroVoc (EURLex) — задані зовнішні таксономії (Sec. 4.1, p. 6)", "R": "4 — вихід = шлях у таксономії (впорядкована послідовність міток, Sec. 3.2 p. 5); додатково 2 (на кроці лише діти поточної мітки) та 1 (відомі мітки обирають TAT ⇒ звуження кандидатів)", "W": "transfer — few-shot нова TAT: донавчаються лише task-specific параметри при спільних енкодерах/декодерах (Sec. 4.3, p. 8); окремого зважування хвоста немає", "M": "text (наукові статті, PubMed, EURLex)"},
+ "conflict_resolution": "Конфлікту немає: єдина підказка (hier-htc) ⟨overlapping, given-taxonomy, 4, transfer, text⟩ підтверджена текстом.",
+ "hybrid": true, "hybrid_components": ["tree", "neural-encoder"], "uses_tree_distance": false, "uses_given_taxonomy": true, "multilabel": true, "partition_pipeline": true,
+ "max_L": 5911, "max_L_source": "Table 1, p. 6 (PubMed: 5911 labels; MAG-CS 2641; EURLex 4492)",
+ "datasets": [
+  {"name": "MAG-CS", "L": 2641, "N": 140994, "source": "Table 1, p. 6 (avg 4.4 labels/doc, width 145, 24 TATs)"},
+  {"name": "PubMed (MeSH)", "L": 5911, "N": 331720, "source": "Table 1, p. 6 (avg 18.5, width 21, 8 TATs)"},
+  {"name": "EURLex (EuroVoc)", "L": 4492, "N": 172120, "source": "Table 1, p. 6 (avg 10.4, width 145, 145 TATs)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (TAMLEC)", "value": 0.870, "dataset": "MAG-CS", "source": "Table 2, p. 7"},
+  {"metric": "P@1 (HECTOR)", "value": 0.856, "dataset": "MAG-CS", "source": "Table 2, p. 7"},
+  {"metric": "P@3 (AttentionXML, єдиний виграш)", "value": 0.778, "dataset": "MAG-CS", "source": "Table 2, p. 7 (TAMLEC .776)"},
+  {"metric": "P@1 (TAMLEC)", "value": 0.866, "dataset": "PubMed", "source": "Table 2, p. 7"},
+  {"metric": "P@1 (HECTOR)", "value": 0.866, "dataset": "PubMed", "source": "Table 2, p. 7"},
+  {"metric": "P@1 (TAMLEC)", "value": 0.945, "dataset": "EURLex", "source": "Table 2, p. 7"},
+  {"metric": "P@1 (HECTOR)", "value": 0.914, "dataset": "EURLex", "source": "Table 2, p. 7"},
+  {"metric": "P@1 (AttentionXML)", "value": 0.870, "dataset": "EURLex", "source": "Table 2, p. 7"},
+  {"metric": "NDCG@4 (TAMLEC)", "value": 0.911, "dataset": "EURLex", "source": "Table 2, p. 7"},
+  {"metric": "Few-shot Global P@1 (TAMLEC)", "value": 0.868, "dataset": "MAG-CS", "source": "Table 3, p. 8"},
+  {"metric": "Few-shot Global P@1 (AttentionXML)", "value": 0.662, "dataset": "MAG-CS", "source": "Table 3, p. 8"},
+  {"metric": "Few-shot Global P@1 (HECTOR)", "value": 0.035, "dataset": "MAG-CS", "source": "Table 3, p. 8"},
+  {"metric": "Few-shot NT P@1 (TAMLEC)", "value": 0.959, "dataset": "MAG-CS", "source": "Table 3, p. 8"},
+  {"metric": "Few-shot Global P@1 (TAMLEC)", "value": 0.944, "dataset": "EURLex", "source": "Table 3, p. 8"},
+  {"metric": "Few-shot Global P@1 (AttentionXML)", "value": 0.519, "dataset": "EURLex", "source": "Table 3, p. 8"}
+ ],
+ "complexity": {"train": null, "inference": "формальної оцінки немає; на кожному кроці розширення шляху ≤ w_T кандидатів (ширина таксономії 145/21/145, Table 1 p. 6), beam search над шляхами (inferred)", "memory": null, "source": "Def. 3.5 p. 4; Table 1 p. 6"},
+ "quotes": [
+  {"text": "While in the tree setting the TAT are disjoints", "loc": "Sec. 3.1, p. 4"},
+  {"text": "this is generally not true for Weak-Semilattice", "loc": "Sec. 3.1, p. 4"},
+  {"text": "at each step, only the children of a label will be considered", "loc": "Sec. 3.2, p. 5"},
+  {"text": "a better document / label ratio, this approach alleviates the data scarcity problem", "loc": "Sec. 3.1, p. 4"}
+ ],
+ "sections": ["6", "7.3", "8.3", "9"], "tables": ["T6", "T9", "T10", "T12"],
+ "year": 2025, "code_available": null,
+ "notes": "Задача — доповнення міток (XMLCo), не класифікація з нуля. T9: розбиття заданої DAG-таксономії на TAT (overlapping), без критерію балансу (24/8/145 TAT; медіана docs/TAT 2443/34563/520), детермінована побудова, m не параметризовано. Приріст на рідкісних класах прямо не вимірюється (немає PSP/частотних бінів) — лише few-shot нові задачі (Table 3 p. 8): Global P@1 TAMLEC .868/.864/.944 vs AttentionXML .662/.829/.519, HECTOR .035/.022/.037. Розклад Table 2/3 у pdftotext: назва колекції стоїть посередині блоку — приналежність відновлено за твердженнями тексту (AttentionXML P@3 MAG-CS +0.002). Код обіцяно після прийняття (p. 7)."}

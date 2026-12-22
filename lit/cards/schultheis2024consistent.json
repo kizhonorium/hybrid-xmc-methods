@@ -1,0 +1,66 @@
+{
+ "key": "schultheis2024consistent",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Operates on estimated marginals η̂(x) for all m labels; no partitioning of the label space (the sparse linear PLT used to estimate η̂ on AmazonCat is an external black-box estimator, §6, p. 8).",
+  "G": "No taxonomy; the only label-level statistics are priors P(y_j=1) (used by MACRO-R_PRIOR and the w_POW/w_LOG baselines, §6, p. 9).",
+  "R": "Структура міток не використовується: label structure appears neither in the objective (macro-at-k over confusion tensors, eq. 3, p. 4) nor in inference (top-k of affine-transformed marginals, Theorem 4.1, p. 5).",
+  "W": "Tail mechanism = choosing a macro-at-k target ('balanced emphasis across labels independent of their frequencies', §3, p. 4) and realising it by inference-time affine re-weighting of marginals a_j η_j(x)+b_j whose coefficients are learned by the Frank-Wolfe algorithm from estimated confusion matrices (Theorem 4.1, eq. 5–6, p. 5; Algorithm 1, p. 7). Index hint says 'none (metric-level)'; re-coded to reweighting because the rubric asks what the method does at inference.",
+  "M": "Largest and XMC-relevant collections are text (RCV1X, AmazonCat); MediaMill (video features) and Flickr (image tags) are small non-text sets; the method is modality-agnostic (works on η̂)."
+ },
+ "conflict_resolution": "Single index hint W='none (metric-level; macro-at-k objective)' vs card W=reweighting: the operative mechanism is a learned per-label affine re-weighting of marginals at inference (Theorem 4.1 + Frank-Wolfe), which the rubric would code as reweighting; flagged for the coding pass. Index description_uk mentions 'coverage@k' as defined here — the text defines no coverage@k (Table 1, p. 4 lists accuracy, precision, recall, F_β, Jaccard, balanced accuracy, G-mean, AUC); do not cite this paper for coverage@k.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 13330,
+ "max_L_source": "Table 2, p. 8 (AmazonCat, m = 13,330 labels; L_unit: flat labels)",
+ "datasets": [
+  {"name": "MediaMill", "L": 101, "N": 30993, "source": "Table 2, p. 8 (test 12,914; E‖y‖₁=4.36; 1338.8 positives/label)"},
+  {"name": "Flickr", "L": 195, "N": 56359, "source": "Table 2, p. 8 (test 24,154; E‖y‖₁=1.34; 412.6 positives/label)"},
+  {"name": "RCV1X", "L": 2456, "N": 623847, "source": "Table 2, p. 8 (test 155,962; E‖y‖₁=4.80; 1218.6 positives/label)"},
+  {"name": "AmazonCat (AmazonCat-13k)", "L": 13330, "N": 1186239, "source": "Table 2, p. 8 (test 306,782; E‖y‖₁=5.04; 448.6 positives/label)", "tail_share": "majority of labels have fewer than 10 positive training instances (§6, p. 9)"}
+ ],
+ "metrics": [
+  {"metric": "Macro-P@5 (MACRO-P_FW; TOP-K 46.43)", "value": 55.85, "dataset": "AmazonCat", "source": "Table 2, p. 8"},
+  {"metric": "Macro-R@5 (MACRO-R_FW; TOP-K 32.72; TOP-K+w_POW 53.78)", "value": 66.98, "dataset": "AmazonCat", "source": "Table 2, p. 8"},
+  {"metric": "Macro-F1@5 (MACRO-F1_FW; TOP-K 35.06; TOP-K+w_POW 46.30 is best)", "value": 41.92, "dataset": "AmazonCat", "source": "Table 2, p. 8"},
+  {"metric": "Instance-P@5 (TOP-K; MACRO-F1_FW 55.73)", "value": 63.63, "dataset": "AmazonCat", "source": "Table 2, p. 8"},
+  {"metric": "Macro-F1@5 (MACRO-F1_FW; TOP-K 7.64; w_POW 13.64; ℓ_FOCAL 7.75; ℓ_ASYM 8.41)", "value": 13.68, "dataset": "RCV1X", "source": "Table 2, p. 8"},
+  {"metric": "Macro-F1@5 (MACRO-F1_FW; TOP-K 7.71)", "value": 13.82, "dataset": "MediaMill", "source": "Table 2, p. 8"},
+  {"metric": "Macro-F1@5 (MACRO-F1_FW; TOP-K 23.49)", "value": 29.43, "dataset": "Flickr", "source": "Table 2, p. 8"},
+  {"metric": "P@5 drop (%) when training PLT on 1k head labels only (63.74 → 58.21)", "value": -8.67, "dataset": "AmazonCat-13k", "source": "Table 8, App. I, p. 30"},
+  {"metric": "PSP@5 drop (%) when training on 1k head labels only (70.35 → 57.41)", "value": -18.4, "dataset": "AmazonCat-13k", "source": "Table 8, App. I, p. 30"},
+  {"metric": "Macro-P@5 drop (%) when training on 1k head labels only (44.16 → 4.32)", "value": -90.21, "dataset": "AmazonCat-13k", "source": "Table 8, App. I, p. 30"},
+  {"metric": "Macro-R@5 drop (%) when training on 1k head labels only (30.57 → 4.10)", "value": -86.59, "dataset": "AmazonCat-13k", "source": "Table 8, App. I, p. 30"},
+  {"metric": "Macro-F1@5 drop (%) when training on 1k head labels only (32.84 → 3.77)", "value": -88.51, "dataset": "AmazonCat-13k", "source": "Table 8, App. I, p. 30"}
+ ],
+ "complexity": {
+  "train": "Post-hoc over a trained probability estimator η̂: Frank-Wolfe converges in 3–10 iterations, each solving a linearised top-k problem on the held-out split S₂ (Algorithm 1, p. 7; §6, p. 9); running times in Table 5 (App. G)",
+  "inference": "top-k over an affine transform of η̂(x); randomised classifier (mixture of top-k rules), evaluated as mean of 10 runs (§6, p. 9)",
+  "memory": "per-label coefficient vectors a, b per FW iterate; not quantified",
+  "source": "§5–6, pp. 7–9; App. G"
+ },
+ "quotes": [
+  {"text": "the at-k constraint couples the otherwise independent binary classification tasks", "loc": "Abstract, p. 1"},
+  {"text": "Macro-averaging treats all the labels equally important", "loc": "§1, p. 2"},
+  {"text": "selecting the k highest-scoring labels based on an affine transformation of the marginal label probabilities", "loc": "§1, p. 2"},
+  {"text": "This is specifically the trade-off we want to achieve for tail labels!", "loc": "fn. 2, p. 4"},
+  {"text": "macro-at-k measures decrease between 60% and 90% if tail labels are ignored", "loc": "App. I, p. 30"},
+  {"text": "decreases by just 1%-20% despite discarding over 90% of the label space", "loc": "App. I, p. 30 (on PS-precision)"}
+ ],
+ "sections": ["3.3", "9", "12", "12.2", "13"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Структура міток не використовується. Theory: PU framework; Def. 3.1–3.2 (confusion matrix / tensor measures, p. 4); macro-at-k = m⁻¹Σψ(C_j) with ‖h(x)‖₁=k (eq. 3); Theorem 4.1 optimal classifier h*(x)=top_k(a⊙η(x)+b) for linear utilities (macro-P@k → top-k by η_j; macro-R@k → top-k by η_j/P(y_j=1)); Theorem 4.4 existence for nonlinear Ψ via G=∇Ψ(C*); Theorem 5.1 consistency of Frank-Wolfe given a consistent η̂. Key number for §12.2: Table 8 (App. I, replicating Wei & Li 2019's tail-trimming design) — discarding >90% of labels costs P@5 −8.7%, PSP@5 −18.4%, macro@5 −86…−90%. Limitation (§6, p. 9): on AmazonCat most labels have <10 positives, η̂ and C estimates are poor and the heuristic TOP-K+w_POW (w_j=p̂_j^−0.5) can beat FW (Macro-F1@5 46.30 vs 41.92). Focal/asymmetric losses give little macro gain. MACRO-R_FW reproduces closed-form MACRO-R_PRIOR exactly. Modality mixed (MediaMill video, Flickr image tags, RCV1X/AmazonCat text). Results averaged over 10 inference runs with std in Tables 3, 5 (index correction). Code: github.com/mwydmuch/xCOLUMNs."
+}

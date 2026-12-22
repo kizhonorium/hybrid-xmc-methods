@@ -1,0 +1,86 @@
+{
+ "key": "liang2024mhe",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "none",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Label index i is decomposed into H grid coordinates so that the one-hot label is a Kronecker product of H short one-hot vectors (Eq. 4, p. 3); with H=2 the first head's coordinate splits the C labels into |O^1| disjoint groups of |O^2| consecutive indices, e.g. {5630; 89} for Wiki-500K, {8761; 321} for Amazon-3M (Table 3, p. 9). The partition is fixed index arithmetic — 'MHC allows arbitrary partitioning of the label space' (§6.2, p. 8) — so it is not a learned index (ELIAS-type excluded); the second head is a single 'position-in-group' classifier shared by all groups (tensor-product output, not a node-wise tree).",
+  "G": "No given taxonomy and no learned structure: groups follow index order; MHC 'does not require preprocessing techniques like HLT or label clustering' (§4.2, p. 5).",
+  "R": "The factorisation constrains the training objective: each head is trained on its local labels and the global label is their Kronecker product (Eq. 4–6, pp. 3–4); inference is a top-down cascade over heads (§4.2, p. 5) — the arbitrary-partition-as-hard-constraint class (MACH hashed meta-labels, hierarchical softmax with arbitrary tree) that the rubric codes R=2. Alternative reading R=0 as a low-rank output layer (authors' own §5 framing) flagged for the coding pass.",
+  "W": "No reweighting, propensity, label features or tail analysis; P@k only.",
+  "M": "XMLC part uses six text collections with a BERT-type encoder (Table 2, p. 8); separate image experiments (VOC/COCO label powerset, Table 1, p. 7; CIFAR-100, Fig. 5c, p. 7; faces MS1MV2/MS1MV3 for MHS, Table 5, p. 9) are not cross-modal — coded text for the XMC comparison."
+ },
+ "conflict_resolution": "Index hint P=learned-index, R=0, M='modality-agnostic'. P recoded to disjoint (fixed index-arithmetic partition, nothing about the index is learned) with G=none; R recoded to 2 (per-head factorised objective + cascade, MACH-like) with R=0 noted as the alternative low-rank reading; M coded text for the XMLC comparison, image experiments recorded in notes. max_L: index null → text 2,812,281 (Amazon-3M, Table 11, p. 20); the nominal COCO label-powerset space 2^80 (Table 1, p. 7) is not counted as labels.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 2812281,
+ "max_L_source": "Table 11, p. 20 (Amazon-3M: 2,812,281 labels; also Table 2, p. 8); L_unit: flat labels; nominal powerset spaces 2^20 (VOC) / 2^80 (COCO) in Table 1, p. 7 not counted",
+ "datasets": [
+  {"name": "Eurlex-4K", "L": 3956, "N": 15449, "source": "Table 11, p. 20"},
+  {"name": "Wiki10-31K", "L": 30938, "N": 14146, "source": "Table 11, p. 20"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 11, p. 20"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490449, "source": "Table 11, p. 20"},
+  {"name": "Wiki-500K", "L": 501070, "N": 1779881, "source": "Table 11, p. 20"},
+  {"name": "Amazon-3M", "L": 2812281, "N": 1717899, "source": "Table 11, p. 20"},
+  {"name": "VOC2007 / COCO2014 label powerset (image)", "L": null, "N": null, "source": "Table 1, p. 7 (nominal 2^20 / 2^80)"},
+  {"name": "MS1MV2 / MS1MV3 (face pretraining, MHS)", "L": null, "N": null, "source": "Table 5, p. 9 (identity counts not read)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (MHC-3 ensemble; AttentionXML 50.86; X-Transformer 51.20)", "value": 53.12, "dataset": "Amazon-3M", "source": "Table 2, p. 8"},
+  {"metric": "P@5 (MHC-3; AttentionXML 45.82)", "value": 47.05, "dataset": "Amazon-3M", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (MHC-3; LightXML 77.78; AttentionXML 76.95)", "value": 79.74, "dataset": "Wiki-500K", "source": "Table 2, p. 8"},
+  {"metric": "P@5 (MHC-3; AttentionXML 46.14)", "value": 47.21, "dataset": "Wiki-500K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (MHC-3; LightXML 49.10; AnnexML 42.09; XML-CNN 33.41)", "value": 49.84, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "P@5 (MHC-3; LightXML 39.85)", "value": 40.32, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (MHC-3; LightXML 89.45)", "value": 89.51, "dataset": "Wiki10-31K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (MHC-3; LightXML 96.77)", "value": 96.81, "dataset": "AmazonCat-13K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (MHC-3; LightXML 87.63)", "value": 87.94, "dataset": "Eurlex-4K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 single model MHC {5630;89} (LightXML 76.19; AttentionXML 75.01)", "value": 78.38, "dataset": "Wiki-500K", "source": "Table 3, p. 9"},
+  {"metric": "P@5 single model MHC {5630;89} (LightXML 44.12)", "value": 46.04, "dataset": "Wiki-500K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 single model MHC {8377;80} (LightXML 47.14)", "value": 47.82, "dataset": "Amazon-670K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 single model MHC {8761;321}", "value": 50.26, "dataset": "Amazon-3M", "source": "Table 3, p. 9"},
+  {"metric": "Training hours on 1x V100, MHC-3 (AttentionXML-3 37.6; X-Transformer-9 557.1; LightXML-3 271.3)", "value": 31.5, "dataset": "Wiki-500K", "source": "Table 6, p. 10"},
+  {"metric": "Training hours, MHC-3 (AttentionXML-3 24.2; X-Transformer-9 514.8; LightXML-3 159.0); MHC-3 on 8 V100: 8.5", "value": 20.7, "dataset": "Amazon-670K", "source": "Table 6, p. 10"},
+  {"metric": "Training hours, MHC-3 (AttentionXML-3 54.8; X-Transformer-9 542.0; LightXML-3 not run); MHC-3 on 8 V100: 28.1", "value": 44.8, "dataset": "Amazon-3M", "source": "Table 6, p. 10"},
+  {"metric": "Speed-up of MHP over OHE at 1M labels (MHE 4x, MHS 8x)", "value": 17, "dataset": "synthetic (Fig. 7a)", "source": "p. 10"}
+ ],
+ "complexity": {
+  "train": "Classifier parameters/nonlinear ops drop from O(C·|F|) to O(Σ_h |O^h|·|F|) with ∏|O^h| ≥ C ('geometrically', Abstract, p. 1; §3, p. 3); no label preprocessing stage; training hours on V100 in Table 6, p. 10 (MHC-3: 31.5 h Wiki-500K, 20.7 h Amazon-670K, 44.8 h Amazon-3M; 28.1 h on 8 V100 for Amazon-3M)",
+  "inference": "MHC cascade: top-K on head 1, candidate set for head 2, product with embedded previous prediction, top-K again (§4.2, p. 5); MHP 17x, MHE 4x, MHS 8x faster than OHE at 1M labels (Fig. 7a, p. 10)",
+  "memory": "MHP lowest memory, 'saving 4 GB of memory' vs OHE at 1M labels (Fig. 7b, p. 10)",
+  "source": "§3, p. 3; §4.2, p. 5; Table 6, p. 10; Fig. 7, p. 10"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none; ensemble of 3 models (MHC-3) in Table 2/6",
+  "similarity_source": "none — groups are consecutive index ranges ('arbitrary partitioning of the label space', §6.2, p. 8)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "equal-size groups by construction: |O^1| groups of |O^2| labels, e.g. {5630; 89}, {8377; 80}, {8761; 321} (Table 3, p. 9); 'a longer main head' for XMLC (§6.2, p. 8)",
+  "overlap_degree_m": "1",
+  "build_cost": "zero (index arithmetic, Eq. 4, p. 3)",
+  "tail_effect": "not measured"
+ },
+ "quotes": [
+  {"text": "MHE decomposes extreme labels into the product of multiple short local labels", "loc": "Abstract, p. 1"},
+  {"text": "This reduces the computational load geometrically", "loc": "Abstract, p. 1"},
+  {"text": "MHC is a coarse-to-fine hierarchical prediction method", "loc": "§4.2, p. 5"},
+  {"text": "does not require preprocessing techniques like HLT or label clustering", "loc": "§4.2, p. 5"},
+  {"text": "MHC allows arbitrary partitioning of the label space", "loc": "§6.2, p. 8"}
+ ],
+ "sections": ["7.3", "7.4", "7.8", "8.3", "8.6", "11", "12", "13"],
+ "tables": ["T6", "T7", "T9", "T10", "T12", "T13"],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Product-code / Kronecker factorisation of the output layer (closest relatives: MACH hashed meta-labels, hierarchical softmax with arbitrary tree). Three variants: MHP (single-label, product), MHC (multi-label, coarse-to-fine cascade, H=2 in XMLC experiments), MHS (pretraining, update only heads holding positives). Theory: low-rank approximation generalised from Frobenius to cross-entropy (§5, pp. 6–7) → claim that HLT/label clustering are unnecessary (p. 7). Modality-agnostic: text XMLC (Table 2–3), image powerset VOC/COCO (Table 1), CIFAR-100, face recognition MS1MV2/MS1MV3 (Table 5). T13 anomalies: Table 3 repeats X-Transformer single-model numbers 44.8/40.1/34.6 for both Wiki-500K and Amazon-670K (X-Transformer never reported Amazon-670K per LightXML); Table 6 lists LightXML-3 at 271.3 h on Wiki-500K vs 34.33 h per model in LightXML's own Table 6. Baseline rows in Table 2 inherited from AttentionXML/X-Transformer/LightXML tables. arXiv v1 read; TPAMI pagination may differ. Code: github.com/Anoise/MHE."
+}

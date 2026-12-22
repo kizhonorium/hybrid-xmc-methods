@@ -1,0 +1,224 @@
+{
+ "key": "wydmuch2021propensity",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "propensity",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Ensemble of 3 PLTs built with hierarchical 2-means (clusters of size 100) 'popularized by Parabel' (§5, p. 4; App. C, p. 6); each label in one leaf per tree, overlap only across trees.",
+  "G": "Parabel-type learned label tree; no external taxonomy.",
+  "R": "During training the tree is a PLT — node classifiers realise the factorisation η_j(x) = Π η(x,v) (eq. 6–8, §4.1) — a hard structural constraint (same R=2 instance as extremeText); at inference the same tree is the exact A* search index (secondary R=1). Index hints said R=1.",
+  "W": "Inverse propensity q_j = 1/p_j enters the search cost f(l_j, x) = log q_max − log q_j − Σ log η̂(x,v) (eq. 10, §4.2, p. 3); target metric psp@k; propensities from Jain et al.'s empirical model with per-dataset A, B (eq. 14, §5, p. 4).",
+  "M": "Six text benchmarks from the XMLC repository (Table 3, p. 6)."
+ },
+ "conflict_resolution": "Index hints (longtail, xmc-tree-hybrid): R=1 with the note 'training role = index, inference role essential'. Re-coded R=2 because the tree is a PLT during training (extremeText override marks PLT as R=2) — flagged, alternative R=1. Index max_L=null → 670,091 (Table 3, p. 6). Index axis 'hybrid' not adopted (tree + LIBLINEAR only) → hybrid=false.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 670091,
+ "max_L_source": "Table 3, p. 6 (Amazon-670K: dim Y = 670,091)",
+ "datasets": [
+  {
+   "name": "EurLex-4K",
+   "L": 3993,
+   "N": 15539,
+   "source": "Table 3, p. 6"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 3, p. 6"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 3, p. 6"
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 3, p. 6"
+  },
+  {
+   "name": "WikipediaLarge-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 3, p. 6"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 3, p. 6"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "psp@1 (PS-PLT; PLT 26.00, Parabel 26.76, PW-DiSMEC 37.12, ProXML 34.80)",
+   "value": 32.84,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@5 (PS-PLT; PLT 35.62, Parabel 37.36)",
+   "value": 39.2,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "p@1 (PS-PLT; PLT 63.87, Parabel 65.04)",
+   "value": 64.57,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@1 (PS-PLT; PLT 26.28, Parabel 28.80, PW-DiSMEC 30.32, ProXML 33.10)",
+   "value": 34.12,
+   "dataset": "WikipediaLarge-500K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@5 (PS-PLT; PLT 34.15, Parabel 34.60)",
+   "value": 38.14,
+   "dataset": "WikipediaLarge-500K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "p@1 (PS-PLT; PLT 67.50)",
+   "value": 67.53,
+   "dataset": "WikipediaLarge-500K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@1 (PS-PLT; PLT 26.31, Parabel 25.43, PW-DiSMEC 31.24, ProXML 30.80)",
+   "value": 31.14,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@5 (PS-PLT; PLT 33.83, Parabel 32.85)",
+   "value": 35.6,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "p@1 (PS-PLT; PLT 45.01, Parabel 44.89)",
+   "value": 43.71,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@1 (PS-PLT; PLT 36.00, PW-DiSMEC 43.48, ProXML 45.20)",
+   "value": 44.73,
+   "dataset": "EurLex-4K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@1 (PS-PLT; PLT 12.77, PW-DiSMEC 12.67)",
+   "value": 21.83,
+   "dataset": "Wiki10-31K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "p@1 (PS-PLT; PLT 85.54)",
+   "value": 74.12,
+   "dataset": "Wiki10-31K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "psp@1 (PS-PLT; PLT 50.02, PW-DiSMEC 64.95)",
+   "value": 66.81,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "t_test/N_test [ms] (PS-PLT; PLT 4.96, PfastreXML 4.10, PW-DiSMEC ≈82)",
+   "value": 12.4,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "t_test/N_test [ms] (PS-PLT; PLT 26.40)",
+   "value": 60.01,
+   "dataset": "WikipediaLarge-500K",
+   "source": "Table 2, p. 4"
+  },
+  {
+   "metric": "t_train [h] PLT/PS-PLT (PW-DiSMEC ≈1437, ProXML ≈151760)",
+   "value": 9.21,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 4"
+  }
+ ],
+ "complexity": {
+  "train": "unchanged PLT training (LIBLINEAR node classifiers, 3 trees); no retraining when propensities change (§6, p. 5); 9.21 h on WikiLSHTC-325K (Table 2, p. 4)",
+  "inference": "A* search over the label tree with admissible+consistent heuristic: exact top-k by q_j η̂_j and 'optimally efficient' for that heuristic (§4.2, p. 3); no worst-case bound stated; ≈2.5x PLT's prediction time (12.40 vs 4.96 ms, Table 2, p. 4); beam variant b=10 guarantees logarithmic time without optimality (App. B, p. 6)",
+  "memory": "not analysed (same models as PLT)",
+  "source": "§4.2, §5–6, App. B, Table 2"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none inside a tree; ensemble of 3 trees",
+  "similarity_source": "hierarchical 2-means over labels as in Parabel (representation not restated in the paper), clusters of size 100 (§5, p. 4; App. C, p. 6)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced 2-means (Parabel-style), leaf cluster size 100",
+  "overlap_degree_m": "1 per tree (3 across the ensemble)",
+  "build_cost": "not discussed; tree fixed across all variants; no rebuild needed when propensities change",
+  "tail_effect": "inference-level mechanism: inverse-propensity cost promotes tail labels exactly (Bayes plug-in for psp@k); +5…+9 pp psp@1 over vanilla PLT on the large datasets with p@1 within ±1.5 pp, but −11 pp p@1 on Wiki10-31K (Table 1, p. 4); linear PW-DiSMEC/ProXML still ahead on some psp@k"
+ },
+ "quotes": [
+  {
+   "text": "an inference procedure, based on the A*-search algorithm, that efficiently finds the optimal solution",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "assuming that all probabilities and propensities are known",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "PS-PLTs is the best sub-linear method",
+   "loc": "§5, p. 4"
+  },
+  {
+   "text": "does not require any retraining of underlining classifiers if the propensities change",
+   "loc": "§6, p. 5"
+  },
+  {
+   "text": "may suffer regret for precision@k [28], but it guarantees logarithmic time",
+   "loc": "App. B, p. 6 (beam search)"
+  }
+ ],
+ "sections": [
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "9",
+  "11",
+  "12",
+  "12.2"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Tail mechanism combined with label structure at inference only: exact Bayes plug-in for psp@k via A* over a PLT; optimality holds for true η and p, benchmarks use Jain et al.'s empirical propensities (A, B in Table 3). Authors list Parabel, Bonsai, napkinXC, extremeText, AttentionXML, PECOS as PLT models the procedure applies to (§6, p. 5). Extended arXiv version of the SIGIR'21 short paper."
+}

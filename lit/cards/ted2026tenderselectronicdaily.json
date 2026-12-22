@@ -1,0 +1,56 @@
+{
+ "key": "ted2026tenderselectronicdaily",
+ "is_method": false,
+ "full_text": "unavailable",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "не метод (джерело даних / довідник CPV)",
+  "G": "для методів на TED — given-taxonomy: CPV 2008, 9454 кодів, 5 рівнів, дерево глибини 7 (facts:r2-applied-cpv)",
+  "R": "не застосовно",
+  "W": "не застосовно; частка рідкісних кодів у TED не надрукована",
+  "M": "text, багатомовний (24 мови однієї таксономії); головний CPV — single-label, з додатковими кодами — multi-label"
+ },
+ "conflict_resolution": "Немає lit/text — картка з індексу + facts:r2-applied-cpv; обсяги корпусів — з індексних записів ahmia2018tedcorpora / potin2023foppa та facts про Kayte 2019 (вторинні, адреси вказано). Розбіжність 24 мовні версії (SIMAP page, index notes) vs 23 TEXT-елементи в cpv_2008.xml від 2008-08-14 (facts) — зафіксовано, не згладжено. max_L=null (ресурс не друкує L); label_space=9454 з адресою facts.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "label_space": {"L": 9454, "nomenclature": "CPV 2008 main vocabulary", "source": "facts:r2-applied-cpv ('CPV 2008 main vocabulary … contains exactly 9454 codes' — counted in SIMAP cpv_2008.xml and CELLAR Annex I text); L_unit: all-nodes"},
+ "datasets": [
+  {"name": "TED notice stream (contract notices with main + additional CPV)", "L": 9454, "N": 460000, "source": "N: ≈460,000 contract notices per year, ≈1,700 tenders five times a week — Ahmia et al. 2018, Sec. 1 (index notes of this key; secondary); L: facts:r2-applied-cpv", "depth": 7, "depth_note": "5 named CPV levels; tree depth 7 (facts:r2-applied-cpv 'CPV 2008 as a tree')", "tail_share": null, "languages": 24, "n_note": "per year, not total"},
+  {"name": "fd-TED (Ahmia, Béchet & Marteau, LREC 2018)", "L": 9454, "N": 3000000, "source": "index: ahmia2018tedcorpora abstract ('roughly 3 million notices aligned across 24 languages'); L: CPV 2008 (facts)", "depth": 7, "tail_share": null, "languages": 24},
+  {"name": "FOPPA (Potin et al. 2023), French award-notice lots 2010–2020", "L": null, "N": 1380965, "source": "index: potin2023foppa abstract (1,380,965 lots); CPV presence follows from the TED data model, not from the abstract (index notes)", "depth": null, "tail_share": null, "languages": 1},
+  {"name": "TED via SIMAP → CSV (Kayte & Schneider-Kamp 2019)", "L": null, "N": 40000, "source": "facts:r2-applied-cpv ('approx. 40,000 texts for each year from 2015 to 2019', Sect. 4, p. 142); class count not stated; 95% is training accuracy", "depth": null, "tail_share": null, "n_note": "per year"}
+ ],
+ "cpv_reference_files": {
+  "xml": "https://ted.europa.eu/documents/d/ted/cpv_2008_xml (zip 2,501,504 B: cpv_2008.xml 9454 codes × 23 language TEXT elements, dated 2008-08-14; code_cpv_suppl_2008.xml supplementary vocabulary)",
+  "ods": "https://ted.europa.eu/documents/d/ted/cpv_2008_ods",
+  "xls": "https://ted.europa.eu/documents/d/ted/cpv_2008_xls",
+  "guide": "https://ted.europa.eu/documents/d/ted/cpv_2008_guide_en",
+  "explanatory_notes": "https://ted.europa.eu/documents/d/ted/cpv_2008_explanatory_notes_en",
+  "in_use_since": "17/09/2008",
+  "code_count_on_page": null,
+  "legal_basis": {"2195/2002": "OJ L 340, 16.12.2002, pp. 1–562; in force", "213/2008": "OJ L 74, 15.3.2008, pp. 1–375; applicable from 2008-09-15; corrigenda OJ L 198/74 (2008), L 256/34 (2010), L 322/50 (2010)"},
+  "source": "facts:r2-applied-cpv ('TED/SIMAP CPV page…', 'Regulation (EC) No 2195/2002…', 'Commission Regulation (EC) No 213/2008…'); index _corrections"
+ },
+ "metrics": [],
+ "complexity": null,
+ "quotes": [
+  {"text": "The CPV, adopted by Regulation (EC) No. 213/2008 is in use since 17/09/2008", "loc": "SIMAP CPV page https://ted.europa.eu/en/simap/cpv (facts:r2-applied-cpv)"},
+  {"text": "approx. 40,000 texts for each year from 2015 to 2019", "loc": "Kayte & Schneider-Kamp 2019, Sect. 4, p. 142 (facts:r2-applied-cpv)"}
+ ],
+ "sections": ["1", "10", "11", "11.3"],
+ "tables": ["T10", "T11", "T13"],
+ "year": 2026,
+ "code_available": true,
+ "notes": "Джерело даних / довідник CPV (is_method=false). T10: TED — багатомовний (24 мови) корпус з головним + додатковими CPV-кодами; L=9454 (CPV 2008, всі вузли призначувані); потік ≈460 000 оголошень/рік і ≈1700 × 5/тиждень — за Ahmia 2018 Sec. 1 (вторинне); fd-TED ≈3 млн оголошень (ahmia2018tedcorpora); FOPPA 1 380 965 лотів (potin2023foppa; CPV-розмітка не підтверджена анотацією); Kayte 2019 ≈40 000/рік, класів не вказано. tail_share для TED ніде не надруковано. T11: SIMAP cpv_2008.xml — еталонний machine-readable CPV 2008 (9454), звірений з ДК 021:2015 (9458 = 9454 + 3 національні + 99999999-9). Розбіжність 24 (мовні версії на сторінці) vs 23 (TEXT-елементи у XML 2008-08-14) зафіксовано. CSV-набір data.europa.eu не верифіковано (JS-оболонка). code_available=true = відкриті bulk XML/CSV і довідкові файли, не код методу."
+}

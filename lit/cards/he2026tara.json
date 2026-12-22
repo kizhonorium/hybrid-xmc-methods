@@ -1,0 +1,64 @@
+{
+ "key": "he2026tara",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 4,
+ "W": "transfer",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partition; per level the LMM answers a closed 4-choice VQA whose distractors are the top-3 SigLIP-similar wrong labels of the same level (§3.1, p. 3) — embedding-based candidate narrowing, not a partition.",
+  "G": "iNat21 biological taxonomy with six levels, given as T=(Y,E) (§3.1 p. 3; §5.1 p. 5); nothing is learned about the tree.",
+  "R": "Codex 2026-09-07 names TARA as R=4: the prediction target is the ancestral path (y0..yL) and the primary metric HCA is exact full-path match (eq. 4, p. 6). Mechanism check: inference is per-level 4-choice VQA with no consistency-enforcing decoding; the taxonomy enters training only indirectly — L_V/L_C cosine alignment (eq. 1-3, p. 4) to a BFM teacher (BioCLIP2) whose space was shaped by hierarchical contrastive learning (secondary R=3, no d_T). R=4 is 'by output target', flagged.",
+  "W": "Knowledge transfer from biology foundation models into the LMM; evaluated on novel species with few/no images (TerraIncognita novel split, Table 2 p. 6) under 1-shot supervision (§5.3, p. 6).",
+  "M": "Image input, textual level-specific question and label options; BFM text encoder E_T(C) embeds label names (eq. 2, p. 4); one biological taxonomy — index hint 'image' recoded to cross-modal-in-domain per batch convention."
+ },
+ "conflict_resolution": "Index hint M=image → cross-modal-in-domain (image + textual labels under one taxonomy). Index itself notes R could be 3; kept R=4 per Codex with explicit caveat that no structural decoding exists (path assembled from per-level answers). Text says iNat results are in Table 2 but they are in Table 1 (Table 2 = TerraIncognita) — recorded.",
+ "hybrid": false,
+ "hybrid_components": ["llm", "neural-encoder", "embedding-distractor-mining"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 5388,
+ "max_L_source": "§5.1, p. 5 (iNat21-Animal: 5,388 leaf nodes; iNat21-Plant: 4,271; six hierarchical levels; L_unit: leaves; all-node count not printed)",
+ "datasets": [
+  {"name": "iNat21-Plant", "L": 4271, "N": null, "source": "§5.1, p. 5", "depth": 6},
+  {"name": "iNat21-Animal", "L": 5388, "N": null, "source": "§5.1, p. 5", "depth": 6},
+  {"name": "TerraIncognita (known/novel species)", "L": null, "N": null, "source": "§5.1 p. 5; Table 2 p. 6 (Order/Family F1 only)"},
+  {"name": "ImageWikiQA (probing)", "L": null, "N": 2000, "source": "§5.5, p. 8 (1,000 train / 1,000 test images)"}
+ ],
+ "metrics": [
+  {"metric": "HCA, Qwen2.5-VL-3B RL only", "value": 17.91, "dataset": "iNat21-Plant", "source": "Table 1, p. 5"},
+  {"metric": "HCA, Qwen2.5-VL-3B RL+TARA", "value": 19.53, "dataset": "iNat21-Plant", "source": "Table 1, p. 5"},
+  {"metric": "Acc_leaf, Qwen2.5-VL-3B RL+TARA (RL only 44.35)", "value": 45.66, "dataset": "iNat21-Plant", "source": "Table 1, p. 5"},
+  {"metric": "HCA, Qwen2.5-VL-3B RL+TARA (RL only 21.99)", "value": 24.02, "dataset": "iNat21-Animal", "source": "Table 1, p. 5"},
+  {"metric": "Acc_leaf, Qwen2.5-VL-3B RL+TARA (RL only 46.25)", "value": 49.16, "dataset": "iNat21-Animal", "source": "Table 1, p. 5"},
+  {"metric": "HCA, Qwen3-VL-2B base / RL / RL+TARA", "value": 12.78, "dataset": "iNat21-Plant", "source": "Table 1, p. 5 (6.46 / 9.23 / 12.78)"},
+  {"metric": "POR / S-POR / TOR, Qwen3-VL-2B RL+TARA", "value": 68.57, "dataset": "iNat21-Plant", "source": "Table 1, p. 5 (68.57 / 55.98 / 53.72)"},
+  {"metric": "Order F1, known species, RL+TARA (RL only 23.30)", "value": 41.56, "dataset": "TerraIncognita", "source": "Table 2, p. 6"},
+  {"metric": "Order F1, novel species, RL+TARA (RL only 23.30)", "value": 33.45, "dataset": "TerraIncognita", "source": "Table 2, p. 6"},
+  {"metric": "Family F1, novel species, RL+TARA (RL only 11.47)", "value": 12.67, "dataset": "TerraIncognita", "source": "Table 2, p. 6"},
+  {"metric": "ImageWikiQA acc, RL+TARA (base 46.60)", "value": 51.4, "dataset": "ImageWikiQA", "source": "Table 5, p. 7"}
+ ],
+ "complexity": {
+  "train": "No-Thinking RFT alternated with alignment losses; one epoch; 1-shot supervision; projectors = 3-layer MLPs; base LMMs Qwen2.5-VL-3B / Qwen3-VL-2B (§5.1 p. 5; Alg. 1 p. 5)",
+  "inference": "one LMM generation per taxonomy level (4-choice VQA), L levels per image; SigLIP similarity to build distractors (§3.1 p. 3)",
+  "memory": null,
+  "source": "§3.1 p. 3; §5.1 p. 5"
+ },
+ "quotes": [
+  {"text": "predicting consistent label paths from coarse to fine categories", "loc": "Abstract, p. 1"},
+  {"text": "the model must also recover the complete ancestral path", "loc": "§3.1, p. 3"},
+  {"text": "we construct four-choice VQA questions, which alleviate the challenges of open-set generation", "loc": "§3.1, p. 3"},
+  {"text": "gradients do not flow into y_img", "loc": "§4.1, p. 4"},
+  {"text": "regularizing intermediate representations is a broadly applicable approach", "loc": "§5.3, p. 7"}
+ ],
+ "sections": ["7.7", "8", "8.1", "8.4", "9", "10", "12", "13"],
+ "tables": ["T6", "T8", "T12"],
+ "year": 2026,
+ "code_available": true,
+ "notes": "LMM (Qwen-VL) + No-Thinking RFT + two cosine alignment losses: intermediate visual tokens → BFM (BioCLIP/BioCLIP2/BioCAP) visual features (L_V, best at layer 14), first answer token → BFM text embedding of the ground-truth label at the asked level (L_C, best at layer 28 of 28). Taxonomy enters via the teacher's hierarchically-contrastive space and the level-specific prompt, not via a tree loss or constrained decoding. Task = closed 4-choice VQA per level (distractors from SigLIP), path assembled per level; authors admit this is easier than open hierarchical classification. Metrics with formulas: HCA (eq. 4), Acc_leaf (eq. 5), POR (eq. 6), S-POR (eq. 7), TOR (eq. 8) — T12 candidates. No cross-taxonomy transfer claimed: generalisation 'within the tree of life'; novel-species gains large at Order (+10.15 F1), small at Family (+1.20). Cites [43]=tan2026llmbottleneck for VQA format and the LLM-bottleneck thesis; [49] for HCA/TOR; HGCLIP as prior CLIP line."
+}

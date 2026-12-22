@@ -1,0 +1,662 @@
+[
+  {
+    "key": "zhang2014review",
+    "type": "article",
+    "title": "A Review on Multi-Label Learning Algorithms",
+    "authors": [
+      "Zhang, Min-Ling",
+      "Zhou, Zhi-Hua"
+    ],
+    "year": 2014,
+    "venue": "IEEE Transactions on Knowledge and Data Engineering, 26(8), 1819–1837",
+    "arxiv_id": null,
+    "doi": "10.1109/TKDE.2013.39",
+    "url": "https://doi.org/10.1109/TKDE.2013.39",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A canonical review of classical multi-label learning: formal definition, evaluation metrics, and a common-notation walk-through of eight representative algorithms, followed by related learning settings, online resources and open problems.",
+    "description_uk": "Класичний огляд мультиміткового навчання: формальна постановка, метрики та детальний розбір восьми репрезентативних алгоритмів у єдиній нотації. Власна вісь класифікації — трансформація задачі vs адаптація алгоритму та порядок урахування кореляцій міток (першого/другого/вищого). Для нашого огляду це точка відліку «покоління 0»: масштаб, ієрархія, довгий хвіст і модальність жодним чином не є осями цього огляду, що й треба показати в матриці покриття (Табл. 4).",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      3,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: vol 26, issue 8, pp. 1819–1837, Aug 2014; 114 посилань; найпізніший рік у списку джерел — 2012 (розпарсено 64/114 записів Crossref). Рецензований журнал. Власна вісь (problem transformation / algorithm adaptation; first-/second-/high-order correlations) — з відомого змісту статті, повний текст тут не перечитувався (IEEE paywall). Жодну з чотирьох осей огляду (масштаб/ієрархія/хвіст/модальність) не покриває."
+  },
+  {
+    "key": "tsoumakas2007multilabel",
+    "type": "article",
+    "title": "Multi-Label Classification: An Overview",
+    "authors": [
+      "Tsoumakas, Grigorios",
+      "Katakis, Ioannis"
+    ],
+    "year": 2007,
+    "venue": "International Journal of Data Warehousing and Mining, 3(3), 1–13",
+    "arxiv_id": null,
+    "doi": "10.4018/jdwm.2007070101",
+    "url": "https://doi.org/10.4018/jdwm.2007070101",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "The first structured overview of multi-label classification: it organizes the then-sparse literature, runs a comparative experiment on a few methods, and introduces quantitative descriptors of how multi-label a dataset is.",
+    "description_uk": "Перший систематизований огляд мультиміткової класифікації; впорядковує ранню літературу на методи трансформації задачі та адаптації алгоритмів і вводить дескриптори «мультимітковості» набору даних (кардинальність/щільність міток), які досі використовуються для характеристики бенчмарків XMC. У нашому огляді — історична точка відліку в еволюції поколінь (секція 5) і рядок матриці покриття без жодної з чотирьох осей.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "data"
+    ],
+    "sections": [
+      4,
+      5,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: IJDWM 3(3):1–13, липень 2007; title='Multi-Label Classification', subtitle='An Overview' (у Crossref розділено на title/subtitle). У Crossref не депоновано список посилань (reference-count 0), тож найпізніший цитований рік не встановлено (≤2007). Рецензований журнал. Опис кардинальності/щільності — з анотації («definition of concepts for the quantification of the multi-label nature of a data set»)."
+  },
+  {
+    "key": "tsoumakas2010mining",
+    "type": "book",
+    "title": "Mining Multi-label Data",
+    "authors": [
+      "Tsoumakas, Grigorios",
+      "Katakis, Ioannis",
+      "Vlahavas, Ioannis"
+    ],
+    "year": 2010,
+    "venue": "Data Mining and Knowledge Discovery Handbook (2nd ed.), Springer, pp. 667–685",
+    "arxiv_id": null,
+    "doi": "10.1007/978-0-387-09823-4_34",
+    "url": "https://doi.org/10.1007/978-0-387-09823-4_34",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A handbook chapter surveying multi-label learning methods, dimensionality reduction of the label space, evaluation measures, benchmark datasets and software, written from the perspective of the MULAN authors.",
+    "description_uk": "Розділ довідника, який узагальнює методи мультиміткового навчання, оцінювальні міри, набори даних і програмне забезпечення (MULAN). Важливий для огляду тим, що ті самі автори запропонували HOMER — ієрархію мультиміткових класифікаторів, побудовану кластеризацією простору міток, тобто ранній прототип деревного розбиття, яке згодом стало основою гібридних XMC-методів. Рядок матриці покриття без осей масштабу/ієрархії-як-даності/хвоста/модальності.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "metrics",
+      "data"
+    ],
+    "sections": [
+      4,
+      5,
+      11,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: book-chapter, pp. 667–685, ISBN 9780387098227/9780387098234; Crossref 'issued' 2009 (друк), online 2010-07-07 — у літературі цитується як 2010 (2-ге видання, ред. O. Maimon, L. Rokach — редактори з відомих даних про довідник, у записі Crossref розділу їх немає). 78 посилань; найпізніший цитований рік 2009. Тип BibTeX фактично @incollection (тут 'book' як найближчий дозволений тип). Згадка HOMER у розділі — з мого знання змісту, повний текст не перечитувався."
+  },
+  {
+    "key": "gibaja2015tutorial",
+    "type": "article",
+    "title": "A Tutorial on Multilabel Learning",
+    "authors": [
+      "Gibaja, Eva",
+      "Ventura, Sebastián"
+    ],
+    "year": 2015,
+    "venue": "ACM Computing Surveys, 47(3), 1–38",
+    "arxiv_id": null,
+    "doi": "10.1145/2716262",
+    "url": "https://doi.org/10.1145/2716262",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "An ACM CSUR tutorial covering the multi-label paradigm, its main method families, evaluation measures, application fields, trending topics and software resources as of the early 2010s.",
+    "description_uk": "Підручниковий огляд ACM CSUR, що охоплює парадигму мультиміткового навчання, сімейства методів, метрики, застосування та ресурси. Для нашої статті — найближчий за жанром і майданчиком попередник (той самий формат CSUR), але з покриттям лише «класичного» MLC до 2013 р.: без екстремального масштабу, без ієрархії міток як окремого предмета, без довгого хвоста. Використовується в матриці покриття та як зразок структури «tutorial + resources».",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "metrics",
+      "data"
+    ],
+    "sections": [
+      4,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: CSUR 47(3), pp. 1–38, опубліковано 2015-04-16; 175 посилань; найпізніший цитований рік 2013 (розпарсено 74/175). Рецензований журнал. Номер статті (Article 52) у записі Crossref відсутній (article-number=None) — не вказано у venue."
+  },
+  {
+    "key": "liu2022emerging",
+    "type": "article",
+    "title": "The Emerging Trends of Multi-Label Learning",
+    "authors": [
+      "Liu, Weiwei",
+      "Wang, Haobo",
+      "Shen, Xiaobo",
+      "Tsang, Ivor W."
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 44(11), 7955–7974",
+    "arxiv_id": "2011.11197",
+    "doi": "10.1109/TPAMI.2021.3119334",
+    "url": "https://doi.org/10.1109/TPAMI.2021.3119334",
+    "pdf_url": "https://arxiv.org/pdf/2011.11197",
+    "verified_how": "crossref",
+    "abstract": "A trend-oriented survey of multi-label learning in the big-data era that singles out extreme multi-label classification, learning with limited supervision, and deep models for label dependencies as the emerging directions, with open problems for each.",
+    "description_uk": "Огляд «нових трендів» мультиміткового навчання, який уперше серед журнальних оглядів виділяє екстремальну мультиміткову класифікацію (XMC) як окремий напрям поряд із навчанням за обмеженою супервізією та глибокими моделями залежностей міток. Для нашої статті це міст між класичними оглядами MLC і спеціалізованими оглядами XMC: покриває вісь масштабу, але не розглядає ієрархію міток, довгий хвіст як самостійну проблему чи мультимодальність.",
+    "relevance": "positioning",
+    "axes": [
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      5
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: TPAMI vol 44, issue 11, pp. 7955–7974, друк листопад 2022; DOI містить 2021 (прийнято/early access 2021 — arXiv v3 від 17.11.2021 із коментарем 'Accepted to TPAMI 2021'). У завданні зазначено «TPAMI 2021» — фактичний рік тому/випуску 2022; рекомендовано цитувати як 2022 (том 44). 197 посилань; найпізніший цитований рік 2021 (Crossref розпарсив лише 7 записів; arXiv v3 листопад 2021 підтверджує межу ≤2021). Абстракт звірено з arXiv abs-сторінки (API arXiv повертав 429). Твердження про відсутність осей ієрархії/хвоста — за анотацією та структурою; повний текст не перечитувався."
+  },
+  {
+    "key": "tarekegn2024deep",
+    "type": "misc",
+    "title": "Deep Learning for Multi-Label Learning: A Comprehensive Survey",
+    "authors": [
+      "Tarekegn, Adane Nega",
+      "Ullah, Mohib",
+      "Cheikh, Faouzi Alaya"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2401.16549",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2401.16549",
+    "pdf_url": "https://arxiv.org/pdf/2401.16549",
+    "verified_how": "publisher-page",
+    "abstract": "A preprint survey of deep learning for multi-label learning with an explicit study-selection protocol (Google Scholar, 2006–2023), a taxonomy spanning traditional and deep methods, and a comparative analysis that leans heavily on image-classification architectures.",
+    "description_uk": "Препринт-огляд глибокого мультиміткового навчання з явним протоколом відбору джерел (2006–2023) і таксономією «традиційні vs глибокі» методи (Fig. 1); за текстом переважають архітектури для зображень (CNN, трансформери, RNN-анотування зображень), тобто вісь модальності присутня, а масштаб (16 згадок «extreme») і ієрархія (17 згадок) лише дотичні; довгий хвіст і propensity не розглядаються взагалі. Для матриці покриття — приклад сучасного огляду MLC, який не є оглядом XMC.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "modality"
+    ],
+    "sections": [
+      4,
+      7.4,
+      10
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО за arXiv abs-сторінкою (citation_* мета-теги; API export.arxiv.org повертав 429): v3 від 25.06.2024, 20 стор., 5 таблиць; DOI/journal_ref на arXiv відсутні ⇒ ПРЕПРИНТ, журнальна версія не знайдена (Crossref bibliographic search за назвою — без збігів). З PDF (pdftotext): найпізніший рік у списку джерел 2023; підрахунок ключових слів: image 121, transformer 76, hierarch 17, extreme 16, long-tail/tail label 0, propensity 0. Секція «B. Selection Criteria» — джерела з Google Scholar 2006–2023."
+  },
+  {
+    "key": "wei2022survey",
+    "type": "misc",
+    "title": "A Survey on Extreme Multi-label Learning",
+    "authors": [
+      "Wei, Tong",
+      "Mao, Zhen",
+      "Shi, Jiang-Xin",
+      "Li, Yu-Feng",
+      "Zhang, Min-Ling"
+    ],
+    "year": 2022,
+    "venue": "arXiv",
+    "arxiv_id": "2210.03968",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2210.03968",
+    "pdf_url": "https://arxiv.org/pdf/2210.03968",
+    "verified_how": "dblp",
+    "abstract": "The first dedicated survey of extreme multi-label learning: a formal definition, a taxonomy of methods by model architecture (binary relevance, tree-based, embedding-based, deep), a complexity comparison, a challenges section led by the long-tailed label distribution, benchmark statistics and resources.",
+    "description_uk": "Перший спеціалізований огляд XMC: формальне означення, таксономія методів за архітектурою (Fig. 2; бінарна релевантність/OvA, деревні, вбудовування, глибокі), таблиця складності навчання/виводу/пам'яті (Table 4), порівняння дерев екземплярів і дерев міток (Table 5) та окремий розділ про довгий хвіст (3.2, робастні втрати). Найближчий попередник нашого огляду за віссю масштабу і хвоста, але ієрархія міток згадана лише побіжно (7 згадок; HOMER, «hierarchical structure assumption»), гібридність не виділена як клас, а мультимодальність зазначена як майже недосліджена (MUFIN). Це визначає нішу нашої статті.",
+    "relevance": "core",
+    "axes": [
+      "scale",
+      "longtail",
+      "method-review",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      5,
+      7.3,
+      9,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": 670091,
+    "max_L_source": "table 6",
+    "notes": "ВЕРИФІКОВАНО DBLP (перший успішний запит до 503): лише CoRR abs/2210.03968, DOI 10.48550/ARXIV.2210.03968; журнальної/конференційної версії у DBLP НЕМАЄ; OpenAlex (фільтр автор Tong Wei + title 'extreme multi-label', 2022–2026) також показує тільки arXiv ⇒ станом на 2026-09-07 ПРЕПРИНТ. arXiv abs: v1 (єдина) від 08.10.2022, коментар 'A preliminary version'. З PDF (18 стор.): найпізніший рік у списку джерел 2022; Table 6 містить Amazon-670K з 670,091 міток, Wiki-500K 501,070, WikiLSHTC-325K 325,056 (Amazon-3M у таблиці не знайдено). Підрахунок: extreme 91, tail 71, tree 69, embedding 38, propensity 15, multimodal 17, hierarch 7, LLM 0. DOI arXiv (10.48550/...) навмисно не вказано у полі doi, щоб не плутати з журнальним."
+  },
+  {
+    "key": "dasgupta2023review",
+    "type": "misc",
+    "title": "Review of Extreme Multilabel Classification",
+    "authors": [
+      "Dasgupta, Arpan",
+      "Lamba, Preeti",
+      "Kushwaha, Ankita",
+      "Ravish, Kiran",
+      "Katyan, Siddhant",
+      "Das, Shrutimoy",
+      "Kumar, Pawan"
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "arxiv_id": "2302.05971",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2302.05971",
+    "pdf_url": "https://arxiv.org/pdf/2302.05971",
+    "verified_how": "dblp",
+    "abstract": "A long-form preprint review of extreme multi-label classification organized by algorithmic family (compressed sensing, linear algebra, tree-based, one-vs-all, deep, LLM-assisted, multi-modal), with sections on head/tail labels, datasets, propensity and macro metrics, and applications; its 2025 revision extends coverage to LLM and multi-modal extreme classification.",
+    "description_uk": "Розлогий (63 стор. у v3) препринт-огляд XMC, структурований за алгоритмічними сімействами: стиснене зчитування, лінійна алгебра, деревні, OvA, глибокі, LLM-асистовані та мультимодальна екстремальна класифікація; окремо — голова/хвіст міток, набори даних, propensity- і macro-метрики, застосування. Для нашого огляду це найширший за хронологією конкурент (джерела до 2024 р.), який покриває осі масштабу, хвоста і частково модальності, але трактує ієрархію лише як навчену структуру для прискорення (дерева, HNSW), не як задану таксономію, і не виділяє гібридні архітектури.",
+    "relevance": "core",
+    "axes": [
+      "scale",
+      "longtail",
+      "modality",
+      "method-review",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО DBLP (CoRR abs/2302.05971, 2023; у DBLP-записі v1 лише 4 автори: Dasgupta, Katyan, Das, Kumar) + arXiv abs-сторінка: ВЕРСІЇ — v1 12.02.2023 … v3 15.05.2025, 63 стор., 14 рис.; у v3 СІМ авторів (додано Lamba, Kushwaha, Ravish). КОНФЛІКТ: список авторів залежить від версії — цитуючи v3, використовувати 7 авторів; DBLP-запис застарілий. Журнальної версії не знайдено (OpenAlex title.search 2023–2026 — лише arXiv). З PDF v3: найпізніший рік у списку джерел 2024; заголовки 4.1–4.8 (…4.6 LLM-Assisted Methods, 4.7 Multi-modal Extreme Classification); згадано Amazon-3M, LF-AmazonTitles, Wiki-500K, але числове L для Amazon-3M у тексті не витягнуто ⇒ max_L=null. Підрахунок: extreme 123, transformer 97, tree 85, embedding 86, tail 57, hierarch 14 (усі — про навчені дерева), LLM 11, multimodal 13."
+  },
+  {
+    "key": "gajjar2025single",
+    "type": "inproceedings",
+    "title": "From single label to extensive label set: A comprehensive review on Extreme multi-label classification",
+    "authors": [
+      "Gajjar, Srushti",
+      "Thakkar, Amit",
+      "Prajapati, Purvi"
+    ],
+    "year": 2025,
+    "venue": "AIP Conference Proceedings, 3255, 020013 (ICRAIC 2K24, Pune, India)",
+    "arxiv_id": null,
+    "doi": "10.1063/5.0254179",
+    "url": "https://doi.org/10.1063/5.0254179",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A short conference-proceedings review of extreme multi-label classification (per its title and venue metadata); the full text and abstract could not be retrieved, so its actual coverage is unconfirmed.",
+    "description_uk": "Короткий огляд XMC у матеріалах конференції ICRAIC 2K24 (AIP Conference Proceedings). Метадані (назва, автори, том, номер статті, DOI, 46 посилань) підтверджені через Crossref, але анотація та повний текст недоступні (AIP віддає 403; Crossref, OpenAlex і Semantic Scholar анотації не містять). Включено до матриці покриття лише як свідчення наявності рецензованого (proceedings-level) огляду XMC у 2025 р.; його осі покриття позначати як «не встановлено», а не вигадувати.",
+    "relevance": "positioning",
+    "axes": [
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: proceedings-article, AIP Conf. Proc. vol 3255, article 020013, 2025, подія 'INTERNATIONAL CONFERENCE ON ROBOTICS, AUTOMATION, AND INTELLIGENT COMPUTING: ICRAIC 2K24', Pune, India; 46 посилань, найпізніший цитований рік 2023 (розпарсено лише 14/46). НЕ ВДАЛОСЯ дістати анотацію/зміст: pubs.aip.org → HTTP 403 (WebFetch), Crossref abstract відсутній, OpenAlex abstract_inverted_index=None, Semantic Scholar abstract=null (referenceCount=1 — неповний запис). Осі 'scale'/'method-review' проставлено ЛИШЕ за назвою. Рівень рецензування AIP Conf. Proc. — конференційний, легкий."
+  },
+  {
+    "key": "silla2011survey",
+    "type": "article",
+    "title": "A survey of hierarchical classification across different application domains",
+    "authors": [
+      "Silla, Carlos N., Jr.",
+      "Freitas, Alex A."
+    ],
+    "year": 2011,
+    "venue": "Data Mining and Knowledge Discovery, 22(1-2), 31–72",
+    "arxiv_id": null,
+    "doi": "10.1007/s10618-010-0175-9",
+    "url": "https://doi.org/10.1007/s10618-010-0175-9",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "The reference survey of hierarchical classification: it unifies terminology across application domains, characterizes problems by hierarchy type (tree/DAG), path multiplicity and prediction depth, and organizes methods into flat, local (per node/parent/level) and global approaches, with a discussion of hierarchy-aware evaluation.",
+    "description_uk": "Еталонний огляд ієрархічної класифікації, який уніфікує термінологію між доменами й задає стандартну характеризацію задачі (дерево vs DAG; один чи кілька шляхів; повна чи часткова глибина) та методів (плоскі, локальні — за вузлом/батьком/рівнем, глобальні «big-bang»), а також обговорює ієрархічно-обізнані метрики. Для нашого огляду — базис осі ієрархії та опорна точка для ролі R структури (обмеження/індекс/ціль виводу); не охоплює екстремальний масштаб, довгий хвіст і модальність, а гібридні XMC-архітектури з'явилися після його межі 2010 р.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "method-review",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      8,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: DMKD vol 22, issue 1-2, pp. 31–72; online 07.04.2010, друк січень 2011 ⇒ цитувати як 2011, 22(1-2):31–72. Варіант «182–196» НЕ відповідає цьому DOI (ймовірно, змішано з іншою публікацією; яку саме — не встановлено). 107 посилань; найпізніший цитований рік 2010. Рецензований журнал. Опис власної схеми (Δ,Ξ,Ω; flat/local/global) — з відомого змісту статті, повний текст тут не перечитувався (Springer paywall)."
+  },
+  {
+    "key": "liu2023recent",
+    "type": "misc",
+    "title": "Recent Advances in Hierarchical Multi-label Text Classification: A Survey",
+    "authors": [
+      "Liu, Rundong",
+      "Liang, Wenhan",
+      "Luo, Weijun",
+      "Song, Yuxiang",
+      "Zhang, He",
+      "Xu, Ruohua",
+      "Li, Yunfeng",
+      "Liu, Ming"
+    ],
+    "year": 2023,
+    "venue": "arXiv",
+    "arxiv_id": "2307.16265",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2307.16265",
+    "pdf_url": "https://arxiv.org/pdf/2307.16265",
+    "verified_how": "publisher-page",
+    "abstract": "A compact preprint survey of hierarchical multi-label text classification covering open datasets, four method families (tree-, embedding-, graph-based and ensemble), learning strategies, hierarchical evaluation metrics and current challenges.",
+    "description_uk": "Стислий (14 стор.) препринт-огляд ієрархічної мультиміткової класифікації текстів: набори даних (від WOS/RCV1 до Amazon-3M), чотири сімейства методів — деревні, на вбудовуваннях, графові (GNN над таксономією) та ансамблеві, стратегії навчання, ієрархічні метрики та виклики. Для нашого огляду це найближчий попередник за віссю ієрархії з боку NLP, але масштаб XMC (PLT) згадано лише як суміжний, довгий хвіст (3 згадки) і модальність (0) не розглядаються; таксономія методів не кодує роль структури в навчанні.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "method-review",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      8,
+      11,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": 2812281,
+    "max_L_source": "section 2 dataset table (Amazon 3M row)",
+    "notes": "ВЕРИФІКОВАНО за arXiv abs-сторінкою (API 429): v1 (єдина) 30.07.2023, cs.CL, ВІСІМ авторів (Liu, Liang, Luo, Song, Zhang, Xu, Li, Liu); DOI/journal_ref відсутні ⇒ ПРЕПРИНТ; OpenAlex теж показує лише arXiv. З PDF: заголовки 2 (Data sets), 3.1 Tree-based, 3.2 Embedding based, 3.3 Graph based, 3.4 Ensemble, 4 Learning strategies, 5 Evaluation metrics, 6 Challenges; найпізніший рік у списку джерел 2022. Рядок таблиці 'Amazon 3M | product reviews | 2,812,281 | -' — колонки інтерпретовано як (labels, depth) за сусідніми рядками (BGC-EN 146 | 4), тож max_L=2,812,281 — узгоджується з відомим L Amazon-3M, але заголовок колонки не перевірено. Підрахунок: hierarch 82, extreme 14, tree 15, tail 3, image 0."
+  },
+  {
+    "key": "zangari2024hierarchical",
+    "type": "article",
+    "title": "Hierarchical Text Classification and Its Foundations: A Review of Current Research",
+    "authors": [
+      "Zangari, Alessandro",
+      "Marcuzzo, Matteo",
+      "Rizzo, Matteo",
+      "Giudice, Lorenzo",
+      "Albarelli, Andrea",
+      "Gasparetto, Andrea"
+    ],
+    "year": 2024,
+    "venue": "Electronics, 13(7), 1199",
+    "arxiv_id": null,
+    "doi": "10.3390/electronics13071199",
+    "url": "https://doi.org/10.3390/electronics13071199",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A peer-reviewed review of hierarchical text classification that frames the task within text classification, describes traditional local/global approaches and recent neural methods, reports dataset statistics and hierarchy-aware metrics, and benchmarks recent proposals against flat baselines on five public datasets with released code.",
+    "description_uk": "Рецензований огляд ієрархічної класифікації текстів із власним емпіричним бенчмарком: сучасні HTC-методи порівняно з неієрархічними базовими лініями на п'яти відкритих наборах, код і дані опубліковано. Найновіший (джерела до 2024 р.) та найповніший огляд осі ієрархії для тексту; водночас не розглядає екстремальний масштаб як окремий режим, довгий хвіст і крос-модальний перенос. У нашій статті — головна точка порівняння для секції 8 і для матриці покриття.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "method-review",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      4,
+      8,
+      11,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: Electronics 13(7):1199, опубліковано 2024-03-25 (MDPI, рецензований, open access); 236 посилань; найпізніший цитований рік 2024. Анотація звірена через OpenAlex abstract_inverted_index. Повний текст не перечитувався (MDPI сайт віддає 403); твердження про відсутність осей масштабу/хвоста/модальності — за анотацією, потребує звірки за PDF."
+  },
+  {
+    "key": "zhang2023deep",
+    "type": "article",
+    "title": "Deep Long-Tailed Learning: A Survey",
+    "authors": [
+      "Zhang, Yifan",
+      "Kang, Bingyi",
+      "Hooi, Bryan",
+      "Yan, Shuicheng",
+      "Feng, Jiashi"
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(9), 10795–10816",
+    "arxiv_id": "2110.04596",
+    "doi": "10.1109/TPAMI.2023.3268118",
+    "url": "https://doi.org/10.1109/TPAMI.2023.3268118",
+    "pdf_url": "https://arxiv.org/pdf/2110.04596",
+    "verified_how": "crossref",
+    "abstract": "The standard survey of deep long-tailed learning in visual recognition, grouping methods into class re-balancing, information augmentation and module improvement, with an empirical study on long-tailed benchmarks and a discussion of future directions.",
+    "description_uk": "Стандартний огляд глибокого навчання на довгохвостих розподілах класів у візуальному розпізнаванні з трирівневою таксономією (ребалансування класів, інформаційне доповнення, вдосконалення модулів) та власним емпіричним порівнянням. Для нашого огляду — джерело механізмів хвоста (W: reweighting/augmentation/transfer), які XMC-методи запозичують, і одночасно контраст: одномітковий, візуальний, без ієрархії міток і без екстремального масштабу.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "modality",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      9,
+      10
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: TPAMI vol 45, issue 9, pp. 10795–10816, вересень 2023; 173 посилання; найпізніший цитований рік 2023. arXiv 2110.04596 v2 (15.04.2023, 'Published in IEEE TPAMI'). Рецензований. Трирівнева таксономія — з відомого змісту статті (анотація OpenAlex обірвана до цього місця); повний текст не перечитувався."
+  },
+  {
+    "key": "zhang2025systematic",
+    "type": "article",
+    "title": "A Systematic Review on Long-Tailed Learning",
+    "authors": [
+      "Zhang, Chongsheng",
+      "Almpanidis, George",
+      "Fan, Gaojuan",
+      "Deng, Binquan",
+      "Zhang, Yanbo",
+      "Liu, Ji",
+      "Kamel, Aouaidjia",
+      "Soda, Paolo",
+      "Gama, João"
+    ],
+    "year": 2025,
+    "venue": "IEEE Transactions on Neural Networks and Learning Systems, 36(8), 13670–13690",
+    "arxiv_id": "2408.00483",
+    "doi": "10.1109/TNNLS.2025.3539314",
+    "url": "https://doi.org/10.1109/TNNLS.2025.3539314",
+    "pdf_url": "https://arxiv.org/pdf/2408.00483",
+    "verified_how": "crossref",
+    "abstract": "A systematic review of long-tailed (visual) learning that proposes an eight-dimension taxonomy (data balancing, neural architecture, feature enrichment, logits adjustment, loss function, bells and whistles, network optimization, post-hoc processing), contrasts long-tailed learning with classical imbalance learning, and outlines future directions.",
+    "description_uk": "Систематичний огляд довгохвостого навчання з новою восьмивимірною таксономією (балансування даних, архітектура, збагачення ознак, корекція логітів, функції втрат, «дрібниці», оптимізація мережі, пост-обробка) та явним розмежуванням довгохвостого й класичного незбалансованого навчання. Для нашого огляду — найсвіжіше рецензоване джерело за віссю хвоста; його вісь «корекція логітів / втрати» безпосередньо відображається на механізми W (reweighting/propensity) в XMC, але сам огляд одномітковий, візуальний і не торкається ієрархії чи масштабу міток.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "modality",
+      "method-review"
+    ],
+    "sections": [
+      4,
+      9
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ІДЕНТИФІКОВАНО як «Zhang C. TNNLS 2025» через OpenAlex (фільтр джерело TNNLS, 2024–2025, title:review). ВЕРИФІКОВАНО Crossref: TNNLS vol 36, issue 8, pp. 13670–13690, серпень 2025; ДЕВ'ЯТЬ авторів; 192 посилання. Crossref розпарсив роки лише для 5 посилань (max 2023) — ненадійно; arXiv 2408.00483 v1 від 01.08.2024 (коментар: 'long/full-length version… under revision at IEEE TNNLS') ⇒ фактична межа літератури ≈2024. DOI у Crossref у нижньому регістрі (10.1109/tnnls.2025.3539314) — тут нормалізовано. Анотація через OpenAlex."
+  },
+  {
+    "key": "minaee2021deep",
+    "type": "article",
+    "title": "Deep Learning--based Text Classification: A Comprehensive Review",
+    "authors": [
+      "Minaee, Shervin",
+      "Kalchbrenner, Nal",
+      "Cambria, Erik",
+      "Nikzad, Narjes",
+      "Chenaghlu, Meysam",
+      "Gao, Jianfeng"
+    ],
+    "year": 2021,
+    "venue": "ACM Computing Surveys, 54(3), 1–40",
+    "arxiv_id": "2004.03705",
+    "doi": "10.1145/3439726",
+    "url": "https://doi.org/10.1145/3439726",
+    "pdf_url": "https://arxiv.org/pdf/2004.03705",
+    "verified_how": "crossref",
+    "abstract": "An ACM CSUR review of more than 150 deep text-classification models (feed-forward, RNN, CNN, capsule, attention, memory, graph, hybrid, Transformer) together with 40+ datasets and a quantitative comparison on popular benchmarks.",
+    "description_uk": "Широкий огляд ACM CSUR понад 150 глибоких моделей класифікації тексту з інвентарем понад 40 наборів даних і кількісним порівнянням. Для нашої статті — джерело для секції 7.4 (архітектури енкодерів, від CNN до трансформерів) і зразок формату CSUR, але він не розглядає екстремальний простір міток, ієрархію, довгий хвіст чи мультимодальність — типовий «огляд енкодерів», а не «огляд простору міток», що й фіксується в матриці покриття.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review",
+      "data"
+    ],
+    "sections": [
+      4,
+      7.4,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: CSUR 54(3), pp. 1–40, online 2021-04-17 (друк 2022-04-30); title у Crossref 'Deep Learning--based Text Classification' + subtitle 'A Comprehensive Review' (тут об'єднано); на arXiv назва 'Deep Learning Based Text Classification: A Comprehensive Review' (v3, 04.01.2021). 226 посилань; найпізніший цитований рік 2020. Номер статті (Article 62) у Crossref відсутній — не вказано."
+  },
+  {
+    "key": "kitchenham2010systematic",
+    "type": "article",
+    "title": "Systematic literature reviews in software engineering – A tertiary study",
+    "authors": [
+      "Kitchenham, Barbara",
+      "Pretorius, Rialette",
+      "Budgen, David",
+      "Pearl Brereton, O.",
+      "Turner, Mark",
+      "Niazi, Mahmood",
+      "Linkman, Stephen"
+    ],
+    "year": 2010,
+    "venue": "Information and Software Technology, 52(8), 792–805",
+    "arxiv_id": null,
+    "doi": "10.1016/j.infsof.2010.03.006",
+    "url": "https://doi.org/10.1016/j.infsof.2010.03.006",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A tertiary study assessing the quality and coverage of systematic literature reviews in software engineering, used here as the methodological anchor for the evidence-based review protocol (search strategy, inclusion criteria, quality assessment).",
+    "description_uk": "Третинне дослідження, що оцінює якість і охоплення систематичних оглядів літератури в інженерії ПЗ. У нашій статті — методологічна опора секції 2 (протокол пошуку, критерії включення/виключення, оцінка якості джерел), яка легітимізує «систематизацію» в назві огляду. Змістовно до XMC не стосується; жодної з чотирьох осей не покриває.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: IST vol 52, issue 8, pp. 792–805, серпень 2010; 70 посилань; найпізніший цитований рік 2009. Прізвище 4-го автора в Crossref — 'Pearl Brereton, O.' (у літературі частіше 'Brereton, O. Pearl'). Класичні «Guidelines for performing SLRs in SE» Kitchenham & Charters 2007 (EBSE-2007-01) — технічний звіт без DOI, тут НЕ верифіковано і не включено."
+  },
+  {
+    "key": "bengio2019extreme",
+    "type": "article",
+    "title": "Extreme Classification (Dagstuhl Seminar 18291)",
+    "authors": [
+      "Bengio, Samy",
+      "Dembczynski, Krzysztof",
+      "Joachims, Thorsten",
+      "Kloft, Marius",
+      "Varma, Manik"
+    ],
+    "year": 2019,
+    "venue": "Dagstuhl Reports, 8(7), 62–80",
+    "arxiv_id": null,
+    "doi": "10.4230/DagRep.8.7.62",
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/DagRep.8.7.62",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The report of the 2018 Dagstuhl seminar on extreme classification: it defines the field (multi-class/multi-label problems with up to millions of labels), lists application areas from NLP and vision to bioinformatics, and frames ranking and recommendation as multi-label learning tasks, summarizing the community's open questions.",
+    "description_uk": "Звіт семінару Dagstuhl 18291 — колективне самовизначення спільноти екстремальної класифікації: означення (мільйони міток), сфери застосування, переформулювання ранжування/рекомендацій як XMC та перелік відкритих питань 2018 р. Для нашого огляду — «нульова» точка еволюції поколінь і зручний зовнішній критерій того, які проблеми (хвіст, пропущені мітки, метрики) спільнота сама вважала відкритими до появи гібридних архітектур; ієрархія міток і модальність тут не є осями.",
+    "relevance": "positioning",
+    "axes": [
+      "scale",
+      "longtail",
+      "metrics",
+      "data"
+    ],
+    "sections": [
+      1,
+      4,
+      5,
+      13
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО за сторінкою видавця drops.dagstuhl.de (citation_* мета-теги: journal 'Dagstuhl Reports', vol 8, issue 7, pp. 62–80, DOI 10.4230/DagRep.8.7.62) та DataCite API (DOI Dagstuhl зареєстровано в DataCite, а не в Crossref — Crossref повертає порожньо). Рік публікації 2019 (семінар відбувся у липні 2018). Не рецензований у журнальному сенсі (звіт семінару). Абстракт — за описом DataCite. Автори в DataCite — організатори семінару (Bengio, Dembczynski, Joachims, Kloft, Varma)."
+  },
+  {
+    "key": "page2021prisma",
+    "type": "article",
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "authors": [
+      "Page, Matthew J",
+      "McKenzie, Joanne E",
+      "Bossuyt, Patrick M",
+      "Boutron, Isabelle",
+      "Hoffmann, Tammy C",
+      "Mulrow, Cynthia D",
+      "Shamseer, Larissa",
+      "Tetzlaff, Jennifer M",
+      "Akl, Elie A",
+      "Brennan, Sue E",
+      "Chou, Roger",
+      "Glanville, Julie",
+      "Grimshaw, Jeremy M",
+      "Hróbjartsson, Asbjørn",
+      "Lalu, Manoj M",
+      "Li, Tianjing",
+      "Loder, Elizabeth W",
+      "Mayo-Wilson, Evan",
+      "McDonald, Steve",
+      "McGuinness, Luke A",
+      "Stewart, Lesley A",
+      "Thomas, James",
+      "Tricco, Andrea C",
+      "Welch, Vivian A",
+      "Whiting, Penny",
+      "Moher, David"
+    ],
+    "year": 2021,
+    "venue": "BMJ, n71",
+    "arxiv_id": null,
+    "doi": "10.1136/bmj.n71",
+    "url": "https://doi.org/10.1136/bmj.n71",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "The updated PRISMA reporting guideline for systematic reviews (27-item checklist and flow diagram), used as the reporting standard for the review protocol and the literature-selection flow.",
+    "description_uk": "Оновлена настанова PRISMA 2020 щодо звітування систематичних оглядів (контрольний список і блок-схема відбору джерел). У нашій статті — стандарт, за яким оформлюється секція 2 (методика огляду) та рисунок потоку відбору літератури; змістовно до XMC не стосується.",
+    "relevance": "supporting",
+    "axes": [],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ВЕРИФІКОВАНО Crossref: BMJ, page 'n71', опубліковано 2021-03-29; 26 авторів; поле volume у Crossref порожнє (у власному форматі BMJ цитується як BMJ 2021;372:n71 — том 372 із записом Crossref не підтверджено, тому у venue не вказано). Рецензований. Не є оглядом XMC — методологічне джерело."
+  }
+]

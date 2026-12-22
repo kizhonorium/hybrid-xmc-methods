@@ -1,0 +1,73 @@
+{
+ "key": "qaraei2021convex",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "propensity",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "'We apply the weighting scheme as part of a one-vs-rest' linear SVM (§3.2, p. 6): L independent binary problems, no label-space partitioning.",
+  "G": "No taxonomy; propensity p_ℓ is a function of label frequency only via the empirical model of Jain et al. 2016 with dataset parameters A, B (Table 1, p. 7).",
+  "R": "Структура міток не використовується: label structure plays no role in training or inference; tree methods appear only as baselines (PfastXML, Parabel) and in related work (§4, p. 9–10).",
+  "W": "Per-label weights derived from the propensity (missing-label) model as an unbiased estimator of label-decomposable losses (Theorem 1, eq. 4, p. 3; squared hinge eq. 42 with weight 2/p−1, p. 5), plugged into DiSMEC → PW-DiSMEC (eq. 51, p. 6). Empirically a stronger tail weighting (read as 1/p_ℓ−1 from the broken pdftotext fraction, p. 6) works better, which the authors attribute to label imbalance not covered by the unbiasedness argument (Abstract).",
+  "M": "Text benchmarks EURLex-4K, AmazonCat-13K, Wikipedia-31K, WikiLSHTC-325K, Wikipedia-500K, Amazon-670K (Table 1, p. 7)."
+ },
+ "conflict_resolution": "No conflict: single index hint ⟨none(OvA), none, 0, propensity, text⟩ matches the text. Version caveat: the text file is arXiv v1 (2007.00237v1, July 2020, title 'Unbiased Loss Functions for Extreme Classification With Missing Labels', authors Schultheis, Qaraei, Gupta, Babbar); the cited WWW 2021 version ('Convex Surrogates…', Qaraei first) was not read — page addresses refer to the arXiv v1 (12 pp.).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 670091,
+ "max_L_source": "Table 1, p. 7 (Amazon-670K, 670,091 labels; L_unit: flat labels)",
+ "datasets": [
+  {"name": "EURLex-4K", "L": 3993, "N": 15539, "source": "Table 1, p. 7 (test 3,809; A=0.55, B=1.5)"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 1, p. 7 (test 306,782; A=0.55, B=1.5)"},
+  {"name": "Wikipedia-31K", "L": 30938, "N": 14146, "source": "Table 1, p. 7 (test 6,616; A=0.55, B=1.5)"},
+  {"name": "WikiLSHTC-325K", "L": 325056, "N": 1778351, "source": "Table 1, p. 7 (test 587,084; A=0.5, B=0.4)", "tail_share": "more than half of the labels have fewer than 10 training instances (Fig. 1 caption, p. 2)"},
+  {"name": "Wikipedia-500K", "L": 501070, "N": 1813391, "source": "Table 1, p. 7 (test 783,743; A=0.5, B=0.4)"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490499, "source": "Table 1, p. 7 (test 153,025; A=0.6, B=2.6)"}
+ ],
+ "metrics": [
+  {"metric": "PSP@5 (PW-DiSMEC)", "value": 41.7, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 39.4, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (ProXML)", "value": 41.0, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (Parabel)", "value": 38.6, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (PfastXML)", "value": 28.3, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (PW-DiSMEC)", "value": 35.3, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSnDCG@5 (PW-DiSMEC)", "value": 42.6, "dataset": "WikiLSHTC-325K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (PW-DiSMEC)", "value": 39.9, "dataset": "Wikipedia-500K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 37.0, "dataset": "Wikipedia-500K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (Parabel)", "value": 34.6, "dataset": "Wikipedia-500K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (PW-DiSMEC)", "value": 35.2, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 34.2, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (ProXML)", "value": 35.1, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@1 (PW-DiSMEC)", "value": 30.9, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (PW-DiSMEC)", "value": 52.2, "dataset": "EURLex-4K", "source": "Table 2, p. 8"},
+  {"metric": "PSP@5 (PW-DiSMEC; PfastXML 74.6 better)", "value": 73.2, "dataset": "AmazonCat-13K", "source": "Table 2, p. 8"},
+  {"metric": "P@5 as labelled in Table 2 (likely PSP@5; PW-DiSMEC)", "value": 17.3, "dataset": "Wikipedia-31K", "source": "Table 2, p. 8"}
+ ],
+ "complexity": {
+  "train": "L independent ℓ2-regularised weighted squared-hinge SVMs (LibLinear second-order solver, eq. 51, p. 6); 'almost two orders of magnitude faster to train than ProXML' (§3.3, p. 9); no big-O given",
+  "inference": "linear OvA scoring; not measured in the text",
+  "memory": "not reported (DiSMEC-style weight pruning mentioned for baselines only, §3.2, p. 7)",
+  "source": "§3.2–3.3, pp. 6–9"
+ },
+ "quotes": [
+  {"text": "More than half of the labels have fewer than 10 training instances", "loc": "Fig. 1 caption, p. 2"},
+  {"text": "the chance for a label to be missing is higher for tail labels", "loc": "§1.2, p. 2"},
+  {"text": "a convex upper-bound of an unbiased estimate of the 0-1 loss", "loc": "§2.3, p. 4"},
+  {"text": "gives more relative weight to tail labels to perform even better", "loc": "Abstract, p. 1"},
+  {"text": "not explicitly addressed by our theoretically derived estimator", "loc": "Abstract, p. 1"},
+  {"text": "tree-based methods suffer from error propagation in the tree cascade", "loc": "§4, p. 9"}
+ ],
+ "sections": ["3.3", "3.4", "7.1", "9", "11", "12", "13", "14"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2021,
+ "code_available": null,
+ "notes": "Структура міток не використовується (чистий OvA; propensity залежить лише від частоти). TEXT = arXiv v1 (2020) with different title/author order than the cited WWW 2021 paper; numbers may differ in the published version. Core mechanism: missing-label model Y = Y*·B with P(B=1)=p_ℓ; Theorem 1 gives unbiased per-label loss l₊ = p⁻¹l₊* + (1−p⁻¹)l₋*; unbiased hinge is non-convex (eq. 32); convex upper bound of the unbiased 0-1 loss yields weight 2/p−1 on positives (eq. 42). Empirical PW-DiSMEC weight read as C_p = 1/p_ℓ − 1 from a broken pdftotext fraction (p. 6) — verify against the WWW version/code. Key finding for §9/§13: theoretically unbiased weight underperforms a stronger tail weight, i.e. missingness and imbalance need separate corrections. Table 2 Wikipedia-31K rows labelled P@k instead of PSP@k (probable caption error). ProXML column reproduces babbar2019data Table 4. MNIST-as-multilabel synthetic check with known propensities (Fig. 3, §3.1)."
+}

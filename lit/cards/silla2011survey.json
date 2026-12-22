@@ -1,0 +1,136 @@
+{
+ "key": "silla2011survey",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (survey); the framework has no axis for label-space partitioning because the hierarchy is always given; automatically built meta-class hierarchies (BHC, H-SVM) are explicitly excluded from HC (§2, p. 3)",
+  "G": "not a method; entire survey assumes a given tree/DAG taxonomy (Υ/Ω attribute), so G=given-taxonomy holds implicitly for every reviewed work",
+  "R": "not a method; own axis Θ (LCN/LCPN/LCL/GC) locates the classifiers but does not separate hard top-down constraint (our R=2) from loss-level structure terms (our R=3); 'top-down' is characterised as a testing-phase strategy (§9, p. 34)",
+  "W": "not a method; 'rare' appears once, 'imbalance' zero times — tail axis absent",
+  "M": "not a method; multi-domain (text, protein/GO, music genre, speech/phonemes, 3D shapes, images — §8, Table 7) but no cross-modal transfer"
+ },
+ "conflict_resolution": "No taxonomy hints in index. Index notes say '107 references, latest year 2010' — my line-count gives ≈105 references (line-wrapping ambiguity), latest year 2010 confirmed (Secker et al 2010). Index describes the framework as '(Δ,Ξ,Ω; flat/local/global)' — the text defines a 3-tuple for problems ⟨Υ,Ψ,Φ⟩ and a 4-tuple for algorithms ⟨Δ,Ξ,Ω,Θ⟩ (§6, pp. 19–22); Θ is the flat/local/global axis. Year: preprint undated; Crossref issued 2010, volume 22(1-2) printed 2011 → cite 2011.",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": null,
+ "max_L": null,
+ "max_L_source": "no label counts reported anywhere in the survey; only pointers to 'large-scale' works (Xue et al 2008; Liu et al 2005) and the Clus-HMC dataset repository (§9, p. 34)",
+ "datasets": [],
+ "metrics": [
+  {
+   "metric": "Reported worst-case gain of hierarchical over flat approach under hF (relayed from Kiritchenko et al 2006), %",
+   "value": 29.39,
+   "dataset": "n/a (relayed result)",
+   "source": "§7, p. 27"
+  },
+  {
+   "metric": "Number of bibliography entries (line count)",
+   "value": 105,
+   "dataset": "n/a",
+   "source": "References, pp. 35–42 (index says 107)"
+  },
+  {
+   "metric": "Latest cited year",
+   "value": 2010,
+   "dataset": "n/a",
+   "source": "References (Secker et al 2010)"
+  },
+  {
+   "metric": "Works classified by the framework in Table 4 (citation count)",
+   "value": 61,
+   "dataset": "n/a",
+   "source": "Table 4, pp. 23–24"
+  },
+  {
+   "metric": "Hierarchical-vs-flat comparisons summarised in Table 6 (rows with a year)",
+   "value": 48,
+   "dataset": "n/a",
+   "source": "Table 6, pp. 25–26"
+  }
+ ],
+ "complexity": null,
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": false,
+   "hierarchy": true,
+   "long_tail": false,
+   "modality": "multi-domain (text, GO/proteins, music, speech, images, 3D shapes) without cross-modal transfer"
+  },
+  "mentions_xmc": false,
+  "mentions_plt": false,
+  "mentions_ann_hybrids": false,
+  "own_taxonomy_axes": [
+   "problem 3-tuple ⟨Υ: tree/DAG, Ψ: SPL/MPL, Φ: FD/PD%⟩ (§6.1)",
+   "algorithm 4-tuple ⟨Δ: SPP/MPP, Ξ: MLNP/NMLNP, Ω: tree/DAG, Θ: LCN{E,LE,LI,I,S,ES,D}/LCL/LCPN/GC⟩ (§6.2)"
+  ],
+  "latest_cited_year": 2010,
+  "num_references": 105,
+  "num_works_classified": 61,
+  "quantitative_comparison_tables": false,
+  "comparison_table_note": "Table 6 (pp. 25–26) aggregates qualitative author conclusions (↑/∼) for 48 hierarchical-vs-flat comparisons; no numeric results tabulated",
+  "recommended_metric": "hP/hR/hF of Kiritchenko et al (2005/2006) — applicable to tree/DAG, SPL/MPL, MLNP/NMLNP (§7, pp. 27–30); caveat: over-specialised predictions penalised under NMLNP (p. 30)",
+  "metric_sees": "tree-distance",
+  "metric_assumptions": "hP/hR/hF: ancestor-expansion, tree or DAG, multi-label OK; H-loss (Cesa-Bianchi 2006b): tree only, cannot cope with DAGs (p. 27); distance-based measures ambiguous on DAGs (p. 30)"
+ },
+ "quotes": [
+  {
+   "text": "literature about this field is scattered across very different application domains",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "often use standard flat classification evaluation measures instead of using hierarchical evaluation measures",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "the crucial distinction between the global (big-bang) and local classifier approaches",
+   "loc": "§5, p. 18"
+  },
+  {
+   "text": "we suggest the use of the metrics of hierarchical precision (hP), hierarchical recall (hR)",
+   "loc": "§7, p. 27"
+  },
+  {
+   "text": "there is also a need for larger-scale comparisons of different hierarchical classification methods",
+   "loc": "§9, p. 34"
+  }
+ ],
+ "sections": [
+  "4",
+  "6",
+  "8",
+  "8.1",
+  "12"
+ ],
+ "tables": [
+  "T4",
+  "T5",
+  "T12"
+ ],
+ "year": 2011,
+ "code_available": false,
+ "notes": "Canonical HC survey (DMKD 2011, online 2010). T4: hierarchy axis fully covered (tree/DAG, SPL/MPL, FD/PD, blocking, inconsistency correction, NMLNP); scale axis absent (no L anywhere; 'need for larger-scale comparisons' §9); tail axis absent ('rare' 1 hit, 'imbalance' 0); modality: multi-domain applications (§8, Table 7) but no cross-modal transfer; XMC/PLT/ANN hybrids: none (pre-2010 boundary, before FastXML/PLT). T5: own axes = where the classifier sits (Θ) + output form (Δ,Ξ,Ω) + problem form (Υ,Ψ,Φ); critique — no axis for structure origin (given vs learned; learned meta-class hierarchies are explicitly excluded from HC, §2 p. 3), no axis for structure's role in the loss (our R), 'top-down' identified as a testing-phase strategy independent of training (§9, p. 34) — supports our R=2 vs R=4 split. T12: recommends hP/hR/hF (metric_sees=tree-distance, rarity-blind; tautology risk with ancestor-expanding/top-down learners); H-loss tree-only; distance measures ambiguous on DAGs. ~105 references (index: 107), latest 2010; ~61 works classified (Table 4), 48 hier-vs-flat comparisons (Table 6, qualitative only). The 29.39% figure (p. 27) is relayed from Kiritchenko et al 2006, not the survey's own experiment.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "the crucial distinction between the global (big-bang) and local classifier approaches is in the training phase",
+   "new": "the crucial distinction between the global (big-bang) and local classifier approaches"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

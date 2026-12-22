@@ -1,0 +1,49 @@
+{
+ "key": "buvanesh2024enhancing",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "transfer",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "OvA classifier layer over all labels; no label-space partition mentioned (abstract, index; hint 'none (OvA classifier layer)').",
+  "G": "No taxonomy or learned hierarchy; tail defined by frequency.",
+  "R": "Label structure plays no role; knowledge distillation operates on outputs/representations.",
+  "W": "Knowledge distillation from a tail-robust Siamese teacher into the OvA layer = transfer; not loss reweighting, not propensity (PSP is an evaluation metric). Both index hints agree.",
+  "M": "XC text benchmarks ('multiple XC datasets', abstract)."
+ },
+ "conflict_resolution": "No text available; index hints (longtail vs xmc-dense-llm) differ only in wording of W → transfer. Index flags taxonomy_conflict=true but there is no substantive conflict. max_L null (not printed in accessible sources). hybrid=true per index axis (Siamese teacher + OvA student, training-time hybrid) but no explicit index/tree — strict rubric could code false.",
+ "hybrid": true,
+ "hybrid_components": [
+  "embedding (Siamese-style tail-robust teacher)",
+  "neural-encoder OvA student (Renée-type extreme classifier)",
+  "knowledge distillation (training-time coupling; no index or tree)"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not printed in accessible sources (abstract only); two new 'harder' XC datasets announced without names/sizes",
+ "datasets": [
+  {"name": "multiple XC datasets + two new harder XC datasets (unnamed in accessible sources)", "L": null, "N": null, "source": "abstract (index)", "depth": null, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "PSP gain (percentage points, approx.; k unspecified)", "value": 5, "dataset": "unspecified", "source": "abstract (index notes: 'around 5% and 6% points in PSP and coverage')"},
+  {"metric": "coverage gain (percentage points, approx.; k unspecified)", "value": 6, "dataset": "unspecified", "source": "abstract (index notes)"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "noise in which of several plausible labels get annotated", "loc": "abstract (index)"},
+  {"text": "around 5% and 6% points in PSP and coverage", "loc": "abstract (index notes)"},
+  {"text": "new state of the art on top of Renée", "loc": "abstract (index)"}
+ ],
+ "sections": ["3.3", "7.1", "7.6", "9", "11", "12"],
+ "tables": ["T6", "T10", "T12", "T13"],
+ "year": 2024,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card from index (abstract seen only partially, ~500 chars), description_uk, notes and facts:r2-normative-metrics (ICLR 2024 proceedings hash 7c818dd40651b420873af70b8a790e3f, pp. 28878–28910, pub. 2024-05-31, PDF 655,392 bytes; OpenReview 403 challenge; no DOI; no arXiv). LEVER: identifies label variance (annotator picks one of several plausible labels) as a previously unexamined cause of poor tail performance in OvA extreme classifiers; distils a tail-robust Siamese teacher into the OvA layer with generalisation guarantees; ~+5 pp PSP, ~+6 pp coverage; SOTA atop Renée; releases two new harder XC datasets (names unknown). No hierarchy, partition, tree distance or frequency reweighting — tail handled by transfer (supports §9 thesis that long-tail work does not use structural distance). NAME-COLLISION TRAP: agarwal2025lever (ICERECT 2025, arXiv 2511.07459, single author) reuses 'LEVER' with near-identical abstract wording — excluded by the index; do not use as corroboration. Shares authors with yadav2024emmett (Buvanesh, Paliwal, Prabhu, Varma). Code availability unknown."
+}

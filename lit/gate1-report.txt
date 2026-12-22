@@ -1,0 +1,63 @@
+Прочитано записів: 329 з 14 файлів; помилок схеми: 0
+Після дедуплікації: 258 унікальних (злито 71); після overlays: 258
+  ~ застосовано виправлень: 6
+Верифікація arXiv API…
+Верифікація Crossref…
+Статуси: {'verified': 207, 'agent-only': 49, 'verified-doi-year': 2}
+За напрямами (унікальних): {'surveys': 18, 'hier-htc': 30, 'metrics-eval': 16, 'hier-losses': 28, 'multimodal': 15, 'xmc-dense-llm': 34, 'nomenclatures': 25, 'partition-ann': 22, 'longtail': 20, 'xmc-classic': 31, 'xmc-tree-hybrid': 36, 'review-method-normative': 17, 'ukrainian': 15, 'r2-add-missing': 22}
+За релевантністю: {'core': 104, 'supporting': 119, 'positioning': 35}
+Конфлікти кодування ⟨P,G,R,W,M⟩: 37 ; конфлікти max_L: 1
+За секціями: {'1': 15, '1.1': 11, '2': 19, '3': 13, '3.3': 11, '3.4': 3, '3.6': 9, '4': 25, '5': 55, '6': 23, '7': 7, '7.1': 13, '7.2': 11, '7.3': 52, '7.4': 24, '7.5': 15, '7.6': 34, '7.7': 25, '7.8': 13, '8': 71, '8.1': 13, '8.2': 23, '8.3': 20, '8.4': 30, '8.5': 8, '8.6': 8, '9': 59, '10': 32, '11': 44, '11.1': 2, '11.2': 10, '11.3': 12, '12': 52, '12.2': 6, '12.5': 3, '13': 16, '14': 14}
+
+БЕЗ СКРИПТОВОГО ПІДТВЕРДЖЕННЯ (49; без arXiv/DOI або API не збігся):
+  - cesabianchi2006incremental | Incremental Algorithms for Hierarchical Classification | Journal of Machine Learning Re | 
+  - wehrmann2018hmcn | Hierarchical Multi-Label Classification Networks | ICML 2018, PMLR 80, pp. 5075-5 | 
+  - tsoumakas2008homer | Effective and Efficient Multilabel Classification in Domains with Larg | Proc. ECML/PKDD 2008 Workshop  | 
+  - babbar2013flat | On Flat versus Hierarchical Classification in Large-Scale Taxonomies | NIPS 2013 (Advances in Neural  | 
+  - koller1997hierarchically | Hierarchically Classifying Documents Using Very Few Words | ICML 1997, pp. 170-178 | 
+  - morin2005hierarchical | Hierarchical Probabilistic Neural Network Language Model | AISTATS 2005 (PMLR R5), pp. 24 | 
+  - buvanesh2024enhancing | Enhancing Tail Performance in Extreme Classifiers by Label Variance Re | ICLR 2024 (poster) | 
+  - bhatia2016repository | The extreme classification repository: Multi-label datasets and code | online (manikvarma.org) | 
+  - demsar2006statistical | Statistical Comparisons of Classifiers over Multiple Data Sets | Journal of Machine Learning Re | 
+  - siciliani2023cpv | Automatic Generation of Common Procurement Vocabulary Codes | CLiC-it 2023 (9th Italian Conf | 
+  - eu2002cpvregulation | Regulation (EC) No 2195/2002 of the European Parliament and of the Cou | Official Journal of the Europe | 
+  - eu2008cpvregulation | Commission Regulation (EC) No 213/2008 of 28 November 2007 amending Re | Official Journal of the Europe | 
+  - minekonomrozvytku2015dk021 | Про затвердження національного класифікатора України ДК 021:2015 та ск | Наказ Мінекономрозвитку Україн | 
+  - prozorro2026openprocurementapi | Prozorro public procurement open data: OpenProcurement API 2.5 (public | Online resource (accessed 2026 | 
+  - ted2026tenderselectronicdaily | Tenders Electronic Daily (TED) - Supplement to the Official Journal of | Online resource (accessed 2026 | 
+  - anac2026opendata | ANAC: Portale dei dati aperti dell'Autorità Nazionale Anticorruzione ( | Online resource (Wayback Machi | 
+  - ahmia2018tedcorpora | Two Multilingual Corpora Extracted from the Tenders Electronic Daily f | LREC 2018 (Proceedings of the  | 
+  - navasloro2022spanish | Multi-label Text Classification for Public Procurement in Spanish | Procesamiento del Lenguaje Nat | 
+  - suta2019swedishprocurement | Multilabel text classification of public procurements using deep learn | Master's thesis (Degree projec | 
+  - esco2025portal | ESCO - European Skills, Competences, Qualifications and Occupations cl | Online resource (accessed 2026 | 
+  - eurovoc2026thesaurus | EuroVoc - multilingual thesaurus of the European Union (EU Vocabularie | Online resource (accessed 2026 | 
+  - subramanya2019diskann | DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Sing | NeurIPS 2019 | 
+  - mohan2024oak | OAK: Enriching Document Representations using Auxiliary Knowledge for  | ICML 2024 (Proceedings of the  | 
+  - costa2007review | A review of performance evaluation measures for hierarchical classifie | Evaluation Methods for Machine | 
+  - kiritchenko2005functional | Functional Annotation of Genes Using Hierarchical Text Categorization | Proceedings of the BioLINK SIG | 
+  - webster2002analyzing | Analyzing the Past to Prepare for the Future: Writing a Literature Rev | MIS Quarterly, 26(2) | 
+  - kitchenham2007guidelines | Guidelines for performing Systematic Literature Reviews in Software En | EBSE Technical Report EBSE-200 | 
+  - mon2017vymohy | Про затвердження Вимог до оформлення дисертації: наказ Міністерства ос | Офіційний вебпортал парламенту | 
+  - kmu2022poriadok | Про затвердження Порядку присудження ступеня доктора філософії та скас | Офіційний вебпортал парламенту | 
+  - kmu2013poriadok | Про затвердження Порядку присудження наукових ступенів: постанова Кабі | Офіційний вебпортал парламенту | 
+  - ukrndnc2015dstu8302 | ДСТУ 8302:2015. Інформація та документація. Бібліографічне посилання.  | Київ: ДП «УкрНДНЦ», 2016 (наці | 
+  - minekonom2015dk021 | Національний класифікатор України ДК 021:2015 «Єдиний закупівельний сл | Офіційний вебпортал парламенту | 
+  - acm2026csurguidelines | ACM Computing Surveys: Author Guidelines; Editorial Charter | ACM Digital Library (dl.acm.or | 
+  - bengio2019extreme | Extreme Classification (Dagstuhl Seminar 18291) | Dagstuhl Reports, 8(7), 62–80 | {'crossref': 'ERROR HTTP Error 404: Not Found'}
+  - selyutin2021frahmentarni | Фрагментарні моделі в задачах оптимальної класифікації | Дисертація на здобуття ступеня | 
+  - kryvokhata2019iot | Використання генетичних алгоритмів при розробці IoT систем класифікаці | Computer Science and Applied M | 
+  - memetova2017cpv | Використання Єдиного закупівельного словника (CPV) в Україні | Policy Brief, Центр вдосконале | 
+  - hrybanovskyi2020cpv4 | Оцінка впливу зміни правил визначення предмету закупівлі («4 знак CPV- | Policy Brief, Центр вдосконале | 
+  - bengio2010labeltrees | Label Embedding Trees for Large Multi-Class Tasks | NeurIPS 2010 (NIPS) | 
+  - weston2013lpsr | Label Partitioning For Sublinear Ranking | ICML 2013 | 
+  - cisse2013bloom | Robust Bloom Filters for Large MultiLabel Classification Tasks | NeurIPS 2013 (NIPS) | 
+  - bhatia2015sleec | Sparse Local Embeddings for Extreme Multi-label Classification | NeurIPS 2015 (NIPS) | 
+  - jasinska2016plt | Extreme F-measure Maximization using Sparse Probability Estimates | ICML 2016 | 
+  - yen2016pdsparse | PD-Sparse : A Primal and Dual Sparse Approach to Extreme Multiclass an | ICML 2016 | 
+  - siblini2018craftml | CRAFTML, an Efficient Clustering-based Random Forest for Extreme Multi | ICML 2018 | 
+  - guo2019glas | Breaking the Glass Ceiling for Embedding-Based Classifiers for Large O | NeurIPS 2019 | 
+  - dahiya2021siamesexml | SiameseXML: Siamese Networks meet Extreme Classifiers with 100M Labels | ICML 2021 (PMLR 139, pp. 2330- | 
+  - jain2023renee | Renee: End-to-end training of extreme classification models | MLSys 2023 (Proceedings of Mac | 
+  - jasinskakobus2021oplt | Online probabilistic label trees | AISTATS 2021 (Proceedings of t | 
+
+Записано: lit/index.json (258), bib/master.bib

@@ -1,0 +1,88 @@
+{
+ "key": "jiang2021lightxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "'each label belongs to one label cluster' (Framework, p. 3); balanced k-means partitions labels into K clusters each holding between s/2 and s labels (Label clustering, p. 3); overlap only across the 3 clusterings used for the ensemble on Wiki-500K / Amazon-670K (p. 5).",
+  "G": "Clusters learned by balanced k-means over the sparse label features shipped with the datasets (Label clustering, p. 3; p. 5); no given taxonomy.",
+  "R": "The partition is embedded in the factorised objective L = L_g + L_d (eq. 6, p. 5): level 1 is a BCE over the K clusters with partition-derived multi-hot targets (eq. 1, p. 4), level 2 is a BCE over labels restricted to the generated clusters (eq. 2, 5, p. 4); the authors call it 'two layers of Probabilistic Label Tree (PLT)' (p. 3) — the PLT/top-down family that the rubric codes as R=2. Secondary R=1: the same clusters act as a dynamic negative/candidate index for the discriminator.",
+  "W": "No reweighting, propensity or label-feature input in scoring (label embedding matrix E is randomly initialised, p. 4); no tail discussion or PSP.",
+  "M": "Raw text of Eurlex-4K, Wiki10-31K, AmazonCat-13K, Wiki-500K, Amazon-670K (p. 5)."
+ },
+ "conflict_resolution": "Index hint (xmc-tree-hybrid) gives R=1; recoded to R=2 because the cluster-level BCE (eq. 1) is the first level of the end-to-end factorised loss (eq. 6) and the authors identify the scheme with a two-layer PLT (p. 3); R=1 retained as secondary (dynamic negative index) — flagged for the coding pass. max_L matches index (670,091; Table 2, p. 6). Table 2 gives L(Wiki-500K)=501,008 vs 501,070 in Parabel/X-Transformer — recorded for T13, not smoothed.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 670091,
+ "max_L_source": "Table 2, p. 6 (Amazon-670K: 670,091 labels); L_unit: flat labels, clusters (C = 60–80 labels each, Table 1, p. 5) not counted",
+ "datasets": [
+  {"name": "Eurlex-4K", "L": 3956, "N": 15449, "source": "Table 2, p. 6"},
+  {"name": "Wiki10-31K", "L": 30938, "N": 14146, "source": "Table 2, p. 6"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 2, p. 6"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490449, "source": "Table 2, p. 6"},
+  {"name": "Wiki-500K", "L": 501008, "N": 1779881, "source": "Table 2, p. 6 (note: 501,070 in Parabel/X-Transformer)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (LightXML; X-Transformer 87.22)", "value": 87.63, "dataset": "Eurlex-4K", "source": "Table 3, p. 6"},
+  {"metric": "P@5 (LightXML; X-Transformer 62.90)", "value": 63.36, "dataset": "Eurlex-4K", "source": "Table 3, p. 6"},
+  {"metric": "P@1 (LightXML; X-Transformer 96.70)", "value": 96.77, "dataset": "AmazonCat-13K", "source": "Table 3, p. 6"},
+  {"metric": "P@1 (LightXML; X-Transformer 88.51)", "value": 89.45, "dataset": "Wiki10-31K", "source": "Table 3, p. 6"},
+  {"metric": "P@5 (LightXML; X-Transformer 69.62)", "value": 69.85, "dataset": "Wiki10-31K", "source": "Table 3, p. 6"},
+  {"metric": "P@1 (LightXML; AttentionXML 76.95; X-Transformer 77.28)", "value": 77.78, "dataset": "Wiki-500K", "source": "Table 3, p. 6"},
+  {"metric": "P@5 (LightXML; AttentionXML 46.14 — LightXML lower)", "value": 45.57, "dataset": "Wiki-500K", "source": "Table 3, p. 6"},
+  {"metric": "P@1 (LightXML; AttentionXML 47.58; Bonsai 45.58; XML-CNN 33.41)", "value": 49.10, "dataset": "Amazon-670K", "source": "Table 3, p. 6"},
+  {"metric": "P@3 (LightXML; AttentionXML 42.61)", "value": 43.83, "dataset": "Amazon-670K", "source": "Table 3, p. 6"},
+  {"metric": "P@5 (LightXML; AttentionXML 38.92)", "value": 39.85, "dataset": "Amazon-670K", "source": "Table 3, p. 6"},
+  {"metric": "P@3 single model LightXML-1 (AttentionXML-1 56.49)", "value": 57.22, "dataset": "Wiki-500K", "source": "Table 4, p. 6"},
+  {"metric": "P@3 single model LightXML-1 (AttentionXML-1 40.67)", "value": 42.02, "dataset": "Amazon-670K", "source": "Table 4, p. 6"},
+  {"metric": "P@5 dynamic negative sampling D (static BS 37.69 / S 34.96, column order per caption)", "value": 38.23, "dataset": "Amazon-670K", "source": "Table 5, p. 6"},
+  {"metric": "P@3 dynamic negative sampling D (static 56.64 / 54.60)", "value": 57.22, "dataset": "Wiki-500K", "source": "Table 5, p. 6"},
+  {"metric": "Training time (h), LightXML-1 on 1x V100 (AttentionXML-1 37.28)", "value": 34.33, "dataset": "Wiki-500K", "source": "Table 6, p. 7"},
+  {"metric": "Test time (ms/sample), LightXML-1 (AttentionXML-1 4.20)", "value": 3.75, "dataset": "Wiki-500K", "source": "Table 6, p. 7"},
+  {"metric": "Model size (GB), LightXML-1 (AttentionXML-1 3.11)", "value": 1.47, "dataset": "Wiki-500K", "source": "Table 6, p. 7"},
+  {"metric": "Training time (h), LightXML-1 (AttentionXML-1 26.10)", "value": 28.75, "dataset": "Amazon-670K", "source": "Table 6, p. 7"},
+  {"metric": "Test time (ms/sample), LightXML-1 (AttentionXML-1 8.59)", "value": 4.09, "dataset": "Amazon-670K", "source": "Table 6, p. 7"},
+  {"metric": "Model size (GB), LightXML-1 (AttentionXML-1 5.52)", "value": 1.53, "dataset": "Amazon-670K", "source": "Table 6, p. 7"},
+  {"metric": "Model size reduction vs AttentionXML (%)", "value": 72, "dataset": "Amazon-670K", "source": "p. 7 (52% on Wiki-500K)"}
+ ],
+ "complexity": {
+  "train": "Single end-to-end model (BERT/XLNet/RoBERTa-base, 12 layers) on one Tesla V100 with <16 GB GPU memory (p. 5); 34.33 h on Wiki-500K and 28.75 h on Amazon-670K for one model (Table 6, p. 7); ensemble of 3; X-Transformer cited as >35 h on 8 V100 for Wiki-500K (p. 7); Transformer cost grows with sequence length, L_t = 128 for large datasets (p. 4; Table 1, p. 5)",
+  "inference": "Generator scores K clusters, discriminator scores only labels of the top-b clusters; 3.75 ms/sample on Wiki-500K, 4.09 ms on Amazon-670K, single model (Table 6, p. 7); 'more than 0.5 million labels in 5 milliseconds' (p. 7)",
+  "memory": "Output layer O((L + 5k) × b) with hidden bottleneck (b = 400–500) instead of O(L × 5k) (p. 4); model size 1.47 GB (Wiki-500K) / 1.53 GB (Amazon-670K) vs AttentionXML-1 3.11 / 5.52 GB (Table 6, p. 7)",
+  "source": "p. 4; Table 1, p. 5; Table 6, p. 7"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none inside a model; 3 different clusterings ensembled on Wiki-500K and Amazon-670K (p. 5)",
+  "similarity_source": "sparse (bag-of-words) label features provided with the datasets, balanced k-means (Label clustering, p. 3; p. 5)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "recursive balanced k-means until every cluster has between s/2 and s labels (p. 3); C = 60 (Wiki-500K) / 80 (Amazon-670K) labels per cluster (Table 1, p. 5)",
+  "overlap_degree_m": "1 per model (3 across the ensemble)",
+  "build_cost": "not reported",
+  "tail_effect": "not measured (P@k only); the two-level design is motivated by 'deep PLT will harm performance' (p. 3), not by tail behaviour"
+ },
+ "quotes": [
+  {"text": "negative labels are sampled dynamically during label ranking part training", "loc": "Abstract, p. 1"},
+  {"text": "Label clustering is equivalent to two layers of Probabilistic Label Tree (PLT)", "loc": "Label clustering, p. 3"},
+  {"text": "the deep PLT will harm performance and label clustering is enough", "loc": "Label clustering, p. 3"},
+  {"text": "each label belongs to one label cluster", "loc": "Framework, p. 3"},
+  {"text": "LightXML can reduce 72% model size in Amazon-670K, and 52% on Wiki-500K", "loc": "Computation Time and Model Size, p. 7"}
+ ],
+ "sections": ["5", "7.3", "7.4", "7.8", "8.3", "11", "12", "13"],
+ "tables": ["T6", "T7", "T9", "T10", "T12", "T13"],
+ "year": 2021,
+ "code_available": true,
+ "notes": "End-to-end 'generative cooperative' design: shared Transformer encoder, generator = cluster-level BCE (K clusters, eq. 1), discriminator = label-level BCE over labels of the top-b generated clusters plus all positives (eq. 2, 5), total loss L_g + L_d (eq. 6); negatives re-sampled from the current generator every step ('from easy to difficult', p. 4) — sampling happens at CLUSTER level (all labels of sampled clusters), unlike ANN-negative methods. Two-level tree by design (deep PLT rejected). Hidden bottleneck inherited from XML-CNN. Baseline numbers in Table 3 coincide with X-Transformer's Table 3 (both from AttentionXML). X-Transformer not reproduced on Amazon-670K. Table 2 lists Wiki-500K with 501,008 labels (others: 501,070) — T13 item. Code: github.com/kongds/LightXML."
+}

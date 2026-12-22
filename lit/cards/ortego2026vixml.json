@@ -1,0 +1,45 @@
+{"key": "ortego2026vixml", "is_method": true, "full_text": "full",
+ "P": "none", "G": "none", "R": 0, "W": "label-features", "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "XMC posed as maximum inner product search between query and label embeddings (§1, §3.1); no index over labels gates any classifier stage; the only clustering is of QUERIES for NGAME negative mining (Supp. A) = instance-partition.",
+  "G": "grep over the full text: 0 hits for 'hierarch', 'taxonom', 'label tree', 'partition'; the single 'cluster' hit is query clustering in NGAME (Supp. A).",
+  "R": "no structure over labels in training or inference.",
+  "W": "labels carry text descriptions and visual metadata (§3.1); enriched label representations yield PSP@1 gains (46.22 vs 40.62 MOGIC, Table 7); the paper does not frame this as a tail mechanism; retrieval-augmented inference is noted to hurt PSP@1 (Supp. E).",
+  "M": "queries and labels are Amazon products with text + up to 3 images each (§4.1, Table 8); one domain, two modalities on both sides."
+ },
+ "conflict_resolution": "Index hints conflict (multimodal: learned-index/R=1 vs xmc-dense-llm: none/R=0). Resolved to none/0: MIPS is the prediction mechanism itself, not a separate label index gating classifiers (contrast MUFIN, where an ANNS shortlist feeds OvA classifiers). max_L was null in the index; Table 8 prints '1.3M' (rounded) for LF-AmazonTitles-1.3M.",
+ "hybrid": true, "hybrid_components": ["embedding", "neural-encoder", "llm"],
+ "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": true, "partition_pipeline": false,
+ "max_L": 1300000, "max_L_source": "Table 8 (Supp. A): #L = 1.3M for LF-AmazonTitles-1.3M, printed rounded; exact count not printed in this paper",
+ "datasets": [
+  {"name": "LF-AmazonTitles-131K (+images)", "L": 131100, "N": 294800, "source": "Table 8 (values printed rounded: 131.1K / 294.8K train)"},
+  {"name": "LF-Amazon-131K (+images)", "L": 131100, "N": 294800, "source": "Table 8 (rounded)"},
+  {"name": "MM-AmazonTitles-300K", "L": 303300, "N": 586800, "source": "Table 8 (rounded: 303.3K / 586.8K train)"},
+  {"name": "LF-AmazonTitles-1.3M (+images)", "L": 1300000, "N": 2200000, "source": "Table 8 (rounded: 1.3M / 2.2M train)"}
+ ],
+ "metrics": [
+  {"metric": "P@1", "value": 53.08, "dataset": "LF-AmazonTitles-131K", "source": "Table 7 (ViXML, dual-decoder + PRIME)"},
+  {"metric": "PSP@1", "value": 46.22, "dataset": "LF-AmazonTitles-131K", "source": "Table 7"},
+  {"metric": "P@1 (prev SOTA MOGIC)", "value": 47.01, "dataset": "LF-AmazonTitles-131K", "source": "Table 7"},
+  {"metric": "P@1", "value": 57.37, "dataset": "MM-AmazonTitles-300K", "source": "Table 7 (ViXML)"},
+  {"metric": "P@1 (MUFIN)", "value": 52.30, "dataset": "MM-AmazonTitles-300K", "source": "Table 7 (reported from Mittal et al. 2022)"},
+  {"metric": "P@1", "value": 67.83, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 7 (ViXML)"},
+  {"metric": "PSP@1", "value": 35.40, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 7"},
+  {"metric": "P@1 (PRIME text-only)", "value": 59.62, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 7"},
+  {"metric": "P@1", "value": 55.57, "dataset": "LF-Amazon-131K", "source": "Table 7 (ViXML)"},
+  {"metric": "P@1 gain over prev best (range)", "value": 8.21, "dataset": "largest gain, LF-AmazonTitles-1.3M", "source": "§4.5: +5.07 to +8.21 points"},
+  {"metric": "P@1 DistilBERT text-only -> ViXML", "value": 49.55, "dataset": "LF-AmazonTitles-131K", "source": "Table 3 (vs 44.86 in Table 1)"},
+  {"metric": "P@1 ViXML+PRIME+ViT-32 vs MUFIN-late-fusion+PRIME+ViT-32", "value": 53.30, "dataset": "MM-AmazonTitles-300K", "source": "Table 4 (MUFIN variant 52.62)"},
+  {"metric": "P@1 with 0 / 1 / 3 images", "value": 55.03, "dataset": "MM-AmazonTitles-300K", "source": "Table 10 (52.40 / 54.51 / 55.03)"}
+ ],
+ "complexity": {"train": "encoders 300 epochs (150 with ViXML); decoders 30 epochs (40 on 1.3M); DistilBERT-ViXML ~4.3 h vs Qwen2.5-3B 178 h on LF-AmazonTitles-1.3M; ViXML adds 15-17% to decoder training time", "inference": "MIPS over precomputed label embeddings; query encoding 1.27 ms (Qwen2.5-3B), image encoding 4.28 ms/image (SigLIP2 1.14B)", "memory": "all experiments on a single 80 GB H100; frozen vision encoder embeddings stored as a feature bank", "source": "Supp. A, §4.3, Supp. G"},
+ "quotes": [
+  {"text": "an image is worth billions of parameters", "loc": "Abstract"},
+  {"text": "ViXML with small encoders outperforms text-only decoder in most cases", "loc": "Abstract"},
+  {"text": "we assume shared label spaces between training and test phases", "loc": "Supp. H, Limitations"},
+  {"text": "promotes its inherent bias towards head labels", "loc": "Supp. E (retrieval-augmented inference vs PSP@1)"}
+ ],
+ "sections": ["7.6", "7.7", "10", "11.2", "13"], "tables": ["T6", "T7", "T10", "T13"],
+ "year": 2026, "code_available": true,
+ "notes": "Baseline point for the modality axis: no taxonomy, no label partition. Early fusion (ViXML) vs late fusion (MUFIN) compared at parity on PRIME (Table 4). Three new image-extended LF-Amazon datasets released (Table 8). Limitation: models trained with images fall below text-only models when images are removed (Supp. H). Code: github.com/DiegoOrtego/vixml."}

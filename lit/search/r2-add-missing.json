@@ -1,0 +1,862 @@
+[
+  {
+    "key": "ostapuk2024hector",
+    "type": "inproceedings",
+    "title": "Follow the Path: Hierarchy-Aware Extreme Multi-Label Completion for Semantic Text Tagging",
+    "authors": [
+      "Ostapuk, Natalia",
+      "Audiffren, Julien",
+      "Dolamic, Ljiljana",
+      "Mermoud, Alain",
+      "Cudré-Mauroux, Philippe"
+    ],
+    "year": 2024,
+    "venue": "WWW 2024 (Proceedings of the ACM Web Conference 2024), pp. 2094-2105",
+    "arxiv_id": null,
+    "doi": "10.1145/3589334.3645558",
+    "url": "https://doi.org/10.1145/3589334.3645558",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3589334.3645558",
+    "verified_how": "crossref",
+    "abstract": "Proposes HECTOR, a Transformer model for extreme multi-label completion that predicts root-to-leaf paths in a given label tree instead of independent labels, exploiting the sequential structure of taxonomy paths. On three real-world datasets, including the label-refinement setting where only coarse top-level labels are observed, it reports gains of over 10% against XML-completion baselines on several metrics.",
+    "description_uk": "HECTOR формулює доповнення екстремального мульти-міткового тегування як генерацію шляхів у заданому дереві міток: Transformer декодує послідовність вузлів від кореня до листка, тож ієрархія стає безпосередньою ціллю виводу, а не лише індексом. Авторка та співавтори показують на трьох реальних наборах (включно зі сценарієм уточнення грубих міток до дрібних) переваги понад 10% над методами XML-доповнення. Для огляду це ядро: рідкісний випадок, коли задана таксономія (G=given) поєднується з XMC-масштабом і нейронним енкодером, тобто пряма інстанція гібридної архітектури «структура + нейронний енкодер», споріднена з TAMLEC тієї ж групи.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "hybrid",
+      "scale",
+      "deep"
+    ],
+    "sections": [
+      "6",
+      "7.3",
+      "8.3",
+      "7.7"
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: proceedings-article, event 'WWW '24: The ACM Web Conference 2024', Singapore, issued 2024-05-13, pp. 2094-2105; 5 authors confirmed. OpenAlex W4396757547 and Semantic Scholar (DBLP conf/www/OstapukADMC24) agree; abstract paraphrased from the S2 record. No arXiv version found (arXiv title search returned 0 entries). dl.acm.org pdf link is from Crossref's link field — accessibility not tested (ACM cookie wall). Dataset names and label counts not in the abstract -> max_L null; taxonomy hint is provisional: R=4 (paths are the decoded target), arguably also R=1 (tree routes decoding) — phase-2 arbitration."
+  },
+  {
+    "key": "partalas2015lshtc",
+    "type": "misc",
+    "title": "LSHTC: A Benchmark for Large-Scale Text Classification",
+    "authors": [
+      "Partalas, Ioannis",
+      "Kosmopoulos, Aris",
+      "Baskiotis, Nicolas",
+      "Artieres, Thierry",
+      "Paliouras, George",
+      "Gaussier, Eric",
+      "Androutsopoulos, Ion",
+      "Amini, Massih-Reza",
+      "Galinari, Patrick"
+    ],
+    "year": 2015,
+    "venue": "arXiv preprint arXiv:1503.08581",
+    "arxiv_id": "1503.08581",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1503.08581",
+    "pdf_url": "https://arxiv.org/pdf/1503.08581v1",
+    "verified_how": "arxiv-api",
+    "abstract": "Describes the datasets, tracks and evaluation measures of the LSHTC challenge series (2009-2014) on large-scale hierarchical text classification built from DMOZ/ODP and Wikipedia/DBpedia, with hierarchies ranging from trees to DAGs and graphs with cycles, and summarises the participation and results of each edition.",
+    "description_uk": "Підсумковий опис серії змагань LSHTC1-4 з великомасштабної ієрархічної класифікації текстів: набори DMOZ (дерево) та Wikipedia/DBpedia (DAG і граф із циклами), треки, формат даних і метрики (у т.ч. ієрархічні). Найбільший набір — Large DBpedia з 325 056 категоріями, 2,37 млн навчальних документів, у середньому 3,26 мітки на документ і глибиною 14 (табл. 3). Для огляду це першоджерело найбільших ієрархічних бенчмарків, на яких зросли LSHTC-методи та ранній XMC, і точка відліку для секції даних.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "datasets",
+      "metrics"
+    ],
+    "sections": [
+      "11.1",
+      "11.2",
+      "8.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": 325056,
+    "max_L_source": "table 3",
+    "notes": "arXiv API v1, submitted 2015-03-30, no journal ref/DOI, 9 authors as listed on arXiv (last author spelled 'Galinari' on arXiv; the usual spelling is 'Gallinari' — kept as on the record). max_L=325,056 read from Table 3 of the arXiv PDF (LSHTC2 Large DBpedia: 325,056 categories, 2,365,436 train, 452,167 test, 3.26 labels/instance, deepest leaf 14). Table 3 also gives DMOZ 27,875 categories and Medium DBpedia 36,504. The intro states DMOZ has 'over one million categories' as motivation, not as a released dataset."
+  },
+  {
+    "key": "dong2020learning",
+    "type": "inproceedings",
+    "title": "Learning Space Partitions for Nearest Neighbor Search",
+    "authors": [
+      "Dong, Yihe",
+      "Indyk, Piotr",
+      "Razenshteyn, Ilya",
+      "Wagner, Tal"
+    ],
+    "year": 2020,
+    "venue": "ICLR 2020 (International Conference on Learning Representations)",
+    "arxiv_id": "1901.08544",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1901.08544",
+    "pdf_url": "https://arxiv.org/pdf/1901.08544v4",
+    "verified_how": "arxiv-api",
+    "abstract": "Frames the construction of space partitions for nearest-neighbour search as balanced graph partitioning of a k-NN graph followed by supervised classification that learns to route queries to bins; the instantiation with KaHIP and neural networks (Neural LSH) beats quantization-, tree- and classic LSH-based partitions on standard ANN benchmarks.",
+    "description_uk": "Робота зводить побудову розбиття простору для ANN до двох кроків: збалансоване розбиття графа сусідів (KaHIP) і навчання класифікатора (нейромережі), який маршрутизує запити до частин розбиття — Neural LSH. Це чиста форма «навченого індексу» (P=learned-index): структура не задана, а виводиться з даних і апроксимується моделлю, і саме цей прийом стоїть за навченими маршрутизаторами у гібридних XMC (Slice, NGAME, ASTRA). Для огляду — теоретико-алгоритмічна опора секції про складність/ANN і розбиття.",
+    "relevance": "supporting",
+    "axes": [
+      "partition",
+      "ann",
+      "scale"
+    ],
+    "sections": [
+      "3.6",
+      "8.5",
+      "6"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "agnostic"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v4 (2020-09-29) carries comment 'ICLR 2020'; venue taken from that comment. OpenReview API and forum pages returned 403 / JS-only shells, so no OpenReview id is recorded. Not a labelled-classification paper: the taxonomy hint describes the partition mechanism only."
+  },
+  {
+    "key": "chen2021spann",
+    "type": "inproceedings",
+    "title": "SPANN: Highly-efficient Billion-scale Approximate Nearest Neighborhood Search",
+    "authors": [
+      "Chen, Qi",
+      "Zhao, Bing",
+      "Wang, Haidong",
+      "Li, Mingqin",
+      "Liu, Chuanjie",
+      "Li, Zengzhong",
+      "Yang, Mao",
+      "Wang, Jingdong"
+    ],
+    "year": 2021,
+    "venue": "NeurIPS 2021 (Advances in Neural Information Processing Systems 34), pp. 5199-5212",
+    "arxiv_id": "2111.08566",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2021/hash/299dc35e747eb77177d9cea10a802da2-Abstract.html",
+    "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/299dc35e747eb77177d9cea10a802da2-Paper.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "A memory-disk hybrid inverted-index ANN system: posting-list centroids stay in memory while the posting lists live on SSD; a hierarchical balanced clustering with boundary points replicated into several posting lists, plus query-aware dynamic pruning, keep disk accesses low while reaching high recall on billion-scale data.",
+    "description_uk": "SPANN — гібридна пам'ять/диск система ANN на основі інвертованого індексу: центроїди списків у пам'яті, самі списки на SSD, а межові точки навмисно дублюються в кілька сусідніх списків, щоб зменшити втрати відкликання на межах розбиття. Це канонічний приклад ПЕРЕКРИВНОГО розбиття (P=overlapping) на індексному рівні — той самий прийом, що в XMC реалізують overlapping-кластери міток. Для огляду дає системний аргумент, чому перекриття частин виправдане з погляду recall/latency у мільярдному масштабі.",
+    "relevance": "supporting",
+    "axes": [
+      "partition",
+      "ann",
+      "scale"
+    ],
+    "sections": [
+      "8.5",
+      "3.6",
+      "6"
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "agnostic"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "papers.nips.cc citation meta: journal 'Advances in Neural Information Processing Systems', volume 34, pp. 5199-5212, published 2021-12-06, 8 authors. The proceedings title says 'Neighborhood' whereas arXiv 2111.08566 (comment 'Accepted to NeurIPS 2021') says 'Neighbor' — the proceedings form is used here. OpenAlex only indexes the arXiv preprint (W3213055499). Abstract paraphrased from the NeurIPS page; the boundary-replication detail is from the abstract's method description."
+  },
+  {
+    "key": "wu2020distribution",
+    "type": "inproceedings",
+    "title": "Distribution-Balanced Loss for Multi-Label Classification in Long-Tailed Datasets",
+    "authors": [
+      "Wu, Tong",
+      "Huang, Qingqiu",
+      "Liu, Ziwei",
+      "Wang, Yu",
+      "Lin, Dahua"
+    ],
+    "year": 2020,
+    "venue": "ECCV 2020 (Computer Vision – ECCV 2020, Lecture Notes in Computer Science), pp. 162-178",
+    "arxiv_id": "2007.09654",
+    "doi": "10.1007/978-3-030-58548-8_10",
+    "url": "https://doi.org/10.1007/978-3-030-58548-8_10",
+    "pdf_url": "https://arxiv.org/pdf/2007.09654v4",
+    "verified_how": "crossref",
+    "abstract": "Introduces Distribution-Balanced Loss for long-tailed multi-label recognition: it re-balances per-label weights while accounting for label co-occurrence, and adds a negative-tolerant regularisation to counter the over-suppression of negatives in the one-vs-all BCE formulation, with gains on long-tailed VOC and COCO splits.",
+    "description_uk": "Робота адаптує механізми боротьби з довгим хвостом до МУЛЬТИ-міткової постановки: перебалансування ваг з урахуванням спільної появи міток (щоб ресемплінг «голови» не тягнув за собою хвіст) і толерантна до негативів регуляризація BCE, яка послаблює домінування негативних міток у OvA. Це прямий міст між класичним long-tail у зображеннях і XMC, де кожна мітка є бінарною задачею з величезною часткою негативів. Для огляду — один із базових механізмів W (перезважування втрат) із врахуванням мульти-мітковості.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "loss",
+      "image"
+    ],
+    "sections": [
+      "9",
+      "3.4"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "loss-reweighting (co-occurrence-aware re-balancing + negative-tolerant regularisation)",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: book-chapter in 'Computer Vision – ECCV 2020' (LNCS, ISBN 978-3-030-58548-8), pp. 162-178, issued 2020; 5 authors match arXiv v4 (journal_ref 'Proceedings of ECCV 2020', comment 'spotlight'). LNCS volume number not returned by Crossref and therefore not stated. Benchmarks are VOC-MLT/COCO-MLT (tens of labels) -> max_L null; the relevance is the mechanism, not the scale."
+  },
+  {
+    "key": "kang2020decoupling",
+    "type": "inproceedings",
+    "title": "Decoupling Representation and Classifier for Long-Tailed Recognition",
+    "authors": [
+      "Kang, Bingyi",
+      "Xie, Saining",
+      "Rohrbach, Marcus",
+      "Yan, Zhicheng",
+      "Gordo, Albert",
+      "Feng, Jiashi",
+      "Kalantidis, Yannis"
+    ],
+    "year": 2020,
+    "venue": "ICLR 2020 (International Conference on Learning Representations)",
+    "arxiv_id": "1910.09217",
+    "doi": null,
+    "url": "https://arxiv.org/abs/1910.09217",
+    "pdf_url": "https://arxiv.org/pdf/1910.09217v2",
+    "verified_how": "arxiv-api",
+    "abstract": "Separates long-tailed recognition into representation learning and classifier learning and shows that representations trained with plain instance-balanced sampling are already strong; re-adjusting only the classifier (re-training with class-balanced sampling, tau-normalisation of weight norms, or learnable weight scaling) matches or beats specialised losses and sampling schemes on ImageNet-LT, Places-LT and iNaturalist.",
+    "description_uk": "Ключова робота про довгий хвіст у розпізнаванні: показано, що незбалансованість даних майже не шкодить якості ПРЕДСТАВЛЕНЬ, а зсув у бік «голови» сидить у класифікаторі, тож достатньо перенавчити/перенормувати лише останній шар (cRT, τ-нормалізація, LWS). Для XMC це означає, що механізми хвоста W можна відокремити від енкодера й застосовувати на рівні класифікаторів/ембедингів міток — саме так чинять двоенкодерні та гібридні методи, які дозучують OvA-класифікатори поверх замороженого енкодера. Для огляду — один з опорних механізмів W (пост-хок калібрування класифікатора).",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "image",
+      "deep"
+    ],
+    "sections": [
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "classifier re-balancing (cRT / tau-normalisation / LWS) decoupled from representation",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v2 (2020-02-19) journal_ref 'Published as a conference paper at ICLR 2020'; 7 authors. OpenReview lookups were blocked (403), so the venue rests on the arXiv record. Single-label long-tailed benchmarks (ImageNet-LT 1000 classes, iNaturalist ~8k) -> max_L left null; the paper is cited for the mechanism."
+  },
+  {
+    "key": "cui2019classbalanced",
+    "type": "inproceedings",
+    "title": "Class-Balanced Loss Based on Effective Number of Samples",
+    "authors": [
+      "Cui, Yin",
+      "Jia, Menglin",
+      "Lin, Tsung-Yi",
+      "Song, Yang",
+      "Belongie, Serge"
+    ],
+    "year": 2019,
+    "venue": "CVPR 2019 (2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition), pp. 9260-9269",
+    "arxiv_id": "1901.05555",
+    "doi": "10.1109/CVPR.2019.00949",
+    "url": "https://doi.org/10.1109/CVPR.2019.00949",
+    "pdf_url": "https://arxiv.org/pdf/1901.05555v1",
+    "verified_how": "crossref",
+    "abstract": "Argues that the marginal value of additional samples of a class diminishes and defines an 'effective number' of samples (1-beta^n)/(1-beta); re-weighting the loss by the inverse effective number yields a class-balanced loss that improves long-tailed CIFAR, ImageNet and iNaturalist results over plain inverse-frequency weighting.",
+    "description_uk": "Стаття вводить «ефективну кількість зразків» (1−β^n)/(1−β), яка враховує перекриття зразків одного класу, і перезважує втрати обернено до неї — м'якша альтернатива оберненій частоті. Це один із найпоширеніших механізмів W у роботі з довгим хвостом, який у XMC переноситься на per-label ваги (пор. схильнісні ваги Jain et al.). Для огляду — базовий елемент секції про хвіст як «перезважування за частотою».",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "loss",
+      "image"
+    ],
+    "sections": [
+      "9",
+      "3.4"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "loss-reweighting by inverse effective number of samples",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: proceedings-article, CVPR 2019 Long Beach, pp. 9260-9269, 5 authors identical to arXiv 1901.05555 (v1, 2019-01-16). The formula is quoted from the arXiv abstract."
+  },
+  {
+    "key": "mohan2024oak",
+    "type": "inproceedings",
+    "title": "OAK: Enriching Document Representations using Auxiliary Knowledge for Extreme Classification",
+    "authors": [
+      "Mohan, Shikhar",
+      "Saini, Deepak",
+      "Mittal, Anshul",
+      "Ray Chowdhury, Sayak",
+      "Paliwal, Bhawna",
+      "Jiao, Jian",
+      "Gupta, Manish",
+      "Varma, Manik"
+    ],
+    "year": 2024,
+    "venue": "ICML 2024 (Proceedings of the 41st International Conference on Machine Learning, PMLR 235), pp. 36012-36028",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v235/mohan24a.html",
+    "pdf_url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/mohan24a/mohan24a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "OAK (Online Auxiliary Knowledge) enriches the document embedding used for extreme classification with embeddings of auxiliary data (e.g. clicked pages for a query) retrieved from a learnt knowledge bank at forward time; training proceeds in three stages — a linker from documents to auxiliary items, an enriched document encoder, and the final classifiers — and improves candidate selection and classification over XC baselines.",
+    "description_uk": "OAK доповнює представлення документа в XMC ембедингами допоміжних даних (наприклад, клікнутих сторінок для запиту), які на льоту витягуються з «банку знань»; тристадійне навчання — лінкер документ→допоміжні об'єкти, збагачений енкодер, фінальні класифікатори. Це продовження лінії DECAF/ECLARE/NGAME групи Варми, де багатство ознак (тут — на боці документа, а не лише мітки) компенсує розрідженість хвоста. Для огляду — інстанція «ознакового» механізму (7.5) у сімействі енкодер + шортлист + класифікатори.",
+    "relevance": "supporting",
+    "axes": [
+      "deep",
+      "features",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      "7.5",
+      "7.6",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 0,
+      "W": "auxiliary-knowledge enrichment of document embeddings",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "PMLR v235 page (citation meta): 8 authors, pp. 36012-36028, publication date 2024-07-08, conference 'International Conference on Machine Learning'; abstract paraphrased from the page. No arXiv version found (arXiv title search returned 0 entries); OpenAlex search did not surface it; OpenReview blocked. Dataset scale not in the abstract -> max_L null; P=learned-index is inferred from the abstract's 'candidate label selection' phrasing and should be confirmed from the full text."
+  },
+  {
+    "key": "qi2017joint",
+    "type": "article",
+    "title": "Joint Intermodal and Intramodal Label Transfers for Extremely Rare or Unseen Classes",
+    "authors": [
+      "Qi, Guo-Jun",
+      "Liu, Wei",
+      "Aggarwal, Charu",
+      "Huang, Thomas"
+    ],
+    "year": 2017,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(7), pp. 1360-1373",
+    "arxiv_id": "1703.07519",
+    "doi": "10.1109/TPAMI.2016.2587643",
+    "url": "https://doi.org/10.1109/TPAMI.2016.2587643",
+    "pdf_url": "https://arxiv.org/pdf/1703.07519v1",
+    "verified_how": "crossref",
+    "abstract": "Proposes a label-transfer model from text to images for image classification: labelled text is more abundant and semantically closer to class labels, so the model jointly learns intermodal (text-to-image) and intramodal (image-to-image) transfers to classify extremely rare or unseen image classes.",
+    "description_uk": "Стаття переносить мітки з текстової модальності (де розмічених даних більше і вони семантично ближчі до класів) на зображення, поєднуючи міжмодальний та внутрішньомодальний перенос для надзвичайно рідкісних і невидимих класів. Для нашої осі модальності це ранній випадок M=cross-domain саме для КЛАСИФІКАЦІЇ (а не пошуку): текст як донор для хвоста зображень. У секції мультимодальності служить точкою відліку до CLIP-подібних підходів.",
+    "relevance": "supporting",
+    "axes": [
+      "multimodal",
+      "longtail",
+      "zero-shot"
+    ],
+    "sections": [
+      "10",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "cross-modal label transfer (text -> image) for rare/unseen classes",
+      "M": "cross-modal (text->image)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: TPAMI 39(7):1360-1373, issued 2017-07-01, 4 authors. arXiv 1703.07519 (v1, 2017-03-22, comment 'accepted by IEEE TPAMI') confirmed via arXiv API; OpenAlex W2464503653 agrees on volume/issue/pages. Class counts of the experiments not read -> max_L null."
+  },
+  {
+    "key": "dodge2019show",
+    "type": "inproceedings",
+    "title": "Show Your Work: Improved Reporting of Experimental Results",
+    "authors": [
+      "Dodge, Jesse",
+      "Gururangan, Suchin",
+      "Card, Dallas",
+      "Schwartz, Roy",
+      "Smith, Noah A."
+    ],
+    "year": 2019,
+    "venue": "EMNLP-IJCNLP 2019 (Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing), pp. 2185-2194",
+    "arxiv_id": "1909.03004",
+    "doi": "10.18653/v1/D19-1224",
+    "url": "https://doi.org/10.18653/v1/D19-1224",
+    "pdf_url": "https://aclanthology.org/D19-1224.pdf",
+    "verified_how": "crossref",
+    "abstract": "Argues that test-set scores alone cannot establish which model is best, and proposes reporting expected validation performance of the best-found configuration as a function of hyperparameter-search budget, showing that conclusions about model rankings can flip with the budget.",
+    "description_uk": "Методологічна робота: порівняння моделей лише за тестовими числами оманливе, бо результат залежить від бюджету підбору гіперпараметрів; пропонується звітувати очікувану валідаційну якість як функцію кількості спроб. Для секції метрик/базових ліній це аргумент вимагати від XMC-робіт бюджет підбору, дисперсію за прогонами та валідаційні протоколи — особливо для порівнянь «дерево vs вбудовування vs LLM», де бюджети різняться на порядки.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "methodology"
+    ],
+    "sections": [
+      "12",
+      "12.5",
+      "2"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: ACL proceedings-article, Hong Kong, pp. 2185-2194, 5 authors identical to arXiv 1909.03004 (v1). ACL Anthology pdf URL follows the standard D19-1224 pattern (not fetched)."
+  },
+  {
+    "key": "costa2007review",
+    "type": "inproceedings",
+    "title": "A review of performance evaluation measures for hierarchical classifiers",
+    "authors": [
+      "Costa, Eduardo P.",
+      "Lorena, Ana C.",
+      "Carvalho, André C. P. L. F.",
+      "Freitas, Alex A."
+    ],
+    "year": 2007,
+    "venue": "Evaluation Methods for Machine Learning II: Papers from the AAAI-2007 Workshop (AAAI Technical Report WS-07-05), pp. 1-6",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://kar.kent.ac.uk/14562/",
+    "pdf_url": "https://cdn.aaai.org/Workshops/2007/WS-07-05/WS07-05-001.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Reviews the evaluation measures proposed for hierarchical classification — distance-based, depth-dependent, semantics-based and hierarchy-based precision/recall variants — and discusses which properties an evaluation criterion should have when classes are hierarchically related.",
+    "description_uk": "Ранній огляд метрик для ієрархічних класифікаторів: групує міри за відстанню в дереві, залежністю від глибини, семантикою класів і ієрархічними варіантами precision/recall, обговорюючи їхні властивості. Разом із Kiritchenko et al. і Kosmopoulos et al. формує генеалогію ієрархічних метрик, яку огляд використовує, щоб відокремити «плоскі» P@k від ієрархічно-обізнаних оцінок для CPV-подібних таксономій.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy"
+    ],
+    "sections": [
+      "12",
+      "8.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified on the Kent Academic Repository record (eprints meta): book_section, publication 'Evaluation Methods for Machine Learning II: papers from the AAAI-2007 Workshop, AAAI Technical Report WS-07-05', AAAI, pp. 1-6, ISBN 978-1-57735-332-4, editors Drummond, Elazmeh, Japkowicz, Macskassy, date 2007-07. The AAAI PDF resolves (301 -> cdn.aaai.org, 200 application/pdf). OpenAlex W1020256256 lists the same 4 authors. No DOI exists for this workshop paper."
+  },
+  {
+    "key": "kiritchenko2005functional",
+    "type": "inproceedings",
+    "title": "Functional Annotation of Genes Using Hierarchical Text Categorization",
+    "authors": [
+      "Kiritchenko, Svetlana",
+      "Matwin, Stan",
+      "Famili, A. Fazel"
+    ],
+    "year": 2005,
+    "venue": "Proceedings of the BioLINK SIG: Linking Literature, Information and Knowledge for Biology (joint meeting of the ISMB BioLINK SIG and the ACL workshop on linking biological literature, ontologies and databases, ISMB 2005), Detroit, MI, 24 June 2005",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://nrc-publications.canada.ca/eng/view/object/?id=4681be12-118e-43be-8014-31379eb5aa98",
+    "pdf_url": "https://nrc-publications.canada.ca/eng/view/accepted/?id=4681be12-118e-43be-8014-31379eb5aa98",
+    "verified_how": "publisher-page",
+    "abstract": "Treats functional annotation of genes from biomedical literature as hierarchical text categorization with the Gene Ontology as class hierarchy, proposes a global hierarchical learning approach built on AdaBoost that significantly beats the flat approach, and introduces a hierarchical evaluation measure that credits partially correct predictions and discriminates errors by distance and depth in the hierarchy.",
+    "description_uk": "Робота розглядає анотування генів за Gene Ontology як ієрархічну категоризацію текстів: глобальний ієрархічний підхід над AdaBoost істотно перевершує «плоский», а запропонована ієрархічна міра оцінювання зараховує частково правильні прогнози і розрізняє помилки за відстанню та глибиною в ієрархії. Це першоджерело ієрархічних hP/hR/hF, яке потім формалізовано в LNCS-версії 2006 р.; для огляду — точка відліку для ієрархічно-обізнаних метрик у секції 12 і для HTC у секції 8.2.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy"
+    ],
+    "sections": [
+      "12",
+      "8.2",
+      "8.4"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified on the NRC Publications Archive record: title, authors 'Kiritchenko, Svetlana; Matwin, S.; Famili, Fazel', date 2005, 'In: Proceedings of the BioLINK SIG: Linking Literature, Information and Knowledge for Biology', conference held with ISMB 2005, June 24, 2005, Detroit, Michigan; NRC number NRCC 48063, NPARC 5763768; the accepted-version PDF (6 pages) was downloaded and its cover sheet repeats the venue. OpenAlex W85880394 agrees. Separate record from kiritchenko2006learning (LNCS 4013), which previously folded this item into its notes. Third author's given name 'A. Fazel' per NRC ('Famili, Fazel')."
+  },
+  {
+    "key": "naik2018largescale",
+    "type": "book",
+    "title": "Large Scale Hierarchical Classification: State of the Art",
+    "authors": [
+      "Naik, Azad",
+      "Rangwala, Huzefa"
+    ],
+    "year": 2018,
+    "venue": "SpringerBriefs in Computer Science, Springer International Publishing",
+    "arxiv_id": null,
+    "doi": "10.1007/978-3-030-01620-3",
+    "url": "https://doi.org/10.1007/978-3-030-01620-3",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A SpringerBrief surveying large-scale hierarchical classification: flat vs. top-down vs. global formulations, the problems of inconsistent hierarchies, rare categories and error propagation, scalability strategies, and evaluation on LSHTC-style benchmarks.",
+    "description_uk": "Монографія-огляд великомасштабної ієрархічної класифікації (LSHC): плоскі, низхідні та глобальні постановки, невідповідність заданої ієрархії даним, рідкісні категорії, поширення помилок і масштабованість, з експериментальним тлом LSHTC. Для нашого огляду це найближчий попередній огляд на перетині «ієрархія × масштаб», але без сучасних гібридних XMC-архітектур, двоенкодерів і мультимодальності — тож слугує точкою відліку для позиціонування у секції 4.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      "4",
+      "8.2",
+      "8.1"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: type book, container 'SpringerBriefs in Computer Science', ISBN 978-3-030-01619-7 / 978-3-030-01620-3, issued 2018, authors Naik & Rangwala. Springer page not fetched (bot wall); the abstract is a descriptive paraphrase of the book's scope as reflected in its chapter structure and the authors' LSHC papers, not copied text — verify chapter list at final citation."
+  },
+  {
+    "key": "bogatinovski2022comprehensive",
+    "type": "article",
+    "title": "Comprehensive comparative study of multi-label classification methods",
+    "authors": [
+      "Bogatinovski, Jasmin",
+      "Todorovski, Ljupčo",
+      "Džeroski, Sašo",
+      "Kocev, Dragi"
+    ],
+    "year": 2022,
+    "venue": "Expert Systems with Applications, 203, 117215",
+    "arxiv_id": "2102.07113",
+    "doi": "10.1016/j.eswa.2022.117215",
+    "url": "https://doi.org/10.1016/j.eswa.2022.117215",
+    "pdf_url": "https://arxiv.org/pdf/2102.07113v2",
+    "verified_how": "crossref",
+    "abstract": "A large empirical study of multi-label classification evaluating 26 methods on 42 benchmark datasets with 20 evaluation measures under a time-budgeted protocol, identifying which method families dominate under which measures and recommending baselines.",
+    "description_uk": "Наймасштабніше емпіричне порівняння методів мульти-міткової класифікації: 26 методів × 42 набори × 20 мір за строгим протоколом з бюджетом часу. Для огляду це джерело для секції 4 (що вже порівняно у «не-екстремальному» MLC) та для секції 12.5 про вибір базових ліній і мір — і водночас межа: набори з десятками–сотнями міток, без екстремального масштабу й ієрархій.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review",
+      "metrics",
+      "multilabel"
+    ],
+    "sections": [
+      "4",
+      "12",
+      "12.5"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: ESWA volume 203, article 117215, issued 2022-10, 4 authors identical to arXiv 2102.07113 (v2, 2021-02-16). Counts 26/42/20 are from the arXiv abstract."
+  },
+  {
+    "key": "zhu2023hitin",
+    "type": "inproceedings",
+    "title": "HiTIN: Hierarchy-aware Tree Isomorphism Network for Hierarchical Text Classification",
+    "authors": [
+      "Zhu, He",
+      "Zhang, Chong",
+      "Huang, Junjie",
+      "Wu, Junran",
+      "Xu, Ke"
+    ],
+    "year": 2023,
+    "venue": "ACL 2023 (Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics, Volume 1: Long Papers), pp. 7809-7821",
+    "arxiv_id": "2305.15182",
+    "doi": "10.18653/v1/2023.acl-long.432",
+    "url": "https://doi.org/10.18653/v1/2023.acl-long.432",
+    "pdf_url": "https://aclanthology.org/2023.acl-long.432.pdf",
+    "verified_how": "crossref",
+    "abstract": "HiTIN converts the label hierarchy into an unweighted 'coding tree' guided by structural entropy and uses a light tree-isomorphism structure encoder (only MLPs and linear maps besides the text encoder) to inject hierarchy information into text representations, beating dual-encoder HTC models on three benchmarks with far less memory.",
+    "description_uk": "HiTIN замінює важкі графові структурні енкодери HTC на кодувальне дерево, отримане з ієрархії міток за принципом мінімізації структурної ентропії, і легкий енкодер на кшталт tree-isomorphism network; використовується лише «синтаксис» ієрархії без семантики назв міток. Для огляду це підтримувальний приклад HTC-підходу, де задана таксономія відіграє роль структурного пріору представлення (не індексу й не обмеження), і аргумент щодо пам'яті при масштабуванні структурних енкодерів.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "deep",
+      "htc"
+    ],
+    "sections": [
+      "8.2"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: ACL 2023 Toronto, pp. 7809-7821, 5 authors identical to arXiv 2305.15182 (v2, comment 'Accepted by ACL'23'). Benchmarks are the usual WOS/RCV1-V2/NYT-scale HTC sets (hundreds of labels) -> max_L null. R=3 is provisional (structure-encoder pattern; no explicit loss term) — arbitrate in phase 2."
+  },
+  {
+    "key": "ji2023hierverb",
+    "type": "inproceedings",
+    "title": "Hierarchical Verbalizer for Few-Shot Hierarchical Text Classification",
+    "authors": [
+      "Ji, Ke",
+      "Lian, Yixin",
+      "Gao, Jingsheng",
+      "Wang, Baoyuan"
+    ],
+    "year": 2023,
+    "venue": "ACL 2023 (Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics, Volume 1: Long Papers), pp. 2918-2933",
+    "arxiv_id": "2305.16885",
+    "doi": "10.18653/v1/2023.acl-long.164",
+    "url": "https://doi.org/10.18653/v1/2023.acl-long.164",
+    "pdf_url": "https://aclanthology.org/2023.acl-long.164.pdf",
+    "verified_how": "crossref",
+    "abstract": "Defines a path-based few-shot setting and metric for HTC and proposes HierVerb, a multi-verbalizer prompt-learning framework that treats HTC as classification at every hierarchy level with verbalizer vectors constrained by the hierarchy and a hierarchical contrastive loss, outperforming graph-encoder hierarchy injection in few-shot regimes on three HTC datasets.",
+    "description_uk": "HierVerb переносить prompt-навчання PLM на ієрархічну класифікацію в малоресурсному режимі: замість графового енкодера ієрархія «вшивається» у вербалізатори кожного рівня через ієрархічні обмеження та ієрархічне контрастивне навчання; додатково введено шляхову few-shot постановку й строгу шляхову метрику. Для огляду це підтримувальний приклад R=3 (ієрархія як доданок втрат) у HTC та міст до секції хвоста (few-shot як крайній випадок рідкісних міток).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "deep",
+      "htc",
+      "longtail"
+    ],
+    "sections": [
+      "8.2",
+      "8.4",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "few-shot prompt learning with hierarchical verbalizers",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: ACL 2023 Toronto, pp. 2918-2933, 4 authors identical to arXiv 2305.16885 (v1, comment 'Accepted by ACL 2023'). HTC-scale benchmarks -> max_L null."
+  },
+  {
+    "key": "yu2022seq2tree",
+    "type": "inproceedings",
+    "title": "Constrained Sequence-to-Tree Generation for Hierarchical Text Classification",
+    "authors": [
+      "Yu, Chao",
+      "Shen, Yi",
+      "Mao, Yue",
+      "Cai, Longjun"
+    ],
+    "year": 2022,
+    "venue": "SIGIR 2022 (Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval), pp. 1865-1869",
+    "arxiv_id": "2204.00811",
+    "doi": "10.1145/3477495.3531765",
+    "url": "https://doi.org/10.1145/3477495.3531765",
+    "pdf_url": "https://arxiv.org/pdf/2204.00811v2",
+    "verified_how": "crossref",
+    "abstract": "Reformulates hierarchical text classification as sequence generation with a sequence-to-tree (Seq2Tree) framework and a constrained decoding strategy with a dynamic vocabulary that guarantees label consistency along the hierarchy, improving over flat multi-label treatments on three HTC benchmarks.",
+    "description_uk": "Seq2Tree трактує HTC як генерацію: декодер породжує дерево міток, а обмежене декодування з динамічним словником допускає лише дітей уже згенерованого вузла, тому «неузгодженість міток» (лист без предка) неможлива за побудовою. Для огляду це чистий приклад R=4 — ієрархія як ціль виводу і як жорстке обмеження декодера — і попередник генеративних/LLM-підходів до XMC із таксономіями (пор. XLGen, HECTOR).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "generative",
+      "htc"
+    ],
+    "sections": [
+      "8.2",
+      "7.7"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: SIGIR '22 Madrid, pp. 1865-1869 (short paper), issued 2022-07-06. AUTHOR DISCREPANCY: Crossref and OpenAlex list 3 authors (Yu, Shen, Mao) while arXiv 2204.00811 v2 (comment 'Accepted by SIGIR-2022') and Semantic Scholar list 4 (adding Longjun Cai); dl.acm.org returned 403 so the publisher page could not settle it. Recorded with 4 authors per the arXiv/S2 records — confirm against the ACM page before final citation."
+  },
+  {
+    "key": "liang2025haprompts",
+    "type": "misc",
+    "title": "Making Better Mistakes in CLIP-Based Zero-Shot Classification with Hierarchy-Aware Language Prompts",
+    "authors": [
+      "Liang, Tong",
+      "Davis, Jim"
+    ],
+    "year": 2025,
+    "venue": "arXiv preprint arXiv:2503.02248",
+    "arxiv_id": "2503.02248",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2503.02248",
+    "pdf_url": "https://arxiv.org/pdf/2503.02248v1",
+    "verified_how": "arxiv-api",
+    "abstract": "HAPrompts asks an LLM to generate class descriptions that encode the given label hierarchy and uses them as CLIP zero-shot classifiers so that errors, when they happen, fall closer in the hierarchy ('better mistakes'); evaluated across five image datasets with hierarchies of different heights.",
+    "description_uk": "Робота переносить ідею «кращих помилок» (Bertinetto et al.) у zero-shot класифікацію CLIP: LLM генерує описи класів з урахуванням заданої ієрархії, і ці описи стають текстовими класифікаторами CLIP, тож помилки стають ієрархічно ближчими. Для огляду це приклад M=image+text, де ієрархія не бере участі в навчанні (R=0 — ваги заморожені), а входить лише через ознаки міток і в метрики; показує, як таксономія може працювати без жодного донавчання.",
+    "relevance": "supporting",
+    "axes": [
+      "multimodal",
+      "hierarchy",
+      "zero-shot",
+      "label-features"
+    ],
+    "sections": [
+      "10",
+      "8.6",
+      "7.5"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 0,
+      "W": "LLM-generated hierarchy-aware label prompts (zero-shot)",
+      "M": "image+text (CLIP)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv API v1 (2025-03-04, comment '20 pages'), 2 authors; no journal ref or DOI as of 2026-09-07 — venue status beyond arXiv not established. Class counts of the five datasets not in the abstract -> max_L null."
+  },
+  {
+    "key": "xu2024benchmarking",
+    "type": "inproceedings",
+    "title": "Benchmarking Zero-Shot Recognition with Vision-Language Models: Challenges on Granularity and Specificity",
+    "authors": [
+      "Xu, Zhenlin",
+      "Zhu, Yi",
+      "Deng, Siqi",
+      "Mittal, Abhay",
+      "Chen, Yanbei",
+      "Wang, Manchen",
+      "Favaro, Paolo",
+      "Tighe, Joseph",
+      "Modolo, Davide"
+    ],
+    "year": 2024,
+    "venue": "CVPRW 2024 (2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops), pp. 1827-1836",
+    "arxiv_id": "2306.16048",
+    "doi": "10.1109/CVPRW63382.2024.00189",
+    "url": "https://doi.org/10.1109/CVPRW63382.2024.00189",
+    "pdf_url": "https://arxiv.org/pdf/2306.16048v3",
+    "verified_how": "crossref",
+    "abstract": "Proposes benchmarks that test whether vision-language models recognise concepts consistently across levels of semantic granularity and how they react to varying text specificity; VLMs favour moderately fine-grained concepts, struggle with specificity and with telling correct from subtly incorrect descriptions, and fine-tuning only partly helps.",
+    "description_uk": "Стаття оцінює VLM (CLIP-подібні) у zero-shot розпізнаванні за двома осями: узгодженість передбачень уздовж рівнів гранулярності (від грубих до дрібних понять у таксономії) та чутливість до специфічності текстових описів; моделі тяжіють до середньої гранулярності й погано розрізняють тонко хибні описи. Для секції мультимодальності це емпіричний аргумент, що ієрархічна узгодженість не виникає у VLM сама собою, а потребує явних механізмів — що мотивує ієрархічні промпти/втрати у мультимодальних XMC.",
+    "relevance": "supporting",
+    "axes": [
+      "multimodal",
+      "hierarchy",
+      "metrics"
+    ],
+    "sections": [
+      "10",
+      "12",
+      "8.6"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: CVPRW 2024 Seattle, pp. 1827-1836, 9 authors; arXiv 2306.16048 v3 (updated 2024-06-18, comment 'CVPR2024 MMFM workshop') has the same title. Third author appears as 'Siqi Deng' on Crossref/IEEE and 'Tiffany Deng' on arXiv — the published (Crossref) form is used. OpenAlex W-record by DOI supplied the abstract text that was paraphrased."
+  },
+  {
+    "key": "paniv2025znovision",
+    "type": "inproceedings",
+    "title": "Benchmarking Multimodal Models for Ukrainian Language Understanding Across Academic and Cultural Domains",
+    "authors": [
+      "Paniv, Yurii",
+      "Kiulian, Artur",
+      "Chaplynskyi, Dmytro",
+      "Khandoga, Mykola",
+      "Polishko, Anton",
+      "Bas, Tetiana",
+      "Gabrielli, Guillermo"
+    ],
+    "year": 2025,
+    "venue": "UNLP 2025 (Proceedings of the Fourth Ukrainian Natural Language Processing Workshop), pp. 14-26",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2025.unlp-1.2",
+    "url": "https://aclanthology.org/2025.unlp-1.2/",
+    "pdf_url": "https://aclanthology.org/2025.unlp-1.2.pdf",
+    "verified_how": "crossref",
+    "abstract": "Introduces ZNO-Vision, a Ukrainian-centric multimodal benchmark of over 4,300 expert-written questions from the standardised university entrance exam across 12 disciplines, evaluates open and API vision-language models on it, and reports the first Ukrainian image-captioning evaluation (Multi30K-UK) plus a cultural-knowledge probe.",
+    "description_uk": "ZNO-Vision — перший україноцентричний мультимодальний бенчмарк (понад 4300 експертних запитань ЗНО з 12 дисциплін) для оцінки VLM, доповнений оцінкою генерації підписів українською (Multi30K-UK) і культурними запитаннями. Для огляду — вітчизняна опорна точка секції мультимодальності та даних: стан україномовних VLM, від якого залежить перенесення мультимодальних XMC-підходів на українські тендери з ілюстраціями/документами.",
+    "relevance": "supporting",
+    "axes": [
+      "multimodal",
+      "ukrainian",
+      "datasets"
+    ],
+    "sections": [
+      "10",
+      "11.2"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: ACL proceedings-article, UNLP 2025 (Vienna, online), pp. 14-26, 7 authors; ACL Anthology page fetched and its abstract paraphrased (4300+ questions, 12 disciplines). No arXiv id seen on the Anthology page."
+  },
+  {
+    "key": "kholodna2023technology",
+    "type": "article",
+    "title": "Technology for grammatical errors correction in Ukrainian text content based on machine learning methods",
+    "authors": [
+      "Kholodna, N.",
+      "Vysotska, V."
+    ],
+    "year": 2023,
+    "venue": "Radio Electronics, Computer Science, Control, 2023(1), pp. 114-140",
+    "arxiv_id": null,
+    "doi": "10.15588/1607-3274-2023-1-12",
+    "url": "https://doi.org/10.15588/1607-3274-2023-1-12",
+    "pdf_url": "https://ric.zp.edu.ua/article/download/274608/269744",
+    "verified_how": "crossref",
+    "abstract": "Builds a machine-learning pipeline for grammatical and stylistic error correction in Ukrainian text from a small annotated parallel corpus, comparing transformer-based sequence-tagging and translation-style approaches for a morphologically rich, low-resource language.",
+    "description_uk": "Вітчизняна робота з корекції граматичних помилок в українських текстах методами машинного навчання (трансформери, послідовне тегування) за малого анотованого паралельного корпусу. Для огляду вона підтримувальна: документує стан україномовних NLP-ресурсів і моделей, від яких залежить якість енкодерів для класифікації тендерів за ДК 021:2015 українською мовою.",
+    "relevance": "supporting",
+    "axes": [
+      "ukrainian",
+      "nlp"
+    ],
+    "sections": [
+      "1",
+      "11"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: journal-article, RIC issue 1 (2023), first page 114, issued 2023-02-27, authors 'Kholodna, N.; Vysotska, V.'. Page range 114-140 read from the journal PDF (running page numbers 114...140 over 27 pages); the journal page's citation_lastpage=114 is wrong. Original Ukrainian title: «Технологія виправлення граматичних помилок в україномовному текстовому контенті на основі методів машинного навчання». Not a classification paper — cited for Ukrainian-language context only."
+  },
+  {
+    "key": "bodyanskiy2015multilayer",
+    "type": "article",
+    "title": "Multilayer adaptive fuzzy probabilistic neural network in classification problems of text documents",
+    "authors": [
+      "Bodyanskiy, Ye. V.",
+      "Ryabova, N. V.",
+      "Zolotukhin, O. V."
+    ],
+    "year": 2015,
+    "venue": "Radio Electronics, Computer Science, Control, 2015(1), pp. 39-45",
+    "arxiv_id": null,
+    "doi": "10.15588/1607-3274-2015-1-5",
+    "url": "https://doi.org/10.15588/1607-3274-2015-1-5",
+    "pdf_url": "https://ric.zp.edu.ua/article/download/45115/41392",
+    "verified_how": "crossref",
+    "abstract": "Proposes a multilayer adaptive fuzzy probabilistic neural network for on-line classification of text documents whose classes overlap in feature space, with a training algorithm that assigns a document to several classes with graded probabilities and is designed for high-dimensional feature vectors and large collections.",
+    "description_uk": "Вітчизняна робота харківської школи: багатошарова адаптивна нечітка ймовірнісна нейромережа для класифікації текстових документів у послідовному режимі за умов класів, що перетинаються, з віднесенням документа до кількох класів із різними ймовірностями. Для огляду це підтримувальний історичний приклад «донейронного» мульти-міткового підходу у вітчизняній літературі, який контрастує з сучасними глибокими XMC-енкодерами у секції еволюції.",
+    "relevance": "supporting",
+    "axes": [
+      "ukrainian",
+      "multilabel",
+      "neural"
+    ],
+    "sections": [
+      "1",
+      "5",
+      "7.4"
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: journal-article, RIC issue 1 (2015), issued (online) 2014-12-22 — cited as 2015 per the issue; authors 'Bodyanskiy, Ye. V.; Ryabova, N. V.; Zolotukhin, O. V.'. Page range 39-45 read from the journal PDF (7 pages, running numbers 39..45). Article text is in Russian; original title as printed: «Многослойная адаптивная нечеткая вероятностная нейронная сеть в задачах классификации текстовых документов»; abstract paraphrased from the English abstract on Semantic Scholar/journal page."
+  }
+]

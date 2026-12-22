@@ -1,0 +1,203 @@
+{
+ "key": "valmadre2022hierarchical",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 4,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "All parametrisations are a full softmax/sigmoid over all nodes Y or leaves L with no candidate narrowing (§4.2, pp. 5–6); the author warns a fully-connected layer 'may not scale to millions of classes' (§7, p. 10).",
+  "G": "Given biological taxonomy of iNat21 (seven levels, §6, p. 7) and the WordNet-derived ImageNet-1k hierarchy of Bertinetto et al. [2] (§6.1, p. 8).",
+  "R": "Primary R=4: inference itself selects a node of the hierarchy (maximum-information node with p ≥ τ, Pareto set eq. 19, §4.1/§5, pp. 4–7) and methods are compared along the whole operating curve; a flat softmax with no hierarchy in training dominates top-down classifiers (§7, p. 10). Secondary R=3: the proposed soft-max-margin loss (eq. 18, p. 6) adds a structure-weighted margin C(y,y')=1−Correct(y,y'); conditional softmax/sigmoid, PS softmax and Deep RTC are R=2 (structure in the factorisation/parametrisation).",
+  "W": "No tail mechanism; logit adjustment [25] only inspires the margin loss (p. 6); long-tail evaluation left as future work (§7, p. 10); iNat21-Mini is balanced (50 per species).",
+  "M": "Image classification: iNat21-Mini with ResNet-18, ImageNet-1k with ResNet-50 and a linear head over CLIP ViT-B/32 features (§6, §6.1, pp. 7–8)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 4, none, image⟩ adopted. Because the paper compares a whole family of losses, T8 should carry per-loss rows: soft-max-margin (R=3), conditional softmax/sigmoid, PS softmax, Deep RTC (R=2), flat softmax (R=0 in training, R=4 at inference). max_L: index 10,000 = §6, p. 7 (leaves; |Y| not printed).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 10000,
+ "max_L_source": "§6, p. 7: 'containing 50 examples each for 10,000 biological species in a seven-level taxonomy' (iNat21-Mini). L_unit: leaves; total node count |Y| not printed in the main text.",
+ "datasets": [
+  {
+   "name": "iNat21-Mini",
+   "L": 10000,
+   "N": 500000,
+   "source": "§6, p. 7 (N derived: 50 examples × 10,000 species)",
+   "depth": 7,
+   "tail_share": "balanced (50 per species)"
+  },
+  {
+   "name": "ImageNet-1k (hierarchy of Bertinetto et al. [2])",
+   "L": 1000,
+   "N": null,
+   "source": "§6.1, p. 8",
+   "depth": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "AP (information precision vs recall), Flat softmax",
+   "value": 66.9,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP, Cond softmax (top-down)",
+   "value": 60.72,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP, Cond sigmoid (HXE-type)",
+   "value": 60.64,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP, Deep RTC",
+   "value": 66.05,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP, PS softmax",
+   "value": 68.9,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP, Soft-max-margin",
+   "value": 67.63,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "R@90C (Recall at 90% Correct), Flat softmax",
+   "value": 52.44,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "R@90C, Soft-max-margin",
+   "value": 56.53,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "R@90C, PS softmax",
+   "value": 55.55,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "R@95C, Deep RTC",
+   "value": 17.64,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "Leaf F1, Flat softmax",
+   "value": 69.86,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "Leaf F1, PS softmax (= Deep RTC weights)",
+   "value": 71.65,
+   "dataset": "iNat21-Mini val",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "AP on unseen classes, Cond softmax (Flat 49.5; PS softmax 52.3; Soft-max-margin 48.3)",
+   "value": 51.6,
+   "dataset": "iNat21 half-leaves-unseen split",
+   "source": "Fig. 3 side table, p. 9"
+  },
+  {
+   "metric": "AC on unseen classes, PS softmax (Flat 23.5; Soft-max-margin 23.9)",
+   "value": 26.4,
+   "dataset": "iNat21 half-leaves-unseen split",
+   "source": "Fig. 3 side table, p. 9"
+  }
+ ],
+ "complexity": {
+  "train": "not analysed (standard ResNet training; full linear layer over |Y| nodes)",
+  "inference": "operating curve: ordered Pareto set O(|Y| log|Y|) per example; whole dataset O(N|Y| log|Y|) to find Pareto sets + O(N log N log|Y|) to merge, under balanced tree and τ∈[0.5,1] (§5, p. 7); worst case O(N|Y|(log N + log|Y|))",
+  "memory": "not analysed",
+  "source": "§5, p. 7"
+ },
+ "hier_loss": {
+  "penalty_source": "soft-max-margin: CE over all nodes with logit offset α·C(y,y'), C(y,y')=1−Correct(y,y') (binary ancestor-vs-incorrect margin, α=5), training only (eq. 18, p. 6); soft-max-descendant: per-ancestor CE against incorrect subtrees normalised by |L(u)| (eq. 17, p. 6; negative result); PS softmax: leaf logits = sums of node parameters over ancestors (p. 6)",
+  "uses_tree_distance_in_loss": false,
+  "uses_label_frequency": false,
+  "label_setting": "single-label, single-path, non-mandatory leaf-node prediction (internal nodes allowed at inference)",
+  "max_L": 10000,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "AP / AC (integrals of information-precision / correctness over information-recall), R@90C, R@95C from operating curves; majority-F1, leaf-F1 (Table 1, p. 8)"
+ },
+ "quotes": [
+  {
+   "text": "most works on hierarchical classification consider only a single operating point",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "top-down classifiers are dominated by a naïve flat softmax classifier across the entire operating range",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "We prefer information as it better accounts for an imbalanced tree",
+   "loc": "§3.2, p. 4"
+  },
+  {
+   "text": "this loss is ineffective; it is included as a negative result",
+   "loc": "§4.2, p. 6 (soft-max-descendant)"
+  },
+  {
+   "text": "it may not scale to millions of classes, where embeddings or metric learning",
+   "loc": "§7, p. 10"
+  }
+ ],
+ "sections": [
+  "7.8",
+  "8",
+  "8.2",
+  "8.4",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Methodological + loss paper: (a) operating-characteristic curves (Pareto set of confident-and-informative nodes) with information-content specificity I(y)=log|L|−log|L(y)| instead of depth; (b) family comparison: flat softmax (no hierarchy in training) dominates top-down conditional softmax/sigmoid over the whole range; label smoothing and HXE reduce to flat softmax at their optimal hyper-parameters, Deep RTC's optimal cut probability is 0 (§6.1, p. 8); (c) new soft-max-margin (structure-weighted binary margin, no d_T) and PS softmax are best on iNat21-Mini, but PS softmax underperforms flat softmax on ImageNet-1k (§6.1, p. 8); (d) unseen-leaf experiment (§6.3, p. 10): top-down methods more competitive on unseen classes, soft-max-margin poor there. Tree distance / LCA and I(y) appear only in metrics and inference rules, not in any loss. N for iNat21-Mini derived (50×10,000); |Y| not printed. Code: github.com/jvlmdr/hiercls (MIT).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "It will later be seen that this loss is ineffective; it is included as a negative result",
+   "new": "this loss is ineffective; it is included as a negative result"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "it may not scale to millions of classes, where embeddings or metric learning are more suitable",
+   "new": "it may not scale to millions of classes, where embeddings or metric learning"
+  }
+ ]
+}

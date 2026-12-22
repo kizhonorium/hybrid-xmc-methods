@@ -1,0 +1,1156 @@
+{
+ "arxiv:2009.10778": {
+  "title": "On Data Augmentation for Extreme Multi-label Classification",
+  "year": "2020"
+ },
+ "arxiv:1810.11671": {
+  "title": "A no-regret generalization of hierarchical softmax to extreme multi-label classification",
+  "year": "2018"
+ },
+ "arxiv:2007.07314": {
+  "title": "Long-tail learning via logit adjustment",
+  "year": "2020"
+ },
+ "arxiv:2010.05878": {
+  "title": "PECOS: Prediction for Enormous and Correlated Output Spaces",
+  "year": "2020"
+ },
+ "arxiv:2103.00020": {
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "year": "2021"
+ },
+ "arxiv:1704.03718": {
+  "title": "Deep Extreme Multi-label Learning",
+  "year": "2017"
+ },
+ "arxiv:1912.09393": {
+  "title": "Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks",
+  "year": "2019"
+ },
+ "arxiv:1908.10419": {
+  "title": "Hierarchical Text Classification with Reinforced Label Assignment",
+  "year": "2019"
+ },
+ "arxiv:2011.11197": {
+  "title": "The Emerging Trends of Multi-Label Learning",
+  "year": "2020"
+ },
+ "arxiv:2103.16997": {
+  "title": "UA-GEC: Grammatical Error Correction and Fluency Corpus for the Ukrainian Language",
+  "year": "2021"
+ },
+ "arxiv:2007.03047": {
+  "title": "Leveraging Class Hierarchies with Metric-Guided Prototype Learning",
+  "year": "2020"
+ },
+ "arxiv:2104.00795": {
+  "title": "No Cost Likelihood Manipulation at Test Time for Making Better Mistakes in Deep Networks",
+  "year": "2021"
+ },
+ "arxiv:1905.02331": {
+  "title": "Taming Pretrained Transformers for Extreme Multi-label Text Classification",
+  "year": "2019"
+ },
+ "arxiv:1904.08249": {
+  "title": "Bonsai -- Diverse and Shallow Trees for Extreme Multi-label Classification",
+  "year": "2019"
+ },
+ "arxiv:1702.08734": {
+  "title": "Billion-scale similarity search with GPUs",
+  "year": "2017"
+ },
+ "arxiv:1807.05614": {
+  "title": "ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms",
+  "year": "2018"
+ },
+ "arxiv:1807.05127": {
+  "title": "Hierarchical Losses and New Resources for Fine-grained Entity Typing and Linking",
+  "year": "2018"
+ },
+ "arxiv:2106.00730": {
+  "title": "Enabling Efficiency-Precision Trade-offs for Label Trees in Extreme Classification",
+  "year": "2021"
+ },
+ "arxiv:2101.12631": {
+  "title": "A Comprehensive Survey and Experimental Comparison of Graph-Based Approximate Nearest Neighbor Search",
+  "year": "2021"
+ },
+ "arxiv:1405.5869": {
+  "title": "Asymmetric LSH (ALSH) for Sublinear Time Maximum Inner Product Search (MIPS)",
+  "year": "2014"
+ },
+ "arxiv:1506.05439": {
+  "title": "Learning with a Wasserstein Loss",
+  "year": "2015"
+ },
+ "arxiv:0902.1284": {
+  "title": "Multi-Label Prediction via Compressed Sensing",
+  "year": "2009"
+ },
+ "arxiv:1307.5101": {
+  "title": "Large-scale Multi-label Learning with Missing Labels",
+  "year": "2013"
+ },
+ "arxiv:1610.04658": {
+  "title": "Simultaneous Learning of Trees and Representations for Extreme Classification and Density Estimation",
+  "year": "2016"
+ },
+ "arxiv:1908.10396": {
+  "title": "Accelerating Large-Scale Inference with Anisotropic Vector Quantization",
+  "year": "2019"
+ },
+ "arxiv:1906.04898": {
+  "title": "Hierarchical Taxonomy-Aware and Attentional Graph Capsule RCNNs for Large-Scale Multi-Label Text Classification",
+  "year": "2019"
+ },
+ "arxiv:2007.02439": {
+  "title": "Pretrained Generalized Autoregressive Model with Adaptive Probabilistic Label Clusters for Extreme Multi-label Text Classification",
+  "year": "2020"
+ },
+ "arxiv:1906.02192": {
+  "title": "Large-Scale Multi-Label Text Classification on EU Legislation",
+  "year": "2019"
+ },
+ "arxiv:2009.11218": {
+  "title": "Probabilistic Label Trees for Extreme Multi-label Classification",
+  "year": "2020"
+ },
+ "arxiv:2004.03705": {
+  "title": "Deep Learning Based Text Classification: A Comprehensive Review",
+  "year": "2020"
+ },
+ "arxiv:2007.00237": {
+  "title": "Unbiased Loss Functions for Extreme Classification With Missing Labels",
+  "year": "2020"
+ },
+ "arxiv:2101.03305": {
+  "title": "LightXML: Transformer with Dynamic Negative Sampling for High-Performance Extreme Multi-label Text Classification",
+  "year": "2021"
+ },
+ "arxiv:1802.05695": {
+  "title": "Explainable Prediction of Medical Codes from Clinical Text",
+  "year": "2018"
+ },
+ "arxiv:1609.02521": {
+  "title": "DiSMEC - Distributed Sparse Machines for Extreme Multi-label Classification",
+  "year": "2016"
+ },
+ "arxiv:2104.10972": {
+  "title": "ImageNet-21K Pretraining for the Masses",
+  "year": "2021"
+ },
+ "arxiv:1811.01727": {
+  "title": "AttentionXML: Label Tree-based Attention-Aware Deep Model for High-Performance Extreme Multi-Label Text Classification",
+  "year": "2018"
+ },
+ "arxiv:1910.13830": {
+  "title": "Extreme Classification in Log Memory using Count-Min Sketch: A Case Study of Amazon Search with 50M Products",
+  "year": "2019"
+ },
+ "arxiv:2010.10151": {
+  "title": "Coherent Hierarchical Multi-Label Classification Networks",
+  "year": "2020"
+ },
+ "arxiv:2105.00101": {
+  "title": "Embedding Semantic Hierarchy in Discrete Optimal Transport for Risk Minimization",
+  "year": "2021"
+ },
+ "arxiv:1603.09320": {
+  "title": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs",
+  "year": "2016"
+ },
+ "arxiv:2210.03968": {
+  "title": "A Survey on Extreme Multi-label Learning",
+  "year": "2022"
+ },
+ "arxiv:2207.13186": {
+  "title": "On Missing Labels, Long-tails and Propensities in Extreme Multi-label Classification",
+  "year": "2022"
+ },
+ "arxiv:2307.16265": {
+  "title": "Recent Advances in Hierarchical Multi-label Text Classification: A Survey",
+  "year": "2023"
+ },
+ "arxiv:2207.05289": {
+  "title": "PLM-ICD: Automatic ICD Coding with Pretrained Language Models",
+  "year": "2022"
+ },
+ "arxiv:2210.10160": {
+  "title": "Uncertainty in Extreme Multi-label Classification",
+  "year": "2022"
+ },
+ "arxiv:2210.10929": {
+  "title": "Hierarchical classification at multiple operating points",
+  "year": "2022"
+ },
+ "arxiv:2305.18317": {
+  "title": "FOPPA: An Open Database of French Public Procurement Award Notices From 2010--2020",
+  "year": "2023"
+ },
+ "arxiv:2302.09150": {
+  "title": "Cluster-Guided Label Generation in Extreme Multi-Label Classification",
+  "year": "2023"
+ },
+ "arxiv:2305.12349": {
+  "title": "PINA: Leveraging Side Information in eXtreme Multi-label Classification via Predicted Instance Neighborhood Aggregation",
+  "year": "2023"
+ },
+ "arxiv:2204.13207": {
+  "title": "Use All The Labels: A Hierarchical Multi-Label Contrastive Learning Framework",
+  "year": "2022"
+ },
+ "arxiv:2203.03825": {
+  "title": "Incorporating Hierarchy into Text Encoder: a Contrastive Learning Approach for Hierarchical Text Classification",
+  "year": "2022"
+ },
+ "arxiv:2109.04813": {
+  "title": "TACS: Taxonomy Adaptive Cross-Domain Semantic Segmentation",
+  "year": "2021"
+ },
+ "arxiv:2106.12657": {
+  "title": "Extreme Multi-label Learning for Semantic Matching in Product Search",
+  "year": "2021"
+ },
+ "arxiv:2205.02613": {
+  "title": "Exploiting Global and Local Hierarchies for Hierarchical Text Classification",
+  "year": "2022"
+ },
+ "arxiv:2207.04452": {
+  "title": "NGAME: Negative Mining-aware Mini-batching for Extreme Classification",
+  "year": "2022"
+ },
+ "arxiv:2204.00958": {
+  "title": "Long-tailed Extreme Multi-label Text Classification with Generated Pseudo Label Descriptions",
+  "year": "2022"
+ },
+ "arxiv:2210.08410": {
+  "title": "ELIAS: End-to-End Learning to Index and Search in Large Output Spaces",
+  "year": "2022"
+ },
+ "arxiv:2211.00640": {
+  "title": "CascadeXML: Rethinking Transformers for End-to-end Multi-resolution Training in Extreme Multi-label Classification",
+  "year": "2022"
+ },
+ "arxiv:2204.13413": {
+  "title": "HPT: Hierarchy-aware Prompt Tuning for Hierarchical Text Classification",
+  "year": "2022"
+ },
+ "arxiv:2204.03954": {
+  "title": "Are We Really Making Much Progress in Text Classification? A Comparative Review",
+  "year": "2022"
+ },
+ "arxiv:2109.04712": {
+  "title": "Balancing Methods for Multi-label Text Classification with Long-Tailed Class Distribution",
+  "year": "2021"
+ },
+ "arxiv:2110.00685": {
+  "title": "Fast Multi-Resolution Transformer Fine-tuning for Extreme Multi-label Text Classification",
+  "year": "2021"
+ },
+ "arxiv:2108.00261": {
+  "title": "ECLARE: Extreme Classification with Label Graph Correlations",
+  "year": "2021"
+ },
+ "arxiv:2111.11104": {
+  "title": "Hierarchical Text Classification As Sub-Hierarchy Sequence Generation",
+  "year": "2021"
+ },
+ "arxiv:2205.01163": {
+  "title": "Paving the Way for Mature Secondary Research: The Seven Types of Literature Review",
+  "year": "2022"
+ },
+ "arxiv:2207.04873": {
+  "title": "Hierarchical Average Precision Training for Pertinent Image Retrieval",
+  "year": "2022"
+ },
+ "arxiv:2309.04961": {
+  "title": "Multi-modal Extreme Classification",
+  "year": "2023"
+ },
+ "arxiv:2306.02240": {
+  "title": "ProTeCt: Prompt Tuning for Taxonomic Open Set Classification",
+  "year": "2023"
+ },
+ "arxiv:2110.10803": {
+  "title": "Propensity-scored Probabilistic Label Trees",
+  "year": "2021"
+ },
+ "arxiv:2308.13139": {
+  "title": "MatchXML: An Efficient Text-label Matching Framework for Extreme Multi-label Text Classification",
+  "year": "2023"
+ },
+ "arxiv:2303.05689": {
+  "title": "Inducing Neural Collapse to a Fixed Hierarchy-Aware Frame for Reducing Mistake Severity",
+  "year": "2023"
+ },
+ "arxiv:2108.00368": {
+  "title": "DECAF: Deep Extreme Classification with Label Features",
+  "year": "2021"
+ },
+ "arxiv:2106.12751": {
+  "title": "Label Disentanglement in Partition-based Extreme Multilabel Classification",
+  "year": "2021"
+ },
+ "arxiv:2110.04596": {
+  "title": "Deep Long-Tailed Learning: A Survey",
+  "year": "2021"
+ },
+ "arxiv:2207.12646": {
+  "title": "Learning Hierarchy Aware Features for Reducing Mistake Severity",
+  "year": "2022"
+ },
+ "arxiv:2202.06991": {
+  "title": "Transformer Memory as a Differentiable Search Index",
+  "year": "2022"
+ },
+ "arxiv:2205.05812": {
+  "title": "Open Vocabulary Extreme Classification Using Generative Models",
+  "year": "2022"
+ },
+ "arxiv:2109.00904": {
+  "title": "MultiEURLEX -- A multi-lingual and multi-label legal document classification dataset for zero-shot cross-lingual transfer",
+  "year": "2021"
+ },
+ "arxiv:2109.07319": {
+  "title": "InceptionXML: A Lightweight Framework with Synchronized Negative Sampling for Short Text Extreme Classification",
+  "year": "2021"
+ },
+ "arxiv:2302.05971": {
+  "title": "Review of Extreme Multilabel Classification",
+  "year": "2023"
+ },
+ "arxiv:2410.01305": {
+  "title": "Revisiting Hierarchical Text Classification: Inference and Metrics",
+  "year": "2024"
+ },
+ "arxiv:2412.05137": {
+  "title": "Can Large Language Models Serve as Effective Classifiers for Hierarchical Multi-Label Classification of Scientific Documents at Industrial Scale?",
+  "year": "2024"
+ },
+ "arxiv:2505.03775": {
+  "title": "Hierarchical Multi-Label Generation with Probabilistic Level-Constraint",
+  "year": "2025"
+ },
+ "arxiv:2408.08981": {
+  "title": "From Lazy to Prolific: Tackling Missing Labels in Open Vocabulary Extreme Classification by Positive-Unlabeled Sequence Learning",
+  "year": "2024"
+ },
+ "arxiv:2511.13189": {
+  "title": "Large Language Models Meet Extreme Multi-label Classification: Scaling and Multi-modal Framework",
+  "year": "2025"
+ },
+ "arxiv:2602.08986": {
+  "title": "Improving Detection of Rare Nodes in Hierarchical Multi-Label Learning",
+  "year": "2026"
+ },
+ "arxiv:2507.20894": {
+  "title": "Online hierarchical partitioning of the output space in extreme multi-label data stream",
+  "year": "2025"
+ },
+ "arxiv:2603.00431": {
+  "title": "Taxonomy-Aware Representation Alignment for Hierarchical Visual Recognition with Large Multimodal Models",
+  "year": "2026"
+ },
+ "arxiv:2310.10636": {
+  "title": "Dual-Encoders for Extreme Multi-Label Classification",
+  "year": "2023"
+ },
+ "arxiv:2311.05081": {
+  "title": "Generalized test utilities for long-tail performance in extreme multi-label classification",
+  "year": "2023"
+ },
+ "arxiv:2311.09649": {
+  "title": "ICXML: An In-Context Learning Framework for Zero-Shot Extreme Multi-Label Classification",
+  "year": "2023"
+ },
+ "arxiv:2401.16594": {
+  "title": "Consistent algorithms for multi-label classification with macro-at-$k$ metrics",
+  "year": "2024"
+ },
+ "arxiv:2405.04545": {
+  "title": "Learning label-label correlations in Extreme Multi-label Classification via Label Features",
+  "year": "2024"
+ },
+ "arxiv:2501.12796": {
+  "title": "Hybrid Losses for Hierarchical Embedding Learning",
+  "year": "2025"
+ },
+ "arxiv:2311.14064": {
+  "title": "HGCLIP: Exploring Vision-Language Models with Graph Representations for Hierarchical Understanding",
+  "year": "2023"
+ },
+ "arxiv:2406.09288": {
+  "title": "Large Language Model as a Teacher for Zero-shot Tagging at Extreme Scales",
+  "year": "2024"
+ },
+ "arxiv:2405.11533": {
+  "title": "Hierarchical Selective Classification",
+  "year": "2024"
+ },
+ "arxiv:2505.24640": {
+  "title": "Efficient Text Encoders for Labor Market Analysis",
+  "year": "2025"
+ },
+ "arxiv:2508.13452": {
+  "title": "Hierarchy-Consistent Learning and Adaptive Loss Balancing for Hierarchical Multi-Label Classification",
+  "year": "2025"
+ },
+ "arxiv:2601.18375": {
+  "title": "Hierarchical Text Classification with LLM-Refined Taxonomies",
+  "year": "2026"
+ },
+ "arxiv:2402.18434": {
+  "title": "Graph Regularized Encoder Training for Extreme Classification",
+  "year": "2024"
+ },
+ "arxiv:2502.10615": {
+  "title": "Retrieval-augmented Encoders for Extreme Multi-label Text Classification",
+  "year": "2025"
+ },
+ "arxiv:2501.06827": {
+  "title": "Leveraging Taxonomy and LLMs for Improved Multimodal Hierarchical Classification",
+  "year": "2025"
+ },
+ "arxiv:2508.20013": {
+  "title": "Cross-Platform E-Commerce Product Categorization and Recategorization: A Multimodal Hierarchical Classification Approach",
+  "year": "2025"
+ },
+ "arxiv:2512.21529": {
+  "title": "Hierarchy-Aware Fine-Tuning of Vision-Language Models",
+  "year": "2025"
+ },
+ "arxiv:2501.10179": {
+  "title": "A Simple but Effective Closed-form Solution for Extreme Multi-label Learning",
+  "year": "2025"
+ },
+ "arxiv:2409.20156": {
+  "title": "ASTRA: Accurate and Scalable ANNS-based Training of Extreme Classifiers",
+  "year": "2024"
+ },
+ "arxiv:2411.13687": {
+  "title": "Your Extreme Multi-label Classifier is Secretly a Hierarchical Text Classifier for Free",
+  "year": "2024"
+ },
+ "arxiv:2408.00483": {
+  "title": "A Systematic Review on Long-Tailed Learning",
+  "year": "2024"
+ },
+ "arxiv:2412.13809": {
+  "title": "Extreme Multi-label Completion for Semantic Document Labelling with Taxonomy-Aware Parallel Learning",
+  "year": "2024"
+ },
+ "arxiv:2405.09983": {
+  "title": "Zero-Shot Hierarchical Classification on the Common Procurement Vocabulary Taxonomy",
+  "year": "2024"
+ },
+ "arxiv:2410.09554": {
+  "title": "Exploring space efficiency in a tree-based linear model for extreme multi-label classification",
+  "year": "2024"
+ },
+ "arxiv:2401.16549": {
+  "title": "Deep Learning for Multi-Label Learning: A Comprehensive Survey",
+  "year": "2024"
+ },
+ "arxiv:2408.09585": {
+  "title": "On the Necessity of World Knowledge for Mitigating Missing Labels in Extreme Classification",
+  "year": "2024"
+ },
+ "arxiv:2401.08281": {
+  "title": "The Faiss library",
+  "year": "2024"
+ },
+ "arxiv:2410.20401": {
+  "title": "Prototypical Extreme Multi-label Classification with a Dynamic Margin Loss",
+  "year": "2024"
+ },
+ "arxiv:2601.09119": {
+  "title": "Contrastive Bi-Encoder Models for Multi-Label Skill Extraction: Enhancing ESCO Ontology Matching with BERT and Attention Mechanisms",
+  "year": "2026"
+ },
+ "arxiv:2405.03714": {
+  "title": "UniDEC : Unified Dual Encoder and Classifier Training for Extreme Multi-Label Classification",
+  "year": "2024"
+ },
+ "arxiv:2411.04276": {
+  "title": "Labels in Extremes: How Well Calibrated are Extreme Multi-label Classifiers?",
+  "year": "2024"
+ },
+ "arxiv:2507.08741": {
+  "title": "HieraRS: A Hierarchical Segmentation Paradigm for Remote Sensing Enabling Multi-Granularity Interpretation and Cross-Domain Transfer",
+  "year": "2025"
+ },
+ "arxiv:2607.11954": {
+  "title": "Graph-Constrained Policy Learning for Extreme Clinical Code Prediction",
+  "year": "2026"
+ },
+ "arxiv:2608.28931": {
+  "title": "MERIT: Mitigating Exposure Bias in Generative XMC for User-Interest Propensity Modeling",
+  "year": "2026"
+ },
+ "arxiv:2603.03176": {
+  "title": "FEAST: Retrieval-Augmented Multi-Hierarchical Food Classification for the FoodEx2 System",
+  "year": "2026"
+ },
+ "arxiv:2606.01117": {
+  "title": "HASTE: Hardware-Aware Dynamic Sparse Training for Large Output Spaces",
+  "year": "2026"
+ },
+ "arxiv:2607.14882": {
+  "title": "Does generative AI supersede supervised XMLC? A Benchmark Study on Automated Subject Indexing with German Scientific Literature",
+  "year": "2026"
+ },
+ "arxiv:2603.29784": {
+  "title": "MAPLE: Multi-Path Adaptive Propagation with Level-Aware Embeddings for Hierarchical Multi-Label Image Classification",
+  "year": "2026"
+ },
+ "arxiv:2605.06274": {
+  "title": "When Labels Have Structure: Improving Image Classification with Hierarchy-Aware Cross-Entropy",
+  "year": "2026"
+ },
+ "doi:10.1007/s10618-010-0175-9": {
+  "title": "A survey of hierarchical classification across different application domains",
+  "year": 2010,
+  "container": "Data Mining and Knowledge Discovery"
+ },
+ "doi:10.1007/11766247_34": {
+  "title": "Learning and Evaluation in the Presence of Class Hierarchies: Application to Text Categorization",
+  "year": 2006,
+  "container": "Lecture Notes in Computer Science"
+ },
+ "doi:10.18653/v1/2020.acl-main.104": {
+  "title": "Hierarchy-Aware Global Model for Hierarchical Text Classification",
+  "year": 2020,
+  "container": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics"
+ },
+ "doi:10.18653/v1/2021.acl-long.337": {
+  "title": "Hierarchy-aware Label Semantics Matching Network for Hierarchical Text Classification",
+  "year": 2021,
+  "container": "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)"
+ },
+ "doi:10.3390/electronics13071199": {
+  "title": "Hierarchical Text Classification and Its Foundations: A Review of Current Research",
+  "year": 2024,
+  "container": "Electronics"
+ },
+ "doi:10.1145/2487575.2487644": {
+  "title": "Recursive regularization for large-scale classification with hierarchical and graphical dependencies",
+  "year": 2013,
+  "container": "Proceedings of the 19th ACM SIGKDD international conference on Knowledge discovery and data mining"
+ },
+ "doi:10.1145/1089815.1089821": {
+  "title": "Support vector machines classification with a very large-scale taxonomy",
+  "year": 2005,
+  "container": "ACM SIGKDD Explorations Newsletter"
+ },
+ "doi:10.1145/1390334.1390440": {
+  "title": "Deep classification in large-scale text hierarchies",
+  "year": 2008,
+  "container": "Proceedings of the 31st annual international ACM SIGIR conference on Research and development in information retrieval"
+ },
+ "doi:10.1007/s10994-008-5077-3": {
+  "title": "Decision trees for hierarchical multi-label classification",
+  "year": 2008,
+  "container": "Machine Learning"
+ },
+ "doi:10.1007/s10618-014-0382-x": {
+  "title": "Evaluation measures for hierarchical classification: a unified view and novel approaches",
+  "year": 2014,
+  "container": "Data Mining and Knowledge Discovery"
+ },
+ "doi:10.18653/v1/2022.acl-long.399": {
+  "title": "Evaluating Extreme Hierarchical Multi-label Classification",
+  "year": 2022,
+  "container": "Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+ },
+ "doi:10.1145/3178876.3186005": {
+  "title": "Large-Scale Hierarchical Text Classification with Recursively Regularized Deep Graph-CNN",
+  "year": 2018,
+  "container": "Proceedings of the 2018 World Wide Web Conference on World Wide Web - WWW '18"
+ },
+ "doi:10.1145/1031171.1031186": {
+  "title": "Hierarchical document categorization with support vector machines",
+  "year": 2004,
+  "container": "Proceedings of the thirteenth ACM international conference on Information and knowledge management"
+ },
+ "doi:10.18653/v1/2024.findings-acl.457": {
+  "title": "Hierarchy-aware Biased Bound Margin Loss Function for Hierarchical Text Classification",
+  "year": 2024,
+  "container": "Findings of the Association for Computational Linguistics ACL 2024"
+ },
+ "doi:10.1007/978-3-031-00129-1_23": {
+  "title": "A Three-Stage Curriculum Learning Framework with Hierarchical Label Smoothing for Fine-Grained Entity Typing",
+  "year": 2022,
+  "container": "Lecture Notes in Computer Science"
+ },
+ "doi:10.1145/2939672.2939756": {
+  "title": "Extreme Multi-label Loss Functions for Recommendation, Tagging, Ranking &amp; Other Missing Label Applications",
+  "year": 2016,
+  "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+ },
+ "doi:10.1007/s10994-019-05791-5": {
+  "title": "Data scarcity, robustness and extreme multi-label classification",
+  "year": 2019,
+  "container": "Machine Learning"
+ },
+ "doi:10.1109/tnnls.2019.2935143": {
+  "title": "Does Tail Label Help for Large-Scale Multi-Label Learning?",
+  "year": 2019,
+  "container": "IEEE Transactions on Neural Networks and Learning Systems"
+ },
+ "doi:10.1145/2939672.2939798": {
+  "title": "Robust Extreme Multi-label Learning",
+  "year": 2016,
+  "container": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+ },
+ "doi:10.1609/aaai.v35i16.17660": {
+  "title": "Does Head Label Help for Long-Tailed Multi-Label Text Classification",
+  "year": 2021,
+  "container": "Proceedings of the AAAI Conference on Artificial Intelligence"
+ },
+ "doi:10.18653/v1/d17-1035": {
+  "title": "Reporting Score Distributions Makes a Difference: Performance Study\n            of LSTM-networks for Sequence Tagging",
+  "year": 2017,
+  "container": "Proceedings of the 2017 Conference on Empirical Methods in Natural\n          Language Processing"
+ },
+ "doi:10.1007/s10994-025-06993-w": {
+  "title": "Your Next State-of-the-Art Could Come from Another Domain: A Cross-Domain Analysis of Hierarchical Text Classification",
+  "year": 2026,
+  "container": "Machine Learning"
+ },
+ "doi:10.5220/0008362701390145": {
+  "title": "A Mixed Neural Network and Support Vector Machine Model for Tender Creation in the European Union TED Database",
+  "year": 2019,
+  "container": "Proceedings of the 11th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management"
+ },
+ "doi:10.1007/978-3-540-87481-2_4": {
+  "title": "Efficient Pairwise Multilabel Classification for Large-Scale Problems in the Legal Domain",
+  "year": null,
+  "container": "Lecture Notes in Computer Science"
+ },
+ "doi:10.1504/ijpm.2024.137329": {
+  "title": "Development of machine learning models for classification of tenders based on UNSPSC standard procurement taxonomy",
+  "year": 2024,
+  "container": "International Journal of Procurement Management"
+ },
+ "doi:10.1145/3178876.3185998": {
+  "title": "Parabel",
+  "year": 2018,
+  "container": "Proceedings of the 2018 World Wide Web Conference on World Wide Web - WWW '18"
+ },
+ "doi:10.1145/3289600.3290979": {
+  "title": "Slice",
+  "year": 2019,
+  "container": "Proceedings of the Twelfth ACM International Conference on Web Search and Data Mining"
+ },
+ "doi:10.1109/tpami.2010.57": {
+  "title": "Product Quantization for Nearest Neighbor Search",
+  "year": 2011,
+  "container": "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+ },
+ "doi:10.1145/3543507.3583552": {
+  "title": "Filtered-DiskANN: Graph Algorithms for Approximate Nearest Neighbor Search with Filters",
+  "year": 2023,
+  "container": "Proceedings of the ACM Web Conference 2023"
+ },
+ "doi:10.1111/j.1471-1842.2009.00848.x": {
+  "title": "A typology of reviews: an analysis of 14 review types and associated methodologies",
+  "year": 2009,
+  "container": "Health Information &amp; Libraries Journal"
+ },
+ "doi:10.1136/bmj.n71": {
+  "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+  "year": 2021,
+  "container": "BMJ"
+ },
+ "doi:10.1016/j.infsof.2010.03.006": {
+  "title": "Systematic literature reviews in software engineering – A tertiary study",
+  "year": 2010,
+  "container": "Information and Software Technology"
+ },
+ "doi:10.14236/ewic/ease2008.8": {
+  "title": "Systematic Mapping Studies in Software Engineering",
+  "year": 2008,
+  "container": "Electronic Workshops in Computing"
+ },
+ "doi:10.1016/j.infsof.2015.03.007": {
+  "title": "Guidelines for conducting systematic mapping studies in software engineering: An update",
+  "year": 2015,
+  "container": "Information and Software Technology"
+ },
+ "doi:10.1145/2601248.2601268": {
+  "title": "Guidelines for snowballing in systematic literature studies and a replication in software engineering",
+  "year": 2014,
+  "container": "Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering"
+ },
+ "doi:10.1109/tkde.2013.39": {
+  "title": "A Review on Multi-Label Learning Algorithms",
+  "year": 2014,
+  "container": "IEEE Transactions on Knowledge and Data Engineering"
+ },
+ "doi:10.4018/jdwm.2007070101": {
+  "title": "Multi-Label Classification",
+  "year": 2007,
+  "container": "International Journal of Data Warehousing and Mining"
+ },
+ "doi:10.1007/978-0-387-09823-4_34": {
+  "title": "Mining Multi-label Data",
+  "year": 2009,
+  "container": "Data Mining and Knowledge Discovery Handbook"
+ },
+ "doi:10.1145/2716262": {
+  "title": "A Tutorial on Multilabel Learning",
+  "year": 2015,
+  "container": "ACM Computing Surveys"
+ },
+ "doi:10.1063/5.0254179": {
+  "title": "From single label to extensive label set: A comprehensive review on Extreme multi-label classification",
+  "year": 2025,
+  "container": "AIP Conference Proceedings"
+ },
+ "doi:10.4230/dagrep.8.7.62": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "doi:10.18653/v1/2023.unlp-1.1": {
+  "title": "Introducing UberText 2.0: A Corpus of Modern Ukrainian at Scale",
+  "year": 2023,
+  "container": "Proceedings of the Second Ukrainian Natural Language Processing Workshop (UNLP)"
+ },
+ "doi:10.30837/bi.2026.1(104).09": {
+  "title": "Text Classification Benchmark of Ukrainian News Dataset",
+  "year": 2026,
+  "container": "Bionics of Intelligence"
+ },
+ "doi:10.18653/v1/2025.unlp-1.5": {
+  "title": "Comparing Methods for Multi-Label Classification of Manipulation Techniques in Ukrainian Telegram Content",
+  "year": 2025,
+  "container": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)"
+ },
+ "doi:10.18653/v1/2025.unlp-1.12": {
+  "title": "The UNLP 2025 Shared Task on Detecting Social Media Manipulation",
+  "year": 2025,
+  "container": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)"
+ },
+ "doi:10.18653/v1/2025.unlp-1.14": {
+  "title": "On the Path to Make Ukrainian a High-Resource Language",
+  "year": 2025,
+  "container": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)"
+ },
+ "doi:10.32403/1998-6912-2026-1-72-170-180": {
+  "title": "HIERARCHICAL CLASSIFICATION OF UKRAINIAN DIALECT WORDS BY GEOGRAPHIC ORIGIN USING NEURAL NETWORKS",
+  "year": 2026,
+  "container": "Scientific Papers (Ukrainian Academy of Printing)"
+ },
+ "doi:10.1007/s10559-025-00772-0": {
+  "title": "Comparative Analysis of Neural Network Models for Text Classification Problems",
+  "year": 2025,
+  "container": "Cybernetics and Systems Analysis"
+ },
+ "doi:10.26661/2786-6254-2026-1-08": {
+  "title": "ЕФЕКТИВНІСТЬ МАЛИХ LLM У СИСТЕМАХ ПЕРИФЕРІЙНОГО ШТУЧНОГО ІНТЕЛЕКТУ",
+  "year": 2026,
+  "container": "Computer Science and Applied Mathematics"
+ },
+ "doi:10.1787/795de142-en": {
+  "title": "Governing with Artificial Intelligence",
+  "year": 2025,
+  "container": ""
+ },
+ "doi:10.1007/s10994-010-5198-3": {
+  "title": "Large scale image annotation: learning to rank with joint word-image embeddings",
+  "year": 2010,
+  "container": "Machine Learning"
+ },
+ "doi:10.1162/neco_a_00320": {
+  "title": "Multilabel Classification with Principal Label Space Transformation",
+  "year": 2012,
+  "container": "Neural Computation"
+ },
+ "doi:10.1145/2488388.2488391": {
+  "title": "Multi-label learning with millions of labels",
+  "year": 2013,
+  "container": "Proceedings of the 22nd international conference on World Wide Web"
+ },
+ "doi:10.1145/2623330.2623651": {
+  "title": "FastXML",
+  "year": 2014,
+  "container": "Proceedings of the 20th ACM SIGKDD international conference on Knowledge discovery and data mining"
+ },
+ "doi:10.1145/3097983.3097987": {
+  "title": "AnnexML",
+  "year": 2017,
+  "container": "Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+ },
+ "doi:10.1145/3097983.3098083": {
+  "title": "PPDsparse",
+  "year": 2017,
+  "container": "Proceedings of the 23rd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+ },
+ "doi:10.1145/3077136.3080834": {
+  "title": "Deep Learning for Extreme Multi-label Text Classification",
+  "year": 2017,
+  "container": "Proceedings of the 40th International ACM SIGIR Conference on Research and Development in Information Retrieval"
+ },
+ "doi:10.1145/3159652.3159660": {
+  "title": "Extreme Multi-label Learning with Label Features for Warm-start Tagging, Ranking &amp; Recommendation",
+  "year": 2018,
+  "container": "Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining"
+ },
+ "doi:10.1145/3580305.3599301": {
+  "title": "Deep Encoders with Auxiliary Parameters for Extreme Classification",
+  "year": 2023,
+  "container": "Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining"
+ },
+ "doi:10.18653/v1/2022.naacl-main.399": {
+  "title": "Extreme Zero-Shot Learning for Extreme Text Classification",
+  "year": 2022,
+  "container": "Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies"
+ },
+ "doi:10.1145/3726302.3730052": {
+  "title": "Optimizing Tail-Head Trade-off for Extreme Multi-Label Text Classification (XMTC) with RAG-Labels and a Dynamic Two-Stage Retrieval and Fusion Pipeline",
+  "year": 2025,
+  "container": "Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval"
+ },
+ "doi:10.3724/2096-7004.di.2025.0098": {
+  "title": "LADVA: LLM-Augmented Dual-View Alignment for Zero-Shot Extreme Multi-Label Classification",
+  "year": 2025,
+  "container": "Data Intelligence"
+ },
+ "doi:10.1201/9781003593034-45": {
+  "title": "A novel framework for optimizing government tender code extraction using extreme multi-label text classification",
+  "year": 2025,
+  "container": "Recent Trends in Intelligent Computing and Communication"
+ },
+ "doi:10.1145/3442381.3449937": {
+  "title": "GalaXC: Graph Neural Networks with Labelwise Attention for Extreme Classification",
+  "year": 2021,
+  "container": "Proceedings of the Web Conference 2021"
+ },
+ "arxiv:1901.08544": {
+  "title": "Learning Space Partitions for Nearest Neighbor Search",
+  "year": "2019"
+ },
+ "arxiv:1910.09217": {
+  "title": "Decoupling Representation and Classifier for Long-Tailed Recognition",
+  "year": "2019"
+ },
+ "arxiv:1503.08581": {
+  "title": "LSHTC: A Benchmark for Large-Scale Text Classification",
+  "year": "2015"
+ },
+ "arxiv:2503.02248": {
+  "title": "Making Better Mistakes in CLIP-Based Zero-Shot Classification with Hierarchy-Aware Language Prompts",
+  "year": "2025"
+ },
+ "arxiv:1909.03004": {
+  "title": "Show Your Work: Improved Reporting of Experimental Results",
+  "year": "2019"
+ },
+ "arxiv:2007.09654": {
+  "title": "Distribution-Balanced Loss for Multi-Label Classification in Long-Tailed Datasets",
+  "year": "2020"
+ },
+ "arxiv:2305.15182": {
+  "title": "HiTIN: Hierarchy-aware Tree Isomorphism Network for Hierarchical Text Classification",
+  "year": "2023"
+ },
+ "arxiv:2204.00811": {
+  "title": "Constrained Sequence-to-Tree Generation for Hierarchical Text Classification",
+  "year": "2022"
+ },
+ "arxiv:2306.16048": {
+  "title": "Benchmarking Zero-Shot Recognition with Vision-Language Models: Challenges on Granularity and Specificity",
+  "year": "2023"
+ },
+ "arxiv:1901.05555": {
+  "title": "Class-Balanced Loss Based on Effective Number of Samples",
+  "year": "2019"
+ },
+ "arxiv:1703.07519": {
+  "title": "Joint Intermodal and Intramodal Label Transfers for Extremely Rare or Unseen Classes",
+  "year": "2017"
+ },
+ "arxiv:2111.08566": {
+  "title": "SPANN: Highly-efficient Billion-scale Approximate Nearest Neighbor Search",
+  "year": "2021"
+ },
+ "arxiv:2305.16885": {
+  "title": "Hierarchical Verbalizer for Few-Shot Hierarchical Text Classification",
+  "year": "2023"
+ },
+ "arxiv:2102.07113": {
+  "title": "Comprehensive Comparative Study of Multi-Label Classification Methods",
+  "year": "2021"
+ },
+ "doi:10.1145/3589334.3645558": {
+  "title": "Follow the Path: Hierarchy-Aware Extreme Multi-Label Completion for Semantic Text Tagging",
+  "year": 2024,
+  "container": "Proceedings of the ACM Web Conference 2024"
+ },
+ "doi:10.1007/978-3-030-01620-3": {
+  "title": "Large Scale Hierarchical Classification: State of the Art",
+  "year": 2018,
+  "container": "SpringerBriefs in Computer Science"
+ },
+ "doi:10.18653/v1/2025.unlp-1.2": {
+  "title": "Benchmarking Multimodal Models for Ukrainian Language Understanding Across Academic and Cultural Domains",
+  "year": 2025,
+  "container": "Proceedings of the Fourth Ukrainian Natural Language Processing Workshop (UNLP 2025)"
+ },
+ "doi:10.15588/1607-3274-2023-1-12": {
+  "title": "TECHNOLOGY FOR GRAMMATICAL ERRORS CORRECTION IN UKRAINIAN TEXT CONTENT BASED ON MACHINE LEARNING METHODS",
+  "year": 2023,
+  "container": "Radio Electronics, Computer Science, Control"
+ },
+ "doi:10.15588/1607-3274-2015-1-5": {
+  "title": "MULTILAYER ADAPTIVE FUZZY PROBABILISTIC NEURAL NETWORK IN CLASSIFICATION PROBLEMS OF TEXT DOCUMENTS",
+  "year": 2014,
+  "container": "Radio Electronics, Computer Science, Control"
+ },
+ "arxiv:2310.07059": {
+  "title": "DKEC: Domain Knowledge Enhanced Multi-Label Classification for Diagnosis Prediction",
+  "year": "2023"
+ },
+ "arxiv:2608.11044": {
+  "title": "TEAMMix: Taxonomy Enrichment Augmentation and Minority-augmented Mixing Strategy for LLM-enhanced Weak-Supervised Hierarchical Text Classification",
+  "year": "2026"
+ },
+ "arxiv:2402.18825": {
+  "title": "Utilizing Local Hierarchy with Adversarial Training for Hierarchical Text Classification",
+  "year": "2024"
+ },
+ "arxiv:2311.16650": {
+  "title": "Text2Tree: Aligning Text Representation to the Label Tree Hierarchy for Imbalanced Medical Classification",
+  "year": "2023"
+ },
+ "arxiv:2511.14112": {
+  "title": "Synthetic Clinical Notes for Rare ICD Codes: A Data-Centric Framework for Long-Tail Medical Coding",
+  "year": "2025"
+ },
+ "arxiv:2607.28005": {
+  "title": "Deep learning-based hierarchical insect classification using camera trap imagery",
+  "year": "2026"
+ },
+ "arxiv:2402.01696": {
+  "title": "HiGen: Hierarchy-Aware Sequence Generation for Hierarchical Text Classification",
+  "year": "2024"
+ },
+ "arxiv:2505.18708": {
+  "title": "A General Knowledge Injection Framework for ICD Coding",
+  "year": "2025"
+ },
+ "arxiv:2107.05393": {
+  "title": "Parameter Selection: Why We Should Pay More Attention to It",
+  "year": "2021"
+ },
+ "arxiv:2505.05583": {
+  "title": "KG-HTC: Integrating Knowledge Graphs into LLMs for Effective Zero-shot Hierarchical Text Classification",
+  "year": "2025"
+ },
+ "arxiv:2305.15282": {
+  "title": "A Simple and Effective Framework for Strict Zero-Shot Hierarchical Classification",
+  "year": "2023"
+ },
+ "doi:10.63317/53r8rnqbanag": {
+  "title": "Two Multilingual Corpora Extracted from the Tenders Electronic Daily for Machine Learning and Machine Translation Applications.",
+  "year": 2018,
+  "container": "Proceedings of the Language Resources and Evaluation Conference"
+ },
+ "doi:10.26342/2022-69-6": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "doi:10.18653/v1/2023.clinicalnlp-1.43": {
+  "title": "Rare Codes Count: Mining Inter-code Relations for Long-tail Clinical Text Classification",
+  "year": 2023,
+  "container": "Proceedings of the 5th Clinical Natural Language Processing Workshop"
+ },
+ "doi:10.1109/tnnls.2023.3285294": {
+  "title": "BoostXML: Gradient Boosting for Extreme Multilabel Text Classification With Tail Labels",
+  "year": 2024,
+  "container": "IEEE Transactions on Neural Networks and Learning Systems"
+ },
+ "doi:10.18653/v1/2025.findings-emnlp.331": {
+  "title": "CCG: Rare-Label Prediction via Neural SEM–Driven Causal Game",
+  "year": 2025,
+  "container": "Findings of the Association for Computational Linguistics: EMNLP 2025"
+ },
+ "doi:10.18653/v1/2024.findings-emnlp.825": {
+  "title": "Random Label Forests: An Ensemble Method with Label Subsampling For Extreme Multi-Label Problems",
+  "year": 2024,
+  "container": "Findings of the Association for Computational Linguistics: EMNLP 2024"
+ },
+ "doi:10.1145/3583780.3614996": {
+  "title": "On the Thresholding Strategy for Infrequent Labels in Multi-label Classification",
+  "year": 2023,
+  "container": "Proceedings of the 32nd ACM International Conference on Information and Knowledge Management"
+ },
+ "doi:10.18653/v1/2024.findings-acl.336": {
+  "title": "XMC-Agent : Dynamic Navigation over Scalable Hierarchical Index for Incremental Extreme Multi-label Classification",
+  "year": 2024,
+  "container": "Findings of the Association for Computational Linguistics ACL 2024"
+ },
+ "doi:10.15587/1729-4061.2025.321273": {
+  "title": "Construction of hierarchical classification model for product management: Penalized Information Gain considering dynamic weight coefficients",
+  "year": 2025,
+  "container": "Eastern-European Journal of Enterprise Technologies"
+ },
+ "doi:10.3390/bdcc9030065": {
+  "title": "Enhancing Hierarchical Classification in Tree-Based Models Using Level-Wise Entropy Adjustment",
+  "year": 2025,
+  "container": "Big Data and Cognitive Computing"
+ },
+ "doi:10.3390/bdcc8040041": {
+  "title": "Data Sorting Influence on Short Text Manual Labeling Quality for Hierarchical Classification",
+  "year": 2024,
+  "container": "Big Data and Cognitive Computing"
+ },
+ "doi:10.34229/kca2522-9664.26.4.3": {
+  "title": "А METHOD TO IMPROVE THE QUALITY OF MULTI-CLASS CLASSIFICATION USING LLM",
+  "year": 2026,
+  "container": "KIBERNETYKA TA SYSTEMNYI ANALIZ"
+ },
+ "doi:10.15588/1607-3274-2022-3-10": {
+  "title": "MULTILINGUAL TEXT CLASSIFIER USING PRE-TRAINED UNIVERSAL SENTENCE ENCODER MODEL",
+  "year": 2022,
+  "container": "Radio Electronics, Computer Science, Control"
+ },
+ "doi:10.23939/mmc2025.03.767": {
+  "title": "Mathematical modeling of multi-label classification of job descriptions using transformer-based neural networks",
+  "year": 2025,
+  "container": "Mathematical Modeling and Computing"
+ },
+ "doi:10.15587/2706-5448.2021.237767": {
+  "title": "A comparative analysis of text data classification accuracy and speed using neural networks, Bloom filter and naive Bayes",
+  "year": 2021,
+  "container": "Technology audit and production reserves"
+ },
+ "doi:10.3390/jrfm19030170": {
+  "title": "Comparative Analysis of Ensemble Machine Learning Models for Risk-Oriented Monitoring of Military Procurement",
+  "year": 2026,
+  "container": "Journal of Risk and Financial Management"
+ },
+ "doi:10.21272/jes.2024.11(2).e1": {
+  "title": "Hierarchical Information-Extreme Machine Learning of Hand Prosthesis Control System Based on Decursive Data Structure",
+  "year": 2024,
+  "container": "Journal of Engineering Sciences"
+ },
+ "doi:10.20535/1560-8956.42.2023.278923": {
+  "title": "Система розпізнавання та аналітики проросійської пропаганди на базі моделі текстової класифікації та методів статистичної обробки даних",
+  "year": 2023,
+  "container": "Адаптивні системи автоматичного управління"
+ },
+ "doi:10.26661/2413-6549-2022-1-11": {
+  "title": "DECISION-MAKING BY THE GROUP OF EXPERTS REGARDING THE EVALUATION OF PARTICIPANTS OF STATE TENDERS",
+  "year": 2022,
+  "container": "Computer Science and Applied Mathematics"
+ },
+ "doi:10.15587/2312-8372.2012.4828": {
+  "title": "Multi-topic text document classification based on the neuro-fuzzy technologies",
+  "year": 2012,
+  "container": "Technology audit and production reserves"
+ },
+ "doi:10.23939/sisn2026.19.406": {
+  "title": "Controlled Synthesis and Hierarchical Structuring of Ukrainian Datasets",
+  "year": 2026,
+  "container": "Vìsnik Nacìonalʹnogo unìversitetu \"Lʹvìvsʹka polìtehnìka\". Serìâ Ìnformacìjnì sistemi ta merežì"
+ },
+ "doi:10.2307/4132319": {
+  "title": "Analyzing the Past to Prepare for the Future: Writing a Literature Review",
+  "year": 2002,
+  "container": "MIS Quarterly"
+ },
+ "arxiv:2510.04551": {
+  "title": "Fine-grained auxiliary learning for real-world product recommendation",
+  "year": "2025"
+ },
+ "arxiv:2510.00667": {
+  "title": "Beyond one-hot encoding? Journey into compact encoding for large multi-class segmentation",
+  "year": "2025"
+ },
+ "arxiv:2412.10182": {
+  "title": "Multi-Head Encoding for Extreme Label Classification",
+  "year": "2024"
+ },
+ "arxiv:2602.15330": {
+  "title": "A Scalable Curiosity-Driven Game-Theoretic Framework for Long-Tail Multi-Label Learning in Data Mining",
+  "year": "2026"
+ },
+ "arxiv:2601.03558": {
+  "title": "Artificial Intelligence and Skills: Evidence from Contrastive Learning in Online Job Vacancies",
+  "year": "2026"
+ },
+ "arxiv:2307.11317": {
+  "title": "XLDA: Linear Discriminant Analysis for Scaling Continual Learning to Extreme Classification at the Edge",
+  "year": "2023"
+ },
+ "arxiv:2602.14358": {
+  "title": "High Precision Audience Expansion via Extreme Classification in a Two-Sided Marketplace",
+  "year": "2026"
+ },
+ "arxiv:2511.07459": {
+  "title": "Optimizing Classification of Infrequent Labels by Reducing Variability in Label Distribution",
+  "year": "2025"
+ },
+ "arxiv:2511.07969": {
+  "title": "Unified Work Embeddings: Contrastive Learning of a Bidirectional Multi-task Ranker",
+  "year": "2025"
+ },
+ "arxiv:2606.25237": {
+  "title": "Extreme Meta-Classification for Large-Scale Zero-Shot Retrieval",
+  "year": "2026"
+ },
+ "arxiv:2607.00839": {
+  "title": "Rethinking Multi-Label Image Classification With Deep Learning: Taxonomy, Challenge, and Outlook",
+  "year": "2026"
+ },
+ "arxiv:2603.26798": {
+  "title": "Explaining, Verifying, and Aligning Semantic Hierarchies in Vision-Language Model Embeddings",
+  "year": "2026"
+ },
+ "arxiv:2410.23066": {
+  "title": "Don't Pay Attention, PLANT It: Pretraining Attention via Learning-to-Rank",
+  "year": "2024"
+ },
+ "arxiv:2302.14487": {
+  "title": "Enhancing Classification with Hierarchical Scalable Query on Fusion Transformer",
+  "year": "2023"
+ },
+ "arxiv:2603.10876": {
+  "title": "An Extreme Multi-label Text Classification (XMTC) Library Dataset: What if we took \"Use of Practical AI in Digital Libraries\" seriously?",
+  "year": "2026"
+ },
+ "arxiv:2606.11626": {
+  "title": "Adapting Vision-Language Models from Iconic to Inclusive for Multi-Label Recognition Without Labels",
+  "year": "2026"
+ },
+ "arxiv:2602.02877": {
+  "title": "A Geometry-Aware Efficient Algorithm for Compositional Entropic Risk Minimization",
+  "year": "2026"
+ },
+ "arxiv:2507.03761": {
+  "title": "Ranking-based Fusion Algorithms for Extreme Multi-label Text Classification (XMTC)",
+  "year": "2025"
+ },
+ "arxiv:2505.24840": {
+  "title": "The LLM Bottleneck: Why Open-Source Vision LLMs Struggle with Hierarchical Visual Recognition",
+  "year": "2025"
+ },
+ "arxiv:2608.20887": {
+  "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
+  "year": "2026"
+ },
+ "doi:10.1007/s10489-026-07400-0": {
+  "title": "SIAGXC: a prediction-augmented graph model on extreme multi-label classification",
+  "year": 2026,
+  "container": "Applied Intelligence"
+ },
+ "doi:10.1145/3820755.3832808": {
+  "title": "On the Transferability Between Extreme Multi-Label and Hierarchical Text Classification",
+  "year": 2026,
+  "container": "Proceedings of the 2026 ACM Symposium on Document Engineering"
+ },
+ "doi:10.1145/3690624.3709333": {
+  "title": "How Well Calibrated are Extreme Multi-label Classifiers? An Empirical Analysis",
+  "year": 2025,
+  "container": "Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1"
+ }
+}

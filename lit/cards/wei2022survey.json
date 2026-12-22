@@ -1,0 +1,41 @@
+{"key": "wei2022survey", "is_method": false, "full_text": "full",
+ "P": null, "G": null, "R": null, "W": null, "M": null, "coding_source": "stated",
+ "coding_justification": {"P": "n/a — огляд, не метод", "G": "n/a — огляд; ієрархію трактує лише як навчене дерево (hierarchical structure assumption, §2.3 p.3)", "R": "n/a — огляд", "W": "n/a — огляд; вісь Tail-label Learning (Fig. 2, p.4) ≈ наша W", "M": "n/a — огляд; лише текст, образи як напрям (§5.5, p.14)"},
+ "conflict_resolution": "Індексний abstract: 4 класи (BR, tree, embedding, deep); текст §3.1 та Fig. 2 (p.3–4): 3 архітектурні гілки; Table 7 (p.11) і Fig. 6 (p.12): 4 категорії з Deep Learning. Зафіксовано: таксономія = 3 гілки, порівняльна таблиця = 4. Індексне «multimodal 17» не відтворюється (2 входження «multi-modal», MUFIN 1 згадка); «hierarch 7» підтверджено.",
+ "hybrid": false, "hybrid_components": [], "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": true, "partition_pipeline": false,
+ "max_L": 670091, "max_L_source": "Table 6, p. 11 (Amazon-670K)",
+ "datasets": [
+  {"name": "Bibtex", "L": 159, "N": 4880, "source": "Table 6, p. 11"},
+  {"name": "Delicious", "L": 983, "N": 12920, "source": "Table 6, p. 11"},
+  {"name": "EUR-Lex", "L": 3993, "N": 15539, "source": "Table 6, p. 11"},
+  {"name": "Wiki10", "L": 30938, "N": 14146, "source": "Table 6, p. 11"},
+  {"name": "DeliciousLarge", "L": 205443, "N": 196606, "source": "Table 6, p. 11"},
+  {"name": "WikiLSHTC-325K", "L": 325056, "N": 1778351, "source": "Table 6, p. 11"},
+  {"name": "Wiki-500K", "L": 501070, "N": 1813391, "source": "Table 6, p. 11"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490499, "source": "Table 6, p. 11"}
+ ],
+ "metrics": [],
+ "complexity": {"train": "vanilla BR O(NDL); Label Pruning O(N D L̂); Parallelization O(NDL/k); Negative Sampling O(N̂ D L); Dense Feature O(N D̂ L)", "inference": "vanilla BR O(DL); Label Filter O(D L̂); Weight Pruning O(||W||_0); tree methods logarithmic in L (§3.1.3, p. 7); shortlisting O(log L) candidates (§3.1.4, p. 7)", "memory": "vanilla BR O(DL); Weight Pruning O(||W||_0); Label Pruning O(D L̂); Dense Feature O(D̂ L)", "source": "Table 4, p. 4; §3.1.3–3.1.4, p. 7"},
+ "quotes": [
+  {"text": "As far as we know, this is the first pioneer survey related to XML.", "loc": "§1.2, p. 2"},
+  {"text": "label independent assumption, low-rank assumption, and the hierarchical structure assumption", "loc": "§2.3, p. 3"},
+  {"text": "Note that the introduced XML methodologies may overlap with each other.", "loc": "§3.1.3, p. 7"},
+  {"text": "the parameters A, B, and C are set in a heuristic manner", "loc": "§4.3 Remark, p. 13"},
+  {"text": "The current propensity metrics seem to evaluate both tail labels and missing labels together", "loc": "§5.2, p. 13"},
+  {"text": "Almost existing studies in XML use text data for model evaluation", "loc": "§5.5, p. 14"},
+  {"text": "there is no ideal method that supports all the required properties", "loc": "§6, p. 14"}
+ ],
+ "sections": ["4", "5", "7.1", "7.2", "7.3", "7.8", "9", "11", "12", "13"], "tables": ["T4", "T5", "T7", "T10", "T12"],
+ "year": 2022, "code_available": null,
+ "survey": {
+  "venue_status": "arXiv preprint, v1 only (2022-10-08), 18 pp; no journal version (DBLP/OpenAlex as of 2026-09-07)",
+  "n_references": 167, "latest_ref_year": 2022,
+  "section_headings": ["1 Introduction", "1.1 Real-world Examples", "1.1.1 Recommender Systems", "1.1.2 Search Engines", "1.2 Motivation and Contribution", "1.3 Organization of the Survey", "2 An Overview of Extreme Multi-label Learning", "2.1 Problem Definition of XML", "2.2 Comparison with Other Settings", "2.3 The Challenges of XML", "3 Taxonomy of XML", "3.1 Model Architecture", "3.1.1 Binary Relevance", "3.1.2 Embedding-based methods", "3.1.3 Tree-based methods", "3.1.4 Additional Model Speedup Techniques", "3.2 The Long-Tailed Label Distribution", "3.2.1 Robust Loss Function", "3.2.2 Data Manipulation", "3.2.3 Knowledge Transfer", "3.3 Weakly Supervised XML", "4 Run Experiments in XML", "4.1 Implementations", "4.1.1 Dataset Statistics", "4.2 Commonly Used Benchmark Datasets", "4.3 Evaluation Metrics", "5 Future Research Directions", "5.1 Problems of Existing Methodologies", "5.2 The Tail Label Problem", "5.3 Weakly Supervised XML", "5.4 Modeling Label Correlations", "5.5 XML Meets Computer Vision", "6 Conclusion"],
+  "taxonomy_axes": {"primary": "challenge-driven: Volume→Model Assumption; Quantity→Tail-label Learning; Quality→Weak Supervision (Fig. 2, p. 4)", "model_architecture": ["Binary Relevance (One-vs-Rest, Speedup Training, Sparse Regularization)", "Tree-based (Instance Tree, Label Tree)", "Embedding-based (Non-linear, Linear)"], "tail_label_learning": ["Sparse Assumption", "Knowledge Transfer", "Data Manipulation (re-sampling, augmentation, label-specific feature)", "Robust Loss Function (propensity-scored, adversarial)"], "weak_supervision": ["Zero-shot", "Missing Label", "Streaming Label", "Multi-instance"], "table7_categories": ["Embedding-based", "Tree-based", "Binary Relevance", "Deep Learning"], "table7_properties": ["P1 efficiency", "P2 tail label", "P3 model size", "P4 missing label", "P5 performance (star rating)"]},
+  "methods_covered": ["AnnexML", "ExMLDS", "LEML", "DEFRAG", "W-LTLS", "SLEEC", "LdSM", "PfastreXML", "PLT", "FastXML", "SwiftXML", "CRAFTML", "DiSMEC", "Label Filters", "PD-Sparse", "PPD-Sparse", "Parabel", "ProXML", "Bonsai", "Slice", "MACH", "GLaS", "fastTextLearnTree", "XML-CNN", "AttentionXML", "LightXML", "APLC-XLNet", "X-Transformer", "XR-Linear", "XR-Transformer", "ZestXML", "MACLR", "DECAF", "SiameseXML", "Astec", "ECLARE", "GalaXC", "HOMER", "LTLS", "REML", "PECOS", "NGAME", "GROOV", "EAGLE", "MALTOR", "MUFIN"],
+  "covers": {"scale": true, "hierarchy_given_taxonomy": false, "hierarchy_learned_tree": true, "tail": true, "multimodal": "future-direction only (§5.5, p. 14; MUFIN 1 mention)", "llm": false, "hybrid_as_class": false, "dual_encoder": "mentioned via SiameseXML/ANNS shortlisting (§3.1.4), not a class", "critiques_evaluation": true},
+  "term_counts": {"tail": 95, "hierarch": 7, "taxonom": 6, "multi-modal": 2, "LLM": 0, "propensity": 15, "tree": 59, "hybrid": 0, "HOMER": 1},
+  "metrics_discussed": ["P@k", "nDCG@k", "PSP@k", "PSnDCG@k", "coverage (own adaptation)", "MALTOR variable-length prediction"],
+  "evaluation_critique": "propensity A,B,C heuristic (§4.3 Remark, p. 13); P@k vs PSP@k cannot be simultaneously optimized (§5.2, p. 13); propensity metrics conflate tail and missing labels (Schultheis [151], §5.2, p. 13) → propose head/body/tail partitioned evaluation"
+ },
+ "notes": "Огляд, не метод. Для T4: масштаб ✓, хвіст ✓, ієрархія ✗ (лише навчені дерева; задані таксономії — 0), модальність ~ (напрям), LLM ✗, гібриди ✗ (перетин визнано на Fig. 4, p. 7); 167 джерел, останній рік 2022. Для T5: осі = виклик (Volume/Quantity/Quality) × {model assumption, tail mechanism, weak supervision}; немає осей R і G=given. Для T10: Table 6 (8 колекцій, Amazon-3M відсутній). Для T12: PSP/PSnDCG бачать рідкісність, tree-distance — ніде; пропозиція coverage. Для T7: Table 4. Числових результатів не звіряє (T13 не живить)."}

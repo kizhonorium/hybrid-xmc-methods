@@ -1,0 +1,82 @@
+{
+ "key": "jain2019slice",
+ "is_method": true,
+ "full_text": "full",
+ "P": "learned-index",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Stated: no label partition; an HNSW index is built over the per-label generative parameters µ_l+ 'rather than over the training points x_i' (§3) and used for negative sampling in training and label shortlisting at prediction.",
+  "G": "The HNSW proximity graph over µ_l+ (means of each label's positive points, estimated from data) is a data-derived structure; no taxonomy.",
+  "R": "Stated: the index only shortlists — negatives N_l^µ for training and O(log L) candidates S(x) at prediction (§3); it does not enter loss (1).",
+  "W": "No explicit tail mechanism; the generative component is motivated by tail labels ('generative model will work better for tail labels', §3) and PSP gains are reported in the supplement (§4), but no reweighting/propensity/augmentation/label-features/transfer.",
+  "M": "Text queries in dense deep features (D=64) and text benchmarks with XML-CNN features (§4)."
+ },
+ "conflict_resolution": "Hints conflicted: partition-ann ⟨none,none⟩ vs xmc-classic ⟨learned-index,learned⟩ vs xmc-tree-hybrid ⟨learned-index,none⟩. Text (§3): HNSW is built over one vector per label (µ_l+), not over training points → P=learned-index; graph estimated from data → G=learned. The partition-ann note 'the ANN graph indexes training points' describes the kNN-HNSW baseline, not Slice. Prediction-time shortlisting via HNSW is confirmed (S(x)={l: µ_l+ ∈ ANNS(x)}, O(D log L)).",
+ "hybrid": true,
+ "hybrid_components": [
+  "ann",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 101135892,
+ "max_L_source": "Table 1, RS-101M: 101,135,892 labels, 240,754,546 training points (proprietary Bing logs); title/abstract '100 million labels'",
+ "datasets": [
+  {"name": "EURLex-4K", "L": 3956, "N": 11585, "source": "Table 1"},
+  {"name": "RS-19K (proprietary)", "L": 19450, "N": 739563, "source": "Table 1"},
+  {"name": "Wikipedia-500K", "L": 501070, "N": 1646302, "source": "Table 1 (N differs from XC Repository 1,813,391)"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490449, "source": "Table 1"},
+  {"name": "RS-2M (proprietary)", "L": 1944958, "N": 37178983, "source": "Table 1"},
+  {"name": "RS-33M (proprietary)", "L": 33104673, "N": 133263449, "source": "Table 1"},
+  {"name": "RS-101M (proprietary)", "L": 101135892, "N": 240754546, "source": "Table 1"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (Slice-s)", "value": 37.77, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (Slice-s, |S|=2000)", "value": 38.10, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (DiSMEC-s)", "value": 37.60, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (Parabel)", "value": 33.93, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (SLEEC)", "value": 18.77, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (kNN-HNSW)", "value": 31.44, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "Training time h (Slice-s)", "value": 1.92, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "Training time h (DiSMEC-s)", "value": 788.84, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "Test time ms/point (Slice-s)", "value": 3.49, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "Test time ms/point (DiSMEC-s)", "value": 429, "dataset": "Amazon-670K", "source": "Table 2"},
+  {"metric": "P@1 (Slice-s)", "value": 59.89, "dataset": "Wikipedia-500K", "source": "Table 2"},
+  {"metric": "P@1 (Slice-s, |S|=2000)", "value": 62.62, "dataset": "Wikipedia-500K", "source": "Table 2"},
+  {"metric": "P@1 (DiSMEC-s)", "value": 63.70, "dataset": "Wikipedia-500K", "source": "Table 2"},
+  {"metric": "P@1 (Parabel)", "value": 59.34, "dataset": "Wikipedia-500K", "source": "Table 2"},
+  {"metric": "P@1 (Slice-s)", "value": 77.72, "dataset": "EURLex-4K", "source": "Table 2"},
+  {"metric": "P@1 (Slice-s)", "value": 25.59, "dataset": "RS-2M", "source": "Table 3"},
+  {"metric": "P@1 (Parabel)", "value": 16.25, "dataset": "RS-2M", "source": "Table 3"},
+  {"metric": "P@1 (Slice-s)", "value": 16.99, "dataset": "RS-33M", "source": "Table 4"},
+  {"metric": "P@1 (Slice-s)", "value": 5.08, "dataset": "RS-101M", "source": "Table 4"},
+  {"metric": "P@1 (Slice-Generative)", "value": 2.45, "dataset": "RS-101M", "source": "Table 4"},
+  {"metric": "Training time min: HNSW / negatives / classifiers", "value": "425 / 40.05 / 84.10", "dataset": "RS-101M", "source": "Table 4"},
+  {"metric": "Model size GB (Slice-s)", "value": 103.17, "dataset": "RS-101M", "source": "Table 4"},
+  {"metric": "Prediction ms/point: shortlist / final", "value": "2.95 / 1.05 (text §4: 1.95)", "dataset": "RS-101M", "source": "Table 4; §4"},
+  {"metric": "Online trigger coverage / suggestion density / success rate (relative %)", "value": "+52.01 / +33.0 / +2.62", "dataset": "Bing production", "source": "Table 7"}
+ ],
+ "complexity": {
+  "train": "O(N D log L) total: O(N D log L) for µ_l+ + O(L D log L) HNSW build + O(N D log L) negative selection + O(N D log L) optimisation (§3); embarrassingly parallel per label, O((N/L) log L) points per classifier over the network; RS-101M ≈9 h distributed (HNSW 7 h on 32 cores; classifiers 84 min on 100×10 cores) (§4)",
+  "inference": "HNSW shortlist of O(log L) labels in O(D log L), then |S| dot products; RS-101M 2.95 ms shortlist + ~1–2 ms scoring, '<5 ms per test point' (§4, Table 4); Amazon-670K 3.49 ms vs DiSMEC 429 ms (Table 2)",
+  "memory": "Model 103.17 GB on RS-101M, 43.77 GB on RS-33M (Table 4)",
+  "source": "§3, §4, Tables 2, 4"
+ },
+ "quotes": [
+  {"text": "reducing the training and prediction times from linear to logarithmic in the number of labels", "loc": "Abstract"},
+  {"text": "carrying out ANNS over the generative model parameters µl+ rather than over the training points", "loc": "§3"},
+  {"text": "Parabel's tree cannot be learnt accurately in low-dimensions", "loc": "§3"},
+  {"text": "Slice's performance gains arose from the accurate prediction of many tail labels", "loc": "§4"}
+ ],
+ "sections": ["5", "6", "7.1", "7.2", "7.3", "7.6", "7.8", "8.3", "9", "11", "12"],
+ "tables": ["T6", "T7", "T10", "T12", "T13"],
+ "year": 2019,
+ "code_available": true,
+ "notes": "Reference instance for P=learned-index via a non-parametric ANN graph over label parameters; ancestor of DeepXML/NGAME/ASTRA. Argues label trees (Parabel) fail on low-dimensional dense features (−15 %). Uses PSP as 'more suitable' tail metric (supplement). Internal discrepancy t_y 1.05 (Table 4) vs 1.95 ms (§4). Wikipedia-500K N=1,646,302 differs from repository. Code: [21]."
+}

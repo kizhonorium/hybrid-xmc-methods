@@ -1,0 +1,290 @@
+{
+ "key": "mittal2021decaf",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Shortlister S = {C, H} with C 'a balanced clustering of the L labels' into K clusters (§3, p. 3); built by balanced hierarchical binary clustering of label centroids for 17 levels, 'The hierarchy itself is discarded' (§3.1, p. 4) → flat disjoint partition with K = 2^17 (2^15 for 131K); ensemble of 3 instances re-clusters independently from Module II on (p. 5).",
+  "G": "Clusters learned from document centroids c_l = Σ_{i:y_il=+1} x_i (Module I) and re-learned from E x_i (Module II), p. 4; no external taxonomy — 'Incorporating other forms of label metadata, such as label hierarchies, could also lead to further gains' (§3, p. 3).",
+  "R": "Partition defines training targets of meta-classifiers (ỹ_im=+1 if any label of cluster m is positive; Modules I–II, p. 4) and the inference score factorises as s_l = σ(⟨w_l,x̂⟩)·σ(⟨h_m,x̂⟩) (p. 4) — a two-level PLT with fanout 2^17, same class as AttentionXML/PECOS (rubric R=2). Secondary R=1: in Module IV the frozen shortlister only restricts the terms of the structure-blind logistic loss L̃(Θ|S) (p. 4). Index hint gave R=1.",
+  "W": "Per-label classifier w_l = C_L(ẑ_l1, ẑ_l2) built from the label-text embedding ẑ_l1 = E_L(z_l) plus refinement vector (Fig. 3, p. 3); collaborative learning via shared tokens 'especially benefits tail labels' (§1, p. 1); Fig. 4 quantile analysis (p. 6) shows largest gains in tail bins; no reweighting/propensity in the loss.",
+  "M": "Short-text product/webpage titles and long-text counterparts (Table 7, p. 13)."
+ },
+ "conflict_resolution": "Index hint (xmc-tree-hybrid) R=1 → re-coded R=2 because the partition fixes meta-classifier training targets and the product-form scoring (shallow PLT), with R=1 as the secondary role in Module IV — flagged for the coding pass. max_L: index 1,300,000 (abstract) → Table 7 gives 1,305,265 public (LF-AmazonTitles-1.3M) and 1,640,898 proprietary (LF-P2PTitles-2M); max_L takes the proprietary maximum.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 1640898,
+ "max_L_source": "Table 7, p. 13 (LF-P2PTitles-2M, proprietary Bing; largest public = LF-AmazonTitles-1.3M, 1,305,265)",
+ "datasets": [
+  {
+   "name": "LF-AmazonTitles-131K",
+   "L": 131073,
+   "N": 294805,
+   "source": "Table 7, p. 13",
+   "tail_share": "avg 5.15 points per label; share <5 not printed"
+  },
+  {
+   "name": "LF-WikiSeeAlsoTitles-320K",
+   "L": 312330,
+   "N": 693082,
+   "source": "Table 7, p. 13",
+   "tail_share": "avg 4.68 points per label"
+  },
+  {
+   "name": "LF-WikiTitles-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 7, p. 13"
+  },
+  {
+   "name": "LF-AmazonTitles-1.3M",
+   "L": 1305265,
+   "N": 2248619,
+   "source": "Table 7, p. 13",
+   "tail_share": "avg 38.24 points per label"
+  },
+  {
+   "name": "LF-Amazon-131K (long text)",
+   "L": 131073,
+   "N": 294805,
+   "source": "Table 7, p. 13"
+  },
+  {
+   "name": "LF-WikiSeeAlso-320K (long text)",
+   "L": 312330,
+   "N": 693082,
+   "source": "Table 7, p. 13"
+  },
+  {
+   "name": "LF-Wikipedia-500K (long text)",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 7, p. 13"
+  },
+  {
+   "name": "LF-P2PTitles-300K (proprietary, Bing)",
+   "L": 300000,
+   "N": 1366429,
+   "source": "Table 7, p. 13"
+  },
+  {
+   "name": "LF-P2PTitles-2M (proprietary, Bing)",
+   "L": 1640898,
+   "N": 2539009,
+   "source": "Table 7, p. 13"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "PSP@1 (DECAF; Astec 29.22)",
+   "value": 30.85,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@5 (DECAF; Astec 39.49)",
+   "value": 41.42,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "P@1 (DECAF; Astec 37.12)",
+   "value": 38.4,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "P@5 (DECAF)",
+   "value": 18.65,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@1 (DECAF; Astec 13.69)",
+   "value": 16.73,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@5 (DECAF; Astec 17.50)",
+   "value": 21.01,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "P@1 (DECAF; Astec 22.72)",
+   "value": 25.14,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@1 (DECAF; Astec 21.47; PfastreXML 28.71)",
+   "value": 22.07,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@5 (DECAF; PfastreXML 32.51)",
+   "value": 29.3,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "P@1 (DECAF; Astec 48.82; Bonsai 47.87)",
+   "value": 50.67,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "P@5 (DECAF)",
+   "value": 40.35,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "Prediction time GPU ms (CPU 1.73; AttentionXML 29.53)",
+   "value": 0.16,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 1, p. 5"
+  },
+  {
+   "metric": "PSP@1 (DECAF; Astec 32.75)",
+   "value": 36.65,
+   "dataset": "LF-P2PTitles-2M",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "P@1 (DECAF; Astec 36.34)",
+   "value": 40.27,
+   "dataset": "LF-P2PTitles-2M",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "C@20 label coverage (DECAF; Astec 95.3)",
+   "value": 93.08,
+   "dataset": "LF-P2PTitles-2M",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "P@1 (DECAF; AttentionXML 82.73 on non-standard version; Bonsai 70.56)",
+   "value": 73.96,
+   "dataset": "LF-Wikipedia-500K",
+   "source": "Table 10, p. 15-16"
+  },
+  {
+   "metric": "PSP@1 (DECAF; AttentionXML 34.00; Bonsai 28.18)",
+   "value": 32.13,
+   "dataset": "LF-Wikipedia-500K",
+   "source": "Table 10, p. 15-16"
+  },
+  {
+   "metric": "P@1 (DECAF; Bonsai 40.97)",
+   "value": 44.21,
+   "dataset": "LF-WikiTitles-500K",
+   "source": "Table 10, p. 15-16"
+  },
+  {
+   "metric": "PSP@1 with Parabel shortlist instead of S (DECAF 30.85; +HNSW 29.55)",
+   "value": 24.88,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 8"
+  },
+  {
+   "metric": "R@20 with Parabel shortlist (+HNSW 48.82)",
+   "value": 39.36,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 8"
+  },
+  {
+   "metric": "PSP@1 Parabel + label-text metadata (vanilla 9.24)",
+   "value": 12.96,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "Shortlist recall at ≈100 labels (%)",
+   "value": 85,
+   "dataset": "training set",
+   "source": "§3.1, p. 4 (Fig. 6)"
+  }
+ ],
+ "complexity": {
+  "train": "OvA training O(N D L) → O(N D log L) via shortlist (§1, p. 2); per mini-batch O(M D² log² L) (App. A.2, p. 12); label clustering O(L D log K) (App. A.2, p. 12); 1-week timeout, single V100 (§4, p. 5)",
+  "inference": "O(K D) with K = 2^17 clusters (App. A.2, p. 11); 0.16 ms GPU / 1.73 ms CPU on 1.3M labels (Table 1, p. 5); up to 22x faster than deep XML (Abstract)",
+  "memory": "not reported as a formula; model size column in Table 10 (supplementary) not extracted",
+  "source": "§1, p. 2; §3.1, p. 4; App. A.2, pp. 11–12; Table 1, p. 5"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none within an instance (flat balanced partition into K clusters); ensemble of 3 instances re-clusters independently from Module II (p. 5)",
+  "similarity_source": "document centroids per label c_l = Σ x_i (raw TF-IDF, Module I) then Σ E x_i with learned token embeddings (Module II); chosen over label-text vectors z_l which 'contain information from only a handful of tokens' (§3.1, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced hierarchical binary clustering (Parabel routine) for 17 levels → K = 2^17 equal-size clusters; hierarchy discarded (§3.1, p. 4); beam B chosen for >85% training recall (§4, p. 6)",
+  "overlap_degree_m": "1 per instance (3 instances in ensemble)",
+  "build_cost": "O(L D log K) clustering + O(N K D) shortlist retrieval (App. A.2, p. 12)",
+  "tail_effect": "large fanout gives higher recall at small shortlist length; replacing S by a Parabel-style small-fanout shortlist drops PSP@1 30.85→24.88 and R@20 48.82→39.36 on LF-AmazonTitles-131K (Table 5, p. 8); label-text classifiers give largest P@5 gains in the rarest quantile bins (Fig. 4, p. 6)"
+ },
+ "quotes": [
+  {
+   "text": "they largely ignore label metadata such as textual descriptions of the labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "The hierarchy itself is discarded and each resulting cluster is now treated as a meta-label",
+   "loc": "§3.1, p. 4"
+  },
+  {
+   "text": "other forms of label metadata, such as label hierarchies, could also lead to further gains",
+   "loc": "§3, p. 3"
+  },
+  {
+   "text": "a massive fanout of K = 2^17 ≈ 130K clusters",
+   "loc": "§4, p. 7"
+  },
+  {
+   "text": "gains were more prominent on the data-scarce tail-labels",
+   "loc": "§4, p. 7"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.5",
+  "7.8",
+  "8.3",
+  "8.5",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "First of the Varma-group 'label features' line (DECAF → ECLARE → GalaXC → SiameseXML/NGAME → DEXA → OAK). Label graph/hierarchy NOT used — clusters come from document centroids, not from any taxonomy or co-occurrence graph. Flat partition with fanout K=2^17 built by a Parabel-style balanced binary tree whose hierarchy is thrown away. Tail advantage is not universal: PfastreXML beats DECAF on PSP@1/PSP@5 on LF-AmazonTitles-1.3M (Table 1). AttentionXML's Wikipedia-500K numbers in Table 10 are on a non-standard dataset version. GLaS excluded from comparison for lack of public code (§4, p. 5). L_unit: leaves (flat label set).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "Incorporating other forms of label metadata, such as label hierarchies, could also lead to further gains",
+   "new": "other forms of label metadata, such as label hierarchies, could also lead to further gains"
+  }
+ ]
+}

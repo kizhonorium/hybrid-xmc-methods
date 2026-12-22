@@ -1,0 +1,78 @@
+{
+ "key": "dong2020learning",
+ "is_method": true,
+ "full_text": "full",
+ "P": "learned-index",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "The index — a balanced partition of the k-NN graph (KaHIP) plus a learned classifier that routes any point/query to a bin — is learned end-to-end from data (§1.1, p. 2; Alg. 1, p. 6); bins themselves are disjoint (each point in one bin M(p)), overlap only via T-probe on the query side (p. 5).",
+  "G": "Structure derived from the dataset's k-NN graph; no external taxonomy of the items exists or is used (SIFT/GloVe/MNIST); contrasted with 'classic, data-oblivious LSH' (Abstract, p. 1).",
+  "R": "Speed index only: candidates from T predicted bins; the classifier's cross-entropy targets the partition, not the downstream task.",
+  "W": "No notion of item frequency or tail.",
+  "M": "GloVe word embeddings (1.2M×100), SIFT (1M×128), MNIST (60K×784) (§4, p. 7); modality-agnostic vectors."
+ },
+ "conflict_resolution": "Index hint ⟨learned-index, learned, 1, none⟩ matches; clarified for T9 that bins are disjoint and 'learned' covers both the graph partition and the router. '2.3× fewer candidates' (§1.1, p. 3) equals the 2.308 ratio in Fig. 3 (p. 9). Text is arXiv v4 (21 pp. with appendix); pages follow the manuscript.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": true,
+ "max_L": null,
+ "max_L_source": "not a classification task; datasets ≤ 1.2M points (§4, p. 7); max number of bins m = 65,536 (two levels × 256, §4.1, p. 8); billion scale left as future work (§1.1, p. 3)",
+ "datasets": [
+  {"name": "SIFT", "L": null, "N": 1000000, "source": "§4, p. 7 (d=128, 10,000 queries)"},
+  {"name": "GloVe (normalised)", "L": null, "N": 1200000, "source": "§4, p. 7 (d=100, 10,000 queries)"},
+  {"name": "MNIST (Appendix A)", "L": null, "N": 60000, "source": "§4, p. 7 (d=784, 10,000 queries)"}
+ ],
+ "metrics": [
+  {"metric": "Largest ratio of k-means candidates to Neural LSH candidates at equal 10-NN accuracy ≥0.85 (avg / 0.95-quantile), one level 16 bins", "value": "1.745 / 2.125", "dataset": "GloVe", "source": "Fig. 3 (table), p. 9"},
+  {"metric": "same, one level 256 bins", "value": "1.491 / 1.752", "dataset": "GloVe", "source": "Fig. 3, p. 9"},
+  {"metric": "same, two levels 16 bins", "value": "2.176 / 2.308", "dataset": "GloVe", "source": "Fig. 3, p. 9"},
+  {"metric": "same, two levels 256 bins (k-means at 2nd level)", "value": "1.241 / 1.154", "dataset": "GloVe", "source": "Fig. 3, p. 9"},
+  {"metric": "same, one level 16 bins", "value": "1.031 / 1.240", "dataset": "SIFT", "source": "Fig. 3, p. 9"},
+  {"metric": "same, one level 256 bins", "value": "1.047 / 1.348", "dataset": "SIFT", "source": "Fig. 3, p. 9"},
+  {"metric": "same, two levels 16 bins", "value": "1.113 / 1.306", "dataset": "SIFT", "source": "Fig. 3, p. 9"},
+  {"metric": "same, two levels 256 bins (k-means at 2nd level)", "value": "1.182 / 1.192", "dataset": "SIFT", "source": "Fig. 3, p. 9"},
+  {"metric": "Extra candidates required by k-means: avg / 0.95-quantile", "value": "up to +117% / +130% (GloVe); +18% / +34% (SIFT)", "dataset": "GloVe, SIFT", "source": "§4.2, p. 9"},
+  {"metric": "Fewer candidates in the high-accuracy regime (headline)", "value": "up to 2.3×", "dataset": "GloVe", "source": "§1.1, p. 3"},
+  {"metric": "Neural LSH model size (equivalent number of stored points) vs k-means ≤256", "value": "≈5700 (SIFT) / ≈7100 (GloVe)", "dataset": "SIFT, GloVe", "source": "§4.2, p. 9"},
+  {"metric": "Preprocessing time for 10^6 points", "value": "several hours", "dataset": "—", "source": "§1.1, p. 3"}
+ ],
+ "complexity": {
+  "train": "k-NN graph construction + balanced graph partitioning with KaHIP (local search capped at 2000 iterations, §4.1, p. 8) + classifier training (Adam, <20 epochs); 'several hours' for 10^6 points (§1.1, p. 3); no closed form; billion scale needs approximate k-NN graphs and faster partitioners (future work, p. 3)",
+  "inference": "one forward pass of a small network (top level b=3 blocks, s=512; second level b=2, s=390) to rank bins, then scan the T most likely bins (§2, p. 5; §4.1, p. 8); reported as number of candidates (avg and 0.95-quantile), not wall-clock (§4, p. 7)",
+  "memory": "model ≈ 5700 (SIFT) / 7100 (GloVe) points-equivalent vs ≤256 centroids for k-means (§4.2, p. 9); partition-based index stores each point once",
+  "source": "§1.1, p. 3; §2, p. 5; §4.1–4.2, pp. 8–9"
+ },
+ "index_scheme": {
+  "index_type": "learned partition: balanced k-NN-graph cut (KaHIP) + neural/logistic router; optional two-level hierarchy",
+  "disjoint": true,
+  "overlap_mechanism": "query-side only: T-probe over the router's predicted bin distribution, trained with soft labels from S nearest neighbours (§2, pp. 5–6)",
+  "similarity_source": "edges of the Euclidean k-NN graph (k=10 or 50) → minimum balanced cut; objective = fraction of k-NN edges kept (§1.1, p. 2; §2, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "explicit: |R(p)| ≤ (1+η)·n/m enforced by the graph partitioner (§2, p. 4); empirically 0.95-quantile ≈ average number of candidates (§4.2, p. 9)",
+  "overlap_degree_m": "1 (database); T on the query side",
+  "build_cost": "k-NN graph + KaHIP + training: several hours for 10^6 points (§1.1, p. 3)",
+  "tail_effect": "not studied; with very small bins (two levels × 256) the neural router overfits and k-means is used instead, where the gain is smallest (1.15–1.24, Fig. 3, p. 9)"
+ },
+ "quotes": [
+  {"text": "reducing the problem to balanced graph partitioning followed by supervised classification", "loc": "Abstract, p. 1"},
+  {"text": "consistently outperform partitions found by quantization-based and tree-based methods as well as classic, data-oblivious LSH", "loc": "Abstract, p. 1"},
+  {"text": "the average k-NN accuracy is exactly equal to the fraction of edges of the k-NN", "loc": "§1.1, p. 2"},
+  {"text": "For the current experiments (datasets of size 10^6 points), preprocessing takes several hours", "loc": "§1.1, p. 3"},
+  {"text": "it does not directly favor balanced partitions", "loc": "§4.2, p. 9 (on k-means)"}
+ ],
+ "sections": ["3.6", "5", "6", "8.5"],
+ "tables": ["T6", "T7", "T9"],
+ "year": 2020,
+ "code_available": null,
+ "notes": "Infrastructure/algorithmic paper (learned space partition for ANN), not an XMC method: multilabel=false, max_L=null. Purest form of P=learned-index: balanced k-NN-graph cut (KaHIP, imbalance η) + learned router with multi-probe and soft labels; disjoint bins; explicit balance; similarity source = k-NN graph edges (index objective optimised directly, unlike k-means reconstruction). Uses NO given structure of the items. Scale only 10^6 (hours of preprocessing); 10^9 is future work. Three-way contrast for T5: data-oblivious LSH / unsupervised (k-means, PCA/RP trees) / supervised (Neural LSH). Text = arXiv v4; pages are manuscript pages."
+}

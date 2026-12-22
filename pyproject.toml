@@ -1,0 +1,84 @@
+[project]
+name = "hybrid-xmc-methods"
+version = "1.0.0"
+description = "Search, selection and coding pipeline behind a survey of hybrid methods for extreme multi-label classification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.1",
+    "mypy>=1.14",
+    "ruff>=0.9",
+]
+
+[tool.uv]
+# The repository holds standalone scripts, not an installable package.
+package = false
+
+[tool.black]
+line-length = 80
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "A",    # flake8-builtins: no shadowing of built-in names
+    "ANN",  # flake8-annotations: type annotations on every function
+    "ARG",  # flake8-unused-arguments
+    "B",    # flake8-bugbear: likely bugs and design problems
+    "BLE",  # flake8-blind-except: no catch-all except clauses
+    "C4",   # flake8-comprehensions
+    "D",    # pydocstyle, Google convention (see below)
+    "E",    # pycodestyle errors (PEP 8)
+    "ERA",  # eradicate: no commented-out code
+    "F",    # pyflakes
+    "I",    # isort, Google import order (see below)
+    "ISC",  # flake8-implicit-str-concat
+    "N",    # pep8-naming
+    "PIE",  # flake8-pie: unnecessary code
+    "PLC",  # pylint conventions
+    "PLE",  # pylint errors
+    "PLW",  # pylint warnings
+    "RET",  # flake8-return
+    "RSE",  # flake8-raise
+    "RUF",  # ruff-specific rules
+    "SIM",  # flake8-simplify
+    "UP",   # pyupgrade
+    "W",    # pycodestyle warnings (PEP 8)
+]
+ignore = [
+    # Parsed JSON documents are dynamically typed; `Any` is the honest
+    # annotation for them.
+    "ANN401",
+    # Ukrainian text in strings, docstrings and comments is data of the
+    # survey (figure labels, source descriptions), not a typo of a Latin
+    # letter.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+# Google Python Style Guide, section 3.13: one import per line, sorted by
+# the full module path regardless of the import form.
+force-single-line = true
+force-sort-within-sections = true
+order-by-type = false
+single-line-exclusions = ["collections.abc", "typing", "typing_extensions"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+files = ["scripts", "webapp"]

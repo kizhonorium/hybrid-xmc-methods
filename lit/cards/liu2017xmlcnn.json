@@ -1,0 +1,155 @@
+{
+ "key": "liu2017xmlcnn",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Flat output layer with 'binary cross-entropy over all labels' (index: abstract) — no partition of the label space.",
+  "G": "No taxonomy or learned label structure (index: abstract).",
+  "R": "No structure enters training; canonical R=0 reference point of deep XMC before AttentionXML/X-Transformer re-introduced label trees (index: description_uk).",
+  "W": "No reweighting or propensity mechanism stated.",
+  "M": "Text: Wikipedia, Amazon, EUR-Lex collections (index: abstract; secondary tables)."
+ },
+ "conflict_resolution": "Index hint ⟨none, none, 0, none, text⟩ agrees with the abstract; no conflict. max_L: index 670,000 (abstract 'up to 670,000'); exact 670,091 known only from the standard Amazon-670K statistics in sibling cards (jiang2021lightxml Table 2, p. 6), so 670000 is kept with abstract as source.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 670000,
+ "max_L_source": "index: abstract ('number of labels is up to 670,000'); own dataset table not verified; standard Amazon-670K has 670,091 labels (jiang2021lightxml, Table 2, p. 6)",
+ "datasets": [
+  {
+   "name": "Eurlex-4K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": null,
+   "N": null,
+   "source": "secondary: chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": null,
+   "N": null,
+   "source": "index: abstract ('over 2 million documents and 500,000 labels'); secondary: wydmuch2018extremetext, Table 1, p. 9"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": null,
+   "N": null,
+   "source": "index: abstract ('up to 670,000'); secondary: wydmuch2018extremetext, Table 1, p. 9; jiang2021lightxml, Table 3, p. 6"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (XML-CNN, secondary; AttentionXML 87.12)",
+   "value": 75.32,
+   "dataset": "Eurlex-4K",
+   "source": "chang2020xtransformer, Table 3, p. 7 (from AttentionXML [32, Table 3])"
+  },
+  {
+   "metric": "P@5 (XML-CNN, secondary)",
+   "value": 49.21,
+   "dataset": "Eurlex-4K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (XML-CNN, secondary)",
+   "value": 81.41,
+   "dataset": "Wiki10-31K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (XML-CNN, secondary)",
+   "value": 93.26,
+   "dataset": "AmazonCat-13K",
+   "source": "chang2020xtransformer, Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (XML-CNN, secondary; Parabel 66.12; DiSMEC 70.20)",
+   "value": 59.85,
+   "dataset": "Wiki-500K",
+   "source": "wydmuch2018extremetext, Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XML-CNN, secondary)",
+   "value": 29.81,
+   "dataset": "Wiki-500K",
+   "source": "wydmuch2018extremetext, Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XML-CNN, secondary; Parabel 41.59; DiSMEC 45.37)",
+   "value": 35.39,
+   "dataset": "Amazon-670K",
+   "source": "wydmuch2018extremetext, Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XML-CNN, secondary)",
+   "value": 32.64,
+   "dataset": "Amazon-670K",
+   "source": "wydmuch2018extremetext, Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XML-CNN, AttentionXML re-run, secondary)",
+   "value": 33.41,
+   "dataset": "Amazon-670K",
+   "source": "jiang2021lightxml, Table 3, p. 6; liang2024mhe, Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (XML-CNN, AttentionXML re-run, secondary)",
+   "value": 27.42,
+   "dataset": "Amazon-670K",
+   "source": "jiang2021lightxml, Table 3, p. 6"
+  }
+ ],
+ "complexity": {
+  "train": "full output layer over all L labels with a hidden bottleneck layer between features and outputs (index: abstract); no numbers available",
+  "inference": "full scoring of all L labels (flat OvA head)",
+  "memory": "bottleneck reduces output parameters from L×d to L×h + h×d (mechanism per abstract; sizes not available)",
+  "source": "index: abstract"
+ },
+ "quotes": [],
+ "sections": [
+  "5",
+  "7.4",
+  "7.8",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2017,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card from lit/index.json (abstract, notes, description_uk) and secondary tables (chang2020xtransformer Table 3 p. 7; jiang2021lightxml Table 3 p. 6; wydmuch2018extremetext Table 1 p. 9; liang2024mhe Table 2 p. 8); no facts entries. First deep XMTC model: CNN + dynamic max-pooling + bottleneck hidden layer + BCE over all labels (R=0 reference). T13: two different XML-CNN result sets circulate — Wiki-500K 59.85/29.81 and Amazon-670K 35.39/32.64 (extremeText, likely from the original paper) vs Amazon-670K 33.41/30.00/27.42 and 'not scalable on Wiki-500K' (AttentionXML re-run, inherited by X-Transformer/LightXML/MHE). Architecture details, own dataset table (RCV1 membership unverified) and code availability not verified. || [2026-09-15 verify] Парафраз(и), не дослівна цитата (немає повного тексту для звірки), перенесено з quotes: «number of labels is up to 670,000» (index: notes (OpenAlex abstract paraphrase, not verified against the original))",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_to_paraphrase_note",
+   "moved": "«number of labels is up to 670,000» (index: notes (OpenAlex abstract paraphrase, not verified against the original))"
+  }
+ ]
+}

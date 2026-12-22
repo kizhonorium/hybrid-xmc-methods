@@ -1,0 +1,172 @@
+{
+ "key": "kosmopoulos2015evaluation",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a classifier (evaluation-measure study); no label-space partitioning involved",
+  "G": "all measures presuppose a given class hierarchy, tree or DAG (§2.1, Fig. 1)",
+  "R": "not a learner; measures are post-hoc, no training role",
+  "W": "no measure contains a class-frequency term; Table 10 reports 7.2 train instances per category on DBpedia Large but rarity is not modelled",
+  "M": "text (DMOZ, DBpedia/Wikipedia, LSHTC2/3)"
+ },
+ "conflict_resolution": "No taxonomy hints. Index max_L=null → 325,056 from Table 10 (p. 31, DBpedia Large #cats). Index doubted the existence of an arXiv preprint — the text read IS arXiv:1306.6802v2 (1 Jul 2013); page numbers refer to the preprint (1–40), not DMKD 29(3):820–865. Year kept 2015 per journal volume (Crossref issued 2014 online). Index abstract names LCA measures only — the paper proposes TWO measures: MGIA (pair-based) and LCA-P/R/F (set-based).",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": null,
+ "max_L": 325056,
+ "max_L_source": "Table 10, p. 31 (arXiv v2): DBpedia Large '#cats' = 325,056 (L_unit: categories; inner-node predictions allowed for DBpedia Large, p. 37)",
+ "datasets": [
+  {
+   "name": "DMOZ (LSHTC2, tree)",
+   "L": 27875,
+   "N": 394756,
+   "source": "Table 10, p. 31 (test 104,263; multi-label factor 1.0239; 14.16 train inst/cat)",
+   "depth": 5,
+   "tail_share": null
+  },
+  {
+   "name": "DBpedia Small (LSHTC2, DAG)",
+   "L": 36504,
+   "N": 456886,
+   "source": "Table 10, p. 31 (test 81,262; multi-label factor 1.8596; 12.5 train inst/cat)",
+   "depth": 10,
+   "tail_share": null
+  },
+  {
+   "name": "DBpedia Large (LSHTC3, DAG)",
+   "L": 325056,
+   "N": 2365436,
+   "source": "Table 10, p. 31 (test 452,167; multi-label factor 3.2614; 7.2 train inst/cat)",
+   "depth": 14,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Number of datasets",
+   "value": 3,
+   "dataset": "n/a",
+   "source": "§4.1, Table 10, p. 31"
+  },
+  {
+   "metric": "Train instances per category (tail proxy)",
+   "value": 7.2,
+   "dataset": "DBpedia Large",
+   "source": "Table 10, p. 31"
+  },
+  {
+   "metric": "Train instances per category",
+   "value": 14.16,
+   "dataset": "DMOZ",
+   "source": "Table 10, p. 31"
+  },
+  {
+   "metric": "Multi-label factor",
+   "value": 3.2614,
+   "dataset": "DBpedia Large",
+   "source": "Table 10, p. 31"
+  },
+  {
+   "metric": "Maximum hierarchy depth",
+   "value": 14,
+   "dataset": "DBpedia Large",
+   "source": "Table 10, p. 31"
+  },
+  {
+   "metric": "Number of measures compared in Table 9",
+   "value": 5,
+   "dataset": "n/a (GIE, MGIA, F_H, l_Δ, F_LCA)",
+   "source": "Table 9, p. 29"
+  }
+ ],
+ "complexity": null,
+ "metric_profile": {
+  "families": {
+   "pair-based": "cost κ_ij per (predicted, true) pair; pairing solved as a minimum-cost flow network (§2.3.1, Fig. 3); members: Dekel 2004 tree-induced error, Sun & Lim 2001, GIE (LSHTC2), proposed MGIA",
+   "set-based": "augment Y and Ŷ (ancestors: Kiritchenko 2005/Struyf 2005/Cai & Hofmann 2007, eq. 2–3; descendants: Ipeirotis 2001; ancestors with truncation: Cesa-Bianchi 2006, eq. 4–5), then intersection (hP/hR/F_H) or symmetric difference (l_Δ); proposed LCA-P/R/F"
+  },
+  "proposed": {
+   "MGIA": "Multi-label Graph Induced Accuracy — GIE flow network where a class may join several pairs (§2.3.3, Fig. 6)",
+   "LCA-P/R/F": "augment each side only with nodes on shortest paths to the lowest common ancestors w.r.t. the other set (Def. 1–5, graphs G^ex_t / G^ex_p, Fig. 9, p. 17); avoids over-penalising nodes with many ancestors (§2.4.2, p. 15); DAG handled via shortest-path LCA sets (Def. 2–3)"
+  },
+  "assumptions": "given hierarchy, tree or DAG; multi-label; predictions may be inner nodes; Table 9 (p. 29): F_LCA handles alternative paths, over/under-specialisation, pairing, multiple-path counting; long-distance errors only with the §3.5 threshold modification (*); F_H and l_Δ fail alternative paths; GIE fails pairing",
+  "metric_sees": "tree-distance (shared ancestors / path cost) for all six measures; rarity: none — no frequency term in any measure",
+  "tautology_risk": "ancestor-augmented set-based measures (F_H, l_Δ) reward ancestor-consistent/top-down outputs; LCA augmentation only up to the LCA reduces but does not remove this; the paper shows measure choice changes system rankings (§4.3, Kendall τ Tables 12/15/18/21/24/26)",
+  "flat_vs_hierarchical": "flat accuracy ranks LSHTC systems differently from every hierarchical measure, and hierarchical measures differ among themselves (§4.3, p. 32)",
+  "tool": "HEMKit (fn. 4, p. 22)"
+ },
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": "yes — LSHTC2/3 collections up to 325,056 categories (Table 10)",
+   "hierarchy": "yes — tree and DAG, single- and multi-label",
+   "long_tail": "no as an axis; only the 7.2 train-instances-per-category statistic (Table 10)",
+   "modality": "text only"
+  },
+  "mentions_xmc": false,
+  "mentions_plt": false,
+  "mentions_ann_hybrids": false,
+  "own_taxonomy_axes": [
+   "pair-based (flow-network pairing + distance cost) vs set-based (augmentation + set operation)",
+   "six benchmark cases: pairing, alternative paths, combined cases, multiple path counting, very distant predictions, over/under-specialisation (§3)"
+  ],
+  "quantitative_comparison_tables": true,
+  "comparison_table_note": "Tables 11–27: LSHTC2/3 participant systems ranked under each measure with Kendall rank correlations and average predictions per instance"
+ },
+ "quotes": [
+  {
+   "text": "ill-equipped to address large scale problems with hundreds of thousands of hierarchically related classes",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "Adding all the ancestors has the undesirable effect of over-penalizing errors",
+   "loc": "§2.4.2, p. 15"
+  },
+  {
+   "text": "the rankings also differ between hierarchical measures",
+   "loc": "§4.3, p. 32"
+  },
+  {
+   "text": "one should choose the LCA measures over MGIA, due to the multiple counting of paths",
+   "loc": "§3.7, p. 29"
+  },
+  {
+   "text": "introduces some tolerance to over-specialization",
+   "loc": "§2.4.1, p. 14 (on Cesa-Bianchi 2006 truncation)"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "4",
+  "8",
+  "8.1",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T4",
+  "T10",
+  "T12"
+ ],
+ "year": 2015,
+ "code_available": true,
+ "notes": "Unified view of hierarchical evaluation: pair-based (min-cost flow pairing; GIE → proposed MGIA) vs set-based (augmentation; hP/hR/F_H, l_Δ, Cesa-Bianchi truncation → proposed LCA-P/R/F). All measures assume a given tree/DAG and support multi-label; none sees rarity (metric_sees=tree-distance). Empirical study on LSHTC2/3 systems: DMOZ 27,875 cats (tree, depth 5), DBpedia Small 36,504 (DAG, depth 10), DBpedia Large 325,056 (DAG, depth 14, 7.2 train inst/cat) — bridge between HTC metrics and XMC-scale label spaces; measure choice changes system rankings. Discrepancy with Silla 2011, which recommends hP/hR/hF as applicable to any scenario — Kosmopoulos documents their pathologies (over-penalising deep nodes, alternative paths). Code: HEMKit tool released (fn. 4, p. 22). Pages cited from arXiv v2 (2013); journal version DMKD 29(3):820–865 (2015).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "key": "prozorro2026openprocurementapi",
+ "is_method": false,
+ "full_text": "unavailable",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "не метод (відкритий API / джерело даних)",
+  "G": "для методів на корпусі — given-taxonomy: ДК 021:2015 (9458 кодів, 5 рівнів, глибина 7; див. minekonomrozvytku2015dk021)",
+  "R": "не застосовно",
+  "W": "не застосовно; хвіст корпусу: 5434 з 9458 кодів використано на 17.06.2017 (index: memetova2017cpv)",
+  "M": "text (українська); одна мітка ДК 021 на item (classification) + необов'язкові додаткові класифікації інших схем"
+ },
+ "conflict_resolution": "Немає lit/text — картка з індексу + facts:r2-applied-cpv (2 факти про API) + facts:r2-ukrainian-deep (практика, література). Індексна оцінка 'масштабу мільйонів документів' не підтверджена підрахунком → N=null. Хост: index URL public.api.openprocurement.org, фактичні виклики на alias public-api.prozorro.gov.ua (обидва 'server: Prozorro'). Перемикання scheme CPV→ДК021 (травень–червень 2017) — вибіркове (confidence medium).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "label_space": {"L": 9458, "nomenclature": "ДК 021:2015", "source": "facts:r2-applied-cpv ('The official text of ДК 021:2015 … 9458 codes'; ProzorroUKR/standards dk021_uk.json 9458 entries); L_unit: all-nodes"},
+ "datasets": [
+  {"name": "Prozorro tenders via OpenProcurement API 2.5 (2015-02-16 → 2026)", "L": 9458, "N": null, "source": "L: facts:r2-applied-cpv (ДК 021:2015 code set); N: not counted (index abstract/description_uk: 'масштабу мільйонів документів' — estimate); first tender UA-2015-02-16-000001 (facts:r2-applied-cpv 'Prozorro public API 2.5…')", "depth": 7, "depth_note": "5 named levels; tree depth 7 for the CPV subset (facts:r2-applied-cpv 'CPV 2008 as a tree')", "tail_share": "5434 of 9458 codes used as of 17.06.2017 → 42.5% codes with zero examples (index: memetova2017cpv max_L_source; computed)", "language": "uk"}
+ ],
+ "api_schema": {
+  "list_call": "GET /api/2.5/tenders?limit=N → {data:[{dateModified,id}], next_page:{offset,path,uri}}; numeric offset cursor",
+  "tender_call": "GET /api/2.5/tenders/{id} → data.items[]",
+  "item_fields": ["id", "description", "classification", "additionalClassifications", "unit", "quantity", "deliveryDate", "deliveryAddress", "deliveryLocation", "relatedLot", "category"],
+  "classification_fields": ["scheme", "id", "description", "uri"],
+  "scheme_values": {"CPV": "all sampled tenders up to 2017-05-19 (2015–2016 with additionalClassifications ДКПП; early 2017 scheme NONE)", "ДК021": "first seen UA-2017-05-22-002056-b; exclusive from ≈2017-06-06; 20/20 items in the 2026-09-07 sample"},
+  "id_format": "8 digits + hyphen + check digit throughout (ДК 021:2015 = CPV codes)",
+  "docs_rule": "It is mandatory for classification.scheme to be CPV or ДК021. The classification.id should be valid CPV or ДК021 code.",
+  "docs_url": "https://prozorro-api-docs.readthedocs.io/en/latest/standard/item.html",
+  "hosts": ["https://public.api.openprocurement.org/api/2.5/", "https://public-api.prozorro.gov.ua/api/2.5/"],
+  "source": "facts:r2-applied-cpv ('Prozorro public API 2.5…' high confidence; 'The value of items[].classification.scheme … switched…' medium confidence); index _corrections"
+ },
+ "metrics": [],
+ "complexity": null,
+ "quotes": [
+  {"text": "It is mandatory for classification.scheme to be CPV or ДК021.", "loc": "OpenProcurement API docs, standard/item (facts:r2-applied-cpv)"},
+  {"text": "The classification.id should be valid CPV or ДК021 code.", "loc": "OpenProcurement API docs, standard/item (facts:r2-applied-cpv)"},
+  {"text": "uses a ML solution to predict the correct Common Procurement Vocabulary (CPV) code", "loc": "OECD 2025, printed p. 205 (facts:r2-applied-cpv 'OECD (2025)…')"}
+ ],
+ "sections": ["1", "11", "11.3", "12"],
+ "tables": ["T10", "T11"],
+ "year": 2026,
+ "code_available": true,
+ "notes": "Джерело даних (is_method=false). T10: корпус Prozorro — uk, з 2015-02-16, мітки з ДК 021:2015 (9458 кодів, всі вузли призначувані), поле items[].classification.{scheme,id,description}; N НЕ пораховано (індексна оцінка 'мільйони' без підрахунку); tail_share із memetova2017cpv (42,5% кодів без прикладів у 2017). Scheme 'CPV' до травня 2017, 'ДК021' далі — коди ідентичні, фільтрувати датасет за форматом id. Мітки присвоюють замовники вручну (infobox 10.04.2020: вебпошук / KSE CPVtool / пошук у класифікаторі; facts:r2-ukrainian-deep) — шум золотої розмітки, тенденція зупинятися на 4-му знаку (hrybanovskyi2020cpv4). OECD 2025 (p. 205) і OCP 2026 стверджують, що Prozorro має ML-модель передбачення CPV — без публічного опису/оцінки; Box 5.23 OECD CPV/ML не згадує. Рецензованих XMC-робіт на Prozorro не знайдено (facts:r2-ukrainian-deep: Crossref 30 / DOAJ 47 хітів 'Prozorro', жоден про класифікацію). DOZORRO AI (2018) — бінарний ризик-флагер, не класифікатор CPV. code_available=true = відкритий API з документацією, не код методу."
+}

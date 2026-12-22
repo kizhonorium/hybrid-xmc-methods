@@ -1,0 +1,203 @@
+{
+ "key": "liang2023inducing",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Full softmax / cosine argmax over all K leaf classes (eq. 7, p. 4); no candidate narrowing, K ≤ 1010.",
+  "G": "'The hierarchies required in our approach are given' (§3, p. 3): FGVC-Aircraft native hierarchy, CIFAR-100 hierarchy from Flamingo [7], iNaturalist2019 and tieredImageNet-H from Bertinetto [4] (§4, p. 5).",
+  "R": "Tree distance d_ij = height(LCA) (eq. 1) is mapped to target cosines S_ij (eq. 2) that fix the classifier frame W (eq. 5–6, pp. 3–4); the auxiliary loss L_COS pulls features to these structure-derived targets (eq. 8) on top of standard CE (eq. 9, p. 4) — an explicit structure-weighted loss term (R=3). No factorisation or constrained decoding (flat argmax over leaves), so not R=2/4.",
+  "W": "Motivated by ETF fixing under imbalance (§1, p. 1) but no tail mechanism is introduced; long-tailed iNaturalist2019 used as in [4] without reweighting.",
+  "M": "Image classification on FGVC-Aircraft, CIFAR-100, iNaturalist2019, tieredImageNet-H with ResNet-50 / WideResNet-28 (Table 1, §4, p. 5)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed; max_L index 1010 = Table 1, p. 5. Hierarchy depth unit differs from garg2022learning for the same datasets (height 7/12 here vs #levels 8/13 there) — recorded, not reconciled.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 1010,
+ "max_L_source": "Table 1, p. 5 (iNaturalist2019: 1010 classes, height 7; tieredImageNet-H: 608, height 12; CIFAR-100 and FGVC-Aircraft: 100). L_unit: leaves (K = frame size).",
+ "datasets": [
+  {
+   "name": "FGVC-Aircraft",
+   "L": 100,
+   "N": 3334,
+   "source": "Table 1, p. 5",
+   "depth": 3
+  },
+  {
+   "name": "CIFAR-100",
+   "L": 100,
+   "N": 45000,
+   "source": "Table 1, p. 5",
+   "depth": 5
+  },
+  {
+   "name": "iNaturalist2019",
+   "L": 1010,
+   "N": 187385,
+   "source": "Table 1, p. 5",
+   "depth": 7
+  },
+  {
+   "name": "tieredImageNet-H",
+   "L": 608,
+   "N": 425600,
+   "source": "Table 1, p. 5",
+   "depth": 12
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 accuracy HAFrame (type-II CE 79.58; Flamingo type-I 81.00)",
+   "value": 80.49,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Mistake severity HAFrame (type-II CE 2.15; CRM 2.13)",
+   "value": 2.02,
+   "dataset": "FGVC-Aircraft",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 accuracy HAFrame (type-I CE 77.65)",
+   "value": 77.71,
+   "dataset": "CIFAR-100",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Mistake severity HAFrame (type-I CE 2.34; CRM 2.30; HAFeature 2.24)",
+   "value": 2.21,
+   "dataset": "CIFAR-100",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "HierDist@5 HAFrame (type-I CE 2.25; CRM 1.11)",
+   "value": 1.11,
+   "dataset": "CIFAR-100",
+   "source": "Table 3, p. 6"
+  },
+  {
+   "metric": "Top-1 accuracy HAFrame (type-I CE 70.68)",
+   "value": 70.89,
+   "dataset": "iNaturalist2019",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "Mistake severity HAFrame (type-I CE 2.22; CRM 2.16; Flamingo/HAFeature 2.13)",
+   "value": 2.04,
+   "dataset": "iNaturalist2019",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "HierDist@1 HAFrame (type-I CE 0.65)",
+   "value": 0.59,
+   "dataset": "iNaturalist2019",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "HierDist@5 HAFrame (type-I CE 1.95; CRM 1.17)",
+   "value": 1.14,
+   "dataset": "iNaturalist2019",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "Top-1 accuracy HAFrame (type-I CE 73.63)",
+   "value": 74.0,
+   "dataset": "tieredImageNet-H",
+   "source": "Table 5, p. 7"
+  },
+  {
+   "metric": "Mistake severity HAFrame (type-I CE 6.94; CRM 6.89; HAFeature 6.89)",
+   "value": 6.89,
+   "dataset": "tieredImageNet-H",
+   "source": "Table 5, p. 7"
+  },
+  {
+   "metric": "Ablation mistake severity: CE 2.22 -> +T 2.26 -> +fixed HAFrame 2.19 -> +L_COS",
+   "value": 2.04,
+   "dataset": "iNaturalist2019",
+   "source": "Table 6, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "not analysed by the authors; frame W solved once by eigendecomposition of the K×K similarity matrix (eq. 5–6, p. 4)",
+  "inference": "not analysed; flat cosine argmax over K fixed vectors (eq. 7, p. 4)",
+  "memory": "not analysed; frame W ∈ R^{K×K}, transformation layer with K hidden units, 1×1 conv reducing channels to K (§3.2–3.3, p. 4) → O(K²) by construction (my inference)",
+  "source": "§3.2–3.3, p. 4"
+ },
+ "hier_loss": {
+  "penalty_source": "fixed classifier frame whose pairwise cosines S_ij=(1−s_min)·exp(−γ·d_ij/d_max)+s_min are computed from LCA height d_ij (eq. 1–2, p. 3); cosine auxiliary loss L_COS=Σ_i(cos(w_i,h)−cos(w_i,w_y))² pulling features onto the frame (eq. 8, p. 4); total (1−α)L_CE+αL_COS (eq. 9)",
+  "uses_tree_distance_in_loss": true,
+  "uses_label_frequency": false,
+  "label_setting": "single-label",
+  "max_L": 1010,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "average mistake severity (LCA height on errors), HierDist@1/5/20 at maintained top-1 accuracy; 5 runs, 95% CI (§4, p. 5)"
+ },
+ "quotes": [
+  {
+   "text": "it is mainly random due to its equiangular nature",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "fix the linear classifier of a deep neural network to a Hierarchy-Aware Frame",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the lowest common ancestor (LCA) … as the measurement of their hierarchical distance",
+   "loc": "§3.1, p. 3"
+  },
+  {
+   "text": "hierarchies of heights ranging from 3 to 12",
+   "loc": "Abstract, p. 1"
+  }
+ ],
+ "sections": [
+  "7.2",
+  "7.8",
+  "8",
+  "8.4",
+  "9",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Single-label image classification; tree distance (LCA height) used numerically to build the fixed classifier frame and, through it, the cosine auxiliary loss — strongest 'd_T in the loss' case among the vision hierarchical losses next to garnot2021leveraging (learned prototypes vs analytic fixed frame here). Not a partition pipeline; no tail mechanism despite imbalance motivation. Intra-paper caveats: Flamingo type-I has better top-1 on FGVC-Aircraft (81.00 vs 80.49, Table 2); on tieredImageNet-H HAFrame ties best severity 6.89 with CRM/HAFeature type-I (Table 5) and type-II baselines degrade sharply (Flamingo 66.46 top-1), so part of the gain is architectural — the ablation (Table 6, p. 8) shows the fixed frame alone moves severity by only ~0.03–0.07, the auxiliary loss does most of the work. Depth unit differs from garg2022learning (height 7/12 vs #levels 8/13 for the same datasets). Frame is K×K — O(K²) memory, not discussed by authors. Code: github.com/ltong1130ztr/HAFrame.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "when the ETF classifier makes a mistake, it is mainly random due to its equiangular nature",
+   "new": "it is mainly random due to its equiangular nature"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "fix the linear classifier of a deep neural network to a Hierarchy-Aware Frame (HAFrame), instead of an ETF",
+   "new": "fix the linear classifier of a deep neural network to a Hierarchy-Aware Frame"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "We use the height of the lowest common ancestor (LCA) … as the measurement of their hierarchical distance",
+   "new": "the lowest common ancestor (LCA) … as the measurement of their hierarchical distance"
+  }
+ ]
+}

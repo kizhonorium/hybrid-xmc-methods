@@ -1,0 +1,75 @@
+{
+ "key": "zhu2024icxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "transfer",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space: candidates come from LLM generation mapped to the k·s nearest real labels by a dense retriever (eq. 4–5, §4.2, p. 4) — 'cuts down the search space by generating a set of candidate labels' (Abstract).",
+  "G": "No given or learned label structure; LF-Amazon-131K and LF-WikiSeeAlso-320K carry no taxonomy (Table 1, p. 5).",
+  "R": "Zero-shot: no training at all ('avoids the use of training samples', §5, p. 5); no structure enters any objective.",
+  "W": "Closest bucket: every label is unseen, and coverage of tail/new labels rests entirely on knowledge transferred from the pre-trained LLM (GPT-3.5/4, Llama 2) and the TAS-B retriever; secondary: augmentation (generated pseudo-demonstrations, §4.1, p. 3–4) and label-features (label texts embedded by θ). Index hint gave 'none'.",
+  "M": "Text: product titles (LF-Amazon-131K) and Wikipedia titles (LF-WikiSeeAlso-320K) (§6.1, p. 5)."
+ },
+ "conflict_resolution": "Index hint ⟨none, none, 0, none, text⟩ confirmed on P/G/R/M; W re-coded none → transfer (closest) for consistency with the zero-shot sibling LMTX (hint W=transfer) — alternative W=none left to the coding pass. max_L: index null → text 312,330 (Table 1, p. 5).",
+ "hybrid": true,
+ "hybrid_components": [
+  "llm",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 312330,
+ "max_L_source": "Table 1, p. 5 (LF-WikiSeeAlso-320K: |Y| = 312,330)",
+ "datasets": [
+  {
+   "name": "LF-Amazon-131K",
+   "L": 131073,
+   "N": 294805,
+   "source": "Table 1, p. 5 (train 294,805 used only as unpaired corpus in the 'retrieval' variant; test 134,835)"
+  },
+  {
+   "name": "LF-WikiSeeAlso-320K",
+   "L": 312330,
+   "N": 693082,
+   "source": "Table 1, p. 5 (train 693,082 unpaired; test 177,515)"
+  }
+ ],
+ "metrics": [
+  {"metric": "P@1 (ICXML-label; RTS 0.187, MACLR 0.181)", "value": 0.234, "dataset": "LF-Amazon-131K", "source": "Table 2, p. 6"},
+  {"metric": "P@5 (ICXML-label; RTS 0.120)", "value": 0.119, "dataset": "LF-Amazon-131K", "source": "Table 2, p. 6"},
+  {"metric": "R@10 (ICXML-label; RTS 0.382)", "value": 0.357, "dataset": "LF-Amazon-131K", "source": "Table 2, p. 6"},
+  {"metric": "R@10 (ICXML-retrieval, best)", "value": 0.404, "dataset": "LF-Amazon-131K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 (ICXML-label; TAS-B 0.237, free generation 0.246)", "value": 0.278, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 2, p. 6"},
+  {"metric": "R@1 (ICXML-label; TAS-B 0.131)", "value": 0.149, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 2, p. 6"},
+  {"metric": "R@10 (ICXML-label; TAS-B 0.365 is higher)", "value": 0.356, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 2, p. 6"},
+  {"metric": "P@1, rerank ablation LLM (heuristic 0.160, monoT5-3B 0.180), 200 samples", "value": 0.220, "dataset": "LF-Amazon-131K (200)", "source": "Table 4, p. 8"},
+  {"metric": "P@1, generate ablation ICL (free generation 0.160, TAS-B top-100+rerank 0.190), 200 samples", "value": 0.220, "dataset": "LF-Amazon-131K (200)", "source": "Table 3, p. 8"},
+  {"metric": "R@10 with GPT-4 reranker (GPT-3.5: 0.353), 200 samples", "value": 0.427, "dataset": "LF-WikiSeeAlso-320K (200)", "source": "Table 5, p. 9"},
+  {"metric": "P@1, Llama 2 generate + RankVicuna rerank (GPT-3.5: 0.220), 200 samples", "value": 0.225, "dataset": "LF-Amazon-131K (200)", "source": "Table 5, p. 9"}
+ ],
+ "complexity": {
+  "train": "none (zero-shot; no training)",
+  "inference": "per test instance: m=5 LLM demonstration generations + 1 ICL generation (k=10 labels) + 1 listwise rerank call, plus n·m and k·s=100 dense-retriever queries over L label embeddings (§4.1–4.3, §6.3, pp. 3–6); wall-clock/API cost not reported",
+  "memory": "not reported; TAS-B label index over L labels",
+  "source": "§4.1–4.3, pp. 3–5; §6.3, p. 6; cost stated only qualitatively ('impractical or extremely expensive', §1, p. 1)"
+ },
+ "quotes": [
+  {"text": "cuts down the search space by generating a set of candidate labels through in-context learning", "loc": "Abstract, p. 1"},
+  {"text": "using LLMs for this task is either impractical or extremely expensive", "loc": "§1, p. 1"},
+  {"text": "the label set is too large to be given to the LLMs in their prompt", "loc": "§1, p. 1"},
+  {"text": "recasting the problem into a standard multi-label classification task", "loc": "§4.3, p. 5"},
+  {"text": "The underperformance might be due to the large label space of 320K", "loc": "§6.4, p. 6"}
+ ],
+ "sections": ["6", "7.6", "7.7", "10", "12", "13"],
+ "tables": ["T6", "T12", "T13"],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Zero-shot generate→rerank pipeline: LLM (GPT-3.5, temp 0) generates pseudo-demonstrations (content-based or label-centric), generates 10 raw labels, TAS-B maps each to 10 nearest real labels (shortlist), LLM listwise-reranks the shortlist. Demonstrates on LF-Amazon-131K and LF-WikiSeeAlso-320K (no LF-Wikipedia-500K). Wins on P@1/R@1; loses to TAS-B on R@10 at 312K labels — authors attribute to label-space size; GPT-4 reranker closes the gap only on a 200-sample subset. Ablations on 200 test samples. No cost table; LMTX (Table 3) later measures ICXML-Llama3-70B at 21.32 h inference on EURLex-4K with 4×A100. Metrics are fractions in [0,1]. Open-source variant Llama 2 + RankVicuna matches GPT-3.5 on Amazon (Table 5, p. 9)."
+}

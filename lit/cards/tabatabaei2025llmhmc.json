@@ -1,0 +1,63 @@
+{
+ "key": "tabatabaei2025llmhmc",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "No partition of the label space: an off-the-shelf bi-encoder (all-mpnet-base-v2) ranks all leaf nodes by cosine similarity and keeps top-40 as the pruned taxonomy PT (§4.2, p. 4) — flat dual-encoder retrieval, nothing learned or indexed.",
+  "G": "Given SSRN taxonomy maintained by subject-matter experts: 2,778 leaf labels, 477 parents, depth up to 9 (Table 1, p. 3); dynamic (nodes added/merged/deprecated, §3.2, p. 3).",
+  "R": "No training; at inference the hierarchy is a hard path-consistency constraint: TravSelect traverses top-down (§4.1, p. 3–4); LLM-SelectP assesses the parent node after a leaf is accepted (Fig. 1, p. 4) with the prompt criterion 'All its parents are relevant to the document' (Fig. 6, p. 10); ablation w/o contextualization drops accuracy 94.3→85.7 (Table 2, p. 6). Secondary: LLM-Rerank aggregates ancestor scores (§4.3.2).",
+  "W": "Every label (including new/rare ones) is represented only by its name + GPT-4-generated description in both the bi-encoder and the LLM prompts (§3.3, p. 3); ablation w/o description 94.3→85.7 (Table 2, p. 6). No frequency-based mechanism (zero-shot).",
+  "M": "Title + abstract + keywords (Table 1, p. 3); full text excluded for cost (§8, p. 6)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 1 (provisional), none⟩. Text: the hierarchy does not prune candidates (bi-encoder ranks a flat leaf list); its inference-time role is path consistency (parent must also match: Fig. 1, Fig. 6 prompt, ablation) → R=2. W: the method relies entirely on label text + generated descriptions (−8.6 pts without them) → label-features rather than none.",
+ "hybrid": true,
+ "hybrid_components": ["embedding", "llm"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 2778,
+ "max_L_source": "Table 1, p. 3: 2,778 leaf labels (classification targets); 477 parent labels → 3,255 nodes; §7, p. 6: 'over 3,000 constantly evolving labels'",
+ "datasets": [
+  {"name": "SSRN (Elsevier preprint repository; SSRN taxonomy)", "L": 2778, "N": null, "source": "Table 1, p. 3 (leaf 2,778; parents 477; depth max 9 / avg 4.39; children per parent max 159 / avg 6.86); N not printed — 'hundreds of thousands of documents' (Abstract), '>140,000 papers submitted annually' (§7, p. 6); SME evaluation on 100 documents per method (§5, p. 5); code+data github.com/tabatabaeis/SSRN-LLM-TaxoClass (§3, p. 2)"}
+ ],
+ "metrics": [
+  {"metric": "Accuracy % (SME-approved label sets) — SPECTER2 previous SOTA (supervised)", "value": 61.5, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (S-5 0.0 / S-4 11.5 / S-3 50.0 / S-2 30.7 / S-1 7.8)"},
+  {"metric": "Accuracy % — Trav-Select (LLM only)", "value": 50.0, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (S-5 4.3; S-1 32.9)"},
+  {"metric": "Accuracy % — LLM-Rerank", "value": 70.0, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (S-5 0.0; S-3 60)"},
+  {"metric": "Accuracy % — LLM-SelectO (listwise)", "value": 58.6, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (S-5 4.3)"},
+  {"metric": "Accuracy % — LLM-SelectP (pointwise)", "value": 94.3, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (S-5 32.9 / S-4 38.6 / S-3 22.9 / S-2 4.3 / S-1 1.4)"},
+  {"metric": "S-5 % (perfect annotations) — LLM-SelectP", "value": 32.9, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6; §6, p. 5 (previous SOTA 0%)"},
+  {"metric": "Accuracy % — LLM-SelectP w/o decreasing (random selection)", "value": 62.9, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6"},
+  {"metric": "Accuracy % — LLM-SelectP w/o description", "value": 85.7, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6"},
+  {"metric": "Accuracy % — LLM-SelectP w/o contextualization (no parent assessment)", "value": 85.7, "dataset": "SSRN (100 docs)", "source": "Table 2, p. 6 (§6, p. 6: 'drop of about 9%')"},
+  {"metric": "Cost per document, manual → system (USD)", "value": 0.20, "dataset": "SSRN production", "source": "§7, p. 6 ($3.50 → ≈$0.20); §1, p. 2"},
+  {"metric": "Annual submissions", "value": 140000, "dataset": "SSRN production", "source": "§7, p. 6 ('over 140,000 papers submitted annually')"},
+  {"metric": "Projected savings 2024 (USD)", "value": 100000, "dataset": "SSRN production", "source": "§7, p. 6 ('exceed $100,000')"},
+  {"metric": "Bi-encoder top-k kept (leaf nodes)", "value": 40, "dataset": "SSRN", "source": "§4.2, p. 4 (explored 10–100)"}
+ ],
+ "complexity": {
+  "train": "None — zero-shot; only offline GPT-4 generation of ~1,000 node descriptions (§3.3, p. 3)",
+  "inference": "Bi-encoder cosine ranking over 2,778 leaf embeddings, then up to 40 pointwise LLM leaf assessments + parent assessments + a label-reduction call per document (Fig. 1, p. 4; §4.4, p. 5); ≈$0.20 per document with ChatGPT 3.5 (§7, p. 6); no latency figures printed",
+  "memory": "Embeddings of ~3.3K taxonomy nodes; no model parameters trained",
+  "source": "§4.2, p. 4; §4.3.3, p. 5; §7, p. 6"
+ },
+ "quotes": [
+  {"text": "the vast number of labels can exceed LLMs' input limits", "loc": "Abstract, p. 1"},
+  {"text": "no existing work considers the dynamic nature of taxonomies", "loc": "§1, p. 1"},
+  {"text": "we reduce the costs from $3.50 per document to approximately 20 cents", "loc": "§1, p. 2"},
+  {"text": "we could not rely on a gold dataset for evaluation", "loc": "§5, p. 5"},
+  {"text": "All its parents are relevant to the document", "loc": "Fig. 6 prompt, p. 10"}
+ ],
+ "sections": ["7.6", "7.7", "7.8", "8.1", "8.2", "11", "12", "13"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Industrial 'retrieve-then-LLM' hybrid over a GIVEN, DYNAMIC taxonomy (CPV analogy: annual nomenclature updates without retraining). Best variant LLM-SelectP 94.3% vs supervised SPECTER2 61.5%; LLM-only traversal (Trav-Select) 50.0% is worse than supervised SOTA → retrieval stage is essential (§6, p. 5). Scale caveat: L=2,778 leaves (3,255 nodes) — 'industrial' refers to document volume (>140K/yr), not label count. Evaluation caveat for T12: no gold standard, 100 documents per method, SME binary correctness + 1–5 quality scale, no P@k/PSP/hierarchical metrics; numbers not comparable to XMC benchmarks. Depends on proprietary LLMs (GPT-3.5 production, GPT-4 for descriptions). Code+dataset released: github.com/tabatabaeis/SSRN-LLM-TaxoClass."
+}

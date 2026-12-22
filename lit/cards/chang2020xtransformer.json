@@ -1,0 +1,84 @@
+{
+ "key": "chang2020xtransformer",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Semantic Label Indexing yields a label-to-cluster matrix C ∈ {0,1}^{L×K} with 'c_lk = 1 means label l belongs to cluster k' and a single cluster index c_l per label (§3.2, p. 4); K leaves of a balanced binary label tree (64/512/256/8192, Table 2, p. 7); overlap only across ensemble members built from different label representations (Table 5, p. 8).",
+  "G": "Hierarchical clustering learned from PIFA-tfidf, PIFA-neural or XLNet label-text embeddings (§3.2, p. 4); no external taxonomy used (LSHTC/Wikipedia taxonomy only cited as motivation, §1, p. 1).",
+  "R": "Structure enters the factorisation of the objective: f(x,l) = g(x,c_l)·h(x,l) (eq. 2, §3.1, p. 4); the matcher is trained on cluster targets M = binarize(YC) with a squared-hinge loss over K clusters (eq. 3, §3.3, p. 5); the ranker uses Teacher-Forcing Negatives restricted to the label's own cluster (§3.4, p. 5) — the PECOS/XR-Linear two-stage factorisation that the rubric codes as R=2. Secondary R=1: top-b predicted clusters shortlist candidates at inference and supply Matcher-aware Negatives.",
+  "W": "No reweighting/propensity; label text is used only to build the index (text-emb, §3.2, p. 4), not in scoring; tail is addressed only indirectly through clustering (99.4% of clusters have >100 instances, Fig. 1, p. 2) and no tail metric is reported.",
+  "M": "Text: Eurlex-4K, Wiki10-31K, AmazonCat-13K, Wiki-500K raw text and Amazon product titles → queries (§4.1, p. 6)."
+ },
+ "conflict_resolution": "Index hint (xmc-tree-hybrid) and description_uk give R=1 ('speed index'); recoded to R=2 because the label partition defines the score factorisation (eq. 2), the matcher's training targets (eq. 3) and the ranker's in-cluster negatives — flagged for the coding pass, R=1 kept as secondary. max_L: index 500,000 (abstract) → text 1,000,000 for the private Prod2Query-1M (§4.1, p. 6); public maximum 501,070 (Table 2, p. 7).",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 1000000,
+ "max_L_source": "§4.1, p. 6 (Prod2Query-1M, private Amazon: '1 million labels (queries)', 14 M instances, 12.5 M train); public maximum Wiki-500K 501,070 (Table 2, p. 7). L_unit: leaf labels; the SLI tree's K leaf clusters are not counted",
+ "datasets": [
+  {"name": "Eurlex-4K", "L": 3956, "N": 15449, "source": "Table 2, p. 7", "K_clusters": 64},
+  {"name": "Wiki10-31K", "L": 30938, "N": 14146, "source": "Table 2, p. 7", "K_clusters": 512},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 2, p. 7", "K_clusters": 256},
+  {"name": "Wiki-500K", "L": 501070, "N": 1779881, "source": "Table 2, p. 7", "K_clusters": 8192, "tail_share": "only 2.1% of labels have >100 training instances (Fig. 1, p. 2)"},
+  {"name": "Prod2Query-1M (private, Amazon)", "L": 1000000, "N": 12500000, "source": "§4.1, p. 6"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (X-Transformer; AttentionXML 87.12)", "value": 87.22, "dataset": "Eurlex-4K", "source": "Table 3, p. 7"},
+  {"metric": "P@5 (X-Transformer; AttentionXML 61.92)", "value": 62.90, "dataset": "Eurlex-4K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (X-Transformer; AttentionXML 87.47)", "value": 88.51, "dataset": "Wiki10-31K", "source": "Table 3, p. 7"},
+  {"metric": "P@5 (X-Transformer; AttentionXML 69.37)", "value": 69.62, "dataset": "Wiki10-31K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (X-Transformer; AttentionXML 95.92)", "value": 96.70, "dataset": "AmazonCat-13K", "source": "Table 3, p. 7"},
+  {"metric": "P@5 (X-Transformer; AttentionXML 67.31)", "value": 68.58, "dataset": "AmazonCat-13K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (X-Transformer; AttentionXML 76.95; Parabel 68.70)", "value": 77.28, "dataset": "Wiki-500K", "source": "Table 3, p. 7"},
+  {"metric": "P@3 (X-Transformer; AttentionXML 58.42)", "value": 57.47, "dataset": "Wiki-500K", "source": "Table 3, p. 7"},
+  {"metric": "P@5 (X-Transformer; AttentionXML 46.14)", "value": 45.31, "dataset": "Wiki-500K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (XML-CNN [12]; not scalable on Wiki-500K)", "value": 75.32, "dataset": "Eurlex-4K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (XML-CNN [12])", "value": 93.26, "dataset": "AmazonCat-13K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (AnnexML [24])", "value": 64.22, "dataset": "Wiki-500K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 (frozen pretrained XLNet + Parabel)", "value": 31.83, "dataset": "Wiki-500K", "source": "Table 3, p. 7"},
+  {"metric": "Relative P@1 improvement over Parabel (%)", "value": 10.7, "dataset": "Prod2Query-1M", "source": "Table 4, p. 7"},
+  {"metric": "Relative R@1 improvement over Parabel (%)", "value": 12.0, "dataset": "Prod2Query-1M", "source": "Table 4, p. 7"},
+  {"metric": "P@1 ablation TFN only → TFN+MAN (BERT, pifa-tfidf)", "value": 85.51, "dataset": "Eurlex-4K", "source": "Table 5, p. 8 (Config 1: 85.02 → Config 2: 85.51)"},
+  {"metric": "Relative P@1 improvement over Parabel (%), X-Transformer (SLICE +5.53)", "value": 12.49, "dataset": "Wiki-500K", "source": "Table 6, p. 9"}
+ ],
+ "complexity": {
+  "train": "Three stages: (1) label clustering into K leaves of a balanced binary tree from PIFA/text embeddings (§3.2, p. 4); (2) fine-tuning 24-layer BERT/RoBERTa/XLNet on K-way matching, seq length 128, batch 256 (16/GPU × accumulation 4 × 4 GPUs per model), 1k/1.4k/20k/50k steps for Eurlex/Wiki10/AmazonCat/Wiki-500K (§4.2, p. 6); Transformer cost quadratic in sequence length (§3.3, p. 5); (3) linear OvA ranker on TFN+MAN hard negatives — naive all-instance OvA is O(N) per label, 'too expensive' (§3.4, p. 5). Final model = ensemble of 9 (3 label representations × 3 Transformers, Table 5, p. 8).",
+  "inference": "Matcher over K clusters (K ≪ L, e.g. 8192 for 501,070 labels) then ranking only labels inside the top-b clusters (§3.1, p. 4); ensemble multiplies cost by number of members.",
+  "memory": "Output layer dominates naive fine-tuning (Table 1, p. 2: XLNet-large MNLI vs 1M-label XMC); matcher head is K×d instead of L×d.",
+  "source": "§3.1–3.4, pp. 4–5; §4.2, p. 6; Table 5, p. 8"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none inside a model; ensemble over 3 label representations (pifa-tfidf, pifa-neural, text-emb) gives cross-model overlap (Table 5, p. 8)",
+  "similarity_source": "PIFA-tfidf (normalised sum of TF-IDF of positive instances), PIFA-neural (sum of XLNet instance embeddings), or XLNet embedding of the label text (§3.2, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced binary hierarchical tree (balanced k-means [14], Parabel-style) with K leaves; K = 64/512/256/8192 (Table 2, p. 7)",
+  "overlap_degree_m": "1 per model (3 across the ensemble)",
+  "build_cost": "not reported",
+  "tail_effect": "argument only: after SLI 99.4% of clusters have >100 instances although only 2.1% of labels do (Fig. 1, p. 2); no PSP/tail metric reported"
+ },
+ "quotes": [
+  {"text": "the first scalable approach to fine-tuning deep transformer models for the XMC problem", "loc": "Abstract, p. 1"},
+  {"text": "Only 2.1% of the labels have more than 100 training instances", "loc": "Fig. 1 caption, p. 2"},
+  {"text": "cluster the L labels hierarchically to form a hierarchical label tree with K leaf nodes", "loc": "§3.2, p. 4"},
+  {"text": "the indexing system for XMC may be noisy", "loc": "§3.2, p. 4"},
+  {"text": "only labels within a cluster are used to construct negative instances for training the ranker", "loc": "§3.2, p. 4"}
+ ],
+ "sections": ["5", "7.3", "7.4", "7.8", "8.3", "9", "11", "12", "13"],
+ "tables": ["T6", "T7", "T9", "T10", "T12", "T13"],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Prototype of PECOS/XR-Transformer: SLI (learned balanced binary label tree, K leaves) → Transformer matcher on cluster targets (squared hinge, eq. 3) → linear OvA ranker with in-cluster (TFN) + matcher-aware (MAN) negatives; score f = g(x,c_l)·h(x,l). Only the K leaves are used in training — internal tree levels are not (unlike XR-Transformer/CascadeXML). Metrics P@k only (R@k on Prod2Query); no nDCG/PSP. Baseline numbers copied from AttentionXML [32, Table 3], not re-run. T13 material: authors note Parabel P@1 on Wiki-500K is 59.34 in [SLICE, Table 2], 68.52 in [Parabel, Table 2] and 68.70 in their Table 3 (§4.5, p. 8), and propose relative-improvement-over-Parabel (Table 6, p. 9) as a cross-paper comparison device. Code: github.com/OctoberChang/X-Transformer (p. 6)."
+}

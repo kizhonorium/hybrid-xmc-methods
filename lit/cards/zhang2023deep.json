@@ -1,0 +1,213 @@
+{
+ "key": "zhang2023deep",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": null,
+  "G": null,
+  "R": null,
+  "W": null,
+  "M": null
+ },
+ "conflict_resolution": "No taxonomy hints (survey). Index note 'latest cited year 2023' not supported by the reference list (max 2022, 2 items; 59 items from 2021).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [
+  {
+   "name": "ImageNet-LT",
+   "L": 1000,
+   "N": 115846,
+   "source": "Table 1"
+  },
+  {
+   "name": "CIFAR100-LT",
+   "L": 100,
+   "N": 50000,
+   "source": "Table 1"
+  },
+  {
+   "name": "Places-LT",
+   "L": 365,
+   "N": 62500,
+   "source": "Table 1"
+  },
+  {
+   "name": "iNaturalist 2018",
+   "L": 8142,
+   "N": 437513,
+   "source": "Table 1"
+  },
+  {
+   "name": "LVIS v0.5",
+   "L": 1230,
+   "N": 57000,
+   "source": "Table 1"
+  },
+  {
+   "name": "LVIS v1",
+   "L": 1203,
+   "N": 100000,
+   "source": "Table 1"
+  },
+  {
+   "name": "VOC-LT (multi-label)",
+   "L": 20,
+   "N": 1142,
+   "source": "Table 1"
+  },
+  {
+   "name": "COCO-LT (multi-label)",
+   "L": 80,
+   "N": 1909,
+   "source": "Table 1"
+  },
+  {
+   "name": "VideoLT",
+   "L": 1004,
+   "N": 179352,
+   "source": "Table 1"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 accuracy / error rate (balanced test set)",
+   "value": null,
+   "dataset": "generic",
+   "source": "§2.3"
+  },
+  {
+   "metric": "mAP or macro accuracy (unbalanced test; detection, segmentation, multi-label)",
+   "value": null,
+   "dataset": "generic",
+   "source": "§2.3"
+  },
+  {
+   "metric": "Head / middle / tail subset accuracy",
+   "value": null,
+   "dataset": "generic",
+   "source": "§2.3"
+  },
+  {
+   "metric": "Relative accuracy A_r = A_t / A_u (A_u = balanced-training upper reference)",
+   "value": null,
+   "dataset": "ImageNet-LT",
+   "source": "§4"
+  }
+ ],
+ "complexity": null,
+ "quotes": [
+  {
+   "text": "one of the most challenging problems in visual recognition",
+   "loc": "Abstract"
+  },
+  {
+   "text": "three main categories (i.e., class re-balancing, information augmentation and module improvement)",
+   "loc": "Abstract"
+  },
+  {
+   "text": "published in the top-tier conferences before mid-2021",
+   "loc": "Table 2 caption"
+  },
+  {
+   "text": "the evaluation metrics should treat each class equally",
+   "loc": "§2.3"
+  }
+ ],
+ "sections": [
+  "4",
+  "9",
+  "10",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T4",
+  "T5",
+  "T10",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": false,
+ "survey_profile": {
+  "type": "systematising survey with own empirical study (§4) and new metric (relative accuracy)",
+  "venue": "IEEE TPAMI 45(9): 10795–10816, 2023; arXiv 2110.04596 v2 (Apr 2023)",
+  "peer_reviewed": true,
+  "coverage_period": "methods published in top-tier conferences before mid-2021 (Table 2, §6)",
+  "n_references": 173,
+  "latest_cited_year": 2022,
+  "cited_year_histogram": {
+   "2015": 6,
+   "2016": 9,
+   "2017": 10,
+   "2018": 15,
+   "2019": 20,
+   "2020": 30,
+   "2021": 59,
+   "2022": 2
+  },
+  "taxonomy": {
+   "class_re-balancing": [
+    "re-sampling §3.1.1",
+    "class-sensitive learning (re-weighting, re-margining) §3.1.2",
+    "logit adjustment §3.1.3"
+   ],
+   "information_augmentation": [
+    "transfer learning (head-to-tail, pre-training, distillation, self-training) §3.2.1",
+    "data augmentation §3.2.2"
+   ],
+   "module_improvement": [
+    "representation learning §3.3.1",
+    "classifier design §3.3.2",
+    "decoupled training §3.3.3",
+    "ensemble learning §3.3.4"
+   ]
+  },
+  "axes_coverage": {
+   "scale": "no — max 8,142 classes (iNaturalist 2018, Table 1); the word 'extreme' occurs 0 times",
+   "hierarchy": "marginal — RTC [105] (class taxonomic tree, adaptive prediction level, §3.3.2) and HFL (hierarchical cluster tree, §3.3.1); no hierarchy-aware loss family; 'hierarch*' 10 mentions",
+   "long_tail": "core subject",
+   "multilabel": "marginal — VOC-LT/COCO-LT (20/80 classes, Table 1), LTML [46] bilateral-branch for long-tailed multi-label (§3.3.4), mAP (§2.3); formal setting is single-label (§2.1); 'multi-label' 9 mentions",
+   "modality": "images and video only; no text",
+   "xmc_mentioned": false,
+   "propensity_metrics": false,
+   "label_features": false
+  },
+  "W_vocabulary_map": {
+   "reweighting": "class-sensitive learning (re-weighting, re-margining) + logit adjustment",
+   "augmentation": "data augmentation §3.2.2",
+   "transfer": "transfer learning §3.2.1 (head-to-tail transfer, pre-training, knowledge distillation, self-training)",
+   "propensity": "absent",
+   "label-features": "absent"
+  },
+  "open_directions": [
+   "test-agnostic long-tailed learning (LADE, SADE)",
+   "open-set long-tailed learning",
+   "federated long-tailed learning",
+   "class-incremental long-tailed learning",
+   "long-tailed regression",
+   "long-tailed video learning"
+  ]
+ },
+ "notes": "Not a method. For T4/T5: single-label vision survey, 3 categories / 9 sub-categories, coverage to mid-2021, 173 refs, latest cited year 2022 (index note said 2023 — not supported). XMC never mentioned; multi-label and hierarchy only marginal. For T12: top-1, mAP/macro accuracy, head/middle/tail subsets, relative accuracy A_r=A_t/A_u. For T10: largest class count 8,142. No code link found in text.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

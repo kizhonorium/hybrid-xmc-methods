@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+# Outputs of the scripts that write into the layout of the full article.
+article/
+# Full texts of the sources (copyright): kept in the working tree only.
+lit/pdf/
+lit/text/*.txt
+# Local working notes of the author.
+context/
+CLAUDE.md
+AGENTS.md

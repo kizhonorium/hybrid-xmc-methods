@@ -1,0 +1,5 @@
+# For pip users. The source of truth is pyproject.toml (`uv sync`).
+# The pipeline scripts use the standard library only (Python >= 3.10);
+# the figure scripts in scripts/figures/ need:
+matplotlib>=3.8
+numpy>=1.26

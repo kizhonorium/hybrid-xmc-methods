@@ -1,0 +1,197 @@
+{
+ "key": "subramanya2019diskann",
+ "is_method": true,
+ "full_text": "full",
+ "P": "learned-index",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Served index is a single Vamana graph built from the data (RobustPrune with α, Alg. 2–3, pp. 4–5); secondary 'overlapping' at build time only: k-means into k=40 shards with each point assigned to its ℓ=2 closest centers, per-shard graphs merged by union of edges (§3.1, p. 6; §4.3, p. 8).",
+  "G": "Shards are k-means on the vectors themselves and edges follow distances; no external/given structure of the items is used anywhere (image-descriptor datasets without taxonomy).",
+  "R": "Pure speed index for metric search; no training loss.",
+  "W": "No notion of item frequency; caching by 'known query distribution' (§3.4, p. 7) concerns queries, not rare items.",
+  "M": "Modality-agnostic vector index; experiments on SIFT1M/GIST1M/DEEP1M/SIFT1B/DEEP1B image descriptors (§4.1, §4.3, pp. 8–9); coded 'text' per batch convention."
+ },
+ "conflict_resolution": "Index hint P=overlapping holds only for the merged-index construction (k=40, ℓ=2); the served structure is one graph without cells → primary learned-index, overlapping recorded as secondary with m=ℓ=2 for T9. Abstract '<3ms' vs §1.1 'under 5 milliseconds' are different operating points (95%+ vs 98.68% recall) — kept as printed.",
+ "hybrid": false,
+ "hybrid_components": [
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed set N = 1,000,000,000 (SIFT1B and DEEP1B, §4.3, pp. 8–9) on one 64 GB machine (Abstract, p. 1)",
+ "datasets": [
+  {
+   "name": "SIFT1M",
+   "L": null,
+   "N": 1000000,
+   "source": "§4.1, p. 8 (d=128)"
+  },
+  {
+   "name": "GIST1M",
+   "L": null,
+   "N": 1000000,
+   "source": "§4.1, p. 8 (d=960)"
+  },
+  {
+   "name": "DEEP1M (random sample of DEEP1B)",
+   "L": null,
+   "N": 1000000,
+   "source": "§4.1, p. 8 (d=96)"
+  },
+  {
+   "name": "ANN_SIFT1B (bigann)",
+   "L": null,
+   "N": 1000000000,
+   "source": "§4.3, p. 8 (d=128 uint8)"
+  },
+  {
+   "name": "DEEP1B",
+   "L": null,
+   "N": 1000000000,
+   "source": "§4.3, p. 9; Fig. 2(b), p. 6 (d=96)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Queries per second (16 cores, 64 GB RAM, SSD)",
+   "value": ">5000",
+   "dataset": "SIFT1B",
+   "source": "Abstract, p. 1"
+  },
+  {
+   "metric": "Mean latency (ms) at 95%+ 1-recall@1",
+   "value": "<3",
+   "dataset": "SIFT1B",
+   "source": "Abstract, p. 1"
+  },
+  {
+   "metric": "1-recall@1 plateau of IVF+compression methods with similar memory",
+   "value": "≈50%",
+   "dataset": "SIFT1B",
+   "source": "Abstract, p. 1"
+  },
+  {
+   "metric": "One-shot Vamana build time (days) / peak RAM (GB) / avg degree",
+   "value": "≈2 / ≈1100 / 113.9",
+   "dataset": "SIFT1B",
+   "source": "§4.3, p. 8"
+  },
+  {
+   "metric": "Merged Vamana (k=40, ℓ=2, R=64) build time (days) / RAM",
+   "value": "≈5 / <64 GB",
+   "dataset": "SIFT1B",
+   "source": "§4.3, p. 8"
+  },
+  {
+   "metric": "Merged vs single index extra latency at target recall",
+   "value": "≤20%",
+   "dataset": "SIFT1B",
+   "source": "§4.3, p. 9"
+  },
+  {
+   "metric": "Single index 1-recall@1 (%) at <5 ms",
+   "value": 98.68,
+   "dataset": "SIFT1B",
+   "source": "§4.3, p. 9"
+  },
+  {
+   "metric": "IVFOADC+G+P-16 plateau 1-recall@1 (%)",
+   "value": 37.04,
+   "dataset": "SIFT1B",
+   "source": "§4.4, p. 9"
+  },
+  {
+   "metric": "IVFOADC+G+P-32 plateau 1-recall@1 (%)",
+   "value": 62.74,
+   "dataset": "SIFT1B",
+   "source": "§4.4, p. 9"
+  },
+  {
+   "metric": "DiskANN 1-recall@1 (%) under 3.5 ms at IVFOADC+G+P-32 memory footprint",
+   "value": ">95",
+   "dataset": "SIFT1B",
+   "source": "§4.4, p. 9"
+  },
+  {
+   "metric": "Index build times on DEEP1M, z840 (s; three indexes as listed in text)",
+   "value": "149, 219, 480",
+   "dataset": "DEEP1M",
+   "source": "§4.1, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "Õ(n²) if every node is pruned against all others (RobustPrune(p, P∖{p}, α, n−1), §2.2, p. 4); practical Vamana: two passes of GreedySearch + RobustPrune per point (§2.3, p. 4), no closed form; empirically ≈2 days at ≈1100 GB RAM (one-shot) or ≈5 days under 64 GB (merged, k=40, ℓ=2) for 10⁹ points (§4.3, p. 8)",
+  "inference": "GreedySearch converges in logarithmically many steps if α>1 under full RobustPrune (§2.2, p. 4); practical BeamSearch with width W=4–8 bounded by SSD round trips (design goal: a few dozen random reads, <10 round trips per query, §1, pp. 2–3); measured <3 ms mean at 95%+ 1-recall@1, >5000 QPS (Abstract)",
+  "memory": "RAM: PQ codes only (e.g. 32 bytes/point) + cached vertices within C=3–4 hops (§3.1, §3.4, pp. 6–7); SSD: full-precision vector + ≤R neighbour ids per point, zero-padded (4·128 bytes neighbourhood for R=128) (§3.2, §3.5, pp. 6–7); whole billion-point build and serving under 64 GB (§4.3, p. 8)",
+  "source": "§2.2–2.3, p. 4; §3.1–3.5, pp. 6–7; §4.3, pp. 8–9"
+ },
+ "index_scheme": {
+  "index_type": "graph (Vamana, SSD-resident) + quantization (PQ codes in RAM); overlapping k-means shards at build time",
+  "disjoint": false,
+  "overlap_mechanism": "build-time: each point assigned to ℓ=2 closest of k=40 k-means centers, per-shard Vamana graphs merged by union of edges (§3.1, p. 6); served index is one graph",
+  "similarity_source": "Euclidean distance: k-means centers for shards; RobustPrune with α-scaled distances for edges (§2.2, p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none (plain k-means; shard size ≈ Nℓ/k)",
+  "overlap_degree_m": 2,
+  "build_cost": "≈5 days for 10⁹ points under 64 GB (merged) vs ≈2 days at ≈1100 GB (one-shot) (§4.3, p. 8)",
+  "tail_effect": "not studied; merged index costs ≤20% latency because each node's edges are limited to ≈kℓ=5% of points (§4.3, p. 9)"
+ },
+ "quotes": [
+  {
+   "text": "index, store, and search a billion point database on a single workstation",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "Faiss supports searching only from RAM, as disk databases are orders of magnitude slower",
+   "loc": "§1, p. 2 (quoting the Faiss blog)"
+  },
+  {
+   "text": "send each base point to multiple nearby centers to obtain overlapping clusters",
+   "loc": "§3.1, p. 6"
+  },
+  {
+   "text": "merge all the different graphs into a single graph by taking a simple union",
+   "loc": "§3.1, p. 6"
+  },
+  {
+   "text": "both HNSW and NSG have no tunable parameter α and implicitly use α = 1",
+   "loc": "§2.4, p. 5"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "7.6",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2019,
+ "code_available": null,
+ "notes": "Infrastructure paper (SSD graph ANN), not an XMC method: multilabel=false, max_L=null. Index type: graph (Vamana) + PQ; billion-point (SIFT1B, DEEP1B) on one 64 GB node. No given structure of the items is used — shards are k-means on the vectors. Build-time overlapping partition (k=40, ℓ=2, union-merge) is the T9-relevant mechanism: overlap 'provides sufficient connectivity' when a query's neighbours are split across shards (§3.1, p. 6), at ≤20% latency cost vs one-shot graph (§4.3, p. 9). Quantifies compression loss of IVF methods: 37.04%/62.74% 1-recall@1 plateaus vs DiskANN 100% at the same memory (§4.4, p. 9). No tables in the paper; no code link in the text (code_available=null).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "index, store, and search a billion point database on a single workstation with just 64GB RAM",
+   "new": "index, store, and search a billion point database on a single workstation"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "merge all the different graphs into a single graph by taking a simple union of edges",
+   "new": "merge all the different graphs into a single graph by taking a simple union"
+  }
+ ]
+}

@@ -1,0 +1,533 @@
+[
+  {
+    "key": "grant2009typology",
+    "type": "article",
+    "title": "A typology of reviews: an analysis of 14 review types and associated methodologies",
+    "authors": [
+      "Grant, Maria J.",
+      "Booth, Andrew"
+    ],
+    "year": 2009,
+    "venue": "Health Information & Libraries Journal, 26(2)",
+    "arxiv_id": null,
+    "doi": "10.1111/j.1471-1842.2009.00848.x",
+    "url": "https://doi.org/10.1111/j.1471-1842.2009.00848.x",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Analyses fourteen named review types (critical, mapping, scoping, systematic, umbrella, etc.) through a SALSA framework (Search, AppraisaL, Synthesis, Analysis), giving each type a characteristic search breadth, appraisal depth, synthesis mode and analytic aim, so that authors can name and defend the kind of review they are producing.",
+    "description_uk": "Типологія 14 видів оглядів за схемою SALSA (пошук – оцінювання – синтез – аналіз). Для нашого огляду це опорне джерело у секції 2, щоб чесно позиціонувати роботу як «критичний / mapping-огляд із таксономією», а не як повний систематичний огляд, і пояснити, які етапи SALSA виконано повністю, а які — частково.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: pages 91-108, published 2009-06 (online 2009-05-27), Wiley. Не про XMC; включено як методологічна рамка для типу огляду."
+  },
+  {
+    "key": "ralph2022paving",
+    "type": "inproceedings",
+    "title": "Paving the Way for Mature Secondary Research: The Seven Types of Literature Review",
+    "authors": [
+      "Ralph, Paul",
+      "Baltes, Sebastian"
+    ],
+    "year": 2022,
+    "venue": "ESEC/FSE 2022 (30th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering)",
+    "arxiv_id": "2205.01163",
+    "doi": "10.1145/3540250.3560877",
+    "url": "https://doi.org/10.1145/3540250.3560877",
+    "pdf_url": "https://arxiv.org/pdf/2205.01163",
+    "verified_how": "crossref",
+    "abstract": "Argues that secondary research in software engineering conflates distinct review genres and proposes seven types (ad hoc, systematic, meta-analysis, mapping, critical, qualitative synthesis, and rapid review, in the authors' framing), each with its own purpose, rigor expectations and reporting standard, so reviewers pick and declare a type rather than defaulting to 'systematic'.",
+    "description_uk": "Коротка позиційна робота, що розводить сім типів літературних оглядів у програмній інженерії та наполягає на явному виборі типу з відповідними стандартами звітності. Використовуємо в секції 2 разом із Grant & Booth, щоб обґрунтувати вибір формату «критичний огляд + таксономія + mapping-матриця» для гібридних XMC з ієрархією і прописати, які вимоги строгості до нього застосовні.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref pages 1632-1636, publ. 2022-11-07; arXiv API (2205.01163v2) наводить той самий DOI. Crossref віддає назву у нижньому регістрі («Paving the way for mature secondary research: the seven types of literature review»); тут — регістр з arXiv. Перелік типів у abstract — з пам'яті про зміст роботи, звірити з PDF перед цитуванням переліку."
+  },
+  {
+    "key": "webster2002analyzing",
+    "type": "article",
+    "title": "Analyzing the Past to Prepare for the Future: Writing a Literature Review",
+    "authors": [
+      "Webster, Jane",
+      "Watson, Richard T."
+    ],
+    "year": 2002,
+    "venue": "MIS Quarterly, 26(2)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://dblp.org/rec/journals/misq/WebsterW02",
+    "pdf_url": null,
+    "verified_how": "dblp",
+    "abstract": "Editorial guidance for writing a literature review that is concept-centric rather than author-centric: build a concept matrix of sources versus concepts, structure the review around those concepts, and use the matrix to expose gaps and derive a theoretical contribution.",
+    "description_uk": "Класична настанова про концепт-центричний огляд і «матрицю концептів» (джерела × концепти). Для нашої статті це методичне підґрунтя матриці покриття наявних оглядів (секція 4) та таблиць кодування методів за ⟨P,G,R,W,M⟩ (секція 6): кожен метод кодується за осями, а не переказується за авторами.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      4,
+      6
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP запис journals/misq/WebsterW02: MIS Q. 26(2), 2002; DOI та сторінки в DBLP відсутні. Сторінки xiii–xxiii та JSTOR stable 4132319 — з пам'яті, НЕ підтверджено (JSTOR віддав «Client Challenge»). Crossref не запитувався (DOI невідомий)."
+  },
+  {
+    "key": "page2021prisma",
+    "type": "article",
+    "title": "The PRISMA 2020 statement: an updated guideline for reporting systematic reviews",
+    "authors": [
+      "Page, Matthew J",
+      "McKenzie, Joanne E",
+      "Bossuyt, Patrick M",
+      "Boutron, Isabelle",
+      "Hoffmann, Tammy C",
+      "Mulrow, Cynthia D",
+      "Shamseer, Larissa",
+      "Tetzlaff, Jennifer M",
+      "Akl, Elie A",
+      "Brennan, Sue E",
+      "Chou, Roger",
+      "Glanville, Julie",
+      "Grimshaw, Jeremy M",
+      "Hróbjartsson, Asbjørn",
+      "Lalu, Manoj M",
+      "Li, Tianjing",
+      "Loder, Elizabeth W",
+      "Mayo-Wilson, Evan",
+      "McDonald, Steve",
+      "McGuinness, Luke A",
+      "Stewart, Lesley A",
+      "Thomas, James",
+      "Tricco, Andrea C",
+      "Welch, Vivian A",
+      "Whiting, Penny",
+      "Moher, David"
+    ],
+    "year": 2021,
+    "venue": "BMJ, 372:n71",
+    "arxiv_id": null,
+    "doi": "10.1136/bmj.n71",
+    "url": "https://doi.org/10.1136/bmj.n71",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Updates the PRISMA reporting guideline for systematic reviews with a 27-item checklist and a revised flow diagram covering identification, screening, eligibility and inclusion of records from databases, registers and other sources.",
+    "description_uk": "Чинна редакція стандарту звітування про систематичні огляди (чек-лист і блок-схема відбору). У секції 2 використовуємо адаптовану PRISMA-подібну блок-схему відбору джерел (бази, arXiv, snowballing) і чек-лист як орієнтир повноти звітування, чесно зазначаючи, що огляд не є медичним систематичним оглядом і частину пунктів не застосовує.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      14
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: 26 авторів, опубліковано 2021-03-29, article n71, BMJ. «27 пунктів» — з пам'яті про чек-лист, не з відповіді API."
+  },
+  {
+    "key": "kitchenham2007guidelines",
+    "type": "techreport",
+    "title": "Guidelines for performing Systematic Literature Reviews in Software Engineering (Version 2.3)",
+    "authors": [
+      "Kitchenham, Barbara",
+      "Charters, Stuart"
+    ],
+    "year": 2007,
+    "venue": "EBSE Technical Report EBSE-2007-01, Keele University and University of Durham",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://legacyfileshare.elsevier.com/promis_misc/525444systematicreviewsguide.pdf",
+    "pdf_url": "https://legacyfileshare.elsevier.com/promis_misc/525444systematicreviewsguide.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "The de-facto standard protocol for systematic literature reviews in software engineering: planning (need, protocol), conducting (search, selection, quality assessment, extraction, synthesis) and reporting, adapted from medical SR practice to computing research.",
+    "description_uk": "Канонічні настанови EBSE для систематичних оглядів у програмній інженерії (протокол, пошук, критерії включення, оцінка якості, екстракція, синтез). У секції 2 запозичуємо структуру протоколу (дослідницькі питання, рядки пошуку, критерії включення/виключення, форма екстракції за ⟨P,G,R,W,M⟩), а також вимогу фіксувати дату пошуку та бази.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано за PDF з legacyfileshare.elsevier.com (HTTP 200, 79 с.): титул «Version 2.3, EBSE Technical Report EBSE-2007-01, 9 July, 2007, © Kitchenham, 2007», розділ 0.3 Document development team: Barbara Kitchenham, Stuart Charters, David Budgen, Pearl Brereton. DBLP пошук дав 0 hits (позитивний контроль: той самий API повернув Webster & Watson), Semantic Scholar — 429. Авторство «Kitchenham & Charters» — усталена форма цитування; на титулі стоїть лише © Kitchenham."
+  },
+  {
+    "key": "kitchenham2010tertiary",
+    "type": "article",
+    "title": "Systematic literature reviews in software engineering – A tertiary study",
+    "authors": [
+      "Kitchenham, Barbara",
+      "Pretorius, Rialette",
+      "Budgen, David",
+      "Pearl Brereton, O.",
+      "Turner, Mark",
+      "Niazi, Mahmood",
+      "Linkman, Stephen"
+    ],
+    "year": 2010,
+    "venue": "Information and Software Technology, 52(8)",
+    "arxiv_id": null,
+    "doi": "10.1016/j.infsof.2010.03.006",
+    "url": "https://doi.org/10.1016/j.infsof.2010.03.006",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "A tertiary study (a systematic review of systematic reviews) in software engineering that catalogues published SLRs, assesses their quality with a DARE-based scale and discusses how the practice of secondary research matured over time.",
+    "description_uk": "Третинне дослідження — систематичний огляд самих систематичних оглядів, із критеріями якості вторинних робіт (DARE). Для секції 4 (матриця покриття наявних оглядів XMC) це методичний зразок: як оцінювати наявні огляди за критеріями (пошук, включення, синтез) і як подати матрицю «огляд × вісь покриття».",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: IST 52(8):792-805, 2010-08, Elsevier. Автор «Pearl Brereton, O.» — так у Crossref (справжнє прізвище Pearl Brereton). DARE-шкала — з пам'яті про зміст, не з API."
+  },
+  {
+    "key": "petersen2008mapping",
+    "type": "inproceedings",
+    "title": "Systematic Mapping Studies in Software Engineering",
+    "authors": [
+      "Petersen, Kai",
+      "Feldt, Robert",
+      "Mujtaba, Shahid",
+      "Mattsson, Michael"
+    ],
+    "year": 2008,
+    "venue": "EASE 2008 (12th International Conference on Evaluation and Assessment in Software Engineering), BCS eWiC",
+    "arxiv_id": null,
+    "doi": "10.14236/ewic/EASE2008.8",
+    "url": "https://doi.org/10.14236/ewic/EASE2008.8",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Defines the systematic mapping study as a distinct secondary-research method: broad research questions, keyword-driven classification scheme built from abstracts, and bubble-plot visualisation of the literature landscape rather than deep quality appraisal.",
+    "description_uk": "Первинна методика систематичного mapping-дослідження: побудова класифікаційної схеми з абстрактів і візуалізація «bubble plot». Наша таксономія ⟨P,G,R,W,M⟩ і зведені таблиці за осями (секції 6, 7.8) методично є mapping-схемою; джерело обґрунтовує процедуру її побудови та відмінність від систематичного огляду з оцінкою якості.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      6
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: proceedings-article, publisher BCS Learning & Development, 2008-06; сторінок у Crossref немає (у літературі зазвичай 68-77 — не підтверджено)."
+  },
+  {
+    "key": "petersen2015guidelines",
+    "type": "article",
+    "title": "Guidelines for conducting systematic mapping studies in software engineering: An update",
+    "authors": [
+      "Petersen, Kai",
+      "Vakkalanka, Sairam",
+      "Kuzniarz, Ludwik"
+    ],
+    "year": 2015,
+    "venue": "Information and Software Technology, 64",
+    "arxiv_id": null,
+    "doi": "10.1016/j.infsof.2015.03.007",
+    "url": "https://doi.org/10.1016/j.infsof.2015.03.007",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Updates the 2008 mapping-study guidelines after reviewing how published mapping studies actually conducted search, selection, classification and validity analysis, and proposes an improved process with explicit validity threats and a rubric for self-assessment.",
+    "description_uk": "Оновлені настанови для mapping-досліджень з оцінкою типових недоліків (пошук, відбір, схема класифікації, загрози валідності) та рубрикою самооцінки. Використовуємо в секції 2 (процедура побудови класифікаційної схеми) і секції 14 (обмеження: загрози валідності огляду).",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      14
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: IST vol. 64, pp. 1-18, 2015-08, Elsevier."
+  },
+  {
+    "key": "wohlin2014snowballing",
+    "type": "inproceedings",
+    "title": "Guidelines for snowballing in systematic literature studies and a replication in software engineering",
+    "authors": [
+      "Wohlin, Claes"
+    ],
+    "year": 2014,
+    "venue": "EASE 2014 (18th International Conference on Evaluation and Assessment in Software Engineering), ACM",
+    "arxiv_id": null,
+    "doi": "10.1145/2601248.2601268",
+    "url": "https://doi.org/10.1145/2601248.2601268",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Formalises backward and forward snowballing (reference lists and citations of a start set) as a search strategy for systematic literature studies and shows via a replication that it can match database search in recall.",
+    "description_uk": "Настанови зі snowballing (зворотного — за списками літератури, і прямого — за цитуваннями). Для нашого огляду це обґрунтування другого етапу пошуку: від стартового набору (Bonsai, Parabel, XR-Transformer, AttentionXML тощо) до сімейства гібридних методів через цитування, що важливо для пошуку робіт, не позначених терміном «XMC».",
+    "relevance": "supporting",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Не було в списку завдання; додано як стандартне джерело для пошукової стратегії (snowballing). Crossref: EASE '14, London, pp. 1-10, 2014-05-13."
+  },
+  {
+    "key": "mon2017vymohy",
+    "type": "legal",
+    "title": "Про затвердження Вимог до оформлення дисертації: наказ Міністерства освіти і науки України від 12.01.2017 № 40 (зареєстровано в Міністерстві юстиції України 03.02.2017 за № 155/30023); редакція від 12.07.2019",
+    "authors": [
+      "Міністерство освіти і науки України"
+    ],
+    "year": 2017,
+    "venue": "Офіційний вебпортал парламенту України (zakon.rada.gov.ua), документ z0155-17",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/laws/show/z0155-17",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Ukrainian ministerial order that fixes the formal requirements for a dissertation manuscript (structure, volume, list of references, annotations, formatting of the text and appendices).",
+    "description_uk": "Чинний нормативний акт МОН, що визначає структуру та оформлення дисертації (анотація, зміст, список використаних джерел, додатки). Для нас — вимоги до оформлення бібліографії та структури розділу-огляду дисертації, з якого виростає стаття; посилання потрібне в описі методики й оформлення.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Картка zakon.rada.gov.ua (прочитано 2026-09-07): «МОН України; Наказ, Вимоги, Форма типового документа від 12.01.2017 № 40. Документ z0155-17, чинний, поточна редакція — Редакція від 12.07.2019, підстава - z0640-19»; у тексті: «Зареєстровано в Міністерстві юстиції України 03 лютого 2017 р. за № 155/30023». Зміни внесено наказом МОН № 759 від 31.05.2019 (за резюме WebFetch тієї ж сторінки). Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "kmu2022poriadok",
+    "type": "legal",
+    "title": "Про затвердження Порядку присудження ступеня доктора філософії та скасування рішення разової спеціалізованої вченої ради закладу вищої освіти, наукової установи про присудження ступеня доктора філософії: постанова Кабінету Міністрів України від 12.01.2022 № 44; редакція від 08.05.2024",
+    "authors": [
+      "Кабінет Міністрів України"
+    ],
+    "year": 2022,
+    "venue": "Офіційний вебпортал парламенту України (zakon.rada.gov.ua), документ 44-2022-п",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/laws/show/44-2022-п",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Cabinet of Ministers resolution establishing the procedure for awarding the PhD (doctor of philosophy) degree by one-time specialised councils in Ukraine, including requirements on publications and the dissertation.",
+    "description_uk": "Чинний порядок присудження ступеня доктора філософії (разові спецради), вимоги до публікацій здобувача та дисертації. Стаття-огляд є частиною публікаційного доробку за темою дисертації; посилання на порядок потрібне для узгодження формату та вимог до апробації результатів.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Картка zakon.rada.gov.ua (2026-09-07): «Постанова Кабінету Міністрів України; Порядок від 12.01.2022 № 44. Документ 44-2022-п, чинний, поточна редакція — Редакція від 08.05.2024, підстава - 507-2024-п». Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "kmu2013poriadok",
+    "type": "legal",
+    "title": "Про затвердження Порядку присудження наукових ступенів: постанова Кабінету Міністрів України від 24.07.2013 № 567 (втратила чинність 01.01.2022)",
+    "authors": [
+      "Кабінет Міністрів України"
+    ],
+    "year": 2013,
+    "venue": "Офіційний вебпортал парламенту України (zakon.rada.gov.ua), документ 567-2013-п",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/laws/show/567-2013-п",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The former Ukrainian procedure for awarding scientific degrees (candidate/doctor of sciences and, transitionally, PhD) through specialised academic councils; superseded and no longer in force since 1 January 2022.",
+    "description_uk": "Попередній порядок присудження наукових ступенів; за карткою zakon.rada.gov.ua втратив чинність з 01.01.2022. Включено лише для історичної тяглості вимог до дисертацій та публікацій (ряд методичних рекомендацій і зразків оформлення досі посилаються на нього); у статті цитувати як нечинний, з чинним порядком № 44/2022 поруч.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "УВАГА: НЕЧИННИЙ. Картка zakon.rada.gov.ua (2026-09-07): «Постанова Кабінету Міністрів України; Порядок, Перелік від 24.07.2013 № 567. Документ 567-2013-п, втратив чинність, поточна редакція — Втрата чинності від 01.01.2022, підстава - 567-2016-п». Підстава 567-2016-п — постанова КМУ від 27.07.2016 № 567 (назву не перевіряв). Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "ukrndnc2015dstu8302",
+    "type": "legal",
+    "title": "ДСТУ 8302:2015. Інформація та документація. Бібліографічне посилання. Загальні положення та правила складання (з Поправкою, чинною з 01.12.2016)",
+    "authors": [
+      "ДП «Український науково-дослідний і навчальний центр проблем стандартизації, сертифікації та якості» (ДП «УкрНДНЦ»)",
+      "Державна наукова установа «Книжкова палата України імені Івана Федорова» (розробник)"
+    ],
+    "year": 2016,
+    "venue": "Київ: ДП «УкрНДНЦ», 2016 (національний стандарт України; чинний від 2016-07-01)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://online.budstandart.com/ua/catalog/doc-page.html?id_doc=64411",
+    "pdf_url": "https://kubg.edu.ua/images/stories/podii/2017/06_21_posylannia/dstu_8302.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "The Ukrainian national standard for bibliographic references: types of references (in-text, footnote, end-of-text), their elements, punctuation and placement; a correction (Поправка) effective 1 December 2016 fixes punctuation and cross-references in the original text.",
+    "description_uk": "Національний стандарт оформлення бібліографічних посилань, обов'язковий для списку джерел дисертації (за Вимогами МОН № 40). Для статті — правила оформлення посилань у версії для дисертації/українських видань; для ACM-версії застосовується стиль ACM. Поправка 2016 р. змінює пунктуацію та перехресні посилання у тексті стандарту.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано НЕ на сайті УкрНДНЦ, а (1) за карткою каталогу online.budstandart.com id_doc=64411: розробник — Книжкова палата України ім. Івана Федорова; наказ ДП «УкрНДНЦ» від 22.06.2015 № 61; чинний від 01.07.2016 (перенесено наказом № 65 від 04.03.2016); ДП «УкрНДНЦ», 2016; (2) за PDF-копією стандарту на kubg.edu.ua (текст: «Набув чинності з 1 липня 2016 р. Розробник: Державна наукова установа “Книжкова палата України імені Івана Федорова”»); (3) сторінка ivt.kpi.ua: «Вид. офіц.», 16 с. Поправка: картка budstandart id_doc=69729 «…Поправка», прийнято/чинна 01.12.2016, зміст — пунктуація та перехресні посилання (7.4.4.3/7.4.4.4). НОМЕР ІПС (у завданні «ІПС № 12–2016») НЕ ПІДТВЕРДЖЕНО жодним джерелом; дата 01.12.2016 з ним узгоджується. Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "minekonom2015dk021",
+    "type": "legal",
+    "title": "Національний класифікатор України ДК 021:2015 «Єдиний закупівельний словник»: затверджено наказом Міністерства економічного розвитку і торгівлі України від 23.12.2015 № 1749 «Про затвердження національного класифікатора України ДК 021:2015 та скасування національного класифікатора України ДК 021:2007»; редакція від 24.04.2020",
+    "authors": [
+      "Міністерство економічного розвитку і торгівлі України"
+    ],
+    "year": 2015,
+    "venue": "Офіційний вебпортал парламенту України (zakon.rada.gov.ua), документ v1749731-15; чинний з 2016-01-01",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/rada/show/v1749731-15",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "Ukraine's national procurement classifier, a localisation of the EU Common Procurement Vocabulary, used to label the subject of every public tender; it is a multi-level hierarchical code system that replaced ДК 021:2007 from 1 January 2016.",
+    "description_uk": "Номенклатура прикладної інстанції огляду: кожен тендер у Prozorro маркується кодом ДК 021:2015, тож класифікація тендерів — це XMC з наперед заданою ієрархією (given-taxonomy, G) і довгим хвостом рідкісних кодів. Джерело фіксує офіційний статус, дату чинності та відповідність CPV (Регламенти 2195/2002 і 213/2008), що дає перенос між українською та європейською номенклатурами (крос-доменна вісь).",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      1,
+      11.3
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Картка zakon.rada.gov.ua (2026-09-07): «Мінекономрозвитку України; Наказ, Класифікатор від 23.12.2015 № 1749. Документ v1749731-15, поточна редакція — Редакція від 24.04.2020, підстава - v0783915-20». Картка каталогу budstandart id_doc=71049: «Єдиний закупівельний словник», чинний з 01.01.2016, на заміну ДК 021:2007. Речення з передмови (копія на radnuk.com.ua): «Національний класифікатор відповідає європейському закупівельному словнику Common Procurement Vocabulary (CPV), затвердженому Регламентом ЄС № 2195/2002 Європейського Парламенту і Ради та поправок згідно з Регламентом Комісії ЄС № 213/2008». Кількість кодів (max_L) у прочитаному тексті не бачив — null; підрахувати з файлу класифікатора для секції 11.3. Структура CPV (дослівно з Додатка I Регламенту 213/2008, OJ L 74 XML, прочитано 2026-09-07): The main vocabulary is based on a tree structure comprising codes of up to nine digits associated with a wording that describes the supplies, works or services forming the subject of the contract. A ninth digit serves to verify the previous digits. Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "euparliament2002cpv",
+    "type": "legal",
+    "title": "Regulation (EC) No 2195/2002 of the European Parliament and of the Council of 5 November 2002 on the Common Procurement Vocabulary (CPV) (Text with EEA relevance)",
+    "authors": [
+      "European Parliament",
+      "Council of the European Union"
+    ],
+    "year": 2002,
+    "venue": "Official Journal of the European Communities, L 340, 16.12.2002, p. 1–562 (CELEX 32002R2195)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2002/2195/oj",
+    "pdf_url": "https://publications.europa.eu/resource/celex/32002R2195",
+    "verified_how": "publisher-page",
+    "abstract": "Establishes the Common Procurement Vocabulary as the single EU classification system for the subject matter of public contracts: a main vocabulary organised as a hierarchical code tree plus a supplementary vocabulary of qualifying attributes.",
+    "description_uk": "Правова основа CPV — європейського прототипу ДК 021:2015. Для огляду це джерело визначення ієрархії міток прикладної задачі (дерево кодів як given-taxonomy) і підстава для крос-мовного/крос-доменного переносу між європейськими та українськими тендерними даними (TED ↔ Prozorro).",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      11.3
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "eur-lex.europa.eu блокує curl/WebFetch (HTTP 202 challenge/порожньо). Верифіковано через CELLAR Publications Office: https://publications.europa.eu/resource/celex/32002R2195 (HTTP 200) — заголовок «Regulation (EC) No 2195/2002 of the European Parliament and of the Council of 5 November 2002 on the Common Procurement Vocabulary (CPV) (Text with EEA relevance)», «Official Journal L 340 , 16/12/2002 P. 0001 - 0562». ELI http://data.europa.eu/eli/reg/2002/2195/oj — стандартна форма, сторінку ELI не відкрив. Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "eucommission2008cpv",
+    "type": "legal",
+    "title": "Commission Regulation (EC) No 213/2008 of 28 November 2007 amending Regulation (EC) No 2195/2002 of the European Parliament and of the Council on the Common Procurement Vocabulary (CPV) and Directives 2004/17/EC and 2004/18/EC of the European Parliament and of the Council on public procurement procedures, as regards the revision of the CPV (Text with EEA relevance)",
+    "authors": [
+      "Commission of the European Communities"
+    ],
+    "year": 2008,
+    "venue": "Official Journal of the European Union, L 74, 15.3.2008, p. 1 ff. (CELEX 32008R0213)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2008/213/oj",
+    "pdf_url": "https://publications.europa.eu/resource/celex/32008R0213",
+    "verified_how": "publisher-page",
+    "abstract": "The 2008 revision of the CPV that replaced the code lists in the annexes of Regulation 2195/2002; its Annex I is the currently applicable CPV vocabulary, which ДК 021:2015 mirrors.",
+    "description_uk": "Чинна редакція словника CPV (Додаток I), з якою ДК 021:2015 узгоджений один-до-одного за передмовою класифікатора. Саме ця версія визначає структуру та обсяг простору міток для тендерних даних ЄС і України; посилання потрібне в описі номенклатури (11.3) при порівнянні TED і Prozorro. У Додатку I описано деревоподібну структуру кодів (див. notes).",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      11.3
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано через CELLAR: https://publications.europa.eu/resource/celex/32008R0213 (HTTP 200, повний XML OJ L 74): «15.3.2008 EN Official Journal of the European Union L 74/1 COMMISSION REGULATION (EC) No 213/2008 of 28 November 2007 amending …». Кінцеву сторінку (у літературі p. 1–375) у XML не бачив — тому «p. 1 ff.». Структура CPV (дослівно з Додатка I Регламенту 213/2008, OJ L 74 XML, прочитано 2026-09-07): The main vocabulary is based on a tree structure comprising codes of up to nine digits associated with a wording that describes the supplies, works or services forming the subject of the contract. A ninth digit serves to verify the previous digits. Дата звернення: 2026-09-07."
+  },
+  {
+    "key": "acm2026csurguidelines",
+    "type": "online",
+    "title": "ACM Computing Surveys: Author Guidelines; Editorial Charter",
+    "authors": [
+      "Association for Computing Machinery"
+    ],
+    "year": 2026,
+    "venue": "ACM Digital Library (dl.acm.org/journal/csur), archived copies on web.archive.org",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "http://web.archive.org/web/20260711105913/https://dl.acm.org/journal/csur/author-guidelines",
+    "pdf_url": "http://web.archive.org/web/20250428122425/https://dl.acm.org/journal/csur/editorial-charter",
+    "verified_how": "publisher-page",
+    "abstract": "The journal's scope statement and submission rules: CSUR publishes surveys of and tutorials on areas of computing; long survey papers are capped at 35 pages including references in the Surveys style, shorter surveys at 15 pages, abstracts at 100 words, and manuscripts must follow accepted scientific-paper organisation.",
+    "description_uk": "Цільовий майданчик статті. Хартія визначає жанр («comprehensive, readable … survey papers that give guided tours through the literature»), настанови — обсяг (довгий огляд ≤ 35 сторінок разом зі списком літератури у стилі Surveys; короткий ≤ 15), анотацію ≤ 100 слів, структуру. Це задає бюджет секцій 1–15 і формат таблиць таксономії.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      2,
+      14
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Живий dl.acm.org віддає HTTP 403 (перевірено 2026-09-07). Архівні копії (Wayback availability API + curl, HTTP 200): Author Guidelines — знімок 2026-07-11 10:59:13 UTC (title «ACM COMPUTING SURVEYS Author Guidelines | ACM Digital Library»), дослівно: «The ACM Computing Surveys publishes surveys of and tutorials on areas of computing research or practice. See the Editorial Charter for further details.»; «Long survey papers must not exceed 35 pages, including references, when formatted using the Surveys style.»; «Shorter survey papers should be self-contained and not exceed 15pp in length including references…»; «The abstract should be at most 100 words long…». Editorial Charter — знімок 2025-04-28 12:24:25 UTC (title «ACM COMPUTING SURVEYS Charter | ACM Digital Library»), дослівно: «Computing Surveys publishes comprehensive, readable tutorials and survey papers that give guided tours through the literature…». Два документи об'єднано в один запис (у завданні — один пункт); за потреби розділити. Дата звернення: 2026-09-07."
+  }
+]

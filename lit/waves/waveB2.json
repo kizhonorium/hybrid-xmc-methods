@@ -1,0 +1,26 @@
+{
+ "name": "waveB2 — r2-add-missing",
+ "select": [
+  "key:ostapuk2024hector",
+  "key:partalas2015lshtc",
+  "key:dong2020learning",
+  "key:chen2021spann",
+  "key:wu2020distribution",
+  "key:kang2020decoupling",
+  "key:cui2019classbalanced",
+  "key:mohan2024oak",
+  "key:qi2017joint",
+  "key:dodge2019show",
+  "key:costa2007review",
+  "key:kiritchenko2005functional",
+  "key:bogatinovski2022comprehensive",
+  "key:zhu2023hitin",
+  "key:ji2023hierverb",
+  "key:yu2022seq2tree",
+  "key:liang2025haprompts",
+  "key:xu2024benchmarking",
+  "key:paniv2025znovision",
+  "key:kholodna2023technology",
+  "key:bodyanskiy2015multilayer"
+ ]
+}

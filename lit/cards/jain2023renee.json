@@ -1,0 +1,102 @@
+{
+ "key": "jain2023renee",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Encoder plus a FULL one-vs-all classifier trained end-to-end (index: abstract) — no partition of the label space.",
+  "G": "No taxonomy or learned label structure; the only 'structure' removed/added is systems-level (memory, sparse gradients; index: description_uk).",
+  "R": "No label structure enters training; the paper is the R=0 'zero point' of the taxonomy that forces justifying when label partitioning is needed at all (index: description_uk).",
+  "W": "PROVISIONAL: index hint label-features, which the index notes themselves call 'an assumption from the Microsoft XC lineage, not from the abstract'; secondary support only — evaluation on LF-AmazonTitles-131K/-1.3M in the 'NGAME + Renee' configuration (kharbanda2024gandalf, Table 3, p. 6), where labels carry text and NGAME is a label-feature dual encoder. Alternative: none.",
+  "M": "Text: LF-AmazonTitles collections (secondary) and 'standard XC benchmarks' (index: abstract)."
+ },
+ "conflict_resolution": "Index hint ⟨none, none, 0, label-features, text⟩ adopted for P/G/R/M (abstract-consistent); W kept as label-features but flagged provisional because the abstract does not state it — coding pass must verify from the text (label-text initialisation of OvA weights / NGAME bootstrap). max_L kept null: abstract's 'hundreds of millions' is motivation, not an experiment; NGAME+Renee results on LF-AmazonTitles-1.3M are secondary.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not verified (no full text); abstract only says label sets 'potentially in hundreds of millions' (index: notes); secondary: 'NGAME + Renee' reported on LF-AmazonTitles-1.3M (kharbanda2024gandalf, Table 3, p. 6)",
+ "datasets": [
+  {
+   "name": "LF-AmazonTitles-131K",
+   "L": null,
+   "N": null,
+   "source": "secondary: kharbanda2024gandalf, Table 3, p. 6 (NGAME + Renee configuration)"
+  },
+  {
+   "name": "LF-AmazonTitles-1.3M",
+   "L": null,
+   "N": null,
+   "source": "secondary: kharbanda2024gandalf, Table 3, p. 6 (NGAME + Renee configuration)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (NGAME + Renee, secondary; +Gandalf 45.86)",
+   "value": 46.05,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "kharbanda2024gandalf, Table 3, p. 6"
+  },
+  {
+   "metric": "PSP@1 (NGAME + Renee, secondary; +Gandalf 40.49)",
+   "value": 38.47,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "kharbanda2024gandalf, Table 3, p. 6"
+  },
+  {
+   "metric": "P@1 (NGAME + Renee, secondary; +Gandalf 56.88)",
+   "value": 56.04,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "kharbanda2024gandalf, Table 3, p. 6"
+  },
+  {
+   "metric": "PSP@1 (NGAME + Renee, secondary; +Gandalf 26.56 — drop)",
+   "value": 28.54,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "kharbanda2024gandalf, Table 3, p. 6"
+  }
+ ],
+ "complexity": {
+  "train": "end-to-end encoder + full OvA layer (L×d) on GPU; systems optimisations 'speed training by over an order of magnitude' vs naive end-to-end (index: abstract); GPU-memory bound (index: description_uk); no numbers available",
+  "inference": "full OvA scoring of all L labels (no shortlist)",
+  "memory": "full L×d classifier resident on GPU; sparse-gradient/memory optimisations per index: description_uk",
+  "source": "index: abstract; index: description_uk"
+ },
+ "quotes": [],
+ "sections": [
+  "5",
+  "7.1",
+  "7.3",
+  "7.8",
+  "9",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card from lit/index.json (abstract, description_uk, notes), facts/r2-normative-metrics.json (MLSys vol. 5, pp. 646–665, published 2023-03-18, PDF URL; confidence high) and secondary numbers in kharbanda2024gandalf (Table 3, p. 6, 'NGAME + Renee' host). Counter-argument to modular tree/cluster pipelines: end-to-end encoder + full OvA at ~10^6 labels is feasible once systems bottlenecks are removed; pairs with liang2024mhe as the 'no tree' camp. No DOI/arXiv (Crossref/arXiv negative); MLSys title in caps normalised. W=label-features provisional. Gandalf numbers describe the NGAME-bootstrapped configuration, not Renee from scratch — do not use as primary Renee results in T13. Code availability unverified. || [2026-09-15 verify] Парафраз(и), не дослівна цитата (немає повного тексту для звірки), перенесено з quotes: «contrary to the modular-training consensus» (index: abstract (paraphrase, not verbatim))",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_to_paraphrase_note",
+   "moved": "«contrary to the modular-training consensus» (index: abstract (paraphrase, not verbatim))"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "key": "yu2022pecos",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "'each label is assigned to exactly one label cluster' при K-means; перекривна кластеризація — лише майбутня робота (§2.1.3, p. 7).",
+  "G": "Індекс = кластеризація PIFA/PIFA+LF/текстових репрезентацій міток, рекурсивне B-арне k-means (§2.1, p. 5–7); задана ієрархія допускається ('can be directly used within XR-LINEAR', §3, p. 14), але не використана.",
+  "R": "1: індекс будується офлайн, скорочує кандидатів для матчера/ранжувальника, дає O(b log L d) вивід (§2, p. 5; §3.1, p. 15); у цілях матчера/ранжувальника структури немає (кластерні цілі + внутрішньокластерні негативи = індексна роль).",
+  "W": "Явного механізму хвоста немає; аргумент 'head→tail transfer' через спільні кластери (99.4% з 8,192 кластерів Wiki-500K мають >100 прикладів, p. 5) — властивість розбиття.",
+  "M": "XMR з текстовим входом (TF-IDF / трансформери); каркас загальний."
+ },
+ "conflict_resolution": null,
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 2, p. 20",
+ "datasets": [
+  {
+   "name": "Eurlex-4K",
+   "L": 3956,
+   "N": 15449,
+   "source": "Table 2, p. 20"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 2, p. 20"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 2, p. 20"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table 2, p. 20"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 2, p. 20"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 2, p. 20"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1_XR-LINEAR_TFN",
+   "value": 47.96,
+   "dataset": "Amazon-3M",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "P@1_XR-LINEAR_TFN+MAN",
+   "value": 48.64,
+   "dataset": "Amazon-3M",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "P@1_XR-TRANSFORMER",
+   "value": 54.2,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 21"
+  },
+  {
+   "metric": "train_seconds_XR-LINEAR_TFN",
+   "value": 1453.5,
+   "dataset": "Amazon-3M",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "train_seconds_XR-TRANSFORMER",
+   "value": 105480.0,
+   "dataset": "Amazon-3M",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "train_seconds_X-TRANSFORMER",
+   "value": 1951324.0,
+   "dataset": "Amazon-3M",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "P@1_XR-LINEAR_TFN",
+   "value": 68.12,
+   "dataset": "Wiki-500K",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "train_seconds_XR-LINEAR_TFN",
+   "value": 2796.6,
+   "dataset": "Wiki-500K",
+   "source": "Table 4, p. 22"
+  },
+  {
+   "metric": "P@1_XR-LINEAR_TFN",
+   "value": 45.36,
+   "dataset": "Amazon-670K",
+   "source": "Table 3, p. 21"
+  },
+  {
+   "metric": "latency_ms_XR-LINEAR",
+   "value": 0.61,
+   "dataset": "Amazon-3M",
+   "source": "Table 5, p. 23"
+  },
+  {
+   "metric": "latency_ms_Parabel",
+   "value": 44.6,
+   "dataset": "Amazon-3M",
+   "source": "Table 5, p. 23"
+  },
+  {
+   "metric": "latency_ms_XR-TRANSFORMER",
+   "value": 105.6,
+   "dataset": "Amazon-3M",
+   "source": "Table 5, p. 23"
+  },
+  {
+   "metric": "latency_ms_XR-LINEAR",
+   "value": 2.26,
+   "dataset": "Wiki-500K",
+   "source": "Table 5, p. 23"
+  }
+ ],
+ "complexity": {
+  "train": "OvA: L×T_binary (≈29 міс. на 1 CPU для Wiki-500K, §1, p. 4); PECOS-лінійний: 5 год на 16 CPU (§1, p. 4); кластеризація O(nnz(Z)·log_B K·#iter) (Alg. 1, p. 7); Table 4: XR-LINEAR TFN 1,453.5 с на Amazon-3M",
+  "inference": "Тристадійно O(b·√L·d) при K=√L, рекурсивно O(b·log L·d) (§2, p. 5); XR-LINEAR O(log L × b × T_h) (§3.1, p. 15); Table 1 (p. 16): b·nnz(x)·D + b·nnz(ŵ)·(D+L/B^{D−1}); 0.61 мс/вхід на Amazon-3M (Table 5, p. 23)",
+  "memory": "OvA ≈5 TB для Wiki-500K vs ≈5 GB PECOS (§1, p. 4); doubly-sparse O(nnz(ŵ)×L) (Table 1, p. 16)",
+  "source": "§1, p. 4; §2, p. 5; Alg. 1, p. 7; §3.1, p. 15; Table 1, p. 16; Table 4–5, p. 22–23"
+ },
+ "quotes": [
+  {
+   "text": "inference takes less than 1 millisecond per input on the dataset with 2.8 million labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "This allows the information from head labels to be “transferred” to tail labels",
+   "loc": "§2, p. 5"
+  },
+  {
+   "text": "each label is assigned to exactly one label cluster",
+   "loc": "§2.1.3, p. 7"
+  },
+  {
+   "text": "this hierarchy can be directly used within XR-LINEAR",
+   "loc": "§3, p. 14"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.6",
+  "5",
+  "6",
+  "7.3",
+  "8",
+  "8.3",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T13"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Каркас індекс→зіставлення→ранжування; XR-Linear описано лише тут (цитувати PECOS). Parabel = XR-LINEAR з PIFA+B=2+TFN (p. 18–19). Індекс як замінний модуль: кластери / задана ієрархія (допускається, §3 p. 14) / approximate kNN (p. 4). Числа XR-TRANSFORMER ідентичні zhang2021xrtransformer. Не плутати з KDD 2022 tutorial тієї ж назви.",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R"
+   ]
+  }
+ ]
+}

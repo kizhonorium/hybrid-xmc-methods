@@ -1,0 +1,30 @@
+{
+  "_comment": "Курація поверх незмінних lit/search/*.json. by_dir.sections_map: якщо запис із напряму має тег X — додати теги Y. by_id: патчі за arxiv:/doi:/key:. Джерело правил: звіт критика фази 1 (2026-09-07).",
+  "by_dir": {
+    "hier-losses": {"sections_map": {"8": ["8.4"]}},
+    "partition-ann": {"sections_map": {"3": ["3.6"]}},
+    "review-method-normative": {"sections_map": {"2": ["14"]}}
+  },
+  "by_id": {
+    "arxiv:2106.12751": {"sections_add": ["6", "8.5"], "notes_add": "екземпляр P=overlapping (критик)"},
+    "arxiv:1910.13830": {"sections_add": ["6", "8.5"], "notes_add": "екземпляр P=overlapping (random hashing)"},
+    "arxiv:2210.08410": {"sections_add": ["6"], "notes_add": "екземпляр P=learned-index"},
+    "arxiv:2409.20156": {"sections_add": ["6"], "notes_add": "екземпляр P=learned-index (ASTRA)"},
+    "doi:10.1145/3289600.3290979": {"sections_add": ["6", "7.6"], "notes_add": "Slice — екземпляр P=learned-index"},
+    "arxiv:2405.09983": {"sections_add": ["6"], "notes_add": "екземпляр G=given-taxonomy, R=4"},
+    "arxiv:2603.03176": {"sections_add": ["6"], "notes_add": "FEAST — G=given"},
+    "arxiv:2607.11954": {"sections_add": ["6"], "notes_add": "G=given, R=2/4 — арбітраж у фазі 2"},
+    "arxiv:2412.13809": {"sections_add": ["6", "8.3"], "notes_add": "TAMLEC — G=given"},
+    "arxiv:1810.11671": {"sections_add": ["6"], "notes_add": "extremeText/PLT — екземпляр R=2"},
+    "arxiv:2010.10151": {"sections_add": ["6", "8.4"], "notes_add": "C-HMCNN — R=2/3"},
+    "arxiv:2110.00685": {"sections_add": ["6"], "notes_add": "XR-Transformer — R=1/3 арбітраж"},
+    "arxiv:2211.00640": {"sections_add": ["6"], "notes_add": "CascadeXML — R=3"},
+    "arxiv:2405.04545": {"sections_add": ["6", "9"], "notes_add": "Gandalf — R=3, W=label-features"},
+    "arxiv:1912.09393": {"sections_add": ["6", "8.4", "3.4"], "notes_add": "HXE — R=3, single-label"},
+    "arxiv:2302.09150": {"sections_add": ["6"], "notes_add": "XLGen — R=4"},
+    "arxiv:2104.00795": {"sections_add": ["6", "8.4"], "notes_add": "Karthik CRM — R=4"},
+    "arxiv:2607.14882": {"sections_add": ["12.5", "7.7"], "venue": "arXiv (submitted to KONVENS 2026; acceptance not confirmed as of 2026-09-07)"},
+    "key:bhatia2016repository": {"sections_add": ["11.1"]},
+    "key:bhatia2016xcrepo": {"sections_add": ["11.1"]}
+  }
+}

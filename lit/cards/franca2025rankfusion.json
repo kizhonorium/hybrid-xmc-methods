@@ -1,0 +1,73 @@
+{
+ "key": "franca2025rankfusion",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space: BM25 and the dense BERT retriever each rank all labels; candidates are taken by rank (64 tail + 64 head per retriever, §4, p. 3). Head/tail is a frequency split (Pareto 80/20), not a structural one.",
+  "G": "No given taxonomy and no learned hierarchy anywhere; EUR-Lex/Wiki/Amazon labels used flat (Table 1, p. 3).",
+  "R": "Label structure plays no role in BERT fine-tuning (NT-Xent) or in the fusion algorithms.",
+  "W": "Only tail mechanism is a frequency-stratified candidate quota — '64 tail labels and 64 head labels for both retrievers' (§4, p. 3) — guaranteeing tail representation before fusion; no loss reweighting, no propensity (metrics are P@k/nDCG@k, not PSP). Nearest rubric category = reweighting; alternative reading W=none for the fusion algorithms themselves.",
+  "M": "Four text collections (Table 1, p. 3)."
+ },
+ "conflict_resolution": "Index hint W='rank-based fusion of sparse and dense retrievers for head+tail coverage' is not a rubric category → coded reweighting (frequency quota 64/64), flagged with alternative none. Index venue 'SIGIR 2025' is NOT supported by the text: this is an unfinished ACM-template preprint (Woodstock/2018 placeholders, 'Received 20 February 2007'), with no RAG-labels and no dynamic slicing — the SIGIR 2025 paper is franca2025xcoretriev; treat rankfusion as a companion technical report (arXiv 2507.03761). Index max_L=null → 670,091 (Table 1, p. 3).",
+ "hybrid": true,
+ "hybrid_components": [
+  "sparse lexical retriever (BM25 over labels)",
+  "embedding/ANN (dense BERT retriever fine-tuned with NT-Xent, shared text–label space)",
+  "rank-fusion layer (6 normalisations × 10 algorithms; best ZMUV + CombMNZ)"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 670091,
+ "max_L_source": "Table 1, p. 3 (Amazon-670k, L=670,091; L_unit: flat labels)",
+ "datasets": [
+  {"name": "Eurlex-4k", "L": 3956, "N": 19314, "source": "Table 1, p. 3", "depth": null, "tail_share": "tail = 80% least frequent labels by Pareto rule (§4, p. 3); avg relevant tail/head labels per instance 1.07/4.25; avg instances per label 20.79"},
+  {"name": "Wiki10-31k", "L": 30938, "N": 20762, "source": "Table 1, p. 3", "depth": null, "tail_share": "tail = 80% least frequent labels; t̄/h̄ = 3.66/15.1; n̄ = 8.52"},
+  {"name": "Amazon-670k", "L": 670091, "N": 643474, "source": "Table 1, p. 3", "depth": null, "tail_share": "tail = 80% least frequent labels; t̄/h̄ = 2.56/2.83; n̄ = 3.99"},
+  {"name": "AmazonCat-13k", "L": 13330, "N": 1493021, "source": "Table 1, p. 3", "depth": null, "tail_share": "tail = 80% least frequent labels; t̄/h̄ = 0.3/4.75; n̄ = 448.57"}
+ ],
+ "metrics": [
+  {"metric": "tail nDCG@1 (ZMUV+CombMNZ)", "value": 51.5, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "tail nDCG@5 (ZMUV+CombMNZ)", "value": 28.5, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "tail P@5 (ZMUV+CombMNZ)", "value": 21.0, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "head nDCG@1 (ZMUV+CombMNZ)", "value": 81.8, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "head P@5 (ZMUV+CombMNZ)", "value": 55.2, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "tail nDCG@1 (ZMUV+CombSUM, best @1)", "value": 51.8, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "tail nDCG@1 (Borda Norm + ISR, degenerate)", "value": 1.3, "dataset": "Eurlex-4k", "source": "Table 2, p. 4"},
+  {"metric": "tail nDCG@1 (ZMUV+CombMNZ)", "value": 49.1, "dataset": "Wiki10-31k", "source": "Table 3, p. 5"},
+  {"metric": "tail nDCG@5 (ZMUV+CombMNZ)", "value": 27.4, "dataset": "Wiki10-31k", "source": "Table 3, p. 5"},
+  {"metric": "tail P@5 (ZMUV+CombMNZ)", "value": 20.3, "dataset": "Wiki10-31k", "source": "Table 3, p. 5"},
+  {"metric": "head nDCG@1 (ZMUV+CombMNZ)", "value": 81.2, "dataset": "Wiki10-31k", "source": "Table 3, p. 5"},
+  {"metric": "head P@5 (ZMUV+CombMNZ)", "value": 54.9, "dataset": "Wiki10-31k", "source": "Table 3, p. 5"},
+  {"metric": "tail nDCG@1 (ZMUV+CombMNZ)", "value": 47.3, "dataset": "Amazon-670k", "source": "Table 4, p. 6"},
+  {"metric": "tail nDCG@5 (ZMUV+CombMNZ)", "value": 36.0, "dataset": "Amazon-670k", "source": "Table 4, p. 6"},
+  {"metric": "tail P@5 (ZMUV+CombMNZ)", "value": 29.6, "dataset": "Amazon-670k", "source": "Table 4, p. 6"},
+  {"metric": "head nDCG@1 (ZMUV+CombMNZ)", "value": 46.4, "dataset": "Amazon-670k", "source": "Table 4, p. 6"},
+  {"metric": "head P@5 (ZMUV+CombMNZ)", "value": 32.7, "dataset": "Amazon-670k", "source": "Table 4, p. 6"},
+  {"metric": "tail nDCG@1 (ZMUV+CombMNZ)", "value": 71.2, "dataset": "AmazonCat-13k", "source": "Table 5, p. 7"},
+  {"metric": "tail nDCG@5 (ZMUV+CombMNZ)", "value": 34.1, "dataset": "AmazonCat-13k", "source": "Table 5, p. 7"},
+  {"metric": "tail P@5 (ZMUV+CombMNZ)", "value": 22.8, "dataset": "AmazonCat-13k", "source": "Table 5, p. 7"},
+  {"metric": "head nDCG@1 (ZMUV+CombMNZ)", "value": 95.7, "dataset": "AmazonCat-13k", "source": "Table 5, p. 7"},
+  {"metric": "head P@5 (ZMUV+CombMNZ)", "value": 64.5, "dataset": "AmazonCat-13k", "source": "Table 5, p. 7"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "combining the precise matching capabilities of sparse retrievers with the semantic richness of dense retrievers", "loc": "Abstract, p. 1"},
+  {"text": "the 80% least frequent labels as tail and the remaining 20% as head", "loc": "§4, p. 3"},
+  {"text": "64 tail labels and 64 head labels for both retrievers, producing 128 candidates", "loc": "§4, p. 3"},
+  {"text": "CombMNZ ... with the ZMUV normalization strategy ... yielded the highest effectiveness across all datasets", "loc": "§6, p. 3"}
+ ],
+ "sections": ["7.1", "7.5", "7.6", "9", "11", "12", "13"],
+ "tables": ["T6", "T10", "T12", "T13"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "7-page arXiv preprint (2507.03761) in an unfinished ACM template (placeholder 'Conference acronym XX, Woodstock 2018', 'Received 20 February 2007') — a technical report on the fusion component, NOT the SIGIR 2025 camera-ready (that is franca2025xcoretriev; index venue attribution to SIGIR should be revisited). Setup: BM25 (b=0.75, k=1.5) + BERT fine-tuned with NT-Xent into shared text–label space; each retriever returns 64 tail + 64 head candidates (128 fused); head/tail = Pareto 80/20 by frequency; 5-fold CV; P@k and nDCG@k for k∈{1,5,10} reported separately for tail and head; paired t-test 95%. Best: ZMUV norm + CombMNZ on all four datasets (§6, p. 3). Rank-based (ISR/Log-ISR) and voting (BordaFuse/Condorcet) fusers are normalisation-invariant; Borda Norm + rank/voting fusers collapse to 1–6%. No standalone BM25 or dense rows → fusion gain not isolable. No hierarchy, tree, cluster, propensity, or tree distance anywhere — tail is handled purely by frequency quota + fusion (evidence for §9 thesis). Code/models/data 'publicly available' claimed without URL. Eurlex-4k N=19,314 differs from standard split 15,539+3,809 (T13)."
+}

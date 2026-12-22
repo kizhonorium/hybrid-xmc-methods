@@ -1,0 +1,143 @@
+[
+ {
+  "ref": "key:ullah2024labels",
+  "field": "type",
+  "value": "inproceedings",
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "title",
+  "value": "How Well Calibrated are Extreme Multi-label Classifiers? An Empirical Analysis",
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20; назва опублікованої версії відрізняється від назви препринта «Labels in Extremes: How Well Calibrated are Extreme Multi-label Classifiers?»",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "year",
+  "value": 2025,
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "venue",
+  "value": "KDD 2025 (Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1), pp. 1397-1408",
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "doi",
+  "value": "10.1145/3690624.3709333",
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ullah2024labels",
+  "field": "url",
+  "value": "https://doi.org/10.1145/3690624.3709333",
+  "evidence": "Crossref https://api.crossref.org/works/10.1145/3690624.3709333 (перевірено 2026-12-05): ті самі чотири автори, що й у arXiv:2411.04276; Proc. 31st ACM SIGKDD Conf. V.1 (KDD '25), pp. 1397-1408, issued 2025-07-20",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:giunchiglia2020coherent",
+  "field": "venue",
+  "value": "NeurIPS 2020, pp. 9662-9673",
+  "evidence": "офіційний BibTeX NeurIPS 33: https://proceedings.neurips.cc/paper_files/paper/2020/file/6dd4e10e3296fa63738371ec0d5df818-Bibtex.bib (pages = 9662--9673), перевірено 2026-12-05",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:liu2021label",
+  "field": "venue",
+  "value": "NeurIPS 2021, pp. 15359-15369",
+  "evidence": "офіційний BibTeX NeurIPS 34: https://proceedings.neurips.cc/paper_files/paper/2021/file/81c8727c62e800be708dbf37c4695dff-Bibtex.bib (pages = 15359--15369), перевірено 2026-12-05",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:yu2014leml",
+  "field": "venue",
+  "value": "ICML 2014, pp. 593-601",
+  "evidence": "PMLR v32: https://proceedings.mlr.press/v32/yu14.html (citation_firstpage 593, citation_lastpage 601), перевірено 2026-12-05",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:gupta2024dexml",
+  "field": "venue",
+  "value": "ICLR 2024, pp. 52858-52884",
+  "evidence": "офіційний BibTeX ICLR 2024: https://proceedings.iclr.cc/paper_files/paper/2024/file/e97d1081481a4017df96b51be31001d3-Bibtex.bib (pages = 52858--52884), перевірено 2026-12-05",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:ramzi2022hierarchical",
+  "field": "venue",
+  "value": "ECCV 2022, LNCS 13674, pp. 250-266",
+  "evidence": "Springer, Computer Vision – ECCV 2022, Part XIV, LNCS 13674: https://link.springer.com/book/10.1007/978-3-031-19781-9 (DOI розділу 10.1007/978-3-031-19781-9_15)",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:wydmuch2018extremetext",
+  "field": "authors",
+  "value": [
+   "Wydmuch, Marek",
+   "Jasinska, Kalina",
+   "Kuznetsov, Mikhail",
+   "Busa-Fekete, Róbert",
+   "Dembczyński, Krzysztof"
+  ],
+  "evidence": "arXiv:1810.11671 подає прізвище з діакритикою (Dembczyński); так само в записах schultheis2022missing і schultheis2023generalized — уніфікація написання одного автора",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:jasinskakobus2020plt",
+  "field": "authors",
+  "value": [
+   "Jasinska-Kobus, Kalina",
+   "Wydmuch, Marek",
+   "Dembczyński, Krzysztof",
+   "Kuznetsov, Mikhail",
+   "Busa-Fekete, Robert"
+  ],
+  "evidence": "уніфікація написання прізвища Dembczyński з іншими записами списку (той самий автор)",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:jasinskakobus2020plt",
+  "field": "doi",
+  "value": "10.48550/arxiv.2009.11218",
+  "evidence": "DOI, зареєстрований arXiv; https://doi.org/api/handles/10.48550/arXiv.2009.11218 повертає https://arxiv.org/abs/2009.11218 (перевірено 2026-12-05). Журнал вимагає DOI за наявності; так само вже оформлено singh2026graphconstrained",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:liu2023recent",
+  "field": "doi",
+  "value": "10.48550/arxiv.2307.16265",
+  "evidence": "DOI, зареєстрований arXiv; https://doi.org/api/handles/10.48550/arXiv.2307.16265 повертає https://arxiv.org/abs/2307.16265 (перевірено 2026-12-05). Журнал вимагає DOI за наявності; так само вже оформлено singh2026graphconstrained",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:mehta2024astra",
+  "field": "doi",
+  "value": "10.48550/arxiv.2409.20156",
+  "evidence": "DOI, зареєстрований arXiv; https://doi.org/api/handles/10.48550/arXiv.2409.20156 повертає https://arxiv.org/abs/2409.20156 (перевірено 2026-12-05). Журнал вимагає DOI за наявності; так само вже оформлено singh2026graphconstrained",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:wei2022survey",
+  "field": "doi",
+  "value": "10.48550/arxiv.2210.03968",
+  "evidence": "DOI, зареєстрований arXiv; https://doi.org/api/handles/10.48550/arXiv.2210.03968 повертає https://arxiv.org/abs/2210.03968 (перевірено 2026-12-05). Журнал вимагає DOI за наявності; так само вже оформлено singh2026graphconstrained",
+  "confidence": "high"
+ },
+ {
+  "ref": "key:amigo2022evaluating",
+  "field": "authors",
+  "value": [
+   "Amigó, Enrique",
+   "Delgado, Agustín"
+  ],
+  "evidence": "титульна сторінка статті (lit/text/amigo2022evaluating.txt, р. 4): «Enrique Amigó», «Agustín D. Delgado»; у метаданих ACL Anthology і Crossref прізвище першого автора подано без діакритики (перевірено 2026-12-05); написання за першоджерелом, як для Dembczyński",
+  "confidence": "high"
+ }
+]

@@ -1,0 +1,908 @@
+[
+  {
+    "key": "moiraghi2024zeroshot",
+    "type": "inproceedings",
+    "title": "Zero-Shot Hierarchical Classification on the Common Procurement Vocabulary Taxonomy",
+    "authors": [
+      "Moiraghi, Federico",
+      "Palmonari, Matteo",
+      "Allavena, Davide",
+      "Morando, Federico"
+    ],
+    "year": 2024,
+    "venue": "COMPSAC 2024 (2024 IEEE 48th Annual Computers, Software, and Applications Conference), pp. 273-278",
+    "arxiv_id": "2405.09983",
+    "doi": "10.1109/COMPSAC61105.2024.00045",
+    "url": "https://doi.org/10.1109/COMPSAC61105.2024.00045",
+    "pdf_url": "https://arxiv.org/pdf/2405.09983",
+    "verified_how": "arxiv-api",
+    "abstract": "Frames CPV code assignment for Italian public contracts as non-leaf-mandatory hierarchical classification and solves it with a zero-shot cross-encoder that scores a tender against label descriptions while walking the taxonomy top-down. Trained on contrattipubblici.org data, it beats three baselines on rare classes and can assign labels never seen in training.",
+    "description_uk": "Перша робота, що розглядає класифікацію тендерів за ВСІЄЮ таксономією CPV (9454 класи, 6531 листків, глибина до 7), а не лише за 45 кореневими розділами. Механізм: крос-енкодер на базі попередньо навченої мовної моделі порівнює текст тендера з описом мітки й ітеративно спускається деревом; поріг упевненості дозволяє зупинитися на внутрішньому вузлі. Для огляду це ключова прикладна інстанція: ієрархія виступає ціллю виводу (R=4), описи міток — механізм хвоста/zero-shot, а сильний дисбаланс класів задокументовано на реальних даних.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "data",
+      "scale"
+    ],
+    "sections": [
+      1,
+      7.5,
+      8,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (given CPV tree, top-down traversal)",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "label-features (zero-shot via label descriptions)",
+      "M": "text"
+    },
+    "max_L": 9454,
+    "max_L_source": "section III (CPV taxonomy: 9454 classes, 6531 leaves, 45 roots, max depth 7)",
+    "notes": "arXiv v2 is the full-length version of the COMPSAC short paper (per arXiv comment); Crossref confirms COMPSAC 2024 pp. 273-278. Dataset comes from a commercial source (SpazioDati / contrattipubblici.org), so it is not openly redistributed; the database is described as 6.7e7 contracts. Related-work section states 'there is no work that considers the whole CPV taxonomy' before this one."
+  },
+  {
+    "key": "siciliani2023cpv",
+    "type": "inproceedings",
+    "title": "Automatic Generation of Common Procurement Vocabulary Codes",
+    "authors": [
+      "Siciliani, Lucia",
+      "Tanzi, Emanuele",
+      "Basile, Pierpaolo",
+      "Lops, Pasquale"
+    ],
+    "year": 2023,
+    "venue": "CLiC-it 2023 (9th Italian Conference on Computational Linguistics), CEUR Workshop Proceedings Vol-3596, paper 45",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://ceur-ws.org/Vol-3596/paper45.pdf",
+    "pdf_url": "https://ceur-ws.org/Vol-3596/paper45.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Builds a corpus of about 5 million Italian tenders from ANAC open data and compares two ways of assigning a CPV code: discriminative text classifiers (including BERT) versus a generative IT5 model that emits the code as text. Classifiers win overall, but the generative route is argued to sidestep the fixed-label-set limitation.",
+    "description_uk": "Найбільший відомий корпус для CPV-класифікації (≈5 млн італійських тендерів з порталу ANAC; коди з <20 прикладами відкинуто). Зіставлено класифікаційний підхід (у т.ч. BERT) і генеративний (IT5 генерує сам код), а також пошуковий бейзлайн на BM25/LM-similarity. Показано типову для CPV картину довгого хвоста: висока accuracy за рахунок кількох частих класів при низькому F1. Для огляду — прикладна інстанція, де ієрархія фактично ігнорується (R=0), а генеративна модель неявно кодує її через послідовність цифр; також джерело точних чисел про структуру CPV (9454 терміни: 45 розділів, 272 групи, 1002 класи, 2379 категорії, 5756 підкатегорій).",
+    "relevance": "core",
+    "axes": [
+      "data",
+      "longtail",
+      "scale",
+      "hierarchy"
+    ],
+    "sections": [
+      1,
+      7.7,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP key conf/clic-it/SicilianiTBL23 also confirms venue. Nomenclature size (9,454 main-vocabulary terms with per-level counts) is stated in Section 1; the number of CPV classes retained after the <20-occurrence filter was not found in the parts read, so max_L is left null. Dataset is said to be on Zenodo with code on GitHub (links in the PDF footnotes, not checked). Related-work section is the best pointer to earlier CPV classifiers: Suta 2019 (Swedish, e-Avrop), a mBERT HuggingFace model on TED by K. Görgün (not a paper), Navas-Loro et al. 2022 (Spanish, 45 divisions)."
+  },
+  {
+    "key": "kayte2019tender",
+    "type": "inproceedings",
+    "title": "A Mixed Neural Network and Support Vector Machine Model for Tender Creation in the European Union TED Database",
+    "authors": [
+      "Kayte, Sangramsing",
+      "Schneider-Kamp, Peter"
+    ],
+    "year": 2019,
+    "venue": "KMIS 2019 - Proceedings of the 11th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management (IC3K), pp. 139-145, SCITEPRESS",
+    "arxiv_id": null,
+    "doi": "10.5220/0008362701390145",
+    "url": "https://doi.org/10.5220/0008362701390145",
+    "pdf_url": "https://www.scitepress.org/Papers/2019/83627/83627.pdf",
+    "verified_how": "crossref",
+    "abstract": "Uses TED notices (title, description, main and additional CPV codes) collected from SIMAP XML to train an LSTM that completes a tender title from a few words and an SVM that then predicts the main CPV code for the generated title. Reports 97% for generation and 95% for code classification.",
+    "description_uk": "Рання (2019) робота про автоматизацію створення тендерів на даних TED: LSTM генерує заголовок, SVM призначає головний CPV-код. Ієрархія CPV не використовується, простір міток і протокол оцінювання в анотації не деталізовано, тож заявлені 95% слід трактувати обережно. Для огляду — точка відліку 'плоского' покоління методів у прикладній інстанції та підтвердження TED/SIMAP як джерела розмічених даних.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "method-review"
+    ],
+    "sections": [
+      1,
+      5,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Abstract obtained from Semantic Scholar (Crossref record has none). Number of CPV classes actually predicted is not stated in the abstract; likely a subset of division-level codes (unverified). Crossref lists the event as '11th International Conference on Knowledge Management and Information Systems' (KMIS), a track of IC3K."
+  },
+  {
+    "key": "eu2002cpvregulation",
+    "type": "legal",
+    "title": "Regulation (EC) No 2195/2002 of the European Parliament and of the Council of 5 November 2002 on the Common Procurement Vocabulary (CPV) (Text with EEA relevance)",
+    "authors": [
+      "European Parliament",
+      "Council of the European Union"
+    ],
+    "year": 2002,
+    "venue": "Official Journal of the European Union (CELEX 32002R2195)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2002/2195/oj",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The founding act of the Common Procurement Vocabulary: it establishes a single classification system for public procurement in the EU, consisting of a main vocabulary (numeric 8-digit codes plus a check digit) and a supplementary vocabulary (alphanumeric qualifiers).",
+    "description_uk": "Базовий регламент, що запровадив CPV як єдину систему класифікації предмета публічних закупівель у ЄС. Визначає дві частини словника: основний (числові коди, 8 цифр + контрольна) і додатковий (літерно-цифрові уточнення). Для огляду — юридичне походження номенклатури (G=given-taxonomy) і пояснення, чому структура є деревом фіксованої глибини з обов'язковим позначенням на верхніх рівнях.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      1,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Title and document date (2002-11-05) verified through the Publications Office Cellar RDF for CELEX 32002R2195 (EUR-Lex HTML/ELI pages returned HTTP 202 empty bodies to non-browser clients). The OJ L issue/page reference was NOT retrieved and is deliberately omitted. The structural description of the main/supplementary vocabulary comes from the TED CPV page, not from the act text."
+  },
+  {
+    "key": "eu2008cpvregulation",
+    "type": "legal",
+    "title": "Commission Regulation (EC) No 213/2008 of 28 November 2007 amending Regulation (EC) No 2195/2002 of the European Parliament and of the Council on the Common Procurement Vocabulary (CPV) and Directives 2004/17/EC and 2004/18/EC of the European Parliament and of the Council on public procurement procedures, as regards the revision of the CPV (Text with EEA relevance)",
+    "authors": [
+      "European Commission"
+    ],
+    "year": 2008,
+    "venue": "Official Journal of the European Union (CELEX 32008R0213)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://eur-lex.europa.eu/eli/reg/2008/213/oj",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The revision that produced the current CPV 2008 vocabulary in force since 17 September 2008; its annexes carry the full list of main- and supplementary-vocabulary codes that all later CPV classification work (and the Ukrainian ДК 021:2015) is based on.",
+    "description_uk": "Чинна редакція CPV (CPV 2008): саме її додатки містять 9454 коди основного словника, з якими працюють усі розглянуті класифікатори тендерів, і саме з нею гармонізовано ДК 021:2015. Для огляду — фіксує 'версію' простору міток (важливо для відтворюваності бенчмарків) та багатомовність номенклатури (офіційні мови ЄС).",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      1,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": 9454,
+    "max_L_source": "secondary: count of main-vocabulary terms reported by Siciliani et al. 2023 (Sec. 1) and Moiraghi et al. 2024 (Sec. III); not counted from the annex itself",
+    "notes": "Title and document date (2007-11-28) verified via the Publications Office Cellar RDF for CELEX 32008R0213; the TED CPV page states the CPV was 'adopted by Regulation (EC) No. 213/2008' and is 'in use since 17/09/2008' and lists 24 language versions. OJ L reference not retrieved. Per-level counts (45 divisions, 272 groups, 1,002 classes, 2,379 categories, 5,756 sub-categories) are from Siciliani et al. 2023; Moiraghi et al. 2024 report 6,531 leaves and maximum depth 7 - the two descriptions use different level conventions (5 named levels vs. tree depth 7 counting the last three digits separately)."
+  },
+  {
+    "key": "minekonomrozvytku2015dk021",
+    "type": "legal",
+    "title": "Про затвердження національного класифікатора України ДК 021:2015 та скасування національного класифікатора України ДК 021:2007",
+    "authors": [
+      "Міністерство економічного розвитку і торгівлі України"
+    ],
+    "year": 2015,
+    "venue": "Наказ Мінекономрозвитку України від 23.12.2015 № 1749 (чинна редакція від 24.04.2020)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://zakon.rada.gov.ua/rada/show/v1749731-15",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The order approving Ukraine's national classifier ДК 021:2015 'Єдиний закупівельний словник', which mirrors CPV 2008 (9-digit codes with a check digit, five named levels) and is the mandatory classification for every Prozorro procurement item since 1 January 2016.",
+    "description_uk": "Нормативний акт, що затвердив ДК 021:2015 'Єдиний закупівельний словник' — українську національну версію CPV 2008, обов'язкову для всіх закупівель у Prozorro з 1 січня 2016 р. Структура ідентична CPV: розділи (2 цифри), групи (3), класи (4), категорії (5), повний код 8 цифр + контрольна дев'ята; додатковий словник у Prozorro не застосовується. Для огляду — це визначення простору міток прикладної інстанції дисертації, а також підстава вважати корпус Prozorro україномовним розміченим датасетом для ієрархічної XMC.",
+    "relevance": "core",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      1,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Title, issuing ministry, number and date verified on zakon.rada.gov.ua via WebFetch (page notes current edition of 24.04.2020, amendment v0783915-20; in-force status not explicitly shown on the fetched page - re-check). Structural facts (five levels, 9th digit check number, 'додатковий словник не використовується', harmonisation with Regulation 213/2008, introduction on 1 Jan 2016) come from the Prozorro infobox article https://infobox.prozorro.org/articles/pro-klasifikator-dk-021-2015-yediniy-zakupivelniy-slovnik. The number of codes in ДК 021:2015 was not seen on either page; equivalence to the 9,454 CPV main-vocabulary codes is inferred from the stated harmonisation, not counted."
+  },
+  {
+    "key": "prozorro2026openprocurementapi",
+    "type": "online",
+    "title": "Prozorro public procurement open data: OpenProcurement API 2.5 (public.api.openprocurement.org) and API documentation",
+    "authors": [
+      "ДП «Прозорро»",
+      "OpenProcurement"
+    ],
+    "year": 2026,
+    "venue": "Online resource (accessed 2026-09-07)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://public.api.openprocurement.org/api/2.5/tenders",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The public REST feed of the Ukrainian Prozorro system exposes every tender since 2015 as JSON with paginated listings and per-tender documents; the documented data model is the OpenProcurement API 2.5. It is the natural source of a large Ukrainian-language corpus labelled with ДК 021:2015 codes.",
+    "description_uk": "Відкритий API системи Prozorro (документація: OpenProcurement API 2.5) віддає всі тендери з 2015 р. у JSON із пагінацією за dateModified; кожна закупівля містить предмет закупівлі, класифікований за ДК 021:2015. Для огляду — це єдине відкрите джерело україномовного корпусу масштабу мільйонів документів із заданою ієрархією міток; водночас у літературі 2020–2026 не знайдено жодної рецензованої роботи, що використала б його для XMC-класифікації, що є прогалиною, яку закриває дисертація.",
+    "relevance": "core",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      1,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified live on 2026-09-07: GET /api/2.5/tenders?limit=2 returned HTTP 200 with tender ids and a next_page cursor; docs page 'OpenProcurement API - openprocurement.api 2.5 documentation' (prozorro-api-docs.readthedocs.io) returned 200. The per-tender schema (the classification field carrying the ДК 021:2015 code) was NOT inspected in this session - confirm field names before citing. Negative claim about the absence of peer-reviewed Prozorro XMC papers rests on two WebSearch queries (UA and EN) that returned only tenders and a 2026 JRFM paper on ensemble risk models for military procurement (Zatonatska et al., 10.3390/jrfm19030170), which uses CPV only as a feature - positive control for the query was the Prozorro infobox article."
+  },
+  {
+    "key": "ted2026tenderselectronicdaily",
+    "type": "online",
+    "title": "Tenders Electronic Daily (TED) - Supplement to the Official Journal of the European Union; TED CPV reference page and TED CSV open dataset",
+    "authors": [
+      "Publications Office of the European Union"
+    ],
+    "year": 2026,
+    "venue": "Online resource (accessed 2026-09-07)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://ted.europa.eu/",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "TED publishes EU-wide contract and award notices above threshold, each tagged with a main CPV code and optional additional codes, in all official EU languages; bulk XML and a CSV subset (data.europa.eu 'ted-csv') make it the standard multilingual labelled corpus for CPV classification.",
+    "description_uk": "TED — офіційне джерело оголошень про закупівлі ЄС; кожне оголошення має головний CPV-код (і додаткові), доступне усіма офіційними мовами, з масовим вивантаженням XML та CSV-підмножиною на data.europa.eu. Для огляду — основний багатомовний розмічений корпус для CPV (порядок 460 тис. оголошень на рік за Ahmia et al. 2018), на якому побудовано корпуси Ahmia 2018, FOPPA (Potin 2023) і роботу Kayte 2019; ключове джерело для осі 'модальність/мова' (текст ↔ 24 мови).",
+    "relevance": "core",
+    "axes": [
+      "data",
+      "modality"
+    ],
+    "sections": [
+      1,
+      10,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "ted.europa.eu returned 200 with title 'TED - EU Tenders, the Supplement to the Official Journal'. The TED CPV page (https://ted.europa.eu/en/simap/cpv; the old simap.ted.europa.eu URL 301-redirects) confirms main/supplementary vocabulary structure, 24 language versions and downloadable PDF/XML/ODS/XLS code lists but gives no code counts. The data.europa.eu dataset page 'Tenders Electronic Daily (TED) (csv subset)' is a JS shell for curl; its title was confirmed only via a search-result listing. Volume figures (approx. 1,700 tenders five times a week; about 460,000 contract notices per year) are from Ahmia et al. 2018, Sec. 1."
+  },
+  {
+    "key": "anac2026opendata",
+    "type": "online",
+    "title": "ANAC: Portale dei dati aperti dell'Autorità Nazionale Anticorruzione (dati.anticorruzione.it/opendata)",
+    "authors": [
+      "Autorità Nazionale Anticorruzione (ANAC)"
+    ],
+    "year": 2026,
+    "venue": "Online resource (Wayback Machine snapshot of 2026-04-17; live portal accessed 2026-09-07 rejected non-browser requests)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://dati.anticorruzione.it/opendata",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The Italian anti-corruption authority's open-data portal lists about 70 datasets on public contracts (yearly OCDS-format 'appalti ordinari', CIG identifiers, contracting stations, subcontracts, variants) in CSV/JSON/TTL. It is the source of the 5-million-tender CPV corpus used by Siciliani et al. 2023 and of related Italian e-procurement studies.",
+    "description_uk": "Портал відкритих даних ANAC (Італія): ≈70 наборів даних про публічні контракти у форматі OCDS (щорічні 'appalti ordinari'), реєстр CIG, замовники, субпідряди тощо (CSV/JSON/TTL). Для огляду — друге після TED джерело масового корпусу з CPV-мітками (5 млн тендерів у Siciliani et al. 2023) і приклад національного порталу, аналогічного Prozorro, що дає змогу порівняти італійську та українську інстанції однієї номенклатури.",
+    "relevance": "supporting",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "The live portal answered 'Request Rejected' (WAF) to both curl and WebFetch; verification used the Internet Archive snapshot http://web.archive.org/web/20260417161237/https://dati.anticorruzione.it/opendata/dataset (page title 'Dataset - Public Procurement - Italy', '70 dataset trovati'). The listing page did not visibly mention CPV; the CPV field is documented indirectly through Siciliani et al. 2023 who cite https://dati.anticorruzione.it/opendata/dataset/ as their source. Licence not seen."
+  },
+  {
+    "key": "decorte2025contextmatch",
+    "type": "article",
+    "title": "Efficient Text Encoders for Labor Market Analysis",
+    "authors": [
+      "Decorte, Jens-Joris",
+      "Van Hautte, Jeroen",
+      "Develder, Chris",
+      "Demeester, Thomas"
+    ],
+    "year": 2025,
+    "venue": "IEEE Access, 13, 133596-133608",
+    "arxiv_id": "2505.24640",
+    "doi": "10.1109/ACCESS.2025.3589147",
+    "url": "https://doi.org/10.1109/ACCESS.2025.3589147",
+    "pdf_url": "https://arxiv.org/pdf/2505.24640",
+    "verified_how": "arxiv-api",
+    "abstract": "Treats mapping job-ad sentences to ESCO skills as extreme multi-label classification and proposes ConTeXT-match, a contrastive bi-encoder with token-level attention that matches LLM-based extractors at a fraction of the cost. Also releases Skill-XL, an exhaustively annotated sentence-level benchmark that accounts for redundancy in the ESCO label space, and JobBERT V2 for job-title normalisation.",
+    "description_uk": "Класифікація навичок за ESCO (≈13.9 тис. навичок) як XMC: легкий двоенкодер із контрастивним навчанням і token-level увагою досягає рівня LLM-екстракторів при значно меншій вартості. Введено бенчмарк Skill-XL з вичерпною розміткою на рівні речень, що явно враховує надлишковість (близькі мітки) у великому просторі. Для огляду — зразок сімейства 7.6 (двоенкодерний щільний пошук) на реальній ієрархічній номенклатурі; ієрархія ESCO в навчанні не використовується (R=0), хвіст обробляється через ознаки міток.",
+    "relevance": "supporting",
+    "axes": [
+      "scale",
+      "longtail",
+      "data"
+    ],
+    "sections": [
+      7.6,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none (dense retrieval over all labels)",
+      "G": "given-taxonomy (ESCO, unused)",
+      "R": 0,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref confirms IEEE Access vol. 13 pp. 133596-133608 (2025); arXiv journal_ref shows 'vol. 0' placeholder. The exact number of ESCO skills used as labels was not seen in the abstract; the ESCO portal states 13,939 skills in v1.2.1 (see esco2025portal). Crossref spells the second author 'van Hautte'; arXiv 'Van Hautte'."
+  },
+  {
+    "key": "sun2026contrastiveesco",
+    "type": "misc",
+    "title": "Contrastive Bi-Encoder Models for Multi-Label Skill Extraction: Enhancing ESCO Ontology Matching with BERT and Attention Mechanisms",
+    "authors": [
+      "Sun, Yongming"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "arxiv_id": "2601.09119",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2601.09119",
+    "pdf_url": "https://arxiv.org/pdf/2601.09119",
+    "verified_how": "arxiv-api",
+    "abstract": "A zero-shot pipeline for ESCO skill coding of Chinese job ads: an LLM synthesises training sentences from ESCO definitions under a hierarchy constraint (ESCO level-2 groups) so that co-generated skills are coherent, then a contrastive BERT+BiLSTM+attention bi-encoder aligns ad sentences with skill descriptions. Reports F1@5 = 0.72 on real Chinese ads without any labelled job-ad data.",
+    "description_uk": "Показує, як ІЄРАРХІЯ номенклатури може використовуватись не в моделі, а в аугментації: LLM генерує синтетичні навчальні пари з означень ESCO, обмежуючи спільно генеровані навички однією групою 2-го рівня, що підвищує зв'язність багатоміткових прикладів. Двоенкодер переносить це на китайські оголошення без розмітки — крос-мовний перенос ознак міток. Для огляду — приклад W=augmentation+label-features у сімействі 7.6 і аргумент, що ієрархія корисна навіть при R=0 на етапі виводу.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "modality"
+    ],
+    "sections": [
+      7.6,
+      8,
+      9,
+      10
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "augmentation + label-features",
+      "M": "text (cross-lingual EN definitions -> ZH ads)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Preprint only (arXiv v1, 2026-01-14); no venue found. R=2 coded because the hierarchy is a hard constraint on synthetic-data generation, not on inference - arguably a new cell for the R axis. Label-space size not stated in the abstract."
+  },
+  {
+    "key": "molfetta2025feast",
+    "type": "inproceedings",
+    "title": "FEAST: Retrieval-Augmented Multi-Hierarchical Food Classification for the FoodEx2 System",
+    "authors": [
+      "Molfetta, Lorenzo",
+      "Cocchieri, Alessio",
+      "Fantazzini, Stefano",
+      "Frisoni, Giacomo",
+      "Ragazzi, Luca",
+      "Moro, Gianluca"
+    ],
+    "year": 2025,
+    "venue": "ECAI 2025 (28th European Conference on Artificial Intelligence), Frontiers in Artificial Intelligence and Applications, IOS Press, pp. 4169-4176",
+    "arxiv_id": "2603.03176",
+    "doi": "10.3233/FAIA251309",
+    "url": "https://doi.org/10.3233/FAIA251309",
+    "pdf_url": "https://arxiv.org/pdf/2603.03176",
+    "verified_how": "arxiv-api",
+    "abstract": "Addresses EFSA's FoodEx2 coding, where a food description must receive one base term from a hierarchy plus facet descriptors from several other hierarchies, by decomposing the task into three retrieval-augmented stages and training embeddings with deep metric learning guided by the taxonomy. On the multilingual FoodEx2 benchmark it improves F1 over EFSA's CNN baseline by 12-38% on rare classes.",
+    "description_uk": "FoodEx2 — мульти-ієрархічна номенклатура (єдиний базовий термін із 4367 можливих + фасетні дескриптори з окремих ієрархій), яка не вкладається у звичайне 'одне дерево'. FEAST розбиває задачу на три етапи (базовий термін → категорії фасетів → дескриптори), а ієрархія спрямовує метричне навчання вбудовувань. Для огляду — гібрид 'розбиття + пошук + енкодер' на реальній DAG-подібній номенклатурі з рідкісними мітками (перевага саме на хвості), багатомовні описи; дата-сет 72 197 прикладів.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "data",
+      "modality"
+    ],
+    "sections": [
+      7.3,
+      7.6,
+      8,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (three-stage decomposition by sub-hierarchy)",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "label-features (metric learning over label embeddings)",
+      "M": "text (multilingual food descriptions)"
+    },
+    "max_L": 4367,
+    "max_L_source": "section 3 Data Curation (4,367 possible base terms; facet-descriptor counts not captured)",
+    "notes": "arXiv posted 2026-03 after the ECAI 2025 publication; Crossref types it as a book-chapter in FAIA (IOS Press). 'Multilingual' in the paper refers to mixed-language food names inside a mostly-English dataset, not parallel corpora. The FoodEx2 catalogue itself (MTX_12) was not fetched; counts are as reported by the authors."
+  },
+  {
+    "key": "singh2026graphconstrained",
+    "type": "misc",
+    "title": "Graph-Constrained Policy Learning for Extreme Clinical Code Prediction",
+    "authors": [
+      "Singh, Amritpal",
+      "Torres, Sebastian",
+      "Shakeel, Khawar",
+      "Bukhari, Syed Ahmad Chan"
+    ],
+    "year": 2026,
+    "venue": "arXiv",
+    "arxiv_id": "2607.11954",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2607.11954",
+    "pdf_url": "https://arxiv.org/pdf/2607.11954",
+    "verified_how": "arxiv-api",
+    "abstract": "Recasts ICD-10-CM coding of MIMIC-IV discharge summaries as a finite-horizon decision process in which one language model descends a pruned code hierarchy level by level, so outputs are structurally valid by construction. The supervised policy reaches 0.527 micro-F1 on the full 15,761-code space and improves macro-F1 by 0.157 over the best flat baseline (CAML, LAAT, PLM-ICD), while GRPO adds nothing over supervised trajectories.",
+    "description_uk": "Найновіший приклад генеративного/LLM-підходу (7.7), де ієрархія ICD-10-CM є і жорстким обмеженням, і ціллю виводу: одна політика обирає дочірні вузли рівень за рівнем до біллінгових листків. На повному просторі 15 761 код виграє у плоских бейзлайнів саме за macro-F1, тобто на хвості, і уникає переповнення контексту, від якого страждає каскад із трьох спеціалістів. Для огляду — контрольований факторний експеримент (архітектура × алгоритм × обсяг даних) і свідчення, що RL (GRPO) не дає виграшу над SFT при однакових даних.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "longtail",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      7.7,
+      7.8,
+      8,
+      9,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (given ICD tree, level-wise descent)",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none (hierarchical decomposition credited with rare-code gains)",
+      "M": "text"
+    },
+    "max_L": 15761,
+    "max_L_source": "abstract (full 15,761-code ICD-10-CM space on MIMIC-IV)",
+    "notes": "Preprint (2026-07-11, v1); no venue yet. Also fits R=2 (structural validity guaranteed). Baseline numbers for CAML/LAAT/PLM-ICD are the authors' re-implementations on MIMIC-IV, not the original MIMIC-III figures."
+  },
+  {
+    "key": "mullenbach2018caml",
+    "type": "inproceedings",
+    "title": "Explainable Prediction of Medical Codes from Clinical Text",
+    "authors": [
+      "Mullenbach, James",
+      "Wiegreffe, Sarah",
+      "Duke, Jon",
+      "Sun, Jimeng",
+      "Eisenstein, Jacob"
+    ],
+    "year": 2018,
+    "venue": "NAACL-HLT 2018, pp. 1101-1111",
+    "arxiv_id": "1802.05695",
+    "doi": "10.18653/v1/N18-1100",
+    "url": "https://aclanthology.org/N18-1100/",
+    "pdf_url": "https://aclanthology.org/N18-1100.pdf",
+    "verified_how": "dblp",
+    "abstract": "CAML: a convolutional encoder with a separate attention vector per label picks the text segments relevant to each of thousands of ICD codes, giving precision@8 of 0.71 and micro-F1 of 0.54 on MIMIC-III and physician-validated explanations.",
+    "description_uk": "Класична точка відліку для ICD-кодування як багатоміткової задачі з тисячами міток: згортковий енкодер + окрема увага для кожної мітки (label-wise attention), яка стала стандартним будівельним блоком у 7.4 (AttentionXML та ін.). Ієрархія ICD не використовується (R=0), хвіст не оброблюється — саме цю прогалину закривають наступні роботи. Для огляду — базова лінія для сімейства 'глибокі з увагою' та для бенчмарків MIMIC.",
+    "relevance": "supporting",
+    "axes": [
+      "method-review",
+      "data"
+    ],
+    "sections": [
+      5,
+      7.4,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (ICD-9, unused)",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified via DBLP (conf/naacl/MullenbachWDSE18), arXiv API and the ACL Anthology page. The abstract says only 'thousands of possible codes'; the commonly cited MIMIC-III-full label count (~8.9k) was not seen in the text read, so max_L is null."
+  },
+  {
+    "key": "huang2022plmicd",
+    "type": "inproceedings",
+    "title": "PLM-ICD: Automatic ICD Coding with Pretrained Language Models",
+    "authors": [
+      "Huang, Chao-Wei",
+      "Tsai, Shang-Chi",
+      "Chen, Yun-Nung"
+    ],
+    "year": 2022,
+    "venue": "ClinicalNLP 2022 (Proceedings of the 4th Clinical Natural Language Processing Workshop), ACL Anthology 2022.clinicalnlp-1.2",
+    "arxiv_id": "2207.05289",
+    "doi": null,
+    "url": "https://aclanthology.org/2022.clinicalnlp-1.2/",
+    "pdf_url": "https://aclanthology.org/2022.clinicalnlp-1.2.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Diagnoses why plain fine-tuning of pretrained language models underperforms on ICD coding - large label space, long inputs, domain mismatch - and combines segment pooling, label-attention and domain-adapted PLMs into PLM-ICD, reaching state of the art on MIMIC.",
+    "description_uk": "Показує, що трансформерні енкодери програють на ICD-кодуванні не через слабкість, а через три конкретні перешкоди — великий простір міток, довгі документи, доменний розрив — і пропонує рецепт (сегментне кодування + label attention + доменна адаптація), що став стандартним бейзлайном PLM-ICD у наступних роботах, зокрема в Singh et al. 2026. Для огляду — представник 7.4 (трансформерні з увагою) на медичній номенклатурі; ієрархія ICD не залучається (R=0).",
+    "relevance": "supporting",
+    "axes": [
+      "method-review",
+      "scale"
+    ],
+    "sections": [
+      7.4,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (ICD, unused)",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Venue confirmed by the ACL Anthology page (title tag + abstract); DBLP only indexes the CoRR version (journals/corr/abs-2207-05289), and the Anthology page exposed no citation_doi meta tag, so the DOI is left null rather than guessed. Label counts not seen in the abstract."
+  },
+  {
+    "key": "mencia2008eurlex",
+    "type": "inproceedings",
+    "title": "Efficient Pairwise Multilabel Classification for Large-Scale Problems in the Legal Domain",
+    "authors": [
+      "Loza Mencía, Eneldo",
+      "Fürnkranz, Johannes"
+    ],
+    "year": 2008,
+    "venue": "ECML PKDD 2008 (Machine Learning and Knowledge Discovery in Databases), Lecture Notes in Computer Science, Springer, pp. 50-65",
+    "arxiv_id": null,
+    "doi": "10.1007/978-3-540-87481-2_4",
+    "url": "https://doi.org/10.1007/978-3-540-87481-2_4",
+    "pdf_url": null,
+    "verified_how": "dblp",
+    "abstract": "Introduces the EUR-Lex collection of EU legal documents labelled with EuroVoc descriptors and shows that pairwise (one-vs-one) multilabel learning, normally quadratic in the number of labels, can be made tractable for thousands of labels with a dual-perceptron formulation.",
+    "description_uk": "Джерело оригінального датасету EUR-Lex (правові акти ЄС з мітками EuroVoc), що згодом став класичним бенчмарком XMC (EURLex-4K). Методологічно — доказ, що попарне (one-vs-one) навчання можна масштабувати до тисяч міток, тобто одна з перших робіт про 'масштаб' як окремий виклик ще до появи терміна XMC. Для огляду — початок історії EuroVoc як номенклатури для XMC (розділ 11) і покоління 'до XMC' у 5.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      5,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (EuroVoc, unused)",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Metadata from DBLP (conf/pkdd/MenciaF08) and Semantic Scholar (190 citations); Springer page blocked ('Client Challenge') and no abstract was retrievable, so the summary is written from the title and the paper's well-known role - document and label counts deliberately omitted (null) because they were not seen in this session. DBLP renders the first author as 'Eneldo Loza Mencía'."
+  },
+  {
+    "key": "chalkidis2019eurlex57k",
+    "type": "inproceedings",
+    "title": "Large-Scale Multi-Label Text Classification on EU Legislation",
+    "authors": [
+      "Chalkidis, Ilias",
+      "Fergadiotis, Manos",
+      "Malakasiotis, Prodromos",
+      "Androutsopoulos, Ion"
+    ],
+    "year": 2019,
+    "venue": "ACL 2019, pp. 6314-6322",
+    "arxiv_id": "1906.02192",
+    "doi": "10.18653/v1/P19-1636",
+    "url": "https://aclanthology.org/P19-1636/",
+    "pdf_url": "https://aclanthology.org/P19-1636.pdf",
+    "verified_how": "dblp",
+    "abstract": "Releases EURLEX57K - 57k EU legislative documents annotated with about 4.3k EuroVoc concepts and split for few- and zero-shot evaluation - and finds that BiGRUs with label-wise attention beat prior methods, while BERT fine-tuned on selected document zones is best everywhere except zero-shot.",
+    "description_uk": "Оновлений бенчмарк EURLEX57K з явним поділом міток на часті, рідкісні (few-shot) та невидимі (zero-shot), що зробило довгий хвіст вимірюваною величиною для правової номенклатури EuroVoc. Показано межу BERT (довжина входу) та обхід через вибір зон документа. Для огляду — референсний датасет для осей 'хвіст' і 'масштаб' на європейській багатомовній номенклатурі; ієрархія EuroVoc у моделях не використовується.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "longtail",
+      "metrics"
+    ],
+    "sections": [
+      9,
+      11,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (EuroVoc, unused)",
+      "R": 0,
+      "W": "none (few-/zero-shot evaluation protocol only)",
+      "M": "text"
+    },
+    "max_L": 4300,
+    "max_L_source": "abstract ('~4.3k EUROVOC labels')",
+    "notes": "Verified via DBLP (conf/acl/ChalkidisFMA19), arXiv API and ACL Anthology page. EuroVoc as a whole has more concepts than the 4.3k used here; the total was not retrieved from the EuroVoc portal (see eurovoc2026thesaurus)."
+  },
+  {
+    "key": "chalkidis2021multieurlex",
+    "type": "inproceedings",
+    "title": "MultiEURLEX - A multi-lingual and multi-label legal document classification dataset for zero-shot cross-lingual transfer",
+    "authors": [
+      "Chalkidis, Ilias",
+      "Fergadiotis, Manos",
+      "Androutsopoulos, Ion"
+    ],
+    "year": 2021,
+    "venue": "EMNLP 2021, pp. 6974-6996",
+    "arxiv_id": "2109.00904",
+    "doi": "10.18653/v1/2021.emnlp-main.559",
+    "url": "https://aclanthology.org/2021.emnlp-main.559/",
+    "pdf_url": "https://aclanthology.org/2021.emnlp-main.559.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "A 65k-document EU-law dataset officially translated into 23 languages and labelled with EuroVoc, used to study zero-shot cross-lingual transfer; fine-tuning XLM-R/mT5 in one language causes catastrophic forgetting, which adapter-style partial fine-tuning mitigates. Also argues for chronological splits because of temporal concept drift.",
+    "description_uk": "Єдиний великий XMC-датасет із паралельними перекладами (23 мови) і ієрархічними мітками EuroVoc — прямий інструмент для осі 'узагальнення на модальності/мови': ті самі документи й мітки в різних мовах. Виявлено катастрофічне забування при одномовному донавчанні багатомовних моделей і показано, що адаптери/часткове донавчання зберігають перенос. Для огляду — методологічна основа для протоколу крос-мовного оцінювання (розділи 10, 12) та приклад темпорального дрейфу міток.",
+    "relevance": "supporting",
+    "axes": [
+      "modality",
+      "data",
+      "metrics"
+    ],
+    "sections": [
+      10,
+      11,
+      12
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (EuroVoc)",
+      "R": 0,
+      "W": "none",
+      "M": "text (cross-lingual, 23 languages)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified via the ACL Anthology page (pages 6974-6996, DOI shown) and arXiv API (comment: long paper at EMNLP 2021). Label counts per EuroVoc level were not seen in the abstract."
+  },
+  {
+    "key": "ahmia2018tedcorpora",
+    "type": "inproceedings",
+    "title": "Two Multilingual Corpora Extracted from the Tenders Electronic Daily for Machine Learning and Machine Translation Applications.",
+    "authors": [
+      "Ahmia, Oussama",
+      "Béchet, Nicolas",
+      "Marteau, Pierre-François"
+    ],
+    "year": 2018,
+    "venue": "LREC 2018 (Proceedings of the Eleventh International Conference on Language Resources and Evaluation), ELRA, Miyazaki",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://aclanthology.org/L18-1583/",
+    "pdf_url": "https://aclanthology.org/L18-1583.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Packages TED bulk XML into two ready-to-use resources: fd-TED, roughly 3 million notices aligned across 24 languages for supervised classification, and par-TED, sentence-aligned parallel text for MT and terminology extraction, with a Python API.",
+    "description_uk": "Перетворює масив TED (≈460 тис. оголошень на рік, XML різних версій) на два зручні корпуси: fd-TED (~3 млн документів, вирівняних у 24 мовах) для класифікації та par-TED для машинного перекладу. Для огляду — інфраструктурне джерело, що робить CPV-класифікацію багатомовною задачею з паралельними даними (аналогічно MultiEURLEX для EuroVoc), і кількісна характеристика обсягу TED.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "modality"
+    ],
+    "sections": [
+      10,
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Authors and venue from the ACL Anthology BibTeX record (ahmia-etal-2018-two); numbers from the PDF Section 1. The trailing period in the title is as recorded in the Anthology. Ahmia's 2020 PhD thesis (Université de Bretagne Sud) on tender monitoring is cited by Siciliani et al. 2023 but was not verified here."
+  },
+  {
+    "key": "potin2023foppa",
+    "type": "article",
+    "title": "FOPPA: An Open Database of French Public Procurement Award Notices From 2010--2020",
+    "authors": [
+      "Potin, Lucas",
+      "Labatut, Vincent",
+      "Morand, Pierre-Henri",
+      "Largeron, Christine"
+    ],
+    "year": 2023,
+    "venue": "Scientific Data, 10, 303",
+    "arxiv_id": "2305.18317",
+    "doi": "10.1038/s41597-023-02213-z",
+    "url": "https://doi.org/10.1038/s41597-023-02213-z",
+    "pdf_url": "https://arxiv.org/pdf/2305.18317",
+    "verified_how": "arxiv-api",
+    "abstract": "Extracts 1,380,965 French award-notice lots from TED for 2010-2020, documents systematic data-quality problems in the source and applies automated and semi-automated cleaning to produce a reusable open database built for fraud-detection research (DeCoMaP project).",
+    "description_uk": "Відкрита база FOPPA (1 380 965 лотів із TED для Франції, 2010–2020) із детальним аналізом дефектів вихідних даних TED і процедурами їх виправлення. Для огляду — свідчення, що 'сирий' TED потребує суттєвого очищення перед побудовою бенчмарку, і приклад національної підмножини TED як розміченого корпусу (аналог для української інстанції).",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv record carries the Scientific Data DOI and journal reference. The abstract does not mention CPV explicitly; that award notices carry CPV codes follows from the TED data model, not from this abstract - check the paper's schema before citing FOPPA as a CPV-labelled corpus."
+  },
+  {
+    "key": "navasloro2022spanish",
+    "type": "article",
+    "title": "Multi-label Text Classification for Public Procurement in Spanish",
+    "authors": [
+      "Navas-Loro, María",
+      "Garijo, Daniel",
+      "Corcho, Óscar"
+    ],
+    "year": 2022,
+    "venue": "Procesamiento del Lenguaje Natural, 69, 73-82",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6429",
+    "pdf_url": "https://dgarijo.com/papers/2022_SEPLN_CPV.pdf",
+    "verified_how": "dblp",
+    "abstract": "Fine-tunes the Spanish RoBERTa-base-bne model on Spanish public procurement documents to predict CPV at the level of the 45 divisions as a multi-label task, comparing it with classical classifiers, and highlights heavy label imbalance and missing labels in the data.",
+    "description_uk": "Найповніша до 2024 р. робота з CPV-класифікації (за оцінкою Moiraghi et al.): іспанська RoBERTa-base-bne, донавчена на документах закупівель, передбачає 45 розділів CPV у багатомітковому режимі; порівняно з класичними моделями (Naive Bayes, SVM, kNN). Автори підкреслюють дисбаланс і пропуски міток. Для огляду — представник 'кореневого' підходу (лише верхній рівень ієрархії), який Moiraghi 2024 і Siciliani 2023 беруть як відправну точку.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "longtail",
+      "method-review"
+    ],
+    "sections": [
+      1,
+      7.4,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (top level only)",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 45,
+    "max_L_source": "secondary: described as classifying 'the 45 CPV divisions' in Siciliani et al. 2023 (Sec. 2) and as root-level prediction in Moiraghi et al. 2024 (Sec. II.B); original not read",
+    "notes": "Bibliographic record verified via DBLP (journals/pdln/Navas-LoroGC22: PLN vol. 69, pp. 73-82, 2022) after Crossref, Semantic Scholar (429) and OpenAlex failed to locate it; the SEPLN journal server did not respond. Content summary is second-hand from the two citing papers; pdf_url is the author's self-archived copy. The same group's NextProcurement short paper (CEUR Vol-3257) surfaced in search but was not verified."
+  },
+  {
+    "key": "suta2019swedishprocurement",
+    "type": "techreport",
+    "title": "Multilabel text classification of public procurements using deep learning intent detection",
+    "authors": [
+      "Suta, Adin"
+    ],
+    "year": 2019,
+    "venue": "Master's thesis (Degree project in mathematics, second cycle), KTH Royal Institute of Technology, School of Engineering Sciences, Mathematical Statistics",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://kth.diva-portal.org/smash/record.jsf?pid=diva2:1319876",
+    "pdf_url": "https://www.diva-portal.org/smash/get/diva2:1319876/FULLTEXT02",
+    "verified_how": "publisher-page",
+    "abstract": "Compares deep sequence models for assigning categories to Swedish procurement notices (titles and descriptions) from the e-Avrop platform, treating the problem as multilabel intent detection with one classifier per label.",
+    "description_uk": "Магістерська робота KTH на шведських тендерах платформи e-Avrop (за Siciliani et al. 2023 — 30 000 документів; найкращою була GRU з увагою). Одна з перших спроб застосувати глибокі послідовнісні моделі до CPV-подібної розмітки закупівель; ієрархію не використано. Для огляду — 'сіра' література, що фіксує стан прикладної задачі до трансформерів; включено, бо на неї спираються Siciliani 2023 та Moiraghi 2024.",
+    "relevance": "positioning",
+    "axes": [
+      "data",
+      "method-review"
+    ],
+    "sections": [
+      1,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DiVA record (diva2:1319876) verified via WebFetch: author Adin Suta, 2019, 'Independent thesis Advanced level (Master's, Two Years)'. The DiVA abstract gives no numbers; '30,000 Swedish tenders' and 'GRU with attention' are as reported by Siciliani et al. 2023 Sec. 2, not read in the thesis. Grey literature - cite as such."
+  },
+  {
+    "key": "abdullahi2024unspsc",
+    "type": "article",
+    "title": "Development of machine learning models for classification of tenders based on UNSPSC standard procurement taxonomy",
+    "authors": [
+      "Abdullahi, Bello",
+      "Ibrahim, Yahaya Makarfi",
+      "Ibrahim, Ahmed Doko",
+      "Bala, Kabir",
+      "Ibrahim, Yusuf",
+      "Yamusa, Muhammad Aliyu"
+    ],
+    "year": 2024,
+    "venue": "International Journal of Procurement Management, 19, 445-472",
+    "arxiv_id": null,
+    "doi": "10.1504/ijpm.2024.137329",
+    "url": "https://doi.org/10.1504/ijpm.2024.137329",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Builds machine-learning classifiers that map tender descriptions to the UNSPSC procurement taxonomy, the hierarchical commodity classification used outside the EU (here in a Nigerian public-procurement setting).",
+    "description_uk": "Приклад тієї самої прикладної задачі на іншій номенклатурі — UNSPSC (ієрархічний товарний класифікатор, поширений у Північній Америці та в нігерійських закупівлях) замість CPV. Для огляду — підстава показати, що 'класифікація тендерів за ієрархічним словником' є спільною задачею для кількох номенклатур (CPV/ДК 021, UNSPSC), і що методи переносяться між ними. Зміст статті не читано; включено як позиціонування.",
+    "relevance": "positioning",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record (IJPM vol. 19, pp. 445-472, 2024) carries no abstract; a 2023 'in press' record with a different author order exists under DOI 10.1504/ijpm.2023.10056755 and a companion paper on categorising Nigerian government spending to UNSPSC (10.1504/ijpm.2022.10057133). Full text behind Inderscience paywall - not read. Issue number not shown in Crossref."
+  },
+  {
+    "key": "esco2025portal",
+    "type": "online",
+    "title": "ESCO - European Skills, Competences, Qualifications and Occupations classification (v1.2.1): 'What is ESCO' portal page",
+    "authors": [
+      "European Commission, Directorate-General for Employment, Social Affairs and Inclusion"
+    ],
+    "year": 2025,
+    "venue": "Online resource (accessed 2026-09-07)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://esco.ec.europa.eu/en/about-esco/what-esco",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The EU multilingual classification of occupations and skills: 3,039 occupations and 13,939 skills in ESCO v1.2.1 (updated 10 Dec 2025), available in 28 languages including Ukrainian, via portal, download and API.",
+    "description_uk": "ESCO — багатомовна (28 мов, серед них українська) номенклатура ринку праці: 3039 професій і 13 939 навичок у версії 1.2.1 (10.12.2025), доступна через портал, вивантаження та API. Для огляду — друга (після CPV) європейська ієрархічна номенклатура, на якій сформульовано XMC-задачі (Decorte 2025, Sun 2026); дає порівняння з CPV за потужністю (~14 тис. проти ~9.5 тис.) і мовним покриттям.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "modality"
+    ],
+    "sections": [
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": 13939,
+    "max_L_source": "portal page 'What is ESCO' (13,939 skills; 3,039 occupations)",
+    "notes": "Numbers and version quoted from the portal page via WebFetch on 2026-09-07. The page does not describe the hierarchy (occupations pillar aligned to ISCO-08; skills hierarchy) or licence - those facts were not verified here. Depth and tree/DAG nature not confirmed on this page."
+  },
+  {
+    "key": "eurovoc2026thesaurus",
+    "type": "online",
+    "title": "EuroVoc - multilingual thesaurus of the European Union (EU Vocabularies, version 4.24)",
+    "authors": [
+      "Publications Office of the European Union"
+    ],
+    "year": 2026,
+    "venue": "Online resource (accessed 2026-09-07)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://op.europa.eu/en/web/eu-vocabularies/eurovoc",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The Publications Office's multilingual, multidisciplinary thesaurus covering EU activities, maintained as an ontology-based SKOS resource; the current release is 4.24 with terms in 24 EU languages plus Albanian, Macedonian and Serbian. It is the label vocabulary behind EUR-Lex, EURLEX57K and MultiEURLEX.",
+    "description_uk": "EuroVoc — тезаурус ЄС, що є простором міток усіх датасетів EUR-Lex (Mencia 2008, EURLEX57K, MultiEURLEX): версія 4.24, 24 офіційні мови ЄС + албанська, македонська, сербська, підтримується як SKOS-ресурс Офісом публікацій. Для огляду — номенклатура з поліієрархією (DAG, а не дерево), що контрастує з деревом CPV; використовується в 11.3 для порівняння структурних властивостей.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      11
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Two portal pages fetched (dataset page and EU Vocabularies EuroVoc page) confirm version 4.24, language coverage and management, but neither displays the total number of concepts, number of domains/microthesauri, or explicit polyhierarchy statements - the DAG claim in description_uk is background knowledge, not verified here. Chalkidis et al. 2019 use ~4.3k of its concepts as labels."
+  }
+]

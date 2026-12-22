@@ -1,0 +1,195 @@
+{
+ "key": "ye2024matchxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Збалансований k-means по label2vec дає кластерні призначення C(t); кожна мітка в одному кластері рівня (§III.C, p. 3).",
+  "G": "HLT будується з label2vec-ембедингів (Skip-gram по спільній зустрічальності міток) кластеризацією; таксономії немає (§III.B–C, p. 3).",
+  "R": "3 головна: рівні HLT задають послідовні цілі зіставлення одного енкодера ('fine-tuning ... for the t-th layer of HLT ... label set V(t)=Y(t)', Fig. 1, p. 4; Algorithm 1, p. 5) — шаблон рівневих втрат XR-Transformer. Побічно 1: шортлист M̂(t) у ранжувальнику (Eq. 7) і beam search (Eq. 1). Застереження: явного дерево-зваженого доданка у втраті немає → за суворим читанням R=1.",
+  "W": "label2vec — репрезентація міток для розбиття, не механізм хвоста; тексту міток не використовують; PSP лише звітується (Table VIII, p. 9).",
+  "M": "Текст (трансформер + TF-IDF + Sentence-Transformer); 'мітки як модальність' — лише формулювання."
+ },
+ "conflict_resolution": "Індекс: R=1/W=label-features (xmc-dense-llm) vs R=3/W=none (xmc-tree-hybrid). R→3: один енкодер дотреновується по рівнях HLT з рівневими контрастивними цілями (Fig. 1, Algorithm 1), як у XR-Transformer; W→none: label2vec — ембединги міток зі спільної зустрічальності для побудови дерева, не тайл-механізм і не текст міток.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table I, p. 5",
+ "datasets": [
+  {
+   "name": "EURLex-4k",
+   "L": 3956,
+   "N": 15449,
+   "source": "Table I, p. 5"
+  },
+  {
+   "name": "AmazonCat-13k",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table I, p. 5"
+  },
+  {
+   "name": "Wiki10-31k",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table I, p. 5"
+  },
+  {
+   "name": "Wiki-500k",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table I, p. 5"
+  },
+  {
+   "name": "Amazon-670k",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table I, p. 5"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table I, p. 5"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1",
+   "value": 54.22,
+   "dataset": "Amazon-3M",
+   "source": "Table V, p. 7"
+  },
+  {
+   "metric": "P@5",
+   "value": 48.27,
+   "dataset": "Amazon-3M",
+   "source": "Table V, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 79.8,
+   "dataset": "Wiki-500K",
+   "source": "Table V, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 50.83,
+   "dataset": "Amazon-670K",
+   "source": "Table V, p. 7"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 35.87,
+   "dataset": "Wiki-500K",
+   "source": "Table VIII, p. 9 (MatchXML-3)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 17.0,
+   "dataset": "Amazon-3M",
+   "source": "Table VIII, p. 9 (MatchXML-3; PfastreXML 21.38)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 30.3,
+   "dataset": "Amazon-670K",
+   "source": "Table VIII, p. 9"
+  },
+  {
+   "metric": "train_hours_single",
+   "value": 8.3,
+   "dataset": "Amazon-3M",
+   "source": "Table IX, p. 9 (XR-Transformer 9.7)"
+  },
+  {
+   "metric": "train_hours_single",
+   "value": 11.1,
+   "dataset": "Wiki-500K",
+   "source": "Table IX, p. 9"
+  },
+  {
+   "metric": "train_hours_single",
+   "value": 3.3,
+   "dataset": "Amazon-670K",
+   "source": "Table IX, p. 9"
+  },
+  {
+   "metric": "label2vec_hours",
+   "value": 3.6,
+   "dataset": "Amazon-3M",
+   "source": "Table X, p. 9"
+  },
+  {
+   "metric": "label_repr_size_MB_label2vec",
+   "value": 1073.0,
+   "dataset": "Amazon-3M",
+   "source": "Table XI, p. 9 (TF-IDF 7,422.4)"
+  }
+ ],
+ "complexity": {
+  "train": "3 (4 для Amazon-3M) стадії дотренування по рівнях HLT; 8.3 год одна модель на Amazon-3M, 8×V100 (Table IX, p. 9; p. 8); label2vec 3.6 год (Table X)",
+  "inference": "O(T1 + k_b·d·log L), T1 — енкодер, k_b — beam, d — розмірність конкатенованих ознак (Eq. 1, p. 3)",
+  "memory": "Репрезентації міток: label2vec 1,073 MB vs TF-IDF 7,422 MB на Amazon-3M (Table XI, p. 9); пам'ять моделі не заявлена",
+  "source": "Eq. 1, p. 3; Table IX–XI, p. 9"
+ },
+ "quotes": [
+  {
+   "text": "we formulate the multi-label text classification as a text-label matching problem in a bipartite graph",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "label2vec approach has better generalization than PIFA as it does not require the TF–IDF features",
+   "loc": "§I, p. 1"
+  },
+  {
+   "text": "the HLT from the top layer to the bottom layer in multiple stages",
+   "loc": "§III.D, p. 4"
+  },
+  {
+   "text": "Overall, our approach has shown the fastest training speed on all the six datasets",
+   "loc": "§IV, p. 10"
+  }
+ ],
+ "sections": [
+  "7.3",
+  "7.4",
+  "7.5",
+  "8",
+  "8.3",
+  "8.4",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T9",
+  "T13"
+ ],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Гібрид: label2vec (щільні ембединги міток зі спільної зустрічальності) → HLT (k-means) → трансформер з контрастивним зіставленням текст–мітка по рівнях → лінійний ранжувальник на TF-IDF + щільні + Sentence-Transformer. На Amazon-3M PSP поступається PfastreXML/Parabel (Table VIII). T9: подібність для розбиття = label2vec. Індексний max_L був null — тепер 2,812,281.",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R"
+   ]
+  }
+ ]
+}

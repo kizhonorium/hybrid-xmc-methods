@@ -1,0 +1,192 @@
+{
+ "key": "kharbanda2022cascadexml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "'The clusters Ck of each level form a disjoint partitioning of the clusters of the next' (§2, p. 4–5).",
+  "G": "HLT: PIFA-репрезентації міток з TF-IDF + збалансований k-means зверху вниз, T рівнів з ⌊log₂L⌋ (§2, p. 5).",
+  "R": "3 головна: рівні HLT прив'язані до шарів трансформера, ціль = зважена сума рівневих BCE, Eq. 5 (p. 6), одна модель наскрізно. Побічно 1: багатороздільний динамічний шортлист Eq. 2–3 (p. 5), вивід O(T_dnn + d√L).",
+  "W": "Механізму хвоста немає; PSP звітується (Table 6, p. 9).",
+  "M": "Текст (BERT/RoBERTa/XLNet + опційно TF-IDF)."
+ },
+ "conflict_resolution": null,
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 8, Appendix A.1, p. 15",
+ "datasets": [
+  {
+   "name": "Wiki-500K",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table 8, p. 15"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 8, p. 15"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 8, p. 15"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": null,
+   "N": null,
+   "source": "Table 3, p. 7 (L у Table 8)"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": null,
+   "N": null,
+   "source": "Table 3, p. 7 (L у Table 8)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1",
+   "value": 53.91,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 7 ([DNN⊕tf-idf], ensemble 3)"
+  },
+  {
+   "metric": "P@5",
+   "value": 49.52,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 52.75,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 7 (DNN features only, ensemble)"
+  },
+  {
+   "metric": "P@1",
+   "value": 81.13,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 52.15,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "P@1_single",
+   "value": 77.0,
+   "dataset": "Wiki-500K",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "train_hours_single_1xV100",
+   "value": 22.0,
+   "dataset": "Wiki-500K",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "train_hours_single_1xV100",
+   "value": 7.5,
+   "dataset": "Amazon-670K",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "train_hours_single_A100",
+   "value": 24,
+   "dataset": "Amazon-3M",
+   "source": "§4, p. 7"
+  },
+  {
+   "metric": "inference_ms_per_sample",
+   "value": 16.9,
+   "dataset": "Amazon-3M",
+   "source": "Table 5, p. 8"
+  },
+  {
+   "metric": "inference_ms_per_sample",
+   "value": 16.0,
+   "dataset": "Wiki-500K",
+   "source": "Table 5, p. 8"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 31.4,
+   "dataset": "Amazon-670K",
+   "source": "Table 6, p. 9 (ensemble)"
+  },
+  {
+   "metric": "PSP@5",
+   "value": 40.28,
+   "dataset": "Amazon-670K",
+   "source": "Table 6, p. 9 (ensemble)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 32.6,
+   "dataset": "Wiki-500K",
+   "source": "Table 6, p. 9 (ensemble)"
+  }
+ ],
+ "complexity": {
+  "train": "Зводиться до вартості шортлисту O(√L) (§1, p. 1); один прямий прохід на крок; 24 год на A100 для Amazon-3M (§4, p. 7); Table 4: 22.0 год Wiki-500K на 1 V100",
+  "inference": "O(T_dnn + Σ_t |S(t)|·d) = O(T_dnn + d√L) для b-арного дерева з log_b L рівнями (§3, p. 6); 16.9 мс/зразок Amazon-3M (Table 5, p. 8)",
+  "memory": "Явно не заявлено; LightXML не масштабується на Amazon-3M через GPU-пам'ять (Table 2)",
+  "source": "§1, p. 1; §3, p. 6; §4, p. 7; Table 4–5, p. 8"
+ },
+ "quotes": [
+  {
+   "text": "they fail to keep separate feature representations for each resolution in a label tree",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "The overall objective is a weighted sum of the individual layer losses",
+   "loc": "§3, p. 6"
+  },
+  {
+   "text": "taking only 24 hours to train on a single Nvidia A100 GPU",
+   "loc": "§4, p. 7"
+  },
+  {
+   "text": "form a disjoint partitioning of the clusters of the next",
+   "loc": "§2, p. 4–5"
+  }
+ ],
+ "sections": [
+  "5",
+  "6",
+  "7.3",
+  "7.4",
+  "8.3",
+  "8.4",
+  "8.5"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T9",
+  "T13"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Рівні дерева ≙ шари трансформера (мета-класифікатор рівня t читає [CLS] шару a_t). Table 1 (p. 2) — готова мініматриця AttentionXML/LightXML/XR-Transformer/CascadeXML. На Amazon-3M P@1 поступається XR-Transformer* (53.91 vs 54.20), виграє P@3/5. T8: зважена сума рівневих BCE, без d_T/n_l, приріст рескейлінгу +0.7 P@1 Amazon-670K (Table 7, p. 9). L для Wiki10-31K/AmazonCat-13K не зчитано з Table 8 — заповнити при перевірці."
+}

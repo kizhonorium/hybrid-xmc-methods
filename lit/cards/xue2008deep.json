@@ -1,0 +1,41 @@
+{
+ "key": "xue2008deep",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "learned-index",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "A category-search stage retrieves a per-document candidate set of categories and the hierarchy is pruned to that neighbourhood (index.json abstract) — an index over labels narrowing candidates, the pattern the rubric illustrates with Slice-HNSW; caveat: the index is a lexical search index, not trained. Index hint 'overlapping' (neighbourhoods overlap across documents) is the alternative reading, left for the coding pass.",
+  "G": "ODP taxonomy (index.json abstract).",
+  "R": "Second stage classifies within the pruned given taxonomy, 'exploiting the taxonomy structure in the second stage' (index.json abstract) — hard constraint on the decision space (R=2). Secondary R=1: the search stage is a speed index for the classifier ('a data-driven pruning strategy … for reducing the size of the original hierarchy', gopal2013recursive §1, p. 2). Primary/secondary split follows the index hint and the batch brief ('R=1/2'); cannot be sharpened without the text.",
+  "W": "No evidence of tail handling.",
+  "M": "ODP web pages (index.json abstract)."
+ },
+ "conflict_resolution": "Primary text unavailable (ACM 403); no facts files. P re-coded from index hint 'overlapping' to 'learned-index' (per-query label-index narrowing rather than a static overlapping partition) — both readings recorded, flagged for arbitration. R=2 kept from the hint with explicit secondary R=1. max_L=130,000 comes only from the OpenAlex copy of the abstract (index.json max_L_source); L_unit and N unknown; Gopal & Yang 2013 report the full ODP as 766,930 classes (§1, p. 1) — a different snapshot, not a contradiction. multilabel unknown → null.",
+ "hybrid": true,
+ "hybrid_components": ["ann", "tree"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": null,
+ "partition_pipeline": true,
+ "max_L": 130000,
+ "max_L_source": "index.json max_L_source: abstract (OpenAlex copy) '130,000 categories' — not verified against the primary text; L_unit unknown",
+ "datasets": [
+  {"name": "ODP (Open Directory Project)", "L": 130000, "N": null, "source": "index.json abstract / max_L_source (OpenAlex copy of the abstract)", "depth": null, "tail_share": null}
+ ],
+ "metrics": [],
+ "complexity": null,
+ "quotes": [
+  {"text": "a data-driven pruning strategy is proposed for reducing the size of the original hierarchy", "loc": "secondary: gopal2013recursive §1, p. 2 (on [34])"},
+  {"text": "130,000 categories", "loc": "index.json max_L_source (abstract via OpenAlex)"}
+ ],
+ "sections": ["5", "7.3", "8.2", "8.3", "11", "13"],
+ "tables": ["T6", "T10", "T13"],
+ "year": 2008,
+ "code_available": false,
+ "notes": "Earliest prototype in the corpus of the 'index + hierarchical classifier' pipeline: search retrieves candidate categories, hierarchy pruned to their neighbourhood, language-model classifier trained on the pruned subset — narrowing the label space by retrieval predates XMC label trees (Parabel 2018) and ANN indices (Slice 2019). hybrid=true (search index + tree classifier as two named components; the 'ann' component is a lexical search index). Only number available: 130,000 ODP categories (abstract via OpenAlex). Three different 'ODP' sizes coexist in the literature (130K here; 766,930 in Gopal 2013 §1; DMOZ/LSHTC subsets 12–28K in Gopal 2013 Table 1) — reconcile snapshots in T13."
+}

@@ -1,0 +1,76 @@
+{
+ "key": "zhang2025lmtx",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "transfer",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space; candidates are the top-j (j=10) labels from an HNSW/MIPS index over flat label embeddings of a bi-encoder (§3, pp. 3–4; A.4, p. 13) — rubric's 'dual-encoder+ANN' case.",
+  "G": "No given or learned label structure; the HNSW/Faiss index is over embeddings, not a hierarchy (§3, pp. 3–5).",
+  "R": "No label structure enters the objective: triplet loss with cosine similarity, one LLM-approved pseudo-positive per document, in-batch negatives (eq. 1, p. 4). Secondary reading R=1: the ANN shortlist narrows candidates for the LLM teacher's pseudo-positive mining, but it supplies no negatives and is not a structure over labels.",
+  "W": "Knowledge of the LLM teacher (WizardLM-13B) is distilled into the bi-encoder via yes/no relevance judgments — 'inherits the LLM's knowledge' (§1, p. 2); zero-shot, all labels unseen; secondary label-features (label texts encoded by E_θ, §2, p. 3).",
+  "M": "Five text collections: EURLex-4K, Wiki10-31K, AmazonCat-13K, LF-WikiSeeAlso-320K, LF-Wikipedia-500K (Table 1, p. 5)."
+ },
+ "conflict_resolution": "Index hint ⟨none, none, 0, transfer, text⟩ fully confirmed. HNSW index over labels not coded as learned-index/R=1 because the rubric places dual-encoder+ANN under P=none and the index does not enter the loss. max_L: index null → 501,070 (Table 1, p. 5). EURLex-4K here has L=3,956/N=15,511 (APLC_XLNet version) vs 3,993/15,539 in Parabel — different dataset versions, flagged for T13.",
+ "hybrid": true,
+ "hybrid_components": [
+  "llm",
+  "embedding",
+  "ann",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 501070,
+ "max_L_source": "Table 1, p. 5 (LF-Wikipedia-500K: Nlabel = 501,070)",
+ "datasets": [
+  {"name": "EURLex-4K", "L": 3956, "N": 15511, "source": "Table 1, p. 5 (test 3,803; LN 20.79 samples/label; APLC_XLNet version)", "tail_share": "avg 20.79 samples per label (Table 1, p. 5)"},
+  {"name": "Wiki10-31K", "L": 30938, "N": 14146, "source": "Table 1, p. 5 (test 6,616; LN 8.52)", "tail_share": "avg 8.52 samples per label (Table 1, p. 5)"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 1, p. 5 (test 306,782; LN 448.57; LMTX trained on 30K-doc subset, §4, p. 5)", "tail_share": "avg 448.57 samples per label (Table 1, p. 5)"},
+  {"name": "LF-WikiSeeAlso-320K", "L": 312330, "N": 693082, "source": "Table 1, p. 5 (test 177,515; LN 4.67; LMTX trained on 30K-doc subset)", "tail_share": "avg 4.67 samples per label (Table 1, p. 5)"},
+  {"name": "LF-Wikipedia-500K", "L": 501070, "N": 1813391, "source": "Table 1, p. 5 (test 783,743; LN 24.75; LMTX trained on 30K-doc subset)", "tail_share": "avg 24.75 samples per label (Table 1, p. 5)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 (LMTX; RTS 30.67, MACLR 28.44)", "value": 40.25, "dataset": "LF-Wikipedia-500K", "source": "Table 2, p. 6"},
+  {"metric": "R@10 (LMTX; MACLR 28.52)", "value": 31.61, "dataset": "LF-Wikipedia-500K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 (LMTX; RTS 30.58)", "value": 47.28, "dataset": "EURLex-4K", "source": "Table 2, p. 6"},
+  {"metric": "P@5 (LMTX; RTS 17.73)", "value": 21.98, "dataset": "EURLex-4K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 (LMTX; msmarco-distilbert 54.17)", "value": 57.89, "dataset": "Wiki10-31K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 (LMTX; RTS 18.89)", "value": 25.91, "dataset": "AmazonCat-13K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 (LMTX; RTS 18.64)", "value": 19.11, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 2, p. 6"},
+  {"metric": "R@10 (LMTX; RTS 35.47 is higher)", "value": 32.44, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 2, p. 6"},
+  {"metric": "Inference time (h), LMTX-DistilBERT-66M on 1×A100-40GB (ICXML-Llama3-70B: 21.32 h on 4×A100-80GB)", "value": 0.019, "dataset": "EURLex-4K", "source": "Table 3, p. 7"},
+  {"metric": "P@1, ICXML-Llama3-70B (LMTX 47.28)", "value": 19.14, "dataset": "EURLex-4K", "source": "Table 3, p. 7"},
+  {"metric": "P@1, ICXML-Llama3-70B (LMTX 19.22), two 3,500-sample subsets", "value": 26.13, "dataset": "LF-WikiSeeAlso-320K (subsets)", "source": "Table 3, p. 7"},
+  {"metric": "Inference time (h), LMTX (ICXML-Llama3-70B 15.53 h), subsets", "value": 0.032, "dataset": "LF-WikiSeeAlso-320K (subsets)", "source": "Table 3, p. 7"},
+  {"metric": "P@1 with Llama2-13B teacher (WizardLM 40.25, Vicuna 39.37)", "value": 41.67, "dataset": "LF-Wikipedia-500K", "source": "Table 4, p. 7"},
+  {"metric": "P@1 RTS-SI with same initialisation (LMTX 25.91)", "value": 17.87, "dataset": "AmazonCat-13K", "source": "Table 5, p. 7"},
+  {"metric": "Training time (h), LMTX-30k on 2 A100 (MACLR 28.86 / RTS 35.60 on 4 A100)", "value": 22.79, "dataset": "AmazonCat-13K", "source": "Table 6, p. 13"},
+  {"metric": "Training time (h), LMTX-30k (MACLR 28.88 / RTS 26.66)", "value": 26.03, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 6, p. 13"},
+  {"metric": "Optimal shortlist size j", "value": 10, "dataset": "EURLex-4K", "source": "A.4, Fig. 5, p. 13"}
+ ],
+ "complexity": {
+  "train": "T curriculum cycles × [embed N docs + L labels, rebuild HNSW, N×j (j=10) LLM yes/no queries on 2×A100, triplet training on 1×A100] (Algorithm 1, p. 4; A.1, p. 12); trained on 30K-doc subsets for the three largest sets (§4, p. 5); measured 22.79 h AmazonCat-13K, 26.03 h LF-WikiSeeAlso-320K (Table 6, p. 13)",
+  "inference": "bi-encoder embedding + Faiss MIPS over L label embeddings, 'sublinear time complexity for each instance' (§3, pp. 4–5); 0.019 h for EURLex-4K test vs 21.32 h ICXML-Llama3-70B (Table 3, p. 7)",
+  "memory": "DistilBERT 66M parameters (Table 3, p. 7) + 768-d embeddings of L labels (A.1, p. 12)",
+  "source": "§3, pp. 4–5; Table 3, p. 7; Table 6, p. 13"
+ },
+ "quotes": [
+  {"text": "LMTX utilizes an LLM to identify high-quality pseudo labels during training", "loc": "Abstract, p. 1"},
+  {"text": "This design eliminates the need for LLMs at inference time", "loc": "Abstract, p. 1"},
+  {"text": "inherits the LLM's knowledge while avoiding the inference-time computational burden", "loc": "§1, p. 2"},
+  {"text": "is the tag {l_ik} relevant to the document? answer yes or no", "loc": "§3, p. 4"},
+  {"text": "ensures a sublinear time complexity for each instance", "loc": "§3, pp. 4–5"}
+ ],
+ "sections": ["6", "7.6", "7.7", "7.8", "10", "12", "13"],
+ "tables": ["T6", "T7", "T10", "T12", "T13"],
+ "year": 2025,
+ "code_available": true,
+ "notes": "LLM-as-teacher distillation for EZ-XMC: HNSW shortlist (j=10) → WizardLM-13B yes/no relevance → triplet training of a DistilBERT bi-encoder with in-batch negatives (LLM-rejected labels as hard negatives hurt: false negatives); curriculum cycles stopped by LLM-judged dev P@1 (no ground truth). Inference is bi-encoder + Faiss MIPS only. Largest L = 501,070 (LF-Wikipedia-500K); trained on 30K-document subsets while baselines use full data. Beats RTS/MACLR on P@1 everywhere (+31%/+37% on Wikipedia-500K/AmazonCat), but R@10 on LF-WikiSeeAlso-320K below RTS. Versus ICXML with open LLMs: ~1000× faster inference; higher P@1 on EURLex-4K, lower than ICXML-Llama3-70B on WikiSeeAlso subsets. EURLex-4K version differs from repository standard (L=3,956). No PSP metrics."
+}

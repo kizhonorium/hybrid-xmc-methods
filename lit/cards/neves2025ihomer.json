@@ -1,0 +1,181 @@
+{
+ "key": "neves2025ihomer",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "'partitions the label space into disjoint, correlated clusters' (Abstract); 'iHOMER ensures that labels are not repeated in label clusters' (§2, p. 2); the partition is dynamic (split / merge / background replacement) but disjoint at every moment.",
+  "G": "Online divisive-agglomerative clustering on incremental Jaccard dissimilarity of label co-occurrence (eq. 1, §3.1, p. 3), 'without relying on predefined hierarchies' (Abstract).",
+  "R": "The partition is a hard hypothesis constraint: each cluster gets its own global MLHAT trained only on that cluster's labels, so cross-cluster correlations cannot be modelled; at prediction all cluster models fire (no candidate pruning, so not R=1). Index hints split (hier-htc R=1 / partition-ann R=2).",
+  "W": "No reweighting or propensity; imbalance is handled only inside the base learner MLHAT (cardinality-aware, §2, p. 2); Macro F1 below MLHAT (Table 2, p. 6).",
+  "M": "Nominal: the largest collections are text (Ohsumed, D20ng, Tmc, Imdb, Bibtex, Stackex, Medical, Slashdot, Yelp, Langlog) but the 23-dataset suite mixes audio, image, biology and synthetic data as pre-extracted feature vectors (Table 1, p. 6)."
+ },
+ "conflict_resolution": "Index hints conflict: hier-htc ⟨disjoint, learned, 1, none, 'tabular/text stream features'⟩ vs partition-ann ⟨disjoint, learned, 2, none, text⟩. Resolved R=2 (partition constrains models, all clusters active at inference — not a shortlist index) and M=text nominal with mixed-modality note. Index axis 'hybrid' not adopted: the paper's 'hybrid partitions' means global learners on local label clusters, not a rubric hybrid → hybrid=false. max_L: Table 1 max is 227 (Stackex); prose '374 labels' (§4.1, p. 6) matches no table row → T13.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 227,
+ "max_L_source": "Table 1, p. 6 (Stackex: 227 labels; CAL500 174; Bibtex 159); prose in §4.1, p. 6 says 'up to … 374 labels' — unreconciled",
+ "datasets": [
+  {
+   "name": "Stackex",
+   "L": 227,
+   "N": 1675,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "CAL500",
+   "L": 174,
+   "N": 502,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "Bibtex",
+   "L": 159,
+   "N": 7395,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "Nuswidec",
+   "L": 81,
+   "N": 269648,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "Langlog",
+   "L": 75,
+   "N": 1460,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "Medical",
+   "L": 45,
+   "N": 978,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "Imdb",
+   "L": 28,
+   "N": 120919,
+   "source": "Table 1, p. 6"
+  },
+  {
+   "name": "16 further stream datasets (Flags … D20ng), L = 5–23",
+   "L": 23,
+   "N": null,
+   "source": "Table 1, p. 6 (23 datasets in total)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Subset Accuracy, mean over 23 datasets (MLHAT 0.351, ABALR 0.279)",
+   "value": 0.387,
+   "dataset": "all 23",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Micro F1, mean (MLHAT 0.550)",
+   "value": 0.553,
+   "dataset": "all 23",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Macro F1, mean (MLHAT 0.445 — iHOMER lower)",
+   "value": 0.282,
+   "dataset": "all 23",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Hamming loss, mean (MLHAT 0.105)",
+   "value": 0.093,
+   "dataset": "all 23",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Relative Subset Accuracy gain over MLHAT (%)",
+   "value": 10.26,
+   "dataset": "all 23",
+   "source": "§4, p. 6"
+  },
+  {
+   "metric": "Relative Hamming loss reduction vs MLHAT (%)",
+   "value": 11.43,
+   "dataset": "all 23",
+   "source": "§4, p. 6"
+  },
+  {
+   "metric": "Gain over 5 global / 12 local baselines (%)",
+   "value": 23,
+   "dataset": "all 23",
+   "source": "Abstract, p. 1 (23% global, 32% local)"
+  },
+  {
+   "metric": "Wilcoxon p-value Macro F1 vs MLHAT (significant, MLHAT better)",
+   "value": 0.0001,
+   "dataset": "all 23",
+   "source": "Table 3, p. 7"
+  }
+ ],
+ "complexity": null,
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none, explicitly enforced ('labels are not repeated in label clusters', §2, p. 2)",
+  "similarity_source": "incremental Jaccard dissimilarity d = 1 − a/(a+b+c) from label co-occurrence counters updated per example; missing labels imputed as zero (eq. 1, §3.1, p. 3)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "no upper size bound ('imposing a maximum number of labels per cluster is unnecessary', §3.3, p. 4); LOWER bound via second-stage balanced aggregation to a minimum safe cluster size = modal labelset size (Majority Labelset classifier, §3.3, pp. 3–4); splits by Hoeffding-bound diameter test (eq. 3, p. 4) around the most dissimilar pivot pair",
+  "overlap_degree_m": 1,
+  "build_cost": "incremental: O(1) counter updates per example, dissimilarity graph recomputed only at split/merge tests (§3.1, p. 3); rebuild built-in — Hoeffding splits, merges, and background alternate clustering replacing the main one after a Welch t-test on ADWIN-window errors (eq. 5, §3.4, p. 4)",
+  "tail_effect": "not measured per label; Macro F1 0.282 vs MLHAT 0.445 (Table 2, p. 6), 'expected, as iHOMER clusters disjoint label subsets' (§4, p. 6) — disjoint clustering costs label-wise performance"
+ },
+ "quotes": [
+  {
+   "text": "incrementally partitions the label space into disjoint, correlated clusters without relying on predefined hierarchies",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "iHOMER ensures that labels are not repeated in label clusters",
+   "loc": "§2, p. 2"
+  },
+  {
+   "text": "since this ensemble of global models is concerned with disjoint sets of labels",
+   "loc": "§3, p. 2"
+  },
+  {
+   "text": "imposing a maximum number of labels per cluster is unnecessary",
+   "loc": "§3.3, p. 4"
+  },
+  {
+   "text": "This drop is expected, as iHOMER clusters disjoint label subsets",
+   "loc": "§4, p. 6"
+  }
+ ],
+ "sections": [
+  "7.3",
+  "8",
+  "8.3",
+  "8.6",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T9",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2025,
+ "code_available": true,
+ "notes": "Only DYNAMIC learned partition in the batch: index restructures under drift (Hoeffding split/merge, background alternate clustering, Welch t-test replacement, MLHAT subtree swaps). Pre-XMC scale (L ≤ 227) despite 'extreme' in the title — positioning source only. Streaming protocol: Subset/Sample Accuracy, Hamming loss, Micro/Macro F1, Friedman+Nemenyi, Wilcoxon. Successor of HOMER (2008): Jaccard co-occurrence instead of Euclidean balanced k-means, lower instead of upper size bound, online rebuild."
+}

@@ -1,0 +1,9 @@
+{"wave": "A", "date": "2026-09-07", "batches": {
+ "A-hier-losses": ["bertinetto2020making","jiang2025hcal","li2025hierarchyaware","koloski2026maple","xu2026improving","karthik2021nocost","giunchiglia2020coherent","wehrmann2018hmcn","babbar2013flat"],
+ "B-partition": ["liu2021label","medini2019mach","gupta2022elias","neves2025ihomer","tsoumakas2008homer","weston2013lpsr","prabhu2018parabel","khandagale2020bonsai","wydmuch2018extremetext","wydmuch2021propensity"],
+ "C-tree-hybrid": ["you2019attentionxml","zhang2021xrtransformer","kharbanda2022cascadexml","yu2022pecos","ye2024matchxml","lin2024space","mehta2024astra","babbar2017dismec","bhatia2015sleec","jain2019slice"],
+ "D-dense-llm": ["dahiya2023ngame","gupta2024dexml","kharbanda2025unidec","wang2025raexmc","dahiya2025prototypical","kharbanda2024gandalf","dahiya2021siamesexml","onishi2025closedform","tabatabaei2025llmhmc","kahler2026generative"],
+ "E-hier-in-pipeline": ["ortego2026vixml","mittal2022mufin","bertalis2024xmc","audiffren2025tamlec","singh2026graphconstrained","molfetta2025feast","moiraghi2024zeroshot","siciliani2023cpv"],
+ "F-tail-metrics": ["schultheis2022missing","schultheis2023generalized","jain2016extreme","amigo2022evaluating","galke2022progress","zhang2025systematic","zhang2023deep"],
+ "G-surveys": ["wei2022survey","dasgupta2023review"]
+}}

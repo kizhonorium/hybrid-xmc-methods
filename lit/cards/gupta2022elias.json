@@ -1,0 +1,151 @@
+{
+ "key": "gupta2022elias",
+ "is_method": true,
+ "full_text": "full",
+ "P": "learned-index",
+ "G": "learned",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Stated: tree index relaxed to a weighted graph whose cluster-to-label adjacency A is a learnable parameter trained end-to-end (§3.2); labels may connect to several clusters.",
+  "G": "Stage-1 balanced k-means over pre-defined label features initialises A; then learned; no external taxonomy (§3.4).",
+  "R": "Index parameters (Ŵ_C, A) enter the loss L = L_c + λ L_s (Eq. 7–8) and multiply the final score p_ℓ; main role = loss term. Secondary: candidate pruning by beam search (R=1).",
+  "W": "No tail mechanism; decile analysis shows largest recall gains on head deciles (Fig. 5).",
+  "M": "Text benchmarks (Table 5)."
+ },
+ "conflict_resolution": "Hints conflicted: R=1 (partition-ann, xmc-dense-llm) vs R=3 (xmc-tree-hybrid). Text: index assignments are trained jointly through the shortlist loss L_s (Eq. 8) → R=3, with R=1 as secondary inference role.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 5 (Appendix), Amazon-3M: 2,812,281 labels",
+ "datasets": [
+  {
+   "name": "LF-AmazonTitles-131K",
+   "L": 131073,
+   "N": 294805,
+   "source": "Table 5"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 5"
+  },
+  {
+   "name": "Wikipedia-500K",
+   "L": 501070,
+   "N": 1779881,
+   "source": "Table 5"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 5"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (ELIAS++)",
+   "value": 53.02,
+   "dataset": "Amazon-670K",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (ELIAS)",
+   "value": 50.63,
+   "dataset": "Amazon-670K",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (ELIAS++)",
+   "value": 81.26,
+   "dataset": "Wikipedia-500K",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (ELIAS++)",
+   "value": 54.28,
+   "dataset": "Amazon-3M",
+   "source": "Table 1"
+  },
+  {
+   "metric": "P@1 (ELIAS++)",
+   "value": 40.13,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 1"
+  },
+  {
+   "metric": "PSP@1 (ELIAS++)",
+   "value": 34.32,
+   "dataset": "Amazon-670K",
+   "source": "Table 1"
+  },
+  {
+   "metric": "PSP@1 (XR-Transformer)",
+   "value": 36.16,
+   "dataset": "Amazon-670K",
+   "source": "Table 1"
+  }
+ ],
+ "complexity": {
+  "train": "Two-stage; 37.6 h on 1 GPU / 7.5 h on 8 GPUs for Amazon-3M (Table 6); A kept row-sparse with κ candidates per cluster to avoid O(CL) (§3.4)",
+  "inference": "Beam over C clusters then edges of b clusters; 0.67 ms/pt on Amazon-3M, single GPU (Table 6)",
+  "memory": "Model 5.9 GB on Amazon-3M (Table 6)",
+  "source": "§3.4, Table 6"
+ },
+ "partition_scheme": {
+  "disjoint": false,
+  "overlap_mechanism": "learned sparse adjacency A (top-κ labels per cluster, learned edge weights); a label may keep edges to several clusters",
+  "similarity_source": "label features (balanced k-means init) → learned edge weights from task loss",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced k-means at stage 1; stage 2 row-softmax with β clipping 'allows clusters to learn balanced label assignments' (§3.2)",
+  "overlap_degree_m": "not printed; decile-wise average number of assigned clusters shown only in Fig. 7b",
+  "build_cost": "stage-1 clustering + stage-2 joint training (Table 6 hours)",
+  "tail_effect": "gains in every decile, largest on head deciles (Fig. 5, §4); PSP often below XR-Transformer (Table 1)"
+ },
+ "quotes": [
+  {
+   "text": "keep it fixed throughout the training procedure",
+   "loc": "Abstract"
+  },
+  {
+   "text": "soft learnable parameters that are learned jointly with the rest of the ML model",
+   "loc": "Abstract"
+  },
+  {
+   "text": "a label can potentially be assigned to multiple relevant clusters",
+   "loc": "§1"
+  },
+  {
+   "text": "the most improvement come from the top 2 deciles representing the most popular labels",
+   "loc": "§4"
+  }
+ ],
+ "sections": [
+  "5",
+  "6",
+  "7.3",
+  "8",
+  "8.3",
+  "8.5",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Reference instance for P=learned-index. Critiques Liu 2021 (not end-to-end; fixed λ duplication). Does not use LF label features. Code: github.com/nilesh2797/ELIAS."
+}

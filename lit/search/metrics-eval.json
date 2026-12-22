@@ -1,0 +1,599 @@
+[
+  {
+    "key": "amigo2022evaluating",
+    "type": "inproceedings",
+    "title": "Evaluating Extreme Hierarchical Multi-label Classification",
+    "authors": [
+      "Amigó, Enrique",
+      "Delgado, Agustín"
+    ],
+    "year": 2022,
+    "venue": "ACL 2022 (Proceedings of the 60th Annual Meeting of the ACL, Vol. 1: Long Papers), pp. 5809–5819",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/2022.acl-long.399",
+    "url": "https://aclanthology.org/2022.acl-long.399/",
+    "pdf_url": "https://aclanthology.org/2022.acl-long.399.pdf",
+    "verified_how": "crossref",
+    "abstract": "Frames NLP classification in its hardest form (multi-label, hierarchical, extreme, heavily imbalanced in class frequency and labels per item), analyses existing evaluation metrics against a set of formal properties, and proposes an information-theoretic metric inspired by the Information Contrast Model (ICM); synthetic experiments and a real case study support its suitability.",
+    "description_uk": "Аксіоматичний аналіз метрик оцінювання для екстремальної ієрархічної мульти-міткової класифікації: автори формулюють набір формальних властивостей (урахування ієрархії, багатоміткової природи, незбалансованості класів і кількості міток на об'єкт), показують, що жодна з наявних метрик не задовольняє їх усі, і пропонують інформаційно-теоретичну метрику на базі Information Contrast Model. Метрика бачить і рідкісність (через інформаційний зміст класу), і таксономічну відстань помилки (через ієрархію), тому це центральне джерело для секції про метрики та для формалізації осей «ієрархія» і «довгий хвіст».",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      12,
+      3.3,
+      8
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref record spells the first author 'Amigo'; the ACL Anthology page (fetched) uses 'Amigó' — accented form kept. Abstract text was read from the ACL Anthology page. The abstract says 'thousands of possible classes' without a number, so max_L=null."
+  },
+  {
+    "key": "kosmopoulos2015evaluation",
+    "type": "article",
+    "title": "Evaluation measures for hierarchical classification: a unified view and novel approaches",
+    "authors": [
+      "Kosmopoulos, Aris",
+      "Partalas, Ioannis",
+      "Gaussier, Eric",
+      "Paliouras, Georgios",
+      "Androutsopoulos, Ion"
+    ],
+    "year": 2015,
+    "venue": "Data Mining and Knowledge Discovery, 29(3), 820–865",
+    "arxiv_id": null,
+    "doi": "10.1007/s10618-014-0382-x",
+    "url": "https://doi.org/10.1007/s10618-014-0382-x",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Organises the existing hierarchical-classification evaluation measures into a unified framework (pair-based vs. set-based), analyses their failure modes (over-penalising deep or over-specific errors, rewarding predictions of ancestors) and proposes lowest-common-ancestor based set measures (LCA-P/R/F) that bound the induced graph; the measures are compared empirically on large hierarchical benchmarks including LSHTC data.",
+    "description_uk": "Систематизація метрик для ієрархічної класифікації: пар-орієнтовані (відстань у графі) та множинно-орієнтовані (розширення предками) сімейства зведено в єдину схему, виявлено їх патології (надмірне штрафування глибоких помилок, «винагорода» за надто загальні передбачення) і запропоновано LCA-метрики, які обмежують розширення найближчим спільним предком. Метрики бачать таксономічну відстань помилки, але не рідкісність міток; для огляду це базовий словник ієрархічних метрик (секція 12) і аргумент, чому плоскі P@k їх не замінюють.",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      12,
+      3.3,
+      8
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Bibliographic data from Crossref (online 2014-09-06, print issue 2015). Springer page returned a bot-challenge stub, so the abstract paraphrase is from prior knowledge of the paper, not from API text. An arXiv preprint of this paper is believed to exist but was not verified in this session (arxiv_id left null). The earlier AAAI-2007 workshop review by Costa, Lorena, Carvalho & Freitas ('A Review of Performance Evaluation Measures for Hierarchical Classifiers', https://aaai.org/papers/ws07-05-001-a-review-of-performance-evaluation-measures-for-hierarchical-classifiers/, verified on aaai.org, dated 2007-06-20) is the historical predecessor and can be cited alongside."
+  },
+  {
+    "key": "kiritchenko2006learning",
+    "type": "inproceedings",
+    "title": "Learning and Evaluation in the Presence of Class Hierarchies: Application to Text Categorization",
+    "authors": [
+      "Kiritchenko, Svetlana",
+      "Matwin, Stan",
+      "Nock, Richard",
+      "Famili, A. Fazel"
+    ],
+    "year": 2006,
+    "venue": "Advances in Artificial Intelligence (Canadian AI 2006), Lecture Notes in Computer Science, pp. 395–406",
+    "arxiv_id": null,
+    "doi": "10.1007/11766247_34",
+    "url": "https://doi.org/10.1007/11766247_34",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Introduces hierarchical precision, recall and F-measure (hP, hR, hF) that score a prediction by the overlap between the ancestor-augmented predicted and true label sets, and studies hierarchical learning with a global (big-bang) approach on text categorization data, arguing that flat measures misjudge hierarchical mistakes.",
+    "description_uk": "Джерело канонічних hP/hR/hF: передбачені та істинні мітки розширюються предками, після чого рахується перетин, тож помилка в сусідній гілці на великій глибині карається менше, ніж помилка в іншому піддереві. Метрика бачить таксономічну відстань, але сліпа до рідкісності; саме її пізніше критикують і узагальнюють Kosmopoulos et al. (2015) і Amigó & Delgado (2022). Для огляду — відправна точка історії ієрархічних метрик і зв'язок із режимом R=2/R=4 (ієрархія як обмеження та ціль виводу).",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "hierarchy"
+    ],
+    "sections": [
+      12,
+      3.3,
+      8
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "The task brief says 'Kiritchenko et al. 2005'; the 2005 item is the BioLINK workshop paper 'Functional Annotation of Genes Using Hierarchical Text Categorization' (Kiritchenko, Matwin, Famili) — NOT verified in this session. The 2006 LNCS chapter verified via Crossref is the standard citation for hP/hR/hF. Conference name 'Canadian AI 2006' is inferred from the LNCS book title/DOI prefix (Crossref gives only 'Advances in Artificial Intelligence'). Abstract paraphrase from prior knowledge (Springer page blocked)."
+  },
+  {
+    "key": "jain2016extreme",
+    "type": "inproceedings",
+    "title": "Extreme Multi-label Loss Functions for Recommendation, Tagging, Ranking & Other Missing Label Applications",
+    "authors": [
+      "Jain, Himanshu",
+      "Prabhu, Yashoteja",
+      "Varma, Manik"
+    ],
+    "year": 2016,
+    "venue": "KDD 2016 (Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining), pp. 935–944",
+    "arxiv_id": null,
+    "doi": "10.1145/2939672.2939756",
+    "url": "https://doi.org/10.1145/2939672.2939756",
+    "pdf_url": "http://manikvarma.org/pubs/jain16.pdf",
+    "verified_how": "crossref",
+    "abstract": "Argues that XMC ground truth has systematically missing labels and that plain precision@k therefore rewards head labels; proposes propensity-scored losses (PSP@k, PSnDCG@k) that are unbiased under a label-frequency-based propensity model, and the PfastreXML tree ensemble that optimises them.",
+    "description_uk": "Стаття, що запровадила пропенсіті-зважені метрики PSP@k та PSnDCG@k: кожна мітка отримує вагу, обернену до оцінки ймовірності бути розміченою (яка спадає з частотою), тому метрика бачить рідкісність, але не таксономічну відстань помилки. Одночасно запропоновано PfastreXML — деревний ансамбль, що оптимізує ці втрати. Для огляду — точка відліку всієї дискусії про «чи бачить метрика хвіст» (секції 9 і 12) і приклад, як метрика хвоста стає ціллю навчання деревного методу.",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "longtail",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      12,
+      9,
+      7.3
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (tree ensemble)",
+      "G": "learned",
+      "R": 1,
+      "W": "propensity",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref title contains '&amp;' (rendered as '&'). Abstract paraphrase from prior knowledge; dl.acm.org not fetched. The propensity model is critically revisited by Schultheis et al. (KDD 2022)."
+  },
+  {
+    "key": "schultheis2022missing",
+    "type": "inproceedings",
+    "title": "On Missing Labels, Long-tails and Propensities in Extreme Multi-label Classification",
+    "authors": [
+      "Schultheis, Erik",
+      "Wydmuch, Marek",
+      "Babbar, Rohit",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2022,
+    "venue": "KDD 2022 (Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining), pp. 1547–1557",
+    "arxiv_id": "2207.13186",
+    "doi": "10.1145/3534678.3539466",
+    "url": "https://doi.org/10.1145/3534678.3539466",
+    "pdf_url": "https://arxiv.org/pdf/2207.13186",
+    "verified_how": "arxiv-api",
+    "abstract": "Critically revisits the propensity model of Jain et al. (2016): although theoretically sound for missing labels, its use in contemporary XMC papers conflates missing-label correction with long-tail emphasis and rests on unverifiable propensity estimates; the paper catalogues these flaws and proposes alternative recipes borrowed from search and recommender evaluation.",
+    "description_uk": "Критичний перегляд PSP@k: автори показують, що пропенсіті-модель змішує дві різні проблеми — пропущені мітки й довгий хвіст, — а її параметри в практиці XMC фактично не оцінюються, тож «незсуненість» метрики є радше декларацією. Запропоновано альтернативи з практики пошуку та рекомендацій. Для огляду це ключовий аргумент, чому PSP@k не можна вважати «метрикою хвоста» без застережень (секції 9, 12) і чому потрібні макро-метрики або покриття.",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      12,
+      9
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified via arXiv API (DOI field matches Crossref record 10.1145/3534678.3539466). Crossref spells the last author 'Dembczynski'; arXiv form 'Dembczyński' kept."
+  },
+  {
+    "key": "schultheis2023generalized",
+    "type": "inproceedings",
+    "title": "Generalized test utilities for long-tail performance in extreme multi-label classification",
+    "authors": [
+      "Schultheis, Erik",
+      "Wydmuch, Marek",
+      "Kotłowski, Wojciech",
+      "Babbar, Rohit",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2023,
+    "venue": "NeurIPS 2023 (Advances in Neural Information Processing Systems 36), pp. 22269–22303",
+    "arxiv_id": "2311.05081",
+    "doi": "10.52202/075280-0978",
+    "url": "https://arxiv.org/abs/2311.05081",
+    "pdf_url": "https://arxiv.org/pdf/2311.05081",
+    "verified_how": "arxiv-api",
+    "abstract": "Observes that precision@k lets a classifier ignore tail labels and that propensity-scored metrics confound long-tail with missing labels; proposes generalised metrics budgeted at k (e.g., macro-averaged F-measure@k, coverage@k) and optimises them in an expected-test-utility framework with block-coordinate-ascent inference that scales to XMC and comes with regret guarantees.",
+    "description_uk": "Пропонує оцінювати хвіст «бюджетованими при k» макро-метриками (macro-F1@k, coverage@k) замість PSP@k і показує, як оптимізувати їх на етапі виводу через очікувану тестову корисність (ETU) на фіксованому тестовому наборі. Такі метрики бачать рідкісність (кожна мітка важить однаково), але не таксономічну відстань; для огляду це сучасна відповідь на питання «яка метрика хвоста» і приклад, як вибір метрики змінює правило виводу поверх будь-якої архітектури (секції 9, 12, 7.8).",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      12,
+      9,
+      7.8
+    ],
+    "taxonomy_hint": {
+      "P": "none (any base model)",
+      "G": "none",
+      "R": 0,
+      "W": "metric-driven inference (ETU, macro@k)",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment: authors' version accepted to NeurIPS 2023. DOI 10.52202/075280-0978 and page range come from a Crossref bibliographic search hit (proceedings record), not from the arXiv record."
+  },
+  {
+    "key": "plaud2024revisiting",
+    "type": "inproceedings",
+    "title": "Revisiting Hierarchical Text Classification: Inference and Metrics",
+    "authors": [
+      "Plaud, Roman",
+      "Labeau, Matthieu",
+      "Saillenfest, Antoine",
+      "Bonald, Thomas"
+    ],
+    "year": 2024,
+    "venue": "CoNLL 2024 (Proceedings of the 28th Conference on Computational Natural Language Learning), pp. 231–242",
+    "arxiv_id": "2410.01305",
+    "doi": "10.18653/v1/2024.conll-1.18",
+    "url": "https://aclanthology.org/2024.conll-1.18/",
+    "pdf_url": "https://aclanthology.org/2024.conll-1.18.pdf",
+    "verified_how": "crossref",
+    "abstract": "Argues that recent hierarchical text classification work evaluates as if the task were flat multi-label classification; proposes evaluating with hierarchy-specific metrics, shows that metric choice and the inference rule interact strongly, introduces a new challenging dataset and a theoretically motivated loss, and finds that simple baselines are often competitive with sophisticated recent models.",
+    "description_uk": "Автори (встановлено за ACL Anthology: Plaud, Labeau, Saillenfest, Bonald) показують, що сучасні HTC-моделі оцінюють плоскими метриками, і що результат сильно залежить від пари «метрика × правило виводу» (наприклад, чи гарантує вивід узгодженість із ієрархією). Прості бейзлайни з ієрархічно-обізнаною втратою часто не поступаються складним моделям. Для огляду — прямий доказ ролі методології оцінювання (секція 12) і зв'язку між режимами R=3 (втрата) та R=4 (ціль виводу) у секції 8.",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "method-review"
+    ],
+    "sections": [
+      12,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 4,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified three ways: arXiv API (comment 'Accepted at CoNLL 2024'), Crossref DOI record, and the ACL Anthology CoNLL-2024 volume page (paper 2024.conll-1.18). R=4 assigned because hierarchical inference rules are a central object of study; the paper also proposes a loss (R=3). Code: github.com/RomanPlaud/revisitingHTC."
+  },
+  {
+    "key": "galke2022progress",
+    "type": "misc",
+    "title": "Are We Really Making Much Progress in Text Classification? A Comparative Review",
+    "authors": [
+      "Galke, Lukas",
+      "Scherp, Ansgar",
+      "Diera, Andor",
+      "Karl, Fabian",
+      "Lin, Bao Xin",
+      "Khera, Bhakti",
+      "Meuser, Tim",
+      "Singhal, Tushar"
+    ],
+    "year": 2022,
+    "venue": "arXiv",
+    "arxiv_id": "2204.03954",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2204.03954",
+    "pdf_url": "https://arxiv.org/pdf/2204.03954",
+    "verified_how": "arxiv-api",
+    "abstract": "Compares bag-of-words, sequence, graph-based and hierarchical methods for single- and multi-label text classification across standard datasets; finds encoder-only pre-trained models remain state of the art, that simple baselines (logistic regression, trigram SVMs) often beat newer methods, and that the literature lacks robust comparisons, e.g. neglecting basic hyper-parameter tuning such as the learning rate.",
+    "description_uk": "Порівняльний огляд, що ставить під сумнів «прогрес» у класифікації тексту: за однакових умов прості бейзлайни (логістична регресія, SVM на триграмах, широкий MLP) часто не поступаються графовим та іншим новим моделям, а BERT-подібні енкодери залишаються найсильнішими; головний методологічний висновок — нестійкість порівнянь через відсутність тюнінгу гіперпараметрів. Для огляду — джерело для секцій про методику (2), наявні огляди (4) та методологію оцінювання (12): вимога однакових бюджетів і бейзлайнів.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "method-review"
+    ],
+    "sections": [
+      12,
+      2,
+      4
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v6 dated 2025-01-19 (first version 2022-04-08); the arXiv comment states it extends the ACL 2022 paper 'Bag-of-Words vs. Graph vs. Sequence in Text Classification' (aclanthology.org/2022.acl-long.279). No journal/conference version of this extended review was confirmed in this session (Semantic Scholar rate-limited), so venue=arXiv. Year set to first-version year; cite v6 if the hierarchical/LLM sections are used."
+  },
+  {
+    "key": "bhatia2016repository",
+    "type": "online",
+    "title": "The extreme classification repository: Multi-label datasets and code",
+    "authors": [
+      "Bhatia, Kush",
+      "Dahiya, Kunal",
+      "Jain, Himanshu",
+      "Kar, Purushottam",
+      "Mittal, Anshul",
+      "Prabhu, Yashoteja",
+      "Varma, Manik"
+    ],
+    "year": 2016,
+    "venue": "online (manikvarma.org)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "http://manikvarma.org/downloads/XC/XMLRepository.html",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "The de-facto benchmark hub for extreme classification: hosts the standard XMC datasets (with fixed train/test splits and label propensities), reference implementations of leading methods, evaluation code for P@k/nDCG@k and their propensity-scored variants, and leaderboards of benchmarked results.",
+    "description_uk": "Репозиторій екстремальної класифікації — де-факто стандарт даних, розбиттів і протоколу оцінювання XMC: набори даних із фіксованими train/test, файли пропенсіті, код метрик (P@k, nDCG@k, PSP@k, PSnDCG@k) і таблиці результатів. Для огляду це основне online-джерело секцій 11 і 12; водночас його протокол (плоскі метрики при k, без ієрархії) пояснює, чому ієрархічні та макро-метрики рідко звітуються в XMC.",
+    "relevance": "core",
+    "axes": [
+      "data",
+      "metrics",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      11,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": 2812281,
+    "max_L_source": "XC repository datasets table, Amazon-3M row (2,812,281 labels), read from the fetched page on 2026-09-07",
+    "notes": "Verified by fetching the page (HTTP 200, title 'The Extreme Classification Repository'); author list and year=2016 taken verbatim from the page's own recommended BibTeX (@Misc{Bhatia16}). The page is continuously updated; cite with an access date (accessed 2026-09-07). max_L=2,812,281 is the Amazon-3M label count as shown in the page's datasets table (largest standard dataset seen in the row text; other rows were not exhaustively compared)."
+  },
+  {
+    "key": "kahler2026generative",
+    "type": "misc",
+    "title": "Does generative AI supersede supervised XMLC? A Benchmark Study on Automated Subject Indexing with German Scientific Literature",
+    "authors": [
+      "Kähler, Maximilian",
+      "Konermann, Katja",
+      "Kluge, Lisa",
+      "Schumacher, Markus"
+    ],
+    "year": 2026,
+    "venue": "arXiv (submitted to KONVENS 2026)",
+    "arxiv_id": "2607.14882",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2607.14882",
+    "pdf_url": "https://arxiv.org/pdf/2607.14882",
+    "verified_how": "arxiv-api",
+    "abstract": "Benchmarks supervised XMC methods, a lexical-matching baseline and three LLM-based approaches on subject indexing of German scientific literature at the German National Library with a large controlled vocabulary; evaluates with binary-relevance metrics against previously indexed material and with graded relevance judgements from professional subject librarians, finding transformer-feature XMC best on binary metrics but LLM-based generation better on graded relevance and in the long tail.",
+    "description_uk": "Бенчмарк предметного індексування німецької наукової літератури (DNB) з великим контрольованим словником: супервізовані XMC-методи проти лексичного бейзлайна та трьох LLM-підходів. Методологічно важливо, що поряд із бінарними метриками використано градуйовану релевантність від професійних предметних бібліотекарів і окремий аналіз довгого хвоста словника — саме там генеративні методи виграють. Для огляду — свіжий приклад номенклатурної задачі (аналог CPV) і аргумент, що бінарні P@k не бачать ні градацій, ні хвоста (секції 12, 7.7, 11).",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "longtail",
+      "scale",
+      "data"
+    ],
+    "sections": [
+      12,
+      7.7,
+      11
+    ],
+    "taxonomy_hint": {
+      "P": "mixed (compares families)",
+      "G": "given-taxonomy (controlled vocabulary)",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v2 (2026-08-17); arXiv comment says 'Submitted to KONVENS 2026' — acceptance NOT confirmed in this session, so venue is recorded as arXiv with the submission target. Vocabulary size not stated in the abstract (max_L=null). Whether the controlled vocabulary (GND) is used hierarchically by the methods is not evident from the abstract."
+  },
+  {
+    "key": "jiang2022uncertainty",
+    "type": "misc",
+    "title": "Uncertainty in Extreme Multi-label Classification",
+    "authors": [
+      "Jiang, Jyun-Yu",
+      "Chang, Wei-Cheng",
+      "Zhong, Jiong",
+      "Hsieh, Cho-Jui",
+      "Yu, Hsiang-Fu"
+    ],
+    "year": 2022,
+    "venue": "arXiv",
+    "arxiv_id": "2210.10160",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2210.10160",
+    "pdf_url": "https://arxiv.org/pdf/2210.10160",
+    "verified_how": "arxiv-api",
+    "abstract": "Studies uncertainty quantification for tree-based XMC models with a probabilistic ensemble framework, distinguishing label-level and instance-level uncertainty, and proposes a beam-search approximation with theoretical guarantees under long-tail predictions; on six large datasets the framework improves accuracy and provides strong uncertainty baselines for misclassification and out-of-distribution detection.",
+    "description_uk": "Перша систематична робота про невизначеність у XMC: для деревних моделей (розбиття простору міток + ансамбль) визначено невизначеність на рівні мітки та на рівні об'єкта і запропоновано наближення через beam search, що масштабується на мільйони міток. Оцінювання йде через детекцію помилкової класифікації та OOD — тобто це основа для абстиненції (відмови від відповіді) в XMC, якої стандартний протокол P@k не передбачає. Для огляду — секції 12 (методологія) і 13 (відкриті проблеми: надійність гібридних деревних моделей).",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hybrid",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      12,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (tree-based XMC, ensembles)",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv API lists the third author as 'Jiong Zhong'; this is probably the PECOS author Jiong Zhang, but the API string is kept as-is. No conference/journal version was confirmed (OpenReview search returned nothing; Semantic Scholar rate-limited). Six datasets mentioned but no label counts in the abstract."
+  },
+  {
+    "key": "ullah2024labels",
+    "type": "misc",
+    "title": "Labels in Extremes: How Well Calibrated are Extreme Multi-label Classifiers?",
+    "authors": [
+      "Ullah, Nasib",
+      "Schultheis, Erik",
+      "Zhang, Jinbin",
+      "Babbar, Rohit"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2411.04276",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2411.04276",
+    "pdf_url": "https://arxiv.org/pdf/2411.04276",
+    "verified_how": "arxiv-api",
+    "abstract": "First systematic study of probability calibration in XMC: evaluates nine models from four families on seven benchmark datasets, shows that naive Expected Calibration Error is meaningless on long-tailed label spaces and introduces calibration@k (ECE@k) restricted to the top-k probability mass; finds widely varying reliability across models and that post-hoc isotonic regression fixes calibration without hurting accuracy.",
+    "description_uk": "Систематична оцінка каліброваності XMC-моделей (9 моделей, 4 сімейства, 7 бенчмарків): показано, що стандартна ECE на довгохвостому просторі міток дає безглузді значення, і запропоновано calibration@k / ECE@k, що дивиться лише на top-k масу ймовірності. Метрика не бачить таксономію і лише опосередковано (через @k) реагує на хвіст, зате вводить у XMC вимір «ймовірність замість рангу», потрібний для абстиненції та порогування. Для огляду — секції 12 і 13 (калібрування як відкрита проблема для гібридних архітектур).",
+    "relevance": "core",
+    "axes": [
+      "metrics",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      12,
+      13
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "OpenReview search shows only a CoRR 2024 record; no conference/journal version confirmed in this session. Abstract mentions label spaces spanning 'millions' but gives no dataset-specific number (max_L=null)."
+  },
+  {
+    "key": "goren2024hierarchical",
+    "type": "inproceedings",
+    "title": "Hierarchical Selective Classification",
+    "authors": [
+      "Goren, Shani",
+      "Galil, Ido",
+      "El-Yaniv, Ran"
+    ],
+    "year": 2024,
+    "venue": "NeurIPS 2024 (Advances in Neural Information Processing Systems 37), pp. 111047–111073",
+    "arxiv_id": "2405.11533",
+    "doi": "10.52202/079017-3526",
+    "url": "https://openreview.net/forum?id=wzof7Y66xs",
+    "pdf_url": "https://arxiv.org/pdf/2405.11533",
+    "verified_how": "arxiv-api",
+    "abstract": "Extends selective classification (abstention) to hierarchical label spaces: instead of rejecting, a model may retreat to a less specific ancestor class under uncertainty; the paper formalises hierarchical risk and coverage, introduces hierarchical risk-coverage curves and inference rules, gives an algorithm with a high-probability accuracy guarantee, and evaluates over a thousand ImageNet classifiers.",
+    "description_uk": "Абстиненція з урахуванням ієрархії: замість повної відмови модель «піднімається» до менш специфічного предка, а якість описують ієрархічні ризик і покриття та відповідні криві. Метрика бачить таксономічну відстань (ціна помилки залежить від рівня узагальнення), але не рідкісність; експерименти — на ImageNet, тобто в модальності зображень, що важливо для осі «модальність». Для огляду це зразок режиму R=4 (ієрархія як ціль виводу) і місток між калібруванням/невизначеністю та ієрархічними метриками (секції 8, 10, 12, 13).",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      12,
+      8,
+      10,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (WordNet/ImageNet)",
+      "R": 4,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified via arXiv API, Crossref bibliographic search (NeurIPS 37 proceedings DOI) and OpenReview API (venue 'NeurIPS 2024 poster', id wzof7Y66xs). Single-label (multi-class) setting, not multi-label — included as the cleanest formalisation of hierarchy-aware abstention."
+  },
+  {
+    "key": "bertinetto2020making",
+    "type": "inproceedings",
+    "title": "Making Better Mistakes: Leveraging Class Hierarchies with Deep Networks",
+    "authors": [
+      "Bertinetto, Luca",
+      "Mueller, Romain",
+      "Tertikas, Konstantinos",
+      "Samangooei, Sina",
+      "Lord, Nicholas A."
+    ],
+    "year": 2020,
+    "venue": "CVPR 2020 (IEEE/CVF Conference on Computer Vision and Pattern Recognition), pp. 12503–12512",
+    "arxiv_id": "1912.09393",
+    "doi": "10.1109/CVPR42600.2020.01252",
+    "url": "https://doi.org/10.1109/CVPR42600.2020.01252",
+    "pdf_url": "https://arxiv.org/pdf/1912.09393",
+    "verified_how": "arxiv-api",
+    "abstract": "Argues that top-1 accuracy ignores the severity of a mistake and proposes evaluating image classifiers by hierarchical distance of errors on the WordNet hierarchy of ImageNet and on iNaturalist; introduces simple hierarchy-aware training (hierarchical cross-entropy and soft labels) that reduces mistake severity at a small cost in top-1 accuracy.",
+    "description_uk": "Формулює оцінювання «тяжкості помилки» через відстань у таксономії (LCA-висота між передбаченим та істинним класом на WordNet/ImageNet та iNaturalist) і показує, що ієрархічна крос-ентропія та м'які мітки зменшують тяжкість помилок за незначного падіння top-1. Метрика бачить таксономічну відстань, але не рідкісність. Для огляду це основне джерело з боку зображень для осі «модальність» і приклад режиму R=3 (ієрархія як доданок втрат), що дає симетрію текст↔зображення у секціях 8, 10, 12.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "hierarchy",
+      "modality"
+    ],
+    "sections": [
+      12,
+      8,
+      10
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy (WordNet)",
+      "R": 3,
+      "W": "none",
+      "M": "image"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv API (comment 'To appear at CVPR 2020') plus Crossref bibliographic hit for the CVPR DOI. Single-label image classification, not XMC scale; included for the hierarchical-mistake-severity metric and for cross-modality positioning."
+  },
+  {
+    "key": "demsar2006statistical",
+    "type": "article",
+    "title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+    "authors": [
+      "Demšar, Janez"
+    ],
+    "year": 2006,
+    "venue": "Journal of Machine Learning Research, 7, 1–30",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://www.jmlr.org/papers/v7/demsar06a.html",
+    "pdf_url": "https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Reviews how classifiers are statistically compared across many datasets and recommends non-parametric procedures: the Wilcoxon signed-ranks test for two classifiers and the Friedman test with post-hoc tests (and critical-difference diagrams) for several classifiers over multiple datasets.",
+    "description_uk": "Класична робота про статистичну значущість при порівнянні кількох алгоритмів на кількох наборах даних: рекомендовано тест Вілкоксона для пари методів і тест Фрідмана з пост-хок процедурами (діаграми критичної різниці) для багатьох. Для огляду — методологічний стандарт, на який слід спиратися при зведенні результатів XMC-бенчмарків (де здебільшого звітують один прогін і жодних довірчих інтервалів); секції 2 і 12.",
+    "relevance": "positioning",
+    "axes": [
+      "metrics"
+    ],
+    "sections": [
+      12,
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "JMLR has no DOI for this paper; verified by fetching the JMLR page (title, author, '7(1):1−30, 2006', abstract). General ML methodology, not XMC-specific."
+  },
+  {
+    "key": "reimers2017reporting",
+    "type": "inproceedings",
+    "title": "Reporting Score Distributions Makes a Difference: Performance Study of LSTM-networks for Sequence Tagging",
+    "authors": [
+      "Reimers, Nils",
+      "Gurevych, Iryna"
+    ],
+    "year": 2017,
+    "venue": "EMNLP 2017 (Proceedings of the 2017 Conference on Empirical Methods in Natural Language Processing), pp. 338–348",
+    "arxiv_id": null,
+    "doi": "10.18653/v1/D17-1035",
+    "url": "https://aclanthology.org/D17-1035/",
+    "pdf_url": "https://aclanthology.org/D17-1035.pdf",
+    "verified_how": "crossref",
+    "abstract": "Shows that the same neural sequence-tagging architecture trained with different random seeds yields performance spreads large enough to reverse conclusions drawn from single runs, and argues for reporting score distributions over multiple seeds rather than a single best score.",
+    "description_uk": "Демонструє, що варіація від випадкового seed у нейронних моделях порівнянна з «покращеннями», які заявляють статті, тож одиночний прогін не є доказом переваги; рекомендовано звітувати розподіли результатів за кількома seed. Для огляду — обґрунтування вимоги multiple runs у протоколі порівняння XMC/HTC методів (секція 12), де більшість таблиць лідербордів досі містять один прогін без дисперсії.",
+    "relevance": "positioning",
+    "axes": [
+      "metrics"
+    ],
+    "sections": [
+      12,
+      2
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref-verified. An arXiv version (1707.09861) is believed to exist but the arXiv API was rate-limited (HTTP 429) when queried, so arxiv_id is left null. Companion reference verified via Crossref but not entered separately: Dodge et al., 'Show Your Work: Improved Reporting of Experimental Results', EMNLP-IJCNLP 2019, DOI 10.18653/v1/D19-1224 (expected-validation-performance as a function of tuning budget)."
+  }
+]

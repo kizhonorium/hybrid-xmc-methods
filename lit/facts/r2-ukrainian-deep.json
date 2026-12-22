@@ -1,0 +1,155 @@
+[
+  {
+    "fact": "No Ukrainian peer-reviewed publication on automatic assignment of ДК 021:2015 / CPV codes to procurement items (by machine learning or otherwise) was found in Crossref, DOAJ, or journal-level searches of RIC (ZNTU), CSAM/Visnyk ZNU, Problems in Programming, System Research & IT, KPI Science News, KiSA/Cybernetics and Computer Technologies, EEJET/TAPR and Lviv Polytechnic journals; all 'Prozorro' hits (Crossref 30, DOAJ 47) are economics, law or public-administration papers",
+    "value": {
+      "crossref_prozorro_hits": 30,
+      "doaj_prozorro_hits": 47,
+      "ml_cpv_classification_papers_found": 0
+    },
+    "source_ref": "key:penna2026aiprocurement",
+    "evidence": "Crossref query.bibliographic runs on 2026-09-07 for 'Prozorro', 'Prozorro machine learning', 'Prozorro neural network', 'ДК 021:2015 класифікація закупівель', 'автоматична класифікація закупівель код CPV', 'Єдиний закупівельний словник', 'класифікація предмета закупівлі', 'класифікація тендерів'; DOAJ /api/search/articles/ for 'prozorro' and 'bibjson.journal.country:UA AND (CPV OR procurement) classification' (12 hits, none ML); journal-level /journals/{ISSN}/works listings; WebSearch 'site:irbis-nbuv.gov.ua ієрархічна класифікація текстів нейронна мережа' returned no relevant item. OpenAlex (HTTP 429 on all requests) and DBLP (non-JSON/503) could not be used, and Google Scholar was not accessible, so coverage is partial",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "In Ukrainian procurement practice (Prozorro knowledge base, 2020) the ДК 021:2015 code is chosen manually in one of three ways: a web search for the item name plus 'ДК 021', the KSE CPVtool (cpvtool.kse.ua), or keyword search in the downloaded classifier; the CPVtool returns 'перелік кодів, за якими найчастіше закуповували Ваш предмет закупівлі', i.e. a frequency lookup over past procurements rather than a trained classifier",
+    "value": {
+      "methods": 3,
+      "automated_ml_method": false,
+      "cpvtool_type": "frequency lookup"
+    },
+    "source_ref": "key:kulyk2020dk021",
+    "evidence": "https://infobox.prozorro.org/articles/3-sposobi-viznachiti-kod-dk-021-2015-svogo-tovaru (Лілія Кулик, 10.04.2020), opened 2026-09-07",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Open Contracting Partnership (July 2026) states that Prozorro 'uses a machine learning model to predict the correct Common Procurement Vocabulary (CPV) code for goods and services submitted to the platform' (use-case table entry 28, purpose 'standardising classification and improving supplier discoverability') and that its analytics platform 'includes ML-based risk indicators that flag high-risk tenders' integrated with Dozorro (entry 29); sources cited: OECD (2025-06), Deloitte (2020-06), OPSI",
+    "value": {
+      "prozorro_ml_cpv_prediction_claimed": true,
+      "technical_details_published": false
+    },
+    "source_ref": "key:penna2026aiprocurement",
+    "evidence": "https://www.open-contracting.org/2026/07/09/ai-in-public-procurement-between-experimentation-and-impact/ opened 2026-09-07; the underlying OECD page returned HTTP 403 and was not read",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  },
+  {
+    "fact": "GS1 Global Product Classification (GPC) as used by Narushynska et al. has four levels - segment, family, class, brick - with 21 segments, more than 200 families and more than 5,000 bricks; the EEJET 2025 study sample covers 3 segments, 17 families, 44 classes and 89 bricks with 28,677 training and 7,201 test product descriptions",
+    "value": {
+      "gpc_levels": 4,
+      "gpc_segments": 21,
+      "gpc_families_min": 200,
+      "gpc_bricks_min": 5000,
+      "sample": {
+        "segments": 3,
+        "families": 17,
+        "classes": 44,
+        "bricks": 89,
+        "train": 28677,
+        "test": 7201
+      }
+    },
+    "source_ref": "doi:10.15587/1729-4061.2025.321273",
+    "evidence": "Sect. 5.1 and Table 2 of the EEJET PDF https://journals.uran.ua/eejet/article/download/321273/313578 (read via pdftotext, 2026-09-07)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "EEJET 2025 hierarchical model (XGBoost with dynamic Penalized Information Gain) reaches per-level F1 of 0.97 (Segment), 0.87 (Family), 0.78 (Class) and 0.72 (Brick); at the Brick level the best local baseline (PerNode Random Forest) gives 0.66 and flat XGBoost 0.44; the abstract summarises this as an 8% F1 gain at the class and subclass levels",
+    "value": {
+      "f1": {
+        "segment": 0.97,
+        "family": 0.87,
+        "class": 0.78,
+        "brick": 0.72
+      },
+      "brick_baselines": {
+        "pernode_rf": 0.66,
+        "flat_xgboost": 0.44
+      }
+    },
+    "source_ref": "doi:10.15587/1729-4061.2025.321273",
+    "evidence": "Sect. 6 'Discussion of results' of the EEJET PDF (lines listing F1 per level) and the Crossref abstract",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Narushynska et al. (BDCC 2025) evaluate level-wise entropy adjustment (PIG) in tree ensembles on two real GS1-GPC datasets totalling about 30,000 product descriptions over four hierarchical levels (80/20 split, 5-fold CV, Bayesian search) and report +12.7% accuracy and +12.6% F1 at the lowest level versus flat classification, with the largest gains on highly imbalanced classes and deep hierarchies",
+    "value": {
+      "descriptions": 30000,
+      "levels": 4,
+      "accuracy_gain_pct": 12.7,
+      "f1_gain_pct": 12.6
+    },
+    "source_ref": "doi:10.3390/bdcc9030065",
+    "evidence": "Crossref-deposited abstract https://api.crossref.org/works/10.3390/bdcc9030065",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Narushynska et al. (BDCC 2024): ordered manual labelling of short texts in the GPC hierarchy took 760 min per 1,000 samples versus 800 min for unordered labelling and reached mean accuracy up to 99% (segments), 95% (families), 92% (classes) and 90% (bricks)",
+    "value": {
+      "minutes_per_1000_ordered": 760,
+      "minutes_per_1000_unordered": 800,
+      "accuracy_pct": {
+        "segment": 99,
+        "family": 95,
+        "class": 92,
+        "brick": 90
+      }
+    },
+    "source_ref": "doi:10.3390/bdcc8040041",
+    "evidence": "Crossref-deposited abstract https://api.crossref.org/works/10.3390/bdcc8040041",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Zharkov & Tulchinsky (KiSA 2026, 62(4):35-42) report that the quality of automatic LLM classification 'decreases sharply when the number of alternatives raises', on the task of assigning advertisements to categories, and propose prompt engineering combined with pairwise comparisons as the remedy",
+    "value": {
+      "llm_quality_drops_with_number_of_categories": true
+    },
+    "source_ref": "doi:10.34229/kca2522-9664.26.4.3",
+    "evidence": "http://www.kibernetika.org/volumes/2026/numbers/04/articles/03/ArticleDetailsEU.html (abstract, opened 2026-09-07) and Crossref record",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Orlovskiy et al. (RIC 2022 No. 3, pp. 102-108): a classifier on top of the frozen multilingual Universal Sentence Encoder trained on ~36 examples per class (~0.002-0.05% of the dataset) reaches 86.46% accuracy on a Russian-language and 91.13% on an English-language toxic-message dataset in about ten seconds of training",
+    "value": {
+      "examples_per_class": 36,
+      "accuracy_ru_pct": 86.46,
+      "accuracy_en_pct": 91.13,
+      "training_seconds": 10
+    },
+    "source_ref": "doi:10.15588/1607-3274-2022-3-10",
+    "evidence": "Abstract in the PDF https://ric.zp.edu.ua/article/download/265730/261778 (read via pdftotext, 2026-09-07)",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Zatonatska et al. (JRFM 2026) build risk models on Ukrainian military procurement procedures from 2021-2025 enriched with 56 supplier indicators; CatBoost performs best and the CPV code is among the significant risk determinants alongside expected contract value, procurement method and supplier financial capacity",
+    "value": {
+      "years": "2021-2025",
+      "indicators": 56,
+      "best_model": "CatBoost",
+      "cpv_code_significant": true
+    },
+    "source_ref": "doi:10.3390/jrfm19030170",
+    "evidence": "Crossref-deposited abstract https://api.crossref.org/works/10.3390/jrfm19030170",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "DOZORRO AI (Transparency International Ukraine, November 2018) was trained on about 3,500 Prozorro tenders labelled by ~20 experts with a single yes/no risk question; it is a binary risk flagger, not a CPV/item classifier",
+    "value": {
+      "labelled_tenders": 3500,
+      "experts": 20,
+      "task": "binary risk"
+    },
+    "source_ref": "key:tiukraine2018dozorroai",
+    "evidence": "https://ti-ukraine.org/en/news/dozorro-artificial-intelligence-to-find-violations-in-prozorro-how-it-works/ opened 2026-09-07 (numbers as reported by the fetch summary)",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  }
+]

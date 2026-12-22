@@ -1,0 +1,124 @@
+{
+ "key": "costa2007review",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (measure review)",
+  "G": "all reviewed measures presuppose a given class hierarchy (tree; DAG discussed for depth ambiguity, Fig. 1, p. 2)",
+  "R": "not a learner",
+  "W": "no measure carries a class-frequency term (eq. 7–21); rarity absent",
+  "M": "domain-agnostic; source works from text and bioinformatics (GO)"
+ },
+ "conflict_resolution": "No taxonomy hints. Index abstract accurate. Reference count (22) and latest year (2007) are my count from the printed list. Silla 2011 (p. 27) calls this review 'limited to tree-structured problems with single-label class predictions' — single-label confirmed ('concentrates on… single label hierarchical classification', p. 1); DAGs are actually discussed (Fig. 1b, depth ambiguity), so 'tree-only' is Silla's simplification. Note: the 'Cesa-Bianchi, Gentile & Zaniboni 2006' cited here is the ICML 'combining Bayes with SVM' paper, not the JMLR H-loss paper (cesabianchi2006incremental).",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": null,
+ "max_L": null,
+ "max_L_source": "no datasets; scale only mentioned as the cost-matrix dimension problem for 'a large number of classes' (p. 5)",
+ "datasets": [],
+ "metrics": [
+  {
+   "metric": "Number of bibliography entries",
+   "value": 22,
+   "dataset": "n/a",
+   "source": "References, pp. 5–6"
+  },
+  {
+   "metric": "Latest cited year",
+   "value": 2007,
+   "dataset": "n/a",
+   "source": "References (Freitas & Carvalho 2007)"
+  },
+  {
+   "metric": "Number of measure types",
+   "value": 4,
+   "dataset": "n/a",
+   "source": "p. 3 (distance-based, depth-dependent, semantics-based, hierarchy-based) + 'other'"
+  }
+ ],
+ "complexity": null,
+ "metric_profile": {
+  "types": {
+   "distance-based": "Sun & Lim 2001: tree distance Dis(C_p,C_t), acceptable-distance threshold Dis_θ, FpCon/FnCon contributions to extended P/R/accuracy/error (eq. 7–14); assumes tree, single-label, parameter θ",
+   "depth-dependent": "Blockeel et al. 2002; Holden & Freitas 2006: edge weights decaying exponentially with depth so shallow errors cost more (p. 4); drawbacks: unbalanced trees, depth undefined in DAGs",
+   "semantics-based": "Sun & Lim 2001 Category Similarity CS/ACS from class feature vectors (eq. 15–17); subjective; redundant where hierarchies are already semantic (biology)",
+   "hierarchy-based": "Ipeirotis et al. 2001: descendant-subtree intersection hP/hR (eq. 18–19; empty intersection for same-level classes); Kiritchenko, Matwin & Famili 2004: ancestor-intersection hP = |Anc(C_p)∩Anc(C_t)|/|Anc(C_p)|, hR = …/|Anc(C_t)| (eq. 20–21) → hierarchical F; Eisner et al. 2005 similar",
+   "other": "Cesa-Bianchi et al. 2006 (ICML) and Cai & Hofmann 2004 (application-specific); Wu et al. 2005, Wang et al. 2001 (multilabel, excluded); Verspoor et al. 2006 (multilabel extension of Kiritchenko); Lord et al. 2003 (GO semantic similarity); misclassification cost matrix (Freitas & Carvalho 2007) — subjective, too large for many classes"
+  },
+  "assumptions": "single-label focus throughout; tree hierarchies (DAG noted as problematic for depth/distance); no multi-label micro-averaging",
+  "metric_sees": "tree-distance (or semantic similarity); rarity: none",
+  "tautology_risk": "distance/depth measures score exactly what distance-weighted hierarchical losses (Dekel 2004, Blockeel 2002) optimise — not discussed by the review",
+  "conclusion": "'there is not yet a consensus'; 'none of them was adopted frequently by the ML community' (p. 6); calls for empirical comparison of measures and multilabel extensions"
+ },
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": false,
+   "hierarchy": "yes (tree; DAG mentioned), single-label",
+   "long_tail": false,
+   "modality": "none (domain-agnostic)"
+  },
+  "mentions_xmc": false,
+  "mentions_plt": false,
+  "mentions_ann_hybrids": false,
+  "own_taxonomy_axes": [
+   "measure type: distance-based / depth-dependent / semantics-based / hierarchy-based / other (p. 3)"
+  ],
+  "latest_cited_year": 2007,
+  "num_references": 22,
+  "num_works_classified": 22,
+  "quantitative_comparison_tables": false,
+  "comparison_table_note": "only Table 1 (confusion matrix); no empirical comparison — explicitly left as future work (p. 6)"
+ },
+ "quotes": [
+  {
+   "text": "this work concentrates on general evaluation techniques for single label hierarchical classification",
+   "loc": "Introduction, p. 1"
+  },
+  {
+   "text": "grouped into four types: distance-based, depth-dependent, semantics-based and hierarchy-based",
+   "loc": "Hierarchical Performance Measures, p. 3"
+  },
+  {
+   "text": "classification error costs at shallower class levels higher than at deeper levels",
+   "loc": "Depth-dependent Measures, p. 4"
+  },
+  {
+   "text": "there is not yet a consensus concerning which evaluation measure should be used",
+   "loc": "Conclusions, p. 6"
+  },
+  {
+   "text": "none of them was adopted frequently by the ML community",
+   "loc": "Conclusions, p. 6"
+  }
+ ],
+ "sections": [
+  "4",
+  "8.1",
+  "12"
+ ],
+ "tables": [
+  "T4",
+  "T12"
+ ],
+ "year": 2007,
+ "code_available": false,
+ "notes": "Six-page AAAI-2007 workshop review of hierarchical evaluation measures, single-label scope, four types (distance-based, depth-dependent, semantics-based, hierarchy-based) + 'other'; no datasets, no quantitative comparison; 22 references, latest 2007. T12 genealogy: predecessor of Kosmopoulos 2015 (which adds multi-label, DAG, pair/set unification). All measures see tree distance/depth or semantic similarity; none sees rarity. Ancestor-based hP/hR attributed to Kiritchenko, Matwin & Famili 2004 (workshop) / Kiritchenko 2005 (PhD), per-instance form without micro-averaging. Silla 2011 cites it as 'tree-structured, single-label' — single-label correct, DAG is in fact discussed. The cited Cesa-Bianchi 2006 is the ICML Bayes+SVM paper, not the JMLR H-loss paper.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

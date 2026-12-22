@@ -1,0 +1,166 @@
+{
+ "key": "siciliani2023cpv",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "none — плоскі класифікатори на 45 розділах (Sec. 3.1 p. 3); генерація IT5 без розбиття простору міток",
+  "G": "given-taxonomy — CPV (9,454 термінів, 5 рівнів, Sec. 1 p. 2), використана лише в оцінюванні збігу за рівнями",
+  "R": "0 — структура не входить у навчання: класифікатори бачать лише розділ, IT5 генерує сирий рядок коду; префіксна оцінка (Table 3–5) — метрика, не сигнал",
+  "W": "none — вилучення кодів <20 входжень (Sec. 4 p. 3) є фільтром, не зважуванням",
+  "M": "text — італійські описи тендерів"
+ },
+ "conflict_resolution": "Конфлікту немає: підказка nomenclatures ⟨none, given-taxonomy, 0, none, text⟩ підтверджена текстом.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "не надруковано: кількість CPV-кодів після фільтра <20 входжень не наведена; класифікатори — 45 розділів (Sec. 3.1, p. 3); генеративний IT5 — увесь відфільтрований простір кодів",
+ "datasets": [
+  {
+   "name": "CPV main vocabulary",
+   "L": 9454,
+   "N": null,
+   "source": "Sec. 1, p. 2 (45 divisions, 272 groups, 1,002 classes, 2,379 categories, 5,756 sub-categories)"
+  },
+  {
+   "name": "ANAC Italian tenders (CPV codes with ≥20 occurrences)",
+   "L": null,
+   "N": 5000000,
+   "source": "Sec. 4, p. 3; Table 1, p. 4 (train 3,200,000 / test 1,000,000 / val 800,000); Zenodo 10007545 (p. 4)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "accuracy (Linear SVC, 45 divisions)",
+   "value": 0.7768,
+   "dataset": "ANAC test 1M",
+   "source": "Table 2, p. 5"
+  },
+  {
+   "metric": "macro-F1 (Linear SVC, 45 divisions)",
+   "value": 0.4041,
+   "dataset": "ANAC test 1M",
+   "source": "Table 2, p. 5"
+  },
+  {
+   "metric": "accuracy (BERT, 45 divisions)",
+   "value": 0.7411,
+   "dataset": "ANAC test 1M",
+   "source": "Table 2, p. 5"
+  },
+  {
+   "metric": "macro-F1 (BERT, 45 divisions)",
+   "value": 0.299,
+   "dataset": "ANAC test 1M",
+   "source": "Table 2, p. 5"
+  },
+  {
+   "metric": "macro-F1 (Multi-NB, 45 divisions)",
+   "value": 0.3292,
+   "dataset": "ANAC test 1M",
+   "source": "Table 2, p. 5"
+  },
+  {
+   "metric": "perfect match % (IT5-large)",
+   "value": 37.22,
+   "dataset": "ANAC test 1M",
+   "source": "Table 4, p. 5 (372,188 of 1M)"
+  },
+  {
+   "metric": "no match % (IT5-large)",
+   "value": 21.33,
+   "dataset": "ANAC test 1M",
+   "source": "Table 4, p. 5"
+  },
+  {
+   "metric": "avg BLEU (IT5-large)",
+   "value": 0.4546,
+   "dataset": "ANAC test 1M",
+   "source": "Table 4, p. 5"
+  },
+  {
+   "metric": "perfect match % (IT5-base)",
+   "value": 35.94,
+   "dataset": "ANAC test 1M",
+   "source": "Table 5, p. 5"
+  },
+  {
+   "metric": "perfect match % (Lucene BM25 baseline)",
+   "value": 11.34,
+   "dataset": "ANAC test 1M",
+   "source": "Table 3, p. 5"
+  },
+  {
+   "metric": "no match % (Lucene BM25 baseline)",
+   "value": 61.77,
+   "dataset": "ANAC test 1M",
+   "source": "Table 3, p. 5"
+  },
+  {
+   "metric": "accuracy (IT5-large as division classifier)",
+   "value": 0.7867,
+   "dataset": "ANAC test 1M",
+   "source": "Table 6, p. 6"
+  },
+  {
+   "metric": "macro-F1 (IT5-large as division classifier)",
+   "value": 0.3728,
+   "dataset": "ANAC test 1M",
+   "source": "Table 6, p. 6"
+  }
+ ],
+ "complexity": {
+  "train": "BERT: без підбору гіперпараметрів, бо 'required computational time is very high' (Sec. 4.1, p. 4); IT5-large/base fine-tuning (p. 5)",
+  "inference": null,
+  "memory": null,
+  "source": "Sec. 4.1, p. 4"
+ },
+ "quotes": [
+  {
+   "text": "we remove CPV codes that occur less than 20 times",
+   "loc": "Sec. 4, p. 3"
+  },
+  {
+   "text": "the model cannot provide reasonable results when the whole set of CPVs is involved",
+   "loc": "Sec. 3.1, p. 3"
+  },
+  {
+   "text": "if we consider generative approaches as a classifier, they are below the simple Linear SVC",
+   "loc": "Sec. 4.2, p. 5"
+  }
+ ],
+ "sections": [
+  "1",
+  "6",
+  "7.7",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T10",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Найбільший відкритий CPV-корпус: 5M італійських тендерів ANAC (3.2M/1M/0.8M, Table 1 p. 4; Zenodo 10007545, GitHub ematanzi/Valutazione-CPV, HF basilepp19/cpv-it5). Структура CPV з адресою: 9,454 = 45 розділів + 272 групи + 1,002 класи + 2,379 категорії + 5,756 підкатегорії (Sec. 1 p. 2). Класифікатори (SVC/NB/BERT) лише на 45 розділах: acc 0.78 vs macro-F1 0.40 — хвіст; BERT найгірший (macro-F1 0.2990). Генеративний IT5-large: 37.22% perfect match, 21.33% no match, BLEU .4546 (Table 4 p. 5); BM25 бейзлайн 11.34% (Table 3 p. 5); як класифікатор розділів IT5-large acc 0.7867 але macro-F1 0.3728 < SVC 0.4041 (Table 6 p. 6). Ієрархія в навчанні не використана (R=0); префіксний збіг за рівнями — ієрархічна метрика для T12. Кількість кодів після фільтра <20 не надрукована ⇒ max_L=null.",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "uses_given_taxonomy"
+   ]
+  }
+ ]
+}

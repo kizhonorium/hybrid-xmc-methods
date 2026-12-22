@@ -1,0 +1,19 @@
+{"name": "waveA — тиждень 0 + ядро таблиць Т6/Т7/Т8/Т9 + прикладна інстанція",
+ "select": [
+  "arxiv:1912.09393", "arxiv:2508.13452", "arxiv:2512.21529", "arxiv:2603.29784", "arxiv:2602.08986",
+  "arxiv:2106.12751", "arxiv:2511.13189", "arxiv:2411.13687", "arxiv:2405.04545", "arxiv:2502.10615",
+  "arxiv:2410.20401", "arxiv:2309.04961", "arxiv:2412.13809", "arxiv:2405.09983", "arxiv:2607.11954",
+  "arxiv:2603.03176", "arxiv:2207.13186", "arxiv:2311.05081", "arxiv:1904.08249", "arxiv:2010.05878",
+  "arxiv:1811.01727", "arxiv:2409.20156", "arxiv:2507.20894", "arxiv:2607.14882", "arxiv:1810.11671",
+  "arxiv:2210.03968", "arxiv:2302.05971", "arxiv:2410.09554", "arxiv:2501.10179", "arxiv:2412.05137",
+  "arxiv:1609.02521", "arxiv:2110.00685", "arxiv:2211.00640", "arxiv:2210.08410", "arxiv:2207.04452",
+  "arxiv:2310.10636", "arxiv:1910.13830", "arxiv:2306.03414", "arxiv:2104.00795", "arxiv:2010.10151",
+  "arxiv:1503.08581", "arxiv:2204.03954", "arxiv:2110.10803", "arxiv:2408.00483", "arxiv:2110.04596",
+  "doi:10.1145/3178876.3185998", "doi:10.1145/3289600.3290979", "doi:10.1145/2939672.2939756", "doi:10.1145/2623330.2623651",
+  "doi:10.1145/3018661.3018741", "doi:10.18653/v1/2022.acl-long.399", "title:automatic generation of common procurement vocabulary",
+  "title:label partitioning for sublinear ranking", "title:effective and efficient multilabel classification in domains",
+  "title:sparse local embeddings", "title:annexml", "title:renee", "title:siamesexml", "title:matchxml", "title:unidec",
+  "title:deep encoders with auxiliary parameters", "title:hierarchical multi-label classification networks",
+  "title:evaluation measures for hierarchical classification", "title:on flat versus hierarchical",
+  "title:a survey of hierarchical classification across", "title:follow the path"
+ ]}

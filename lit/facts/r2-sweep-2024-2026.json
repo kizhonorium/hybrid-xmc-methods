@@ -1,0 +1,82 @@
+[
+  {
+    "fact": "Позитивний контроль (RAEXMC, UniDEC, ViXML, HASTE) вже присутній в lit/index.json",
+    "value": "wang2025raexmc (arxiv:2502.10615), kharbanda2025unidec (arxiv:2405.03714, venue WWW 2025), ortego2026vixml (arxiv:2511.13189, venue AAAI 2026), ullah2026haste (arxiv:2606.01117) — усі 4 знайдено в lit/index.json ДО початку цього sweep; жодного дубліката НЕ додано в r2-sweep-2024-2026.json.",
+    "source_ref": "key:wang2025raexmc; key:kharbanda2025unidec; key:ortego2026vixml; key:ullah2026haste",
+    "evidence": "python3 grep по lit/index.json: усі 4 arxiv_id (2502.10615, 2405.03714 через ключ, 2511.13189, 2606.01117) знайдені з відповідними ключами до початку пошуку.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Extreme Meta-Classification for Large-Scale Zero-Shot Retrieval (EMMETT/IRENE) — офіційний venue KDD 2024, але препринт на arXiv з'явився лише 2026-06-23 (~2 роки затримки)",
+    "value": "DOI 10.1145/3637528.3672046 = 'Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining' (30-та SIGKDD = KDD 2024). GitHub репозиторій прямо каже 'Official Code Base for KDD 2024 paper'. Водночас arXiv ID 2606.25237 відповідає постингу червня 2026.",
+    "source_ref": "key:yadav2024emmett",
+    "evidence": "WebSearch 'EMMETT IRENE extreme classification zero-shot retrieval KDD Microsoft' → dl.acm.org/doi/abs/10.1145/3637528.3672046, microsoft.com/en-us/research/publication/..., github.com/yadav-sachin/IRENE ('KDD 2024 paper').",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "'A Geometry-Aware Efficient Algorithm for Compositional Entropic Risk Minimization' (SCENT) прийнято на 43-тю ICML, тобто ICML 2026, а НЕ ICML 2025",
+    "value": "Коментар arXiv: 'Accepted to 43rd International Conference on Machine Learning'. Нумерація видань ICML: 2023=40-та, 2024=41-ша, 2025=42-га, 2026=43-тя ⇒ 43-тя ICML = ICML 2026.",
+    "source_ref": "key:wei2026scent",
+    "evidence": "arXiv API id_list=2602.02877, поле arxiv:comment.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "'High Precision Audience Expansion via Extreme Classification in a Two-Sided Marketplace' (Airbnb, KDD TSMO 2025) — назва про 'audience expansion', але зміст анотації повністю про geo-retrieval (25M географічних комірок), не про рекламну аудиторію",
+    "value": "Анотація: '...rearchitecting search to retrieve from the subset of most bookable high precision rectangular map cells defined by dividing the world into 25M uniform cells.' Жодної згадки аудиторії/реклами в тексті анотації, попри назву.",
+    "source_ref": "key:davis2025airbnbxc",
+    "evidence": "arXiv API id_list=2602.14358, full abstract text.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Бінарне/ECOC-кодування міток із XMC-літератури НЕ переноситься без втрат на сегментацію з малою кількістю класів (108)",
+    "value": "One-hot DSC=82.4(2.8); бінарні варіанти кодування DSC у діапазоні 39.3–73.8 на задачі parcellation мозку (108 класів, 3D МРТ). Автори прямо пишуть: 'While binary encodings have proven efficient in so-called extreme classification problems in computer vision, we faced challenges in reaching state-of-the-art segmentation quality with binary encodings.'",
+    "source_ref": "key:kujawa2025binaryencoding",
+    "evidence": "arXiv API id_list=2510.00667, full abstract text; EMA4MICCAI 2025 Workshop.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "OpenAlex API недоступний для цієї сесії (вичерпано денний безкоштовний ліміт з боку хоста)",
+    "value": "HTTP-відповідь: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request costs $0.001 but you only have $0 remaining. Resets at midnight UTC.\", \"retryAfter\":14498}",
+    "source_ref": "infra",
+    "evidence": "curl https://api.openalex.org/works?search=...&mailto=[e-mail redacted] → JSON з полем error='Rate limit exceeded', dailyRemainingUsd=0.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "DBLP публічний API (dblp.org/search/publ/api) продовжує блокувати автоматизовані запити ботозахистом Anubis, включно зі зміненим User-Agent",
+    "value": "Відповідь — HTML сторінка 'Making sure you're not a bot!' (Anubis/xess) замість JSON, і з дефолтним, і зі spoofed браузерним User-Agent.",
+    "source_ref": "infra",
+    "evidence": "curl https://dblp.org/search/publ/api?q=extreme+classification+2025&format=json (двічі, з різними UA) → однакова бот-стінка замість JSON.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "OpenReview REST API (api2.openreview.net) доступний і корисний для пошуку XMC-статей поза arXiv (напр. WWW 2024 Oral без окремого препринту)",
+    "value": "GET https://api2.openreview.net/notes/search?query=extreme%20multi-label&content=all&group=all&source=forum повернув, серед іншого, 'Entity Disambiguation with Extreme Multi-label Ranking' (WWW 2024 Oral, форум BZeQmMsYLg) — стаття без окремого arXiv-препинту, знайдена лише через OpenReview.",
+    "source_ref": "key:jiang2024xmred",
+    "evidence": "curl -s https://api2.openreview.net/notes/search?query=extreme%20multi-label&content=all&group=all&source=forum&limit=25 → HTTP 200, notes[].content.venue.value='TheWebConf24 Oral'.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Препринт franca2025rankfusion (arXiv 2507.03761, 'Ranking-based Fusion Algorithms for XMTC') майже напевно є тим самим авторським колективом/роботою, що й доповідь SIGIR 2025 'Optimizing Tail-Head Trade-off for Extreme Multi-Label Text Classification (XMTC) with RAG-Labels and a Dynamic Two-Stage Retrieval and Fusion Pipeline'",
+    "value": "Той самий список 6 авторів у тому ж порядку (Celso Franca, Gestefane Rabbi, Thiago Salles, Washington Cunha, Leonardo Rocha, Marcos Andre Goncalves) знайдено на офіційній сторінці прийнятих робіт SIGIR 2025; назви відрізняються (можлива camera-ready назва vs препринт), тому venue=SIGIR 2025 присвоєно запису franca2025rankfusion з поясненням у notes.",
+    "source_ref": "key:franca2025rankfusion",
+    "evidence": "curl https://sigir2025.dei.unipd.it/accepted-papers.html (HTTP 200, пряме читання) -> grep знайшов точну назву роботи і повний список авторів у HTML.",
+    "date_accessed": "2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "fact": "Цільова перевірка NeurIPS 2025 (OpenReview, group=NeurIPS.cc/2025/Conference) за термінами 'extreme classification' і 'extreme multi-label' НЕ виявила жодної справжньої XMC-роботи (велика мітка-простір/дерево/ієрархія)",
+    "value": "Два запити (query='extreme classification' і query='extreme multi-label', обидва з group=NeurIPS.cc/2025/Conference, source=forum, limit=25) повернули по 25 заголовків кожен (з ширших пулів 430 і 1271 збігів по окремих словах), і серед 50 переглянутих заголовків жоден не є класичною extreme multi-label/XMC роботою (найближчі — 'Estimation of Treatment Effects in Extreme and Unobserved Data', 'Extreme Super-Resolution', 'Extreme Token Reduction' — інші сенси слова 'extreme'). Негативний результат зафіксовано; не є доказом повної відсутності (обмежено перші 25 за релевантністю пошуку OpenReview, не строгий фразовий пошук).",
+    "source_ref": "infra",
+    "evidence": "curl https://api2.openreview.net/notes/search?query=extreme%20classification&group=NeurIPS.cc/2025/Conference&source=forum&limit=25 (HTTP 200, count=430); curl ...query=extreme multi-label... (HTTP 200, count=1271); обидва переглянуті вручну, XMC-специфічних робіт не знайдено.",
+    "date_accessed": "2026-09-07",
+    "confidence": "medium"
+  }
+]

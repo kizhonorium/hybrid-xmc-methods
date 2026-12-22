@@ -1,0 +1,154 @@
+{
+ "key": "liu2021label",
+ "is_method": true,
+ "full_text": "full",
+ "P": "overlapping",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Stated: 'flexible and overlapped label clusters'; each label may appear in at most λ clusters (Eq. 7), λ=2 in all experiments (§4.2); C*=Proj(YᵀM) takes top-λ clusters per label (Theorem 2).",
+  "G": "Clusters initialised by balanced K-means on label features, then re-assigned from matcher predictions (Algorithm 1); no external taxonomy used.",
+  "R": "Clusters define the matcher's training targets and the ranker's negative sets (Eq. 3–4, §4.1) — a hard structural constraint on cluster→label paths (main); the index also prunes candidates via beam search (R=1 secondary). Inferred.",
+  "W": "No tail mechanism; PSP@k only reported (Table 3).",
+  "M": "Four text XMC benchmarks (Table 1)."
+ },
+ "conflict_resolution": "Index hints (both dirs) gave R=1; text shows the partition shapes the training objective (targets of matcher, negatives of ranker), so R=2 with R=1 as secondary role. P/G/W/M agree with hints.",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 1, §5 (Amazon-3M, L = 2,812,281)",
+ "datasets": [
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 1"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 1"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1",
+   "value": 50.7,
+   "dataset": "Amazon-670K",
+   "source": "Table 3"
+  },
+  {
+   "metric": "P@1",
+   "value": 52.7,
+   "dataset": "Amazon-3M",
+   "source": "Table 3"
+  },
+  {
+   "metric": "P@1",
+   "value": 88.85,
+   "dataset": "Wiki10-31K",
+   "source": "Table 3"
+  },
+  {
+   "metric": "P@1",
+   "value": 96.48,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 3"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 36.39,
+   "dataset": "Amazon-670K",
+   "source": "Table 3"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 18.79,
+   "dataset": "Amazon-3M",
+   "source": "Table 3"
+  },
+  {
+   "metric": "P@1 (X-Transformer baseline)",
+   "value": 48.07,
+   "dataset": "Amazon-670K",
+   "source": "Table 3"
+  }
+ ],
+ "complexity": {
+  "train": "Assignment step closed-form C*=Proj(YᵀM) (Theorem 2); extra training time 0.33×–5.58× of backbone (XR-Linear, λ=1..2; Table 5); +1.1% over X-Transformer on Amazon-3M (§5.3)",
+  "inference": "Beam search over overlapping clusters + deduplication by score averaging; extra inference 0.07×–4.80× (Table 5); +21.1% over X-Transformer on Amazon-3M (§5.3)",
+  "memory": "Up to λ weight vectors per label (one per assigned cluster), §4.1; not quantified",
+  "source": "§4, §5.3, Table 5"
+ },
+ "partition_scheme": {
+  "disjoint": false,
+  "overlap_mechanism": "top-λ clusters per label from matcher-match counts YᵀM (Eq. 10)",
+  "similarity_source": "label features (balanced K-means init) → matcher-aware match counts",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced K-means at initialisation only; no constraint after re-assignment (Appendix A.4 RLAP variant with ξ=1.5·L/K proposed, unused)",
+  "overlap_degree_m": "≤ λ = 2 (λ∈{1..6} in Fig. 3)",
+  "build_cost": "one or more alternate-update loops; Table 5 overheads",
+  "tail_effect": "none claimed; PSP@k maintained (Table 3)"
+ },
+ "quotes": [
+  {
+   "text": "existing methods partition the large label space into mutually exclusive clusters",
+   "loc": "Abstract"
+  },
+  {
+   "text": "it can appear at most λ-times among {S1, S2, . . . , SK}",
+   "loc": "§4.1"
+  },
+  {
+   "text": "Problem (7) is NP-complete.",
+   "loc": "Theorem 1, §4.2"
+  },
+  {
+   "text": "provably better than any non-overlapping cluster partitioning",
+   "loc": "§4.2"
+  },
+  {
+   "text": "we select λ = 2 for all the experiments",
+   "loc": "§4.2"
+  }
+ ],
+ "sections": [
+  "6",
+  "7.3",
+  "8",
+  "8.3",
+  "8.5",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9"
+ ],
+ "year": 2021,
+ "code_available": null,
+ "notes": "Reference instance for P=overlapping in T9. Overlap is explicit and bounded (λ). ELIAS later argues gains concentrate on head multi-modal labels. SOTA numbers use 9-model ensembles with dense+sparse features."
+}

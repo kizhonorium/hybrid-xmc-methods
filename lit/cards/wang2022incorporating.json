@@ -1,0 +1,78 @@
+{
+ "key": "wang2022incorporating",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat sigmoid head over all |Y| labels ('flatten the hierarchy for multi-label classification', §4.4, eq. 16-17); no label-space partition.",
+  "G": "Given taxonomies of WOS / NYT / RCV1-V2 (Table 1, §5.1) are fed to a Graphormer label encoder; nothing is learned about the structure itself.",
+  "R": "Explicit auxiliary term lambda*L_con (eq. 19): NT-Xent contrastive loss (eq. 13-15) whose positive samples are built under hierarchy guidance via Graphormer label features and token-label attention (eq. 7-8); classification loss stays flat BCE, inference uses only the text encoder — structure is a loss-level regulariser, not a factorisation (R=2) nor an output object (R=4).",
+  "W": "No frequency/tail mechanism; closest is 'augmentation' (authors: without L_con the model 'is similar to a pure data augmentation approach', §5.3) but it is not tail-targeted.",
+  "M": "Text: WOS abstracts, NYT and RCV1-V2 news (§5.1)."
+ },
+ "conflict_resolution": "Index hint <none, given-taxonomy, 3, none, text> confirmed by the text; no conflict. uses_tree_distance=false strictly: shortest-path distance enters only as Graphormer spatial encoding inside the label encoder (§4.2, Table 4), never as a loss term or multiplier.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 166,
+ "max_L_source": "Table 1, §5.1 (NYT |Y| = 166, depth 8; L_unit: all taxonomy nodes)",
+ "datasets": [
+  {"name": "WOS", "L": 141, "N": 30070, "N_dev": 7518, "N_test": 9397, "depth": 2, "avg_labels": 2.0, "tail_share": null, "source": "Table 1, §5.1"},
+  {"name": "NYT", "L": 166, "N": 23345, "N_dev": 5834, "N_test": 7292, "depth": 8, "avg_labels": 7.6, "tail_share": null, "source": "Table 1, §5.1"},
+  {"name": "RCV1-V2", "L": 103, "N": 20833, "N_dev": 2316, "N_test": 781265, "depth": 4, "avg_labels": 3.24, "tail_share": null, "source": "Table 1, §5.1"}
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (HGCLR)", "value": 87.11, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HGCLR)", "value": 81.20, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Micro-F1 (BERT, own implementation)", "value": 85.63, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (BERT, own implementation)", "value": 79.07, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Micro-F1 (HGCLR)", "value": 78.86, "dataset": "NYT", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HGCLR)", "value": 67.96, "dataset": "NYT", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (BERT, own implementation)", "value": 65.62, "dataset": "NYT", "source": "Table 2, §5.2"},
+  {"metric": "Micro-F1 (HGCLR)", "value": 86.49, "dataset": "RCV1-V2", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HGCLR)", "value": 68.31, "dataset": "RCV1-V2", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (BERT+HiMatch, Chen et al. 2021)", "value": 68.66, "dataset": "RCV1-V2", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 dev, HGCLR (ablation base)", "value": 81.52, "dataset": "WOS (dev)", "source": "Table 3, §5.3"},
+  {"metric": "Macro-F1 dev, HGCLR without contrastive loss (lambda=0)", "value": 80.97, "dataset": "WOS (dev)", "source": "Table 3, §5.3"},
+  {"metric": "Macro-F1 dev, HGCLR without graph encoder", "value": 80.11, "dataset": "WOS (dev)", "source": "Table 3, §5.3"},
+  {"metric": "Macro-F1 dev, BERT", "value": 79.36, "dataset": "WOS (dev)", "source": "Table 3, §5.3"},
+  {"metric": "Macro-F1 dev, Graphormer without spatial encoding", "value": 80.42, "dataset": "WOS (dev)", "source": "Table 4, §5.3"}
+ ],
+ "complexity": {
+  "train": "BERT-base + Graphormer (8 heads, d_h=768) end-to-end, batch 12, Adam 3e-5; every input encoded twice (original + positive sample) (§5.1)",
+  "inference": "text encoder + linear head only; graph encoder discarded ('During testing, we only use the text encoder', §4.4)",
+  "memory": "not reported",
+  "source": "§4.4, §5.1"
+ },
+ "loss": {
+  "form": "contrastive (NT-Xent, eq. 13-15) + flat BCE on original and on hierarchy-guided positive sample (eq. 19: L = L_C + L_C_hat + lambda*L_con)",
+  "penalty_source": "hierarchy-guided construction of positive pairs: Graphormer label features over the given taxonomy drive token-label attention and Gumbel-softmax token keeping (eq. 7-8, §4.3); no level- or path-specific penalty",
+  "tree_distance_in_loss": "no (shortest-path distance only as Graphormer spatial encoding inside the label encoder, §4.2)",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label (WOS single-path; NYT, RCV1-V2 multi-path)",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro-F1 / Macro-F1 vs BERT: +1.5 / +2.1 on WOS, +2.3 Macro on NYT (§5.2); ablation removing L_con costs 0.74 Micro / 0.55 Macro on WOS dev (Table 3); no rare-label breakdown"
+ },
+ "quotes": [
+  {"text": "the HGCLR enhanced text encoder can dispense with the redundant hierarchy", "loc": "Abstract"},
+  {"text": "the hierarchy remains unchanged for all input text", "loc": "Abstract"},
+  {"text": "is similar to a pure data augmentation approach", "loc": "§5.3 (model without L_con)"},
+  {"text": "RCV1-V2 dataset provides no label name, which invalids our name embedding", "loc": "§5.2"}
+ ],
+ "sections": ["8", "8.1", "8.2", "8.4", "11", "12"],
+ "tables": ["T6", "T8", "T10", "T12"],
+ "year": 2022,
+ "code_available": true,
+ "notes": "Hierarchy used at training time only: Graphormer over the given taxonomy guides positive-sample construction for an NT-Xent term added to flat BCE; inference = BERT + linear head. Gains over own BERT baseline 0.6-2.3 F1 points, Macro > Micro; HiMatch still wins Macro-F1 on RCV1-V2 (68.66 vs 68.31), attributed to missing label names in RCV1-V2 (dependence on label text). Authors could not reproduce Chen et al. 2021 BERT numbers (Table 2 caption). Code github.com/wzh9969/contrastive-htc. Same group's follow-up: wang2024hiadv (HGCLR is one of its two base models)."
+}

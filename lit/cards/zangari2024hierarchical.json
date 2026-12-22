@@ -1,0 +1,104 @@
+{
+ "key": "zangari2024hierarchical",
+ "is_method": false,
+ "full_text": "unavailable",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (review); text unavailable",
+  "G": "not a method; HTC reviews assume given taxonomies (index: abstract) — unverified",
+  "R": "not a method; own taxonomy axes not read",
+  "W": "not a method; tail coverage unknown (index claims absent, from abstract only)",
+  "M": "text (index: title/abstract)"
+ },
+ "conflict_resolution": "No taxonomy hints, no local text (lit/text missing; MDPI 403 per index notes), no facts entries. Card built from index fields only (abstract, description_uk, notes); every T4/T5 claim is marked unverified. max_L null per index ('label counts of the five benchmark datasets not read').",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": null,
+ "partition_pipeline": null,
+ "max_L": null,
+ "max_L_source": "not read — index notes: 'Label counts of the five benchmark datasets not read -> null'",
+ "datasets": [
+  {
+   "name": "five domain-specific open datasets (names not read)",
+   "L": null,
+   "N": null,
+   "source": "index: abstract ('benchmarks a selection of recent methods against flat baselines on five domain-specific datasets')",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Number of references",
+   "value": 236,
+   "dataset": "n/a",
+   "source": "index: notes (Crossref, '236 посилань')"
+  },
+  {
+   "metric": "Latest cited year",
+   "value": 2024,
+   "dataset": "n/a",
+   "source": "index: notes"
+  },
+  {
+   "metric": "Number of benchmark datasets in own empirical study",
+   "value": 5,
+   "dataset": "n/a",
+   "source": "index: abstract"
+  }
+ ],
+ "complexity": null,
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": "unknown — index (from abstract) says extreme scale not treated as a separate regime; unverified",
+   "hierarchy": "yes (index: abstract)",
+   "long_tail": "unknown — index says absent; unverified",
+   "modality": "text only (index); cross-modal transfer reportedly absent — unverified"
+  },
+  "mentions_xmc": null,
+  "mentions_plt": null,
+  "mentions_ann_hybrids": null,
+  "own_taxonomy_axes": [
+   "presumably local/global (Silla–Freitas) + traditional vs neural — NOT READ"
+  ],
+  "latest_cited_year": 2024,
+  "num_references": 236,
+  "num_works_classified": null,
+  "quantitative_comparison_tables": true,
+  "comparison_table_note": "own empirical benchmark of recent HTC methods vs flat baselines on five datasets with code and data released (index: abstract, description_uk) — unverified in text",
+  "hierarchical_metrics_mentioned": "yes per index abstract ('hierarchical metrics'); which ones — unknown"
+ },
+ "quotes": [],
+ "sections": [
+  "4",
+  "8",
+  "8.1",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T4",
+  "T5",
+  "T10",
+  "T12"
+ ],
+ "year": 2024,
+ "code_available": true,
+ "notes": "INDEX-ONLY CARD (full text unavailable; MDPI 403; no facts). Peer-reviewed MDPI Electronics 13(7):1199 (2024-03-25), 236 refs, latest 2024; HTC review with own benchmark (5 datasets, code+data released per index). For T4: hierarchy/data/metrics axes covered; scale, tail, modality reportedly absent — all unverified; XMC/PLT/ANN-hybrid mentions unknown. For T5: own taxonomy axes not read. Action: obtain the open-access PDF and rebuild the card; until then treat every axis cell as '?'. Companion: liu2023recent (arXiv, 34 refs) for coverage comparison.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

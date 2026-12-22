@@ -1,0 +1,180 @@
+{
+ "key": "murty2018hierarchical",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Typing: multi-label BCE over all types (§4.1, p. 4) with no narrowing; linking: alias table yields 100 candidates per MENTION by string similarity (§4.3, p. 5) — instance-level candidate generation, not a label-space partition.",
+  "G": "External curated ontologies: TypeNet = Freebase types manually aligned to WordNet synsets (§2.2, pp. 2–3); UMLS for MedMentions (§2.1, p. 2).",
+  "R": "Explicit structural loss L_struct: BCE over IS-A edges (child, parent) with sampled negative edges, scored by a real bilinear (RESCAL) or complex (ComplEx) map on type/entity embeddings; L = L_type/link + γ L_struct (§5.1–5.2, pp. 5–6). 'Transitive' adds ancestor labels to each entity's targets (§6.1, p. 6) — structure in the targets, no model constraint. Both are R=3 mechanisms; no factorisation or structured decoding.",
+  "W": "No reweighting/propensity. Authors claim structure aids 'rarer types' / 'lower frequency types' (§1, p. 1; §6.2.1, p. 7) but report no tail metrics; ancestor-label augmentation of targets is the closest alternative reading (augmentation) — flagged for the coding pass.",
+  "M": "Text: Wikipedia sentences, FIGER/W2M, PubMed abstracts (§6, pp. 6–8)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, text⟩ confirmed; index's 'R=2 element' (transitive closure) coded as an R=3 target-side term since no parent–child consistency is enforced on the model. max_L index 1,941 = Table 3, p. 3 (all nodes of TypeNet; 1,081 Freebase types actually scored, §6.3, p. 7); alternative reading — entity linking into UMLS (3.5M concepts, §2.1, p. 2) via 100 alias candidates — recorded, not adopted. FIGER size printed as 113 (§1) and 112 (Table 3) — not reconciled.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 1941,
+ "max_L_source": "Table 3, p. 3: 'TypeNet* 1,941 types, depth 14' (1,081 Freebase types + 860 WordNet synsets, Table 4, p. 3). L_unit: all-nodes of the type hierarchy; MAP computed over the 1,081 Freebase types only (§6.3, p. 7). Linking label space: UMLS 3.5M concepts (§2.1, p. 2), 100 alias-table candidates per mention.",
+ "datasets": [
+  {
+   "name": "FIGER (GOLD) / W2M train",
+   "L": 113,
+   "N": null,
+   "source": "§1, p. 1 ('113 types … two levels deep'); Table 3, p. 3 prints 112",
+   "depth": 2
+  },
+  {
+   "name": "Wikipedia → TypeNet (entity-level typing)",
+   "L": 1941,
+   "N": 344246,
+   "source": "Table 3–4, p. 3; Table 6 caption, p. 7; Appendix A.4, p. 13 (344,246 entities; low-data regime ≈150,000 examples = 5%)",
+   "depth": 14,
+   "tail_share": "not reported; Freebase types with ≤20 entities removed at construction (§2.2, p. 3)"
+  },
+  {
+   "name": "MedMentions → UMLS (entity linking)",
+   "L": 25507,
+   "N": 246144,
+   "source": "Table 1, p. 2 (246,144 mentions, 25,507 unique entities); Table 2, p. 3 (199,977 / 24,026 / 22,141 mentions; 22,416 / 5,934 / 5,521 entities); UMLS 3.5M concepts, avg depth 14.4, max 43 (§2.1, p. 2)",
+   "depth": 43
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Accuracy FIGER, CNN+Complex + hierarchy (CNN+Complex 57.2; CNN 57.0; Shimaoka attentive LSTM + hand-crafted 59.6)",
+   "value": 59.7,
+   "dataset": "FIGER (GOLD)",
+   "source": "Table 5, p. 6"
+  },
+  {
+   "metric": "Macro-F1 FIGER, CNN+Complex + hierarchy (CNN+Complex 75.3; Shimaoka‡ 78.9)",
+   "value": 78.3,
+   "dataset": "FIGER (GOLD)",
+   "source": "Table 5, p. 6"
+  },
+  {
+   "metric": "Micro-F1 FIGER, CNN+Complex + hierarchy (CNN+Complex 72.9; Shimaoka‡ 75.3)",
+   "value": 75.4,
+   "dataset": "FIGER (GOLD)",
+   "source": "Table 5, p. 6"
+  },
+  {
+   "metric": "MAP full data, CNN baseline",
+   "value": 68.15,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "MAP full data, CNN + hierarchy",
+   "value": 75.56,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "MAP full data, CNN + transitive",
+   "value": 77.21,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "MAP full data, CNN + hierarchy + transitive",
+   "value": 78.59,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "MAP low data (5%), CNN + hierarchy + transitive (CNN 51.72)",
+   "value": 58.74,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "MAP full data, CNN+Complex + hierarchy + transitive (CNN+Complex 69.83)",
+   "value": 77.21,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "Relative MAP increase from hierarchy (%)",
+   "value": 29,
+   "dataset": "Wikipedia-TypeNet",
+   "source": "§1, p. 2"
+  },
+  {
+   "metric": "Linking accuracy normalized, CNN+Complex + hierarchy (CNN+Complex 82.17; CNN 82.40; CNN + hierarchy 82.77; tfidf 74.66)",
+   "value": 83.52,
+   "dataset": "MedMentions",
+   "source": "Table 7, p. 7"
+  },
+  {
+   "metric": "Linking accuracy original, CNN+Complex + hierarchy (CNN 67.42; max recall 81.82)",
+   "value": 68.34,
+   "dataset": "MedMentions",
+   "source": "Table 7, p. 7"
+  }
+ ],
+ "complexity": null,
+ "hier_loss": {
+  "penalty_source": "knowledge-graph link loss on IS-A edges of the type/entity hierarchy: BCE of bilinear (RESCAL) or ComplEx edge scores with n sampled negative edges, weighted by γ (§5.2, p. 6); plus 'transitive' ancestor-augmented targets (§6.1, p. 6)",
+  "uses_tree_distance_in_loss": false,
+  "uses_label_frequency": false,
+  "label_setting": "multi-label (entity typing); single-label ranking over 100 candidates (entity linking)",
+  "max_L": 1941,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "MAP over Freebase types (Table 6, p. 7): 68.15 → 78.59; FIGER accuracy / macro-F1 / micro-F1 (Table 5, p. 6); linking accuracy (Table 7, p. 7)"
+ },
+ "quotes": [
+  {
+   "text": "neglecting the rich hierarchies over types and entities contained in curated ontologies",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "previous attempts to incorporate hierarchical information yielded little improvement",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "Learning a hierarchy is analogous to learning embeddings for nodes of a knowledge graph",
+   "loc": "§5.2, p. 6"
+  },
+  {
+   "text": "The structure can help our model predict lower frequency types",
+   "loc": "§6.2.1, p. 7"
+  },
+  {
+   "text": "baseline models that do not incorporate any hierarchical information … perform ~9 MAP worse",
+   "loc": "§6.3.1, p. 7"
+  }
+ ],
+ "sections": [
+  "7.5",
+  "8",
+  "8.4",
+  "8.6",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T11",
+  "T12"
+ ],
+ "year": 2018,
+ "code_available": true,
+ "notes": "Multi-label text (fine-grained entity typing) plus entity linking; given taxonomies (WordNet/Freebase → TypeNet, UMLS). Hierarchy enters as (a) a KG-embedding edge loss over IS-A links (no tree distance) and (b) ancestor-augmented targets; not a partition pipeline; no tail mechanism, though authors claim benefit for rarer types without tail metrics. Nomenclature facts for T11: TypeNet 1,941 types (1,081 Freebase + 860 WordNet), depth 14, avg 7.8, links 13 parent-of / 727 child-of / 380 equivalence (§2.2, p. 3), extendable to 17k with full WordNet (Table 3 note); UMLS 3.5M concepts, avg depth 14.4, max 43; MedMentions 246,144 mentions / 25,507 entities (Table 1, p. 2). Caveats: FIGER 113 (§1) vs 112 (Table 3); transitive closure beats the explicit loss for the real-bilinear CNN (77.21 vs 75.56) but not for ComplEx (72.18 vs 72.86); on MedMentions only ComplEx + hierarchy gives a notable gain (+1.11 normalized), real bilinear +0.37; transitive closure not applied to linking (candidate generation); normalized linking score excludes mentions without a gold candidate (max recall 81.82%). Code: github.com/MurtyShikhar/Hierarchical-Typing; data: github.com/iesl/TypeNet, github.com/chanzuckerberg/MedMentions."
+}

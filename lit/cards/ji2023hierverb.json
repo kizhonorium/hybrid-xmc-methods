@@ -1,0 +1,214 @@
+{
+ "key": "ji2023hierverb",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Each level's verbalizer scores every label of that level (§4.1, eq. 3); no partition of the label space.",
+  "G": "Given label tree H of WOS / DBpedia / RCV1-V2 (Table 1, §5); parent-to-child map M_d (eq. 8) is read from it.",
+  "R": "Primary R=3: two explicit structure-weighted terms — hierarchy-aware constraint chain L_HCC on bottom-up propagated probabilities p~ = (1-beta)p + beta*sum(children) (eq. 9-10, §4.2) and depth-weighted flat hierarchical contrastive loss L_FHC (eq. 12, §4.3); total L = L_C + lambda1*L_HCC + lambda2*L_FHC (eq. 13). Secondary R=2: level-wise factorisation of L_C via one [MASK] per hierarchy level (inherited from HPT). Ablation (Table 4) shows the R=2 multi-verbalizer carries most of the gain (removing HCC+FHC costs <1 Macro-F1; removing multi-verb costs 4.3-4.7).",
+  "W": "Verbalizers are initialised from label-NAME token embeddings and read through the PLM's MLM head (§4.1) — the mechanism that makes K<=4 work; RCV1-V2 'provides no label name which has a negative effect' (§5.3). Alternative reading: 'transfer' (PLM prior via prompting). Index hint 'few-shot prompt learning with hierarchical verbalizers' is non-standard and mapped to label-features.",
+  "M": "Text: WOS, DBpedia, RCV1-V2 (Table 1, §5)."
+ },
+ "conflict_resolution": "Index hint R=3 confirmed as primary but the level-wise verbalizer factorisation is an R=2 component that, per Table 4, explains most of the improvement; flagged for T8 so the 'gain from the hierarchical loss' is not overstated. Non-standard index W hint mapped to label-features (transfer as secondary). max_L=298 computed as the sum of DBpedia level counts 9+70+219 in Table 1 (no total printed).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 298,
+ "max_L_source": "Table 1, §5 (DBpedia: 9 + 70 + 219 labels over 3 levels, summed; L_unit: all nodes)",
+ "datasets": [
+  {
+   "name": "WOS",
+   "L": 141,
+   "N": 46985,
+   "depth": 2,
+   "levels": [
+    7,
+    134
+   ],
+   "tail_share": null,
+   "source": "Table 1, §5 (N = all documents)"
+  },
+  {
+   "name": "DBpedia",
+   "L": 298,
+   "N": 381025,
+   "depth": 3,
+   "levels": [
+    9,
+    70,
+    219
+   ],
+   "tail_share": null,
+   "source": "Table 1, §5 (L summed from levels)"
+  },
+  {
+   "name": "RCV1-V2",
+   "L": 103,
+   "N": 804410,
+   "depth": 4,
+   "levels": [
+    4,
+    55,
+    43,
+    1
+   ],
+   "tail_share": null,
+   "source": "Table 1, §5"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Micro-F1 K=1 (HierVerb; HPT 50.05)",
+   "value": 58.95,
+   "dataset": "WOS",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 K=1 (HierVerb; HPT 25.69)",
+   "value": 44.96,
+   "dataset": "WOS",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Micro-F1 K=4 (HierVerb; HPT 65.57)",
+   "value": 72.58,
+   "dataset": "WOS",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 K=4 (HierVerb; HPT 45.89)",
+   "value": 63.12,
+   "dataset": "WOS",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 K=16 (HierVerb; HPT 72.02)",
+   "value": 73.8,
+   "dataset": "WOS",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 K=1 (HierVerb; HPT 31.01)",
+   "value": 85.32,
+   "dataset": "DBpedia",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Micro-F1 K=1 (HierVerb; HPT 27.70)",
+   "value": 40.95,
+   "dataset": "RCV1-V2",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 K=16 (HierVerb; HPT 36.34)",
+   "value": 35.1,
+   "dataset": "RCV1-V2",
+   "source": "Table 2"
+  },
+  {
+   "metric": "Macro-F1 absolute gain over best baseline at K=1",
+   "value": 19.27,
+   "dataset": "WOS",
+   "source": "§5.2 (text)"
+  },
+  {
+   "metric": "P-Micro-F1 K=1 (HierVerb; HPT 19.97; HGCLR 0.0)",
+   "value": 39.77,
+   "dataset": "WOS",
+   "source": "Table 3"
+  },
+  {
+   "metric": "Macro-F1 K=4 without HCC+FHC (full 63.12)",
+   "value": 62.22,
+   "dataset": "WOS",
+   "source": "Table 4"
+  },
+  {
+   "metric": "Macro-F1 K=4 without multi-verbalizer (full 63.12)",
+   "value": 58.83,
+   "dataset": "WOS",
+   "source": "Table 4"
+  },
+  {
+   "metric": "Macro-F1 full-shot (HierVerb; HPT 81.44; HGCLR 81.11)",
+   "value": 81.57,
+   "dataset": "WOS",
+   "source": "Table 6"
+  },
+  {
+   "metric": "Macro-F1 K=1 bert-large (HierVerb; HPT 19.78)",
+   "value": 47.7,
+   "dataset": "WOS",
+   "source": "Table 5"
+  }
+ ],
+ "complexity": {
+  "train": "BERT-base prompt tuning with D [MASK] tokens; FHC requires a second encoder pass per batch (SimCSE-style, §4.3); no complexity analysis",
+  "inference": "one encoder pass, D level-wise verbalizer heads; no graph encoder",
+  "memory": "not reported",
+  "source": "§4.1-4.4"
+ },
+ "loss": {
+  "form": "level-wise CE/BCE via verbalizers (eq. 4-7) + constraint-chain loss on parent-child propagated probabilities (eq. 9-10) + depth-weighted flat hierarchical contrastive loss (SimCSE-style, eq. 12); L = L_C + lambda1*L_HCC + lambda2*L_FHC (eq. 13)",
+  "penalty_source": "level (contrastive weight increases with depth d, alpha-controlled) and parent-child edges (bottom-up probability propagation with beta)",
+  "tree_distance_in_loss": "no",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label (RCV1-V2 multi-path; WOS/DBpedia single-path)",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro/Macro-F1 and path metrics P-Micro/P-Macro-F1 (own) and C-Micro/C-Macro-F1 (from Seq2Tree); Macro-F1 gain over best baseline +19.27/+18.3/+16.87 at K=1/2/4 on WOS (§5.2), ~0 at full-shot (Table 6); ablation attributes <1 Macro-F1 to HCC+FHC and 4.3-4.7 to the level-wise verbalizer (Table 4)"
+ },
+ "quotes": [
+  {
+   "text": "we define a path-based few-shot setting and establish a strict path-based evaluation metric",
+   "loc": "Abstract"
+  },
+  {
+   "text": "learning vectors as verbalizers constrained by hierarchical structure and hierarchical contrastive learning",
+   "loc": "Abstract"
+  },
+  {
+   "text": "the contrastive loss of the lower layer whose d value is larger",
+   "loc": "§4.3"
+  },
+  {
+   "text": "provides no label name which has a negative effect",
+   "loc": "§5.3 (on RCV1-V2)"
+  }
+ ],
+ "sections": [
+  "8.2",
+  "8.4",
+  "9",
+  "11",
+  "12.5"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Path-based K-shot protocol (K examples per leaf path, greedy sampling, Algorithm 1) with K in {1,2,4,8,16}; results = mean of 3 seeds with std (large at K=1). Gains vs HPT are large at K<=4 (WOS Macro-F1 +19 at K=1) and vanish at K=16 on RCV1-V2 and at full-shot on WOS (81.57 vs 81.44) — hierarchy-aware prompting as a tail mechanism that fades with data. Ablation (Table 4): the two hierarchical loss terms HCC+FHC add <1 Macro-F1; the level-wise multi-verbalizer (R=2 factorisation) adds 4.3-4.7 — the review must not attribute the few-shot gain to the R=3 terms alone. Dependence on label names (RCV1-V2 has none). Introduces P-Micro/P-Macro-F1 (whole path must be correct) alongside C-metrics from yu2022seq2tree; HGCLR at K=1 scores Micro 9.77 but P-Micro 0.0. Code github.com/1KE-JI/HierVerb.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "assigns more weight to the contrastive loss of the lower layer whose d value is larger",
+   "new": "the contrastive loss of the lower layer whose d value is larger"
+  }
+ ]
+}

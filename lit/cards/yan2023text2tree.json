@@ -1,0 +1,79 @@
+{
+ "key": "yan2023text2tree",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "augmentation",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat classifier over leaf-level codes (BERT pooler + FC, eq. 11); no partition of the label space.",
+  "G": "Given ICD-10 code tree (in-house EMR sets; MIMIC-III converted from ICD-9) and the 3-level MeSH tree (PubMed) (§4.1); cascade-attention masks in HLR are read from the tree (§3.1, Fig. 2).",
+  "R": "Explicit structure-derived multiplier in the loss: Sim(i,j) = cosine of hierarchy-aware label representations (eq. 7) weights every other batch sample as a surrogate positive in the contrastive term (eq. 8; = SupCon + an extra term over samples with different but tree-similar labels, eq. 9) and sets the mixup coefficient lambda = 0.5(1+Sim) (eq. 10). No candidate narrowing (index hint R=1 rejected), no tree factorisation, flat inference.",
+  "W": "Closest rubric value: DML is interpolation augmentation driven by label similarity; SSL is 'data reuse from other labels' via similarity-weighted contrastive pairs (a pair re-weighting). Label frequency n_l is not used in the loss; index hint 'hierarchy-guided sample reuse/mixup for rare labels' is non-standard.",
+  "M": "Text: clinical EMR notes (in-house), MIMIC-III discharge text, PubMed abstracts."
+ },
+ "conflict_resolution": "Index hint R=1 -> R=3 (structure weights loss terms, eq. 8 and 10; nothing narrows candidates). Non-standard W hint mapped to augmentation (SSL readable as reweighting of pairs). uses_tree_distance=false strictly: unlike peng2021hierarchical, label representations are trained end-to-end with the classification signal ('surrogate anchor selection is data-driven', §3.2), so Sim is not a function of the tree alone. Author name order: PDF header prints 'Kai Zhang' (Zhejiang University School of Medicine), settling the index's doubt.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 100,
+ "max_L_source": "Table 1, §4.1 (PubMed: top-100 3-level MeSH labels; L_unit: leaf classification labels, higher-level tree nodes not counted)",
+ "datasets": [
+  {"name": "MIMIC-III (ICD-9 converted to ICD-10, 33-class subset)", "L": 33, "N": 11400, "depth": 3, "avg_labels": 4.01, "avg_tokens": 450.61, "tail_share": "full MIMIC-III: 4,115 of 8,692 ICD-9 codes occur < 6 times (§3.2, citing Yang 2022); subset stats not printed", "setting": "multi-label", "source": "Table 1, §4.1; §3.2"},
+  {"name": "PubMed (top-100 3-level MeSH)", "L": 100, "N": 50000, "depth": 3, "avg_labels": 8.52, "avg_tokens": 122.88, "tail_share": "top-10 labels = 40.2% of label mass, rarest 50 labels = 23.8% (§3.2, Fig. 5)", "setting": "multi-label", "source": "Table 1, §4.1; §3.2"},
+  {"name": "Dermatology (in-house EMR, ICD-10)", "L": 59, "N": 20500, "depth": 3, "avg_tokens": 44.97, "tail_share": null, "setting": "multi-class", "source": "Table 1, §4.1"},
+  {"name": "Gastroenterology (in-house EMR, ICD-10)", "L": 35, "N": 35000, "depth": 3, "avg_tokens": 58.31, "tail_share": null, "setting": "multi-class", "source": "Table 1, §4.1"},
+  {"name": "Inpatient (in-house EMR, ICD-10)", "L": 98, "N": 2600, "depth": 3, "avg_tokens": 69.22, "tail_share": "most diseases have fewer than 30 records (Appendix A)", "setting": "multi-class", "source": "Table 1, §4.1; Appendix A"}
+ ],
+ "metrics": [
+  {"metric": "Macro-F1 (Text2Tree; Finetune 42.22; DBLoss 44.27)", "value": 44.75, "dataset": "MIMIC-III", "source": "Table 2, §4.2"},
+  {"metric": "Micro-F1 (Text2Tree; Finetune 51.65; DBLoss 53.69)", "value": 53.60, "dataset": "MIMIC-III", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (Text2Tree; Finetune 57.17; MixUp 58.29)", "value": 58.70, "dataset": "PubMed", "source": "Table 2, §4.2"},
+  {"metric": "Micro-F1 (Text2Tree; Finetune 65.30; MixUp 65.82)", "value": 66.10, "dataset": "PubMed", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (Text2Tree; Finetune 53.93; SupCon 54.69)", "value": 55.23, "dataset": "Dermatology", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (Text2Tree; Finetune 47.64; HGCLR 48.53)", "value": 48.88, "dataset": "Gastroenterology", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (Text2Tree; Finetune 71.22; SupCon 73.44 best)", "value": 73.01, "dataset": "Inpatient", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (HGCLR)", "value": 41.59, "dataset": "MIMIC-III", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 (HPT)", "value": 41.32, "dataset": "MIMIC-III", "source": "Table 2, §4.2"},
+  {"metric": "Macro-F1 ablation w/o SSL (full 44.75)", "value": 43.63, "dataset": "MIMIC-III", "source": "Table 3, §4.3"},
+  {"metric": "Macro-F1 ablation w/o DML (full 44.75)", "value": 43.64, "dataset": "MIMIC-III", "source": "Table 3, §4.3"},
+  {"metric": "Macro-F1 ablation w/o HLR = SupCon+MixUp (full 44.75)", "value": 43.07, "dataset": "MIMIC-III", "source": "Table 3, §4.3"},
+  {"metric": "Macro-F1 ablation w/o SSL (full 58.70)", "value": 57.15, "dataset": "PubMed", "source": "Table 3, §4.3"},
+  {"metric": "Macro-F1 gain over Finetune (computed)", "value": 2.53, "dataset": "MIMIC-III", "source": "Table 2, §4.2"}
+ ],
+ "complexity": {
+  "train": "BERT-base + lightweight cascade-attention HLR over the code tree (3 levels) + batch-wise similarity-weighted contrastive loss O(N^2) per batch + one mixup pass; gradient through eq. 10 detached (§3.4); no complexity analysis",
+  "inference": "single BERT pass + FC (flat)",
+  "memory": "not reported",
+  "source": "§3.1-3.4"
+ },
+ "loss": {
+  "form": "contrastive (SupCon generalisation with similarity-weighted surrogate positives, eq. 8-9) + similarity-driven mixup (lambda = 0.5(1+Sim), eq. 10) + CE/BCE; L = (1-lambda)L_ce + lambda L_ssl (eq. 11)",
+  "penalty_source": "cosine similarity of hierarchy-aware label representations learned by cascade attention masked by the ICD/MeSH tree (adjacent levels only, Fig. 2); not level, path or hop distance",
+  "tree_distance_in_loss": "no (learned, data-driven similarity biased by the tree; not a function of the tree alone)",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label (MIMIC-III, PubMed) and multi-class (three EMR sets)",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Macro/Micro-F1 (Table 2): Macro-F1 over Finetune +2.53 / +1.53 / +1.30 / +1.24 / +1.79 on MIMIC-III / PubMed / Dermatology / Gastroenterology / Inpatient; best Macro-F1 on 4 of 5 sets; rare-label groups on PubMed (Fig. 4, qualitative): 'the best choice for the rarest labels' with stable gains across frequency groups; no std or run counts"
+ },
+ "quotes": [
+  {"text": "only utilizes internal label hierarchy in training deep learning models", "loc": "Abstract"},
+  {"text": "contains prior knowledge on disease label similarity that can guide data reuse", "loc": "Fig. 1 caption"},
+  {"text": "treats any other sample in a batch as a potentially positive surrogate anchor", "loc": "§3.2"},
+  {"text": "is the best choice for the rarest labels", "loc": "§4.5"}
+ ],
+ "sections": ["8", "8.1", "8.4", "9", "11"],
+ "tables": ["T6", "T8", "T10"],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Cleanest example of a given taxonomy used as a DATA-TRANSFER mechanism for rare labels: hierarchy-aware label embeddings (cascade attention over the ICD/MeSH tree) define a soft label similarity that (a) turns every batch sample into a weighted surrogate positive (SSL = SupCon + extra term, eq. 9) and (b) sets mixup weights (DML). Hierarchy used at training only; flat leaf-level classification with L <= 100 (PubMed top-100 MeSH; three private EMR sets; MIMIC-III 33-class subset). Macro-F1 gains +1.2..+2.5 over finetune; HTC methods (HGCLR, HPT) applied to the same tasks do not beat finetune. Rare-label evidence is qualitative (Fig. 4). No std / run counts reported. Coded R=3 against the index's R=1. Code github.com/jyansir/Text2Tree."
+}

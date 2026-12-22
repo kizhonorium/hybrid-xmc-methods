@@ -1,0 +1,241 @@
+{
+ "key": "prabhu2018parabel",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Each tree recursively splits the label set into two disjoint balanced groups down to leaves of < M=100 labels (§3.1–3.2, pp. 3–4); overlap exists only across the T≤3 ensemble trees grown from different random initialisations (p. 4).",
+  "G": "'efficiently learning a balanced label hierarchy from training data' (Abstract); labels are Bing queries / Wikipedia tags / Amazon items with no external taxonomy used anywhere.",
+  "R": "The tree defines the factorisation of P(y|x) (Theorem 3.1, eq. 11–12) and the training targets z_i of every internal-node classifier (eq. 16–18, pp. 5–6) — a multi-label hierarchical softmax / PLT-type hard constraint, which the rubric codes as 2; the tree is secondarily a speed index (R=1) at inference (§3.5, p. 7).",
+  "W": "No reweighting or propensity term in training; propensity-scored results only in the supplementary (§4, p. 7); the claim that v_l is 'better suited for dealing with tail labels' (p. 3) concerns the similarity representation, not a tail mechanism.",
+  "M": "Text collections: EURLex, WikiLSHTC, Wiki-500K, Amazon-670K/3M, DSA ad-landing pages (Table 1, p. 7)."
+ },
+ "conflict_resolution": "All three index hints give R=1; re-coded to R=2 because the tree fixes the probabilistic factorisation and per-node training targets (PLT/hierarchical-softmax family, rubric R=2), with R=1 as the secondary index role — flagged for the coding pass. max_L: index 7,000,000 (abstract) → text 6,969,674 (Table 1, p. 7). Index axis 'hybrid' not adopted: tree + linear OvA only → hybrid=false (Parabel is the tree half reused by PECOS/XR-Transformer).",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 6969674,
+ "max_L_source": "Table 1, p. 7 (DSA-7M: 6,969,674 labels; abstract rounds to 7 million)",
+ "datasets": [
+  {
+   "name": "EURLex-4K",
+   "L": 3993,
+   "N": 15539,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "DSA-2M (private, Bing)",
+   "L": 2078535,
+   "N": 11966195,
+   "source": "Table 1, p. 7"
+  },
+  {
+   "name": "DSA-7M (private, Bing)",
+   "L": 6969674,
+   "N": 9042996,
+   "source": "Table 1, p. 7"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (Parabel-s-T=3)",
+   "value": 82.25,
+   "dataset": "EURLex-4K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (Parabel-s-T=3)",
+   "value": 57.53,
+   "dataset": "EURLex-4K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (Parabel-s-T=3)",
+   "value": 65.04,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (Parabel-s-T=3)",
+   "value": 32.05,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (Parabel-s-T=3)",
+   "value": 68.52,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (Parabel-s-T=3)",
+   "value": 38.55,
+   "dataset": "Wiki-500K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (Parabel-s-T=3)",
+   "value": 44.9,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (Parabel-s-T=3)",
+   "value": 35.99,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (DiSMEC)",
+   "value": 45.37,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (Parabel-s-T=3)",
+   "value": 47.51,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 (Parabel-s-T=3)",
+   "value": 42.58,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (DiSMEC)",
+   "value": 47.77,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "Training time (h), Parabel-s-T=3 (DiSMEC ≈4955)",
+   "value": 5.39,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "Test time per point (ms), Parabel-s-T=3 (DiSMEC ≈16430)",
+   "value": 1.2,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@1 (Parabel-s-T=3; PfastreXML 28.09)",
+   "value": 32.84,
+   "dataset": "DSA-7M",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "P@5 with PLT random tree instead of learned tree (Parabel 32.05)",
+   "value": 21.73,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "P@5 with HOMER label representation (Parabel 32.05)",
+   "value": 23.99,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Relative ad-recall gain over BM25 (%), live Bing DSA",
+   "value": 420,
+   "dataset": "Bing DSA (live)",
+   "source": "Table 4, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "tree construction O(k D̂ L log L) (§3.4, p. 6); T trees O((L/N + M/k + log L) T N k D̂ log L) (p. 6); 600–900x faster than 1-vs-All (Abstract)",
+  "inference": "O(T P D̂ k log L + T P D̂ M), P beam paths, M=100 leaf labels (§3.5, p. 7); 60–13,000x faster than 1-vs-All (Abstract)",
+  "memory": "worst-case joint model O(L(2^k + 2^M)) (§3.3, p. 5); measured model size 31.43 GB on Amazon-3M, T=3 (Table 2, p. 8)",
+  "source": "§3.3–3.5, pp. 5–7; Table 2, p. 8"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none inside a tree (recursive 2-way disjoint splits to leaves of < M labels); ensemble of T≤3 trees with different random initialisations gives cross-tree overlap only (p. 4)",
+  "similarity_source": "cosine between label representations v_l = normalised mean feature vector of the label's positive training points (eq. 1, p. 3) — 'an efficient proxy for the label confusion matrix'; explicitly contrasted with HOMER's incidence vector ṽ_l (eq. 2) as more robust for tail labels",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "constrained spherical 2-means: cluster sizes differ by at most one (eq. 3, §3.2, p. 4); relaxation to a tunable hyper-parameter only mentioned; leaf size M=100, k=2",
+  "overlap_degree_m": "1 per tree (T=3 across the ensemble)",
+  "build_cost": "O(k D̂ L log L) (§3.4, p. 6) vs O(L^2) for graph cuts on the confusion matrix (p. 4); full retrain on change ('frequently re-trained', §1)",
+  "tail_effect": "no tail metric in the main text (PSP in supplementary); authors argue v_l is more robust for tail labels than HOMER's representation (p. 3); replacing the learned tree by a random (PLT) tree costs up to 10% P@5 and HOMER features up to 8% (Table 3, p. 8); later work (Bonsai, Liu 2021) attributes tail loss to deep balanced binary splits"
+ },
+ "quotes": [
+  {
+   "text": "efficiently learning a balanced label hierarchy from training data",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "Parabel learns a hierarchy over labels rather than data points",
+   "loc": "§2, p. 2"
+  },
+  {
+   "text": "an efficient proxy for the label confusion matrix",
+   "loc": "§3.2, p. 3"
+  },
+  {
+   "text": "the sizes of the two clusters are at most one apart",
+   "loc": "§3.2, p. 4"
+  },
+  {
+   "text": "which also uses k-means to learn its trees albeit by clustering data points",
+   "loc": "§3.2, p. 4 (on LPSR)"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2018,
+ "code_available": true,
+ "notes": "Canonical learned balanced binary label tree (indexer later reused by PECOS/XR-Transformer). Reduces to PLT with independent sigmoids per node (p. 5); generalises multi-class hierarchical softmax (k=M=2). Authors distinguish it from LPSR (clusters data points) and HOMER (incidence-vector representation). Public benchmarks up to Amazon-3M (2,812,281 labels); DSA-7M private."
+}

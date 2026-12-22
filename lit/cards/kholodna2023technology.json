@@ -1,0 +1,38 @@
+{
+ "key": "kholodna2023technology",
+ "is_method": false,
+ "full_text": "unavailable",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "not applicable — grammatical error correction, not classification",
+  "G": "not applicable",
+  "R": "not applicable",
+  "W": "not applicable",
+  "M": "context only: Ukrainian text NLP (transformers on a small annotated parallel corpus), per index:abstract"
+ },
+ "conflict_resolution": "Full text absent from lit/text; card built from index:kholodna2023technology (abstract, description_uk, notes) and facts:r2-add-missing (page range 114-140 read from the journal PDF; journal metadata citation_lastpage=114 is wrong). No taxonomy hints in the index; nothing to reconcile.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [
+  {"name": "Small annotated parallel corpus of Ukrainian texts for GEC (name/size not recorded in index)", "L": null, "N": null, "source": "index:abstract", "depth": null, "tail_share": null}
+ ],
+ "metrics": [],
+ "complexity": null,
+ "quotes": [],
+ "sections": ["1", "1.1", "11"],
+ "tables": [],
+ "year": 2023,
+ "code_available": null,
+ "notes": "Non-method, non-classification: Ukrainian grammatical-error-correction pipeline (transformer sequence tagging vs translation-style approaches on a small annotated parallel corpus). Cited only as supporting context for the state of Ukrainian NLP resources/encoders relevant to classifying tenders by ДК 021:2015 in Ukrainian (§1.1/§11). No role in T4-T13. Original Ukrainian title: «Технологія виправлення граматичних помилок в україномовному текстовому контенті на основі методів машинного навчання». Pages 114-140 per facts:r2-add-missing (27-page PDF). When the text becomes available, record corpus name/size, models and GEC metrics. Same journal (RIC) as bodyanskiy2015multilayer."
+}

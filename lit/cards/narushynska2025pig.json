@@ -1,0 +1,41 @@
+{
+ "key": "narushynska2025pig",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Single global tree-ensemble model over the whole GS1 GPC taxonomy; no label-space partitioning (index:abstract).",
+  "G": "Given external 4-level GS1 Global Product Classification: segment/family/class/brick (index:abstract; facts:r2-ukrainian-deep).",
+  "R": "Taxonomy enters the training criterion as an explicitly level-weighted term: Penalized Information Gain with dynamic weights favouring upper levels to penalise cascading errors (index:abstract) — beyond any factorisation; local per-level/per-node/per-parent baselines are top-down (R=2).",
+  "W": "Dynamic weights depend on node LEVEL, not label frequency; no mechanism for rare bricks described (index:abstract).",
+  "M": "Text product descriptions, BPE + BERT vectorisation (index:abstract)."
+ },
+ "conflict_resolution": "Full text absent from lit/text; all values from index:narushynska2025pig (abstract/notes/max_L_source, which the indexer read from the PDF via pdftotext) and facts:r2-ukrainian-deep (Sect. 5.1, Table 2). Index hint ⟨none, given-taxonomy, 3, none, text⟩ adopted. index:notes codes local baselines as R=1; per the 2026-09-07 codex top-down local schemes are R=2 — noted, main model stays R=3. 'Synthesized dataset' (abstract) = composed from two real sources mapped to GPC (notes), not generated.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 89,
+ "max_L_source": "index:max_L_source — Table 2 of the PDF: 3 segments / 17 families / 44 classes / 89 bricks in both train (28,677) and test (7,201); L_unit: leaves (bricks); all nodes = 153 (own sum); full GPC has 21 segments, >200 families, >5,000 bricks (Sect. 5.1); confirmed by facts:r2-ukrainian-deep",
+ "datasets": [
+  {"name": "GS1 GPC product-description sample (restaurant-supplier list labelled by experts + directionsforme.com; segments Food/Beverages/Tobacco, Cleaning/Hygiene, Tableware, Cutlery)", "L": 89, "N": 28677, "source": "index:max_L_source / index:notes (PDF Table 2, Sect. 5.1); facts:r2-ukrainian-deep: train 28,677 / test 7,201", "depth": "4 levels (segment/family/class/brick)", "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "Brick-level F1: global PIG model / best local baseline / flat XGBoost", "value": "0.72 / 0.66 / 0.44", "dataset": "GPC sample", "source": "index:abstract (PDF results table, number not recorded)"},
+  {"metric": "Per-level F1 of PIG model: segment / family / class / brick", "value": "0.97 / 0.87 / 0.78 / 0.72", "dataset": "GPC sample", "source": "index:notes"}
+ ],
+ "complexity": null,
+ "quotes": [],
+ "sections": ["1.1", "6", "7.3", "8", "8.1", "8.4", "11", "13"],
+ "tables": ["T6", "T8", "T10"],
+ "year": 2025,
+ "code_available": null,
+ "notes": "Closest Ukrainian analogue to CPV/ДК 021:2015 tender classification (Lviv Polytechnic; 4-level product nomenclature GS1 GPC ≈ ДК 021 розділ/група/клас/категорія); facts:r2-ukrainian-deep record zero Ukrainian publications on automatic ДК 021 code assignment. Method: tree ensembles (RF/XGBoost) with level-weighted Penalized Information Gain split criterion; global model vs flat / per-level / per-node / per-parent baselines (Silla-Freitas dichotomy). HTC scale only (89 of >5,000 GPC bricks), no neural classifier, no tail mechanism — argument in §13 for encoders + label-space partitioning at CPV scale. For T8: penalty source = node level; no d_T; no n_l; single-label path; max L 89; text. Sister papers: narushynska2025entropy (same PIG, two real GPC datasets, ~30,000 descriptions) and 10.3390/bdcc8040041 (ordered manual GPC labelling). Results-table number in the PDF not recorded — verify when text becomes available."
+}

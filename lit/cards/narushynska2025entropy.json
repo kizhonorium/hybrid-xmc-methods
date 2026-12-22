@@ -1,0 +1,41 @@
+{
+ "key": "narushynska2025entropy",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "One tree-ensemble model over the whole taxonomy; no label-space partitioning (index:abstract).",
+  "G": "Given external GS1 Global Product Classification, four levels (index:abstract; facts:r2-ukrainian-deep).",
+  "R": "Taxonomy enters the training criterion as a level-weighted entropy term (Penalized Information Gain) in the split rule of RF / gradient boosting — an explicit structure-weighted term beyond factorisation (index:abstract).",
+  "W": "Weights depend on taxonomy level, not label frequency; authors themselves report remaining difficulty on classes with few training samples (index:abstract) — no tail mechanism.",
+  "M": "Text product descriptions (index:abstract)."
+ },
+ "conflict_resolution": "Full text absent from lit/text (MDPI fetch blocked per index:notes); all values from index:narushynska2025entropy (Crossref-deposited abstract paraphrase) and facts:r2-ukrainian-deep (same source). Index hint ⟨none, given-taxonomy, 3, none, text⟩ adopted. Index max_L=null confirmed — number of classes/bricks not in the abstract; do not reuse 89 from narushynska2025pig (different sample). Whether +12.7%/+12.6% are relative or absolute points is not determinable from the abstract.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": null,
+ "datasets": [
+  {"name": "Two real-world GS1 GPC product-description datasets (combined)", "L": null, "N": 30000, "source": "index:abstract / facts:r2-ukrainian-deep (Crossref abstract: 'about 30,000 product descriptions over four hierarchical levels, 80/20 split, 5-fold CV, Bayesian search'); per-dataset sizes and L not printed in abstract", "depth": "4 levels (segment/family/class/brick)", "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "Accuracy gain at the lowest level vs flat classification", "value": "+12.7%", "dataset": "two GPC datasets", "source": "index:abstract; facts:r2-ukrainian-deep (Crossref abstract)"},
+  {"metric": "F1 gain at the lowest level vs flat classification", "value": "+12.6%", "dataset": "two GPC datasets", "source": "index:abstract; facts:r2-ukrainian-deep (Crossref abstract)"}
+ ],
+ "complexity": null,
+ "quotes": [],
+ "sections": ["1.1", "6", "7.3", "8", "8.4", "9", "11", "13"],
+ "tables": ["T6", "T8", "T10"],
+ "year": 2025,
+ "code_available": null,
+ "notes": "Main methodological paper of the Lviv Polytechnic group: level-weighted entropy (PIG) inside the split criterion of RF/gradient boosting so that tree ensembles respect a GIVEN taxonomy during training; evaluated on two real GS1 GPC datasets (~30,000 descriptions, 4 levels). Reported gains: +12.7% accuracy / +12.6% F1 at the deepest level vs flat, largest on imbalanced classes and deep branches (tail × hierarchy signal, but no frequency buckets/PSP). Authors state limits: scaling to very large datasets and classes with few samples — starting point for §13 and the argument for encoders + label-space partitioning at CPV scale. For T8: penalty source = node level; no d_T; no n_l; single-label path; max L unprinted; text. Sister paper narushynska2025pig (synthesised sample, 89 bricks, dynamic weight coefficients) — keep numbers separate. Together the two form the closest Ukrainian analogue to CPV/ДК 021 classification (facts:r2-ukrainian-deep: no Ukrainian paper on automatic ДК 021 code assignment found)."
+}

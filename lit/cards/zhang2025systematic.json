@@ -1,0 +1,28 @@
+{"key": "zhang2025systematic", "is_method": false, "full_text": "full",
+ "P": null, "G": null, "R": null, "W": null, "M": null,
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "огляд — n/a",
+  "G": "n/a; ієрархія міток не є віссю огляду ('hierarchical' лише в назвах прийомів: coarse→fine стратегія, AHR-loss)",
+  "R": "n/a",
+  "W": "n/a; власна вісь: data balancing / loss function (reweighting) / logits adjustment (margin) / bells-and-whistles (pre-training & transfer) / feature enrichment / post hoc",
+  "M": "n/a; охоплення — зображення (+відео, детекція, сегментація); табличні дані лише як контраст у §4; текст/NLP — 0 згадок"},
+ "conflict_resolution": null,
+ "hybrid": false, "hybrid_components": [], "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": false, "partition_pipeline": false,
+ "max_L": null, "max_L_source": null,
+ "datasets": [
+  {"name": "CIFAR-100-LT (IR=100, 50)", "L": 100, "N": null, "source": "Table 3, §6"},
+  {"name": "ImageNet-LT", "L": 1000, "N": null, "source": "Table 3 (Many/Medium/Few/Overall)"},
+  {"name": "Places-LT", "L": 365, "N": null, "source": "Table 3"},
+  {"name": "iNaturalist 2018", "L": null, "N": null, "source": "Table 4 (число класів у прочитаних фрагментах не надруковано)"},
+  {"name": "LVIS (detection)", "L": null, "N": null, "source": "Table 5"}],
+ "metrics": [
+  {"metric": "Overall top-1 accuracy (TCR Loss, ResNet-50, 90 epochs)", "value": 48.0, "dataset": "ImageNet-LT", "source": "Table 3, перший рядок"}],
+ "complexity": null,
+ "quotes": [
+  {"text": "Long-tailed data is a special type of multi-class imbalanced data", "loc": "Abstract"},
+  {"text": "we present a comprehensive survey of latest advances in long-tailed visual learning", "loc": "Abstract"},
+  {"text": "long-tailed learning often handles image data", "loc": "§4"},
+  {"text": "long-tailed data must be class-imbalanced data, but class-imbalanced data is not necessarily long-tailed data", "loc": "§5.2"}],
+ "sections": ["3.3", "4", "9"], "tables": ["T4", "T5"], "year": 2025, "code_available": null,
+ "notes": "Для T4/T5: таксономія — 8 категорій у 4 модулях (Fig. 1): data balancing | neural architecture, feature enrichment, logits adjustment, loss function, bells and whistles | network optimization | post hoc processing. Джерел: 226 пронумерованих в arXiv v1 (Crossref для TNNLS-версії — 192); найпізніший рік 2024 (37 посилань; 2023 — 53). Згадки: XMC/extreme classification — 0; multi-label — 3 (принагідно: [197] multi-label imbalance DL, ref [100] long-tailed multi-label visual recognition); hierarchy — лише як назва прийому, не вісь; text/NLP — 0 (текстові ознаки CLIP/T2I для feature enrichment); модальність — зображення/відео. Порівняння з іншими оглядами §2.2: [30]=zhang2023deep (3 категорії), [31], [32]. §4 LTL vs imbalance learning: табличні дані vs зображення (потрібне представлення). §5.2 три критерії довгого хвоста: багато хвостових класів; експоненційний спад голова→хвіст з пологим хвостом; сукупний вплив хвоста значний (≈60% або 20% голови); зіставлення з Pareto (DPIV survival function) на iNaturalist, LVIS. §7 напрями: federated, OOD detection, active learning, class-incremental, adversarial robustness, застосування. Читано arXiv v1 (2024-08-01), не фінальну TNNLS-версію."}

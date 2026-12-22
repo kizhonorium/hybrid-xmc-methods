@@ -1,0 +1,181 @@
+{
+ "key": "chan2026whenlabels",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Single softmax over all N hierarchy nodes (N ≤ 1011), aggregated by a reachability matrix (§3.1, p. 4; Appendix A.2, p. 12); no candidate narrowing.",
+  "G": "'HACE requires a known class hierarchy' (§6, p. 10); dataset taxonomies of CIFAR-100, FGVC Aircraft, NABirds (Table 1, p. 6; Appendix A.3).",
+  "R": "Primary R=3: ancestral label smoothing builds a structure-weighted soft target p*(b_j) += d(1−d)^j p̃(c) along the leaf-to-root path (eq. 4, §3.2, p. 5) — the structured-soft-target family the rubric codes as 3; it is the component that supplies gradient at internal nodes. Secondary R=2: prediction aggregation q* = R q̂ (eq. 2, 7) hard-wires path consistency q*(parent) ≥ q*(child) into the predictive parametrisation (Appendix A.2, p. 12).",
+  "W": "No reweighting/propensity; NABirds (~43 train images per leaf) used without any tail mechanism.",
+  "M": "Image classification: CIFAR-100, FGVC Aircraft, NABirds; six vision architectures end-to-end and linear probing on frozen DINOv2-Large (§4, p. 6)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed; aggregation coded as a secondary R=2 element. max_L: index 555 = Table 1, p. 6 (leaves); output layer spans 1,011 nodes (all-nodes unit). Index note 'FGVC-Aircraft: 201 nodes' agrees with Table 1 (102 leaves / 201 nodes).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 555,
+ "max_L_source": "Table 1, p. 6 (NABirds: 555 leaf classes, 1,011 total nodes, depth 3–4; FGVC: 102 leaves / 201 nodes; CIFAR-100: 100 / 120). L_unit: leaves; HACE output layer = all nodes (1,011).",
+ "datasets": [
+  {
+   "name": "CIFAR-100",
+   "L": 100,
+   "N": 50000,
+   "source": "Table 1, p. 6 (120 total nodes)",
+   "depth": 2
+  },
+  {
+   "name": "FGVC Aircraft",
+   "L": 102,
+   "N": 6800,
+   "source": "Table 1, p. 6 (201 total nodes)",
+   "depth": 3
+  },
+  {
+   "name": "NABirds",
+   "L": 555,
+   "N": 23929,
+   "source": "Table 1, p. 6 (1,011 total nodes; depth 3 or 4)",
+   "depth": 4
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 (%) end-to-end HACE, ResNet-50 (SCE 69.88)",
+   "value": 80.62,
+   "dataset": "FGVC Aircraft",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "Top-1 (%) end-to-end HACE, ResNet-50 (SCE 59.07)",
+   "value": 67.9,
+   "dataset": "NABirds",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "Top-1 (%) end-to-end HACE, ConvNeXt-T (SCE 30.35)",
+   "value": 50.74,
+   "dataset": "NABirds",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "Top-1 (%) end-to-end HACE, ResNet-34 (SCE 71.01; one of 3 losses)",
+   "value": 69.44,
+   "dataset": "NABirds",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "Mean top-1 gain (%) HACE over SCE end-to-end, 15/18 wins, max decrease 1.57",
+   "value": 4.66,
+   "dataset": "CIFAR-100 + FGVC + NABirds × 6 architectures",
+   "source": "§5.1, p. 7"
+  },
+  {
+   "metric": "Mean family-level per-class accuracy gain (%) HACE vs SCE, ResNet-50 (59/70 families)",
+   "value": 7.21,
+   "dataset": "FGVC Aircraft",
+   "source": "§5.1.2, p. 8"
+  },
+  {
+   "metric": "Top-1 (%) HACE + label smoothing, ResNet-50 (HACE 67.90; SCE+LS 71.47; Soft label β=10 70.41; HXE α=0.5 69.57)",
+   "value": 73.15,
+   "dataset": "NABirds (end-to-end)",
+   "source": "Table 4, p. 9"
+  },
+  {
+   "metric": "Top-1 (%) linear probing DINOv2-L, HACE (SCE 83.50; HXE α=0.2 79.09; Soft label β=30 83.50)",
+   "value": 84.96,
+   "dataset": "NABirds",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Top-1 (%) linear probing DINOv2-L, HACE (SCE 53.91; HXE α=0.2 49.81)",
+   "value": 58.97,
+   "dataset": "FGVC Aircraft",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Top-1 (%) linear probing DINOv2-L, HACE (SCE 96.62)",
+   "value": 96.9,
+   "dataset": "CIFAR-100",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Mean top-1 gain (%) HACE over next-best non-HACE baseline, linear probing",
+   "value": 2.18,
+   "dataset": "3 datasets",
+   "source": "§5.2, p. 9"
+  },
+  {
+   "metric": "Mean top-1 gain (%) HACE over SCE per (dataset × d), linear probing, 17/18 wins",
+   "value": 1.59,
+   "dataset": "3 datasets × d∈{0.2,0.5,0.7}",
+   "source": "§5.2.1, p. 9"
+  }
+ ],
+ "complexity": {
+  "train": "not analysed; aggregation is one dense N×N Boolean matrix–vector product per example (Appendix A.2, p. 12), N ≤ 1,011",
+  "inference": "not analysed; leaf-level argmax (§4.4, p. 6)",
+  "memory": "dense reachability matrix R ∈ {0,1}^{N×N} 'fits comfortably in memory' at these scales (Appendix A.2, p. 12) — O(N²)",
+  "source": "Appendix A.2, p. 12"
+ },
+ "hier_loss": {
+  "penalty_source": "both sides of CE over all N nodes: predicted mass aggregated up the tree q*=R·softmax(z) (eq. 2, 7) and soft target spread along the ancestral path with geometric decay d(1−d)^j (eq. 4, p. 5), optionally after standard label smoothing ε (eq. 3)",
+  "uses_tree_distance_in_loss": false,
+  "uses_label_frequency": false,
+  "label_setting": "single-label, leaf-only supervision",
+  "max_L": 555,
+  "in_partition_pipeline": false,
+  "modality": "image",
+  "gain_metric": "top-1 accuracy over leaf predictions (§4.4, p. 6) and family/manufacturer-level per-class accuracy (§5.1.2, p. 8); NO mistake-severity / hierarchical-distance metric reported"
+ },
+ "quotes": [
+  {
+   "text": "The classification objective itself has received far less attention",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "the decay is geometric with depth rather than LCA-based",
+   "loc": "§2, p. 3"
+  },
+  {
+   "text": "neither is sufficient on its own in the leaf-only supervision regime",
+   "loc": "§3, p. 4"
+  },
+  {
+   "text": "gains that grow with the depth and irregularity of the class hierarchy",
+   "loc": "§6, p. 9"
+  },
+  {
+   "text": "HACE requires a known class hierarchy, which may not always be available",
+   "loc": "§6, p. 10"
+  }
+ ],
+ "sections": [
+  "7.4",
+  "7.6",
+  "8",
+  "8.4",
+  "8.6",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T12"
+ ],
+ "year": 2026,
+ "code_available": false,
+ "notes": "Newest (May 2026) member of the HXE / structured-soft-label line; drop-in CE replacement modifying both prediction (subtree aggregation via reachability matrix) and target (ancestral geometric smoothing along the leaf-to-root path). No numeric tree distance between classes — decay depends only on depth on the true class's own ancestral path (authors contrast with LCA-based soft labels). Not a partition pipeline; single-label; no tail mechanism. Evaluated ONLY by top-1 (and family-level accuracy), not by mistake severity — T8 gain metric differs from the Bertinetto/garg/liang line. Direct same-condition comparison with HXE (α=0.2/0.5) and LCA soft labels (β=10/30): both underperform, HXE below SCE in linear probing (Table 5, p. 9). Caveats: 'best across dilution values and LR pairings' compares max over 6 HACE configs vs 4 SCE configs; several baseline runs collapsed (ConvNeXt-T soft label/HXE ≈1%, Table 4; three SCE runs near-zero on FGVC, §5.1.1); ViT-B/16 severely under-trained end-to-end. Hierarchies shallow (depth ≤ 4). Depth unit: levels below root, root excluded (Table 1 caption). No code link in the text."
+}

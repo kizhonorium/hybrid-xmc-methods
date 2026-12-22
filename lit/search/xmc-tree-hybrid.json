@@ -1,0 +1,1569 @@
+[
+  {
+    "pdf_url": "http://manikvarma.org/pubs/prabhu18b.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 7000000,
+    "max_L_source": "abstract",
+    "notes": "Crossref title field is truncated to 'Parabel'; full title taken from the pdf page name and from Crossref's event record. No arXiv version. max_L=7M refers to the Bing dynamic-search-advertising task in the abstract; public benchmarks in the paper go to Amazon-3M (not verified here).",
+    "key": "prabhu2018parabel",
+    "type": "inproceedings",
+    "title": "Parabel: Partitioned Label Trees for Extreme Classification with Application to Dynamic Search Advertising",
+    "authors": [
+      "Prabhu, Yashoteja",
+      "Kag, Anil",
+      "Harsola, Shrutendra",
+      "Agrawal, Rahul",
+      "Varma, Manik"
+    ],
+    "year": 2018,
+    "venue": "WWW 2018 (Proceedings of the 2018 World Wide Web Conference), pp. 993-1002",
+    "arxiv_id": null,
+    "doi": "10.1145/3178876.3185998",
+    "url": "https://doi.org/10.1145/3178876.3185998",
+    "verified_how": "crossref",
+    "abstract": "Parabel learns a balanced binary label hierarchy by recursive 2-means partitioning of label representations, trains one-vs-all linear classifiers only at the leaves on small data subsets, and predicts by beam-searching the tree in logarithmic time. It matched DiSMEC/PPDSparse accuracy while being orders of magnitude faster and scaled to 7 million labels for dynamic search advertising.",
+    "description_uk": "Parabel будує збалансоване бінарне дерево міток рекурсивним 2-means-розбиттям, а OvA-класифікатори навчає лише в листках на підвибірках даних; передбачення — променевий пошук по дереву за логарифмічний час. Це канонічна модель покоління «дерево + лінійні класифікатори», від якої відштовхуються майже всі гібридні архітектури (PECOS, X-Transformer, AttentionXML). Ключова для огляду як базовий приклад P=disjoint, G=learned, R=1 і як еталон швидкості.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/1904.08249",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 3000000,
+    "max_L_source": "abstract",
+    "notes": "arXiv 1904.08249 (2019) titled 'Bonsai -- Diverse and Shallow Trees for Extreme Multi-label Classification'; the journal version (Machine Learning, Springer, 2020, vol.109 no.11) is the venue of record — both verified (arxiv-api + crossref).",
+    "key": "khandagale2020bonsai",
+    "type": "article",
+    "title": "Bonsai: diverse and shallow trees for extreme multi-label classification",
+    "authors": [
+      "Khandagale, Sujay",
+      "Xiao, Han",
+      "Babbar, Rohit"
+    ],
+    "year": 2020,
+    "venue": "Machine Learning, 109(11), pp. 2099-2119",
+    "arxiv_id": "1904.08249",
+    "doi": "10.1007/s10994-020-05888-2",
+    "url": "https://doi.org/10.1007/s10994-020-05888-2",
+    "verified_how": "crossref",
+    "abstract": "Bonsai generalises Parabel by partitioning labels in one of three representation spaces (input, output/co-occurrence, or joint) with unconstrained k-means, producing shallow, wide and diverse trees instead of deep balanced binary ones. On Amazon-3M it beat a one-vs-rest baseline while training about 200x faster.",
+    "description_uk": "Bonsai послаблює обмеження Parabel: розбиття міток робиться k-means без вимоги збалансованості, у просторі вхідних ознак, ко-оказійному або спільному, що дає мілкі широкі дерева. Показано, що мілка структура покращує якість на хвостових мітках порівняно з глибокими бінарними деревами. Важлива для секції про схеми розбиття (8.3) як аргумент, що глибина/ширина дерева та простір представлення міток — самостійні проєктні осі.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8.3,
+      9
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/1811.01727",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 3000000,
+    "max_L_source": "abstract",
+    "notes": "Venue confirmed on papers.nips.cc index (2019) and arXiv comment 'Accepted by NeurIPS 2019'. Abstract says 'around 3 million labels'.",
+    "key": "you2019attentionxml",
+    "type": "inproceedings",
+    "title": "AttentionXML: Label Tree-based Attention-Aware Deep Model for High-Performance Extreme Multi-Label Text Classification",
+    "authors": [
+      "You, Ronghui",
+      "Zhang, Zihan",
+      "Wang, Ziye",
+      "Dai, Suyang",
+      "Mamitsuka, Hiroshi",
+      "Zhu, Shanfeng"
+    ],
+    "year": 2019,
+    "venue": "NeurIPS 2019 (Advances in Neural Information Processing Systems 32)",
+    "arxiv_id": "1811.01727",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper/2019/hash/9e6a921fbc428b5638b3986e365d4f21-Abstract.html",
+    "verified_how": "publisher-page",
+    "abstract": "AttentionXML combines a BiLSTM encoder with per-label attention over raw token sequences and a shallow, wide probabilistic label tree; a separate model is trained level by level so that deep features are re-learned at each tree resolution. It was the first deep model to handle Amazon-3M (around 3 million labels) and outperformed eight baselines on six benchmarks.",
+    "description_uk": "AttentionXML — перший глибокий гібрид «PLT + нейронний енкодер»: BiLSTM з поміткоспецифічною увагою навчається окремо на кожному рівні мілкого широкого дерева міток. Саме ця робота задала шаблон «дерево як індекс, енкодер як представлення», який далі розвинули X-Transformer, LightXML, CascadeXML. Для огляду це вузлова точка переходу від лінійних деревних моделей до глибоких гібридів (секції 5, 7.4).",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.4,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2010.05878",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 2800000,
+    "max_L_source": "abstract",
+    "notes": "JMLR volume/number/pages read from jmlr.org/papers/v23 index ('(98):1-32, 2022'); JMLR papers carry no DOI. XR-Linear has no separate paper — it is the linear instantiation described in this framework paper and applied in chang2021productsearch; cite PECOS for XR-Linear. A KDD 2022 hands-on tutorial with the same title exists (DOI 10.1145/3534678.3542629) — do not confuse.",
+    "key": "yu2022pecos",
+    "type": "article",
+    "title": "PECOS: Prediction for Enormous and Correlated Output Spaces",
+    "authors": [
+      "Yu, Hsiang-Fu",
+      "Zhong, Kai",
+      "Zhang, Jiong",
+      "Chang, Wei-Cheng",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2022,
+    "venue": "Journal of Machine Learning Research, 23(98), pp. 1-32",
+    "arxiv_id": "2010.05878",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v23/21-0085.html",
+    "verified_how": "publisher-page",
+    "abstract": "PECOS is a three-stage framework — semantic label indexing, matching to index clusters, then ranking within retrieved clusters — that unifies tree-based linear models (XR-Linear) and transformer-based models under one recursive indexing scheme. It reports sub-millisecond inference on a dataset with 2.8 million labels.",
+    "description_uk": "PECOS формалізує гібридну архітектуру як трійку «семантичний індекс міток → зіставлення (matcher) → ранжування (ranker)», у яку вкладаються і рекурсивна лінійна модель XR-Linear, і трансформерні XR-Transformer/X-Transformer. Це фактично готовий каркас для нашої таксономії ⟨P,G,R⟩: індекс задає P і G, а роль індексу в навчанні — R=1. Для дисертації важливий як стандартний інструмент (бібліотека pecos) і як формальне визначення задачі XMR.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      3,
+      5,
+      6,
+      7.3,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/1905.02331",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 500000,
+    "max_L_source": "abstract",
+    "notes": "arXiv comment: 'KDD 2020 Applied Data Track'. Abstract gives 'around 0.5 million labels' (Wiki-500K).",
+    "key": "chang2020xtransformer",
+    "type": "inproceedings",
+    "title": "Taming Pretrained Transformers for Extreme Multi-label Text Classification",
+    "authors": [
+      "Chang, Wei-Cheng",
+      "Yu, Hsiang-Fu",
+      "Zhong, Kai",
+      "Yang, Yiming",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2020,
+    "venue": "KDD 2020 (Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining), pp. 3163-3171",
+    "arxiv_id": "1905.02331",
+    "doi": "10.1145/3394486.3403368",
+    "url": "https://doi.org/10.1145/3394486.3403368",
+    "verified_how": "crossref",
+    "abstract": "X-Transformer fine-tunes a pretrained transformer only on a coarse task of matching inputs to semantic label clusters, then trains a linear ranker over the shortlisted labels. This sidesteps the intractable output layer and reached 77% P@1 on a Wikipedia dataset with about 0.5 million labels.",
+    "description_uk": "X-Transformer розв'язує проблему неможливості дообучати трансформер з вихідним шаром на 10^5–10^6 міток: енкодер навчається лише на «грубій» задачі зіставлення з кластерами міток, а фінальний ранжувальник лінійний. Це перший гібрид «розбиття + трансформер», що стало основою PECOS. У огляді — ключовий приклад ролі структури як індексу швидкості (R=1) для важких енкодерів.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.4
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2110.00685",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 3000000,
+    "max_L_source": "abstract",
+    "notes": "Venue confirmed via papers.nips.cc 2021 index and OpenReview (NeurIPS 2021 submission gjBz22V93a). R=3 is my reading of 'multi-resolution' training; the paper does not use taxonomy vocabulary.",
+    "key": "zhang2021xrtransformer",
+    "type": "inproceedings",
+    "title": "Fast Multi-Resolution Transformer Fine-tuning for Extreme Multi-label Text Classification",
+    "authors": [
+      "Zhang, Jiong",
+      "Chang, Wei-Cheng",
+      "Yu, Hsiang-Fu",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2021,
+    "venue": "NeurIPS 2021 (Advances in Neural Information Processing Systems 34)",
+    "arxiv_id": "2110.00685",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2021/hash/3bbca1d243b01b47c2bf42b29a8b265c-Abstract.html",
+    "verified_how": "publisher-page",
+    "abstract": "XR-Transformer recursively fine-tunes one transformer on a sequence of increasingly fine label resolutions defined by a hierarchical label tree, using the coarser levels as easier tasks that bootstrap the finer ones. On Amazon-3M it is 20x faster than X-Transformer and more accurate.",
+    "description_uk": "XR-Transformer робить дерево міток не лише індексом, а й навчальною програмою (curriculum): один трансформер дообучається послідовно на рівнях ієрархії від грубого до тонкого. Це зсуває роль структури від R=1 до R=3 (ієрархічні рівні входять у втрати). Для огляду важливий як зразок мульти-роздільного навчання й найпоширеніший сильний бейзлайн 2021–2024.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.4,
+      8.2,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2101.03305",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 670000,
+    "max_L_source": "abstract",
+    "notes": "",
+    "key": "jiang2021lightxml",
+    "type": "inproceedings",
+    "title": "LightXML: Transformer with Dynamic Negative Sampling for High-Performance Extreme Multi-label Text Classification",
+    "authors": [
+      "Jiang, Ting",
+      "Wang, Deqing",
+      "Sun, Leilei",
+      "Yang, Huayi",
+      "Zhao, Zhengyang",
+      "Zhuang, Fuzhen"
+    ],
+    "year": 2021,
+    "venue": "AAAI 2021 (Proceedings of the AAAI Conference on Artificial Intelligence, 35(9)), pp. 7987-7994",
+    "arxiv_id": "2101.03305",
+    "doi": "10.1609/aaai.v35i9.16974",
+    "url": "https://doi.org/10.1609/aaai.v35i9.16974",
+    "verified_how": "crossref",
+    "abstract": "LightXML trains a transformer end-to-end with a label-cluster recall head and a label ranking head that share the encoder, sampling hard negative labels dynamically from the recall head during training. It removes the ensembles and static negative sampling of AttentionXML/X-Transformer and shrinks model size by up to 72% on Amazon-670K.",
+    "description_uk": "LightXML об'єднує «грубий» кластерний і «тонкий» міткоспецифічний класифікатори в одну мережу з динамічним семплюванням негативів, що робить гібрид «розбиття + трансформер» наскрізно навчальним. Показує, що двох рівнів ієрархії достатньо для 670K міток при значній економії пам'яті. Для огляду — точка відліку компромісу «глибина дерева ↔ розмір моделі».",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.4
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2211.00640",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 3000000,
+    "max_L_source": "abstract",
+    "notes": "Venue from papers.nips.cc 2022 index. OpenAlex also lists a proceedings DOI 10.52202/068431-0151 (Curran) for this paper; left null because I could not confirm it on a publisher page.",
+    "key": "kharbanda2022cascadexml",
+    "type": "inproceedings",
+    "title": "CascadeXML: Rethinking Transformers for End-to-end Multi-resolution Training in Extreme Multi-label Classification",
+    "authors": [
+      "Kharbanda, Siddhant",
+      "Banerjee, Atmadeep",
+      "Schultheis, Erik",
+      "Babbar, Rohit"
+    ],
+    "year": 2022,
+    "venue": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35)",
+    "arxiv_id": "2211.00640",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2022/hash/0e0157ce5ea15831072be4744cbd5334-Abstract-Conference.html",
+    "verified_how": "publisher-page",
+    "abstract": "CascadeXML attaches the successive levels of a label tree to successive transformer layers, so that coarse-resolution labels are predicted from earlier layers and fine ones from later layers, all trained end-to-end in one pass. It keeps a separate representation per resolution (as AttentionXML did) without multiple models and beats XR-Transformer and LightXML on benchmarks up to 3 million labels.",
+    "description_uk": "CascadeXML прив'язує рівні дерева міток до шарів трансформера: грубі кластери передбачаються з ранніх шарів, тонкі — з пізніх, усе в одному наскрізному проході. Це найяскравіший приклад, коли ієрархія міток буквально визначає архітектуру енкодера (R=3, окреме представлення на кожен рівень). Для огляду — аргумент, що мульти-роздільність можна отримати без ансамблів і без окремих моделей на рівень.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.4,
+      8.2,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2109.07319",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v1 is from 2021; the SIGIR 2023 version is the venue of record. Abstract says 'millions of labels' without a figure.",
+    "key": "kharbanda2023inceptionxml",
+    "type": "inproceedings",
+    "title": "InceptionXML: A Lightweight Framework with Synchronized Negative Sampling for Short Text Extreme Classification",
+    "authors": [
+      "Kharbanda, Siddhant",
+      "Banerjee, Atmadeep",
+      "Gupta, Devaansh",
+      "Palrecha, Akash",
+      "Babbar, Rohit"
+    ],
+    "year": 2023,
+    "venue": "SIGIR 2023 (Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval), pp. 760-769",
+    "arxiv_id": "2109.07319",
+    "doi": "10.1145/3539618.3591699",
+    "url": "https://doi.org/10.1145/3539618.3591699",
+    "verified_how": "crossref",
+    "abstract": "InceptionXML is a light convolutional encoder for short-text XMC that convolves along the embedding dimension to be robust to missing word order, paired with SyncXML, a pipeline that synchronises the label shortlister (meta-classifier over clusters) and the extreme classifier during training. It matches transformer baselines using about 2% of their FLOPs.",
+    "description_uk": "InceptionXML показує, що для коротких текстів (запити, назви товарів) гібрид «кластерний шортлістер + екстремальний класифікатор» працює й з легким згортковим енкодером, якщо синхронізувати навчання обох компонентів (SyncXML). Робота корисна для огляду як приклад, що вибір енкодера і механізм розбиття — ортогональні рішення, і як дешевший бейзлайн для тендерних заголовків.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.4
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2210.08410",
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment: 'NeurIPS 2022 camera-ready'. R coded 3 because the index assignment enters the training objective; could be argued as R=1 with a learned index — flag for the coding pass. Abstract says 'millions of labels' only.",
+    "key": "gupta2022elias",
+    "type": "inproceedings",
+    "title": "ELIAS: End-to-End Learning to Index and Search in Large Output Spaces",
+    "authors": [
+      "Gupta, Nilesh",
+      "Chen, Patrick H.",
+      "Yu, Hsiang-Fu",
+      "Hsieh, Cho-Jui",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2022,
+    "venue": "NeurIPS 2022 (Advances in Neural Information Processing Systems 35)",
+    "arxiv_id": "2210.08410",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2022/hash/7d4f98f916494121aca3da02e36a4d18-Abstract-Conference.html",
+    "verified_how": "publisher-page",
+    "abstract": "ELIAS replaces the fixed, clustering-initialised label tree of partition-based XMC with a learnable index: cluster-to-label assignments are relaxed to a sparse learnable matrix and trained jointly with the encoder and classifiers, so labels may belong to several clusters. It improves P@1 by up to 2.5% and R@100 by up to 4% over fixed-index methods on million-label benchmarks.",
+    "description_uk": "ELIAS робить сам індекс (розбиття міток) параметром моделі: призначення «кластер→мітка» стає розрідженою навчальною матрицею, а мітки можуть входити в кілька кластерів. Це прямий представник категорії P=learned-index/overlapping і G=learned у нашій таксономії, і відповідь на питання «чи має структура бути фіксованою до навчання». Для дисертації — ключова робота про навчання структури наскрізно.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      6,
+      7.3,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2108.00368",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 1300000,
+    "max_L_source": "abstract",
+    "notes": "arXiv journal_ref field: 'Web Search and Data Mining 2021' with the same DOI.",
+    "key": "mittal2021decaf",
+    "type": "inproceedings",
+    "title": "DECAF: Deep Extreme Classification with Label Features",
+    "authors": [
+      "Mittal, Anshul",
+      "Dahiya, Kunal",
+      "Agrawal, Sheshansh",
+      "Saini, Deepak",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2021,
+    "venue": "WSDM 2021 (Proceedings of the 14th ACM International Conference on Web Search and Data Mining), pp. 49-57",
+    "arxiv_id": "2108.00368",
+    "doi": "10.1145/3437963.3441807",
+    "url": "https://doi.org/10.1145/3437963.3441807",
+    "verified_how": "crossref",
+    "abstract": "DECAF builds each label's classifier from the label's own textual features plus a learned refinement vector, and uses a shallow label tree (shortlister over balanced clusters) to keep training and inference at million-label scale. It improves accuracy by 2-6% on product-to-product datasets such as LF-AmazonTitles-1.3M and is up to 22x faster at inference than prior deep methods.",
+    "description_uk": "DECAF відкриває лінію «ознаки міток + дерево»: класифікатор кожної мітки ініціалізується з тексту самої мітки (що дає сигнал для хвостових міток без прикладів), а мілке дерево-шортлістер забезпечує масштаб. Це зразок W=label-features у поєднанні з P=disjoint, R=1. Для нашої задачі (назви CPV-кодів як текст) саме такий механізм переносу знань у хвіст є прямо релевантним.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.5,
+      9
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2108.00261",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Abstract says 'scale of millions of labels' without a number. arXiv journal_ref: 'The Web Conference 2021'.",
+    "key": "mittal2021eclare",
+    "type": "inproceedings",
+    "title": "ECLARE: Extreme Classification with Label Graph Correlations",
+    "authors": [
+      "Mittal, Anshul",
+      "Sachdeva, Noveen",
+      "Agrawal, Sheshansh",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2021,
+    "venue": "WWW 2021 (Proceedings of the Web Conference 2021), pp. 3721-3732",
+    "arxiv_id": "2108.00261",
+    "doi": "10.1145/3442381.3449815",
+    "url": "https://doi.org/10.1145/3442381.3449815",
+    "verified_how": "crossref",
+    "abstract": "ECLARE extends DECAF by propagating information over a label-label correlation graph (built from co-occurrence) with a graph convolution, so that rare labels borrow parameters from correlated labels, while retaining the frugal tree-based shortlisting for scale. It gains 2-14% accuracy on public and Bing related-products datasets.",
+    "description_uk": "ECLARE додає до архітектури DECAF граф кореляцій між мітками, по якому згорткою передається інформація від частих міток до рідкісних. Це приклад, коли «імпліцитна ієрархія» (граф ко-окурентності) замінює або доповнює явну таксономію — важливо для секції 8.5. Для CPV-кодів такий граф можна будувати з спільної появи кодів у тендерах.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.5,
+      8.5,
+      9
+    ]
+  },
+  {
+    "pdf_url": "http://manikvarma.org/pubs/saini21.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 50000000,
+    "max_L_source": "abstract",
+    "notes": "No arXiv version found. Abstract (OpenAlex) states '50M labels and 97M training documents'. P coded 'disjoint' on the assumption that GalaXC uses a shortlister as in DECAF — not verified from the abstract; recheck in full text.",
+    "key": "saini2021galaxc",
+    "type": "inproceedings",
+    "title": "GalaXC: Graph Neural Networks with Labelwise Attention for Extreme Classification",
+    "authors": [
+      "Saini, Deepak",
+      "Jain, Arnav Kumar",
+      "Dave, Kushal",
+      "Jiao, Jian",
+      "Singh, Amit",
+      "Zhang, Ruofei",
+      "Varma, Manik"
+    ],
+    "year": 2021,
+    "venue": "WWW 2021 (Proceedings of the Web Conference 2021), pp. 3733-3744",
+    "arxiv_id": null,
+    "doi": "10.1145/3442381.3449937",
+    "url": "https://doi.org/10.1145/3442381.3449937",
+    "verified_how": "crossref",
+    "abstract": "GalaXC treats documents and labels as nodes of one joint graph and learns representations by graph convolution over it, adding a labelwise attention head to fuse multi-hop neighbourhood embeddings with high-capacity per-label classifiers. It trained on 50M labels and 97M documents in under 100 hours on four GPUs and was up to 18% more accurate than prior deep extreme classifiers.",
+    "description_uk": "GalaXC розглядає документи та мітки як вершини спільного графа і навчає представлення графовою згорткою з поміткоспецифічною увагою, поєднуючи їх з класифікаторами великої ємності. Це приклад, коли структура над мітками — не дерево, а граф, виведений із даних (G=learned, імпліцитна ієрархія). Для огляду важлива масштабом (50M міток) і як альтернатива деревному розбиттю.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.5,
+      8.5
+    ]
+  },
+  {
+    "pdf_url": "http://proceedings.mlr.press/v139/dahiya21a/dahiya21a.pdf",
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 100000000,
+    "max_L_source": "abstract",
+    "notes": "Author 'Gururaj K' listed on PMLR as 'Gururaj K'; rendered 'K, Gururaj' following Crossref's form for the same author in NGAME. P coding is tentative: the shortlist comes from ANNS over embeddings, not a label tree.",
+    "key": "dahiya2021siamesexml",
+    "type": "inproceedings",
+    "title": "SiameseXML: Siamese Networks meet Extreme Classifiers with 100M Labels",
+    "authors": [
+      "Dahiya, Kunal",
+      "Agarwal, Ananye",
+      "Saini, Deepak",
+      "K, Gururaj",
+      "Jiao, Jian",
+      "Singh, Amit",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2021,
+    "venue": "ICML 2021 (Proceedings of the 38th International Conference on Machine Learning, PMLR 139), pp. 2330-2340",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v139/dahiya21a.html",
+    "verified_how": "publisher-page",
+    "abstract": "SiameseXML derives, from a probabilistic model, a modular two-stage recipe: a Siamese encoder embeds documents and label texts into a shared space (giving a shortlist by nearest neighbours), and high-capacity per-label extreme classifiers re-rank the shortlist. The pipeline scales to 100 million labels and improves accuracy 2-13% on benchmarks and in Bing A/B tests.",
+    "description_uk": "SiameseXML обґрунтовує двоетапну схему «сіамський енкодер над ознаками міток → шортліст через ANN-пошук → класифікатори великої ємності», яка стала стандартом для лінійки NGAME/DEXA/Renee. Тут роль розбиття виконує не дерево, а вбудовування + пошук найближчих сусідів, тобто P=none або learned-index залежно від реалізації ANNS. Для огляду — межа між «деревними» і «двоенкодерними» гібридами.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.5,
+      7.6,
+      9
+    ]
+  },
+  {
+    "pdf_url": null,
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Title on the MLSys page is set in caps ('Renee: END-TO-END TRAINING OF EXTREME CLASSIFICATION MODELS'); normalised casing here. No arXiv or DOI found (Crossref/arXiv searches negative). Abstract says label sets 'potentially in hundreds of millions' — no concrete max_L. W=label-features is an assumption from the Microsoft XC lineage, not from the abstract.",
+    "key": "jain2023renee",
+    "type": "inproceedings",
+    "title": "Renee: End-to-end training of extreme classification models",
+    "authors": [
+      "Jain, Vidit",
+      "Prakash, Jatin",
+      "Saini, Deepak",
+      "Jiao, Jian",
+      "Ramjee, Ramachandran",
+      "Varma, Manik"
+    ],
+    "year": 2023,
+    "venue": "MLSys 2023 (Proceedings of Machine Learning and Systems 5)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlsys.org/paper_files/paper/2023/hash/c62748872b8c4c49799fc0fa0878515f-Abstract-mlsys2023.html",
+    "verified_how": "publisher-page",
+    "abstract": "Renee argues that, contrary to the modular-training consensus, an encoder plus a full one-vs-all classifier can be trained end-to-end at extreme scale if systems bottlenecks are removed; it introduces optimisations that speed training by over an order of magnitude and reaches state-of-the-art accuracy on standard XC benchmarks.",
+    "description_uk": "Renee — контраргумент до всієї деревно-гібридної лінії: показано, що з системними оптимізаціями (пам'ять, розріджені градієнти) наскрізне навчання енкодера з повним OvA-шаром можливе й дає найкращу точність. Для огляду це важлива «нульова» точка таксономії (P=none, R=0), яка змушує обґрунтовувати, коли розбиття міток справді потрібне. Обмеження — вимоги до GPU-пам'яті.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.1,
+      7.3,
+      7.8
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2207.04452",
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "19 authors verified via Crossref. Abstract has no concrete label count. P/R coding reflects that clustering is over instances for batching, not a label index.",
+    "key": "dahiya2023ngame",
+    "type": "inproceedings",
+    "title": "NGAME: Negative Mining-aware Mini-batching for Extreme Classification",
+    "authors": [
+      "Dahiya, Kunal",
+      "Gupta, Nilesh",
+      "Saini, Deepak",
+      "Soni, Akshay",
+      "Wang, Yajun",
+      "Dave, Kushal",
+      "Jiao, Jian",
+      "K, Gururaj",
+      "Dey, Prasenjit",
+      "Singh, Amit",
+      "Hada, Deepesh",
+      "Jain, Vidit",
+      "Paliwal, Bhawna",
+      "Mittal, Anshul",
+      "Mehta, Sonu",
+      "Ramjee, Ramachandran",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2023,
+    "venue": "WSDM 2023 (Proceedings of the Sixteenth ACM International Conference on Web Search and Data Mining), pp. 258-266",
+    "arxiv_id": "2207.04452",
+    "doi": "10.1145/3539597.3570392",
+    "url": "https://doi.org/10.1145/3539597.3570392",
+    "verified_how": "crossref",
+    "abstract": "NGAME forms mini-batches by clustering training points so that hard negatives are available inside each batch for free, removing the memory overhead of external negative mining and allowing large transformer encoders to be trained for XC. It is up to 16% more accurate than prior methods and lifted click-through rates in live search-ads tests.",
+    "description_uk": "NGAME розв'язує вузьке місце двоенкодерних гібридів — видобуток важких негативів — через кластеризацію самих навчальних прикладів у міні-батчі. Тут структура (кластери) накладається на простір документів, а не міток, що показує: «розбиття» в гібридах може бути і з боку входу. Для огляду — представник сучасного етапу (2023) модульних гібридів енкодер + класифікатор.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.3,
+      7.6
+    ]
+  },
+  {
+    "pdf_url": null,
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 3,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 40000000,
+    "max_L_source": "abstract",
+    "notes": "'DEXA' is the method name inside the paper; the paper title does not contain it. No arXiv version found. R=3 is my inference from 'auxiliary parameters' tied to label clusters — verify in full text.",
+    "key": "dahiya2023dexa",
+    "type": "inproceedings",
+    "title": "Deep Encoders with Auxiliary Parameters for Extreme Classification",
+    "authors": [
+      "Dahiya, Kunal",
+      "Yadav, Sachin",
+      "Sondhi, Sushant",
+      "Saini, Deepak",
+      "Mehta, Sonu",
+      "Jiao, Jian",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2023,
+    "venue": "KDD 2023 (Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining), pp. 358-367",
+    "arxiv_id": null,
+    "doi": "10.1145/3580305.3599301",
+    "url": "https://doi.org/10.1145/3580305.3599301",
+    "verified_how": "crossref",
+    "abstract": "DEXA shows that modular encoder-then-classifier training in XC leaves the encoder under-trained when data is scarce, and adds a small set of auxiliary parameters (per label-cluster) that absorb the semantic gap during encoder training. It plugs into existing architectures, scales to 40 million labels and improves accuracy by 6-15%.",
+    "description_uk": "DEXA доповнює двоенкодерне навчання допоміжними параметрами на рівні кластерів міток, які компенсують семантичний розрив між текстом документа й текстом мітки. Кластери міток тут відіграють роль не індексу, а носія додаткових параметрів — ще одна роль структури, яку варто відобразити в осі R. Робота теоретично показує перевагу над сіамським навчанням і масштабується до 40M міток.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "scale",
+      "hierarchy"
+    ],
+    "sections": [
+      7.3,
+      7.5,
+      7.6
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2409.20156",
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 120000000,
+    "max_L_source": "abstract",
+    "notes": "Only an arXiv record was found (Crossref and OpenAlex searches negative as of 2026-09-07); if a conference version exists it was not located — cite as arXiv preprint. Identified via arXiv search on 'ASTRA' + 'extreme classification'.",
+    "key": "mehta2024astra",
+    "type": "misc",
+    "title": "ASTRA: Accurate and Scalable ANNS-based Training of Extreme Classifiers",
+    "authors": [
+      "Mehta, Sonu",
+      "Mohan, Jayashree",
+      "Natarajan, Nagarajan",
+      "Ramjee, Ramachandran",
+      "Varma, Manik"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2409.20156",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2409.20156",
+    "verified_how": "arxiv-api",
+    "abstract": "ASTRA trains the linear classifier stage of encoder-plus-classifier XC models by using approximate nearest neighbour search over classifier vectors to mine negatives, with a scheme that keeps the ANNS index cheap to maintain as classifiers change. It reaches state-of-the-art precision on public and proprietary datasets with up to 120M labels while cutting training time.",
+    "description_uk": "ASTRA переносить ідею ANNS-індексу з етапу виводу на етап навчання: індекс над векторами класифікаторів використовується для видобутку негативів, що дозволяє навчати OvA-класифікатори на 120M міток на обмеженій кількості GPU. Для огляду — свіжий (2024) приклад того, як пошуковий індекс замінює дерево міток у ролі R=1 і як питання масштабу розв'язується на системному рівні.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.6,
+      7.8
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2410.09554",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment 'EMNLP 2024'; Crossref confirms ACL Anthology DOI. Abstract gives no label count.",
+    "key": "lin2024space",
+    "type": "inproceedings",
+    "title": "Exploring Space Efficiency in a Tree-based Linear Model for Extreme Multi-label Classification",
+    "authors": [
+      "Lin, He-Zhe",
+      "Liu, Cheng-Hung",
+      "Lin, Chih-Jen"
+    ],
+    "year": 2024,
+    "venue": "EMNLP 2024 (Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing), pp. 16245-16260",
+    "arxiv_id": "2410.09554",
+    "doi": "10.18653/v1/2024.emnlp-main.909",
+    "url": "https://doi.org/10.18653/v1/2024.emnlp-main.909",
+    "verified_how": "crossref",
+    "abstract": "The authors analyse, theoretically and empirically, how much storage a tree-based linear XMC model actually needs under sparse text features, showing that many features go unused in node classifiers so the tree can be stored far more compactly than assumed — up to 95% smaller than one-vs-rest — without the pruning that costs accuracy.",
+    "description_uk": "Робота групи Чіх-Джен Ліна (LibMultiLabel) переглядає поширену тезу, що деревні лінійні моделі «дорогі за пам'яттю»: за розріджених ознак багато координат у вузлових класифікаторах взагалі не використовуються, і дерево займає до 95% менше місця, ніж OvA. Для огляду це аргумент на користь деревних лінійних бейзлайнів у ресурсно-обмежених застосуваннях (як класифікація тендерів) і уточнення осі складності (7.8).",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      7.1,
+      7.3,
+      7.8
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2106.12751",
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Entry already in the master list; metadata re-verified via arxiv-api and the papers.nips.cc 2021 index. Abstract says 'millions or more' with no figure.",
+    "key": "liu2021labeldisentanglement",
+    "type": "inproceedings",
+    "title": "Label Disentanglement in Partition-based Extreme Multilabel Classification",
+    "authors": [
+      "Liu, Xuanqing",
+      "Chang, Wei-Cheng",
+      "Yu, Hsiang-Fu",
+      "Hsieh, Cho-Jui",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2021,
+    "venue": "NeurIPS 2021 (Advances in Neural Information Processing Systems 34)",
+    "arxiv_id": "2106.12751",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2021/hash/81c8727c62e800be708dbf37c4695dff-Abstract.html",
+    "verified_how": "publisher-page",
+    "abstract": "The paper argues that mutually exclusive label clusters are wrong for multi-modal labels (e.g. 'Apple' as fruit vs brand) and formulates cluster assignment as an optimisation problem whose solution is a non-exclusive clustering; labels are split into per-cluster 'disentangled' copies, improving partition-based XMC.",
+    "description_uk": "Робота показує, що жорстке (неперекривне) розбиття міток шкодить багатозначним міткам, і пропонує оптимізаційну постановку, з якої випливає перекривна кластеризація з «розплутуванням» мітки на кілька копій. Це канонічний представник P=overlapping у нашій таксономії та містком до ELIAS. Метадані верифіковано: NeurIPS 2021, arXiv 2106.12751.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      6,
+      7.3,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "http://manikvarma.org/pubs/jain19.pdf",
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 100000000,
+    "max_L_source": "abstract",
+    "notes": "Crossref title field is truncated to 'Slice'; full title from the venue record/pdf. The abstract does not name HNSW — that detail is from memory of the paper and should be checked in full text.",
+    "key": "jain2019slice",
+    "type": "inproceedings",
+    "title": "Slice: Scalable Linear Extreme Classifiers Trained on 100 Million Labels for Related Searches",
+    "authors": [
+      "Jain, Himanshu",
+      "Balasubramanian, Venkatesh",
+      "Chunduri, Bhanu",
+      "Varma, Manik"
+    ],
+    "year": 2019,
+    "venue": "WSDM 2019 (Proceedings of the Twelfth ACM International Conference on Web Search and Data Mining), pp. 528-536",
+    "arxiv_id": null,
+    "doi": "10.1145/3289600.3290979",
+    "url": "https://doi.org/10.1145/3289600.3290979",
+    "verified_how": "crossref",
+    "abstract": "Slice trains one linear classifier per label on dense low-dimensional features but restricts each label's negatives to those found by an approximate nearest-neighbour graph over training points, making training and prediction logarithmic in the number of labels; it scales to 100 million labels and 240 million points.",
+    "description_uk": "Slice замінює дерево міток графом наближених найближчих сусідів (HNSW) як індексом для семплювання негативів і шортлістингу, забезпечуючи логарифмічну складність на щільних ознаках. Це рання (2019) точка, де «розбиття простору міток» перестає бути деревом і стає ANNS-індексом — важливо для визначення категорії P=learned-index. Масштаб 100M міток.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.2,
+      7.3,
+      7.6
+    ]
+  },
+  {
+    "pdf_url": "http://proceedings.mlr.press/v119/ye20a/ye20a.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "reweighting",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment 'Accepted by ICML 2020'; PMLR index verified. W='reweighting' is loose — the mechanism is frequency-based cluster sizing, not loss reweighting; refine in coding pass.",
+    "key": "ye2020aplc",
+    "type": "inproceedings",
+    "title": "Pretrained Generalized Autoregressive Model with Adaptive Probabilistic Label Clusters for Extreme Multi-label Text Classification",
+    "authors": [
+      "Ye, Hui",
+      "Chen, Zhiyu",
+      "Wang, Da-Han",
+      "Davison, Brian D."
+    ],
+    "year": 2020,
+    "venue": "ICML 2020 (Proceedings of the 37th International Conference on Machine Learning, PMLR 119), pp. 10809-10819",
+    "arxiv_id": "2007.02439",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v119/ye20a.html",
+    "verified_how": "publisher-page",
+    "abstract": "APLC-XLNet fine-tunes XLNet for XMC and replaces the full softmax with Adaptive Probabilistic Label Clusters: frequency-sorted labels are grouped into clusters of growing size and decreasing capacity, so head labels get a cheap direct path and tail labels a deeper one, cutting compute while reaching state of the art on four of five benchmarks.",
+    "description_uk": "APLC-XLNet переносить ідею адаптивного softmax у XMC: мітки розбиваються на кластери за частотою (голова — дешево, хвіст — глибше), що є розбиттям, побудованим із розподілу хвоста, а не із семантики. Для огляду це приклад, коли схема розбиття (P) прямо кодує довгий хвіст (W), і альтернатива семантичній кластеризації PECOS/AttentionXML.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.4,
+      8.3,
+      9
+    ]
+  },
+  {
+    "pdf_url": null,
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Author list pulled from OpenAlex record for the NeurIPS paper (7 authors), name order normalised to 'Last, First'. No arXiv version found via title search. Abstract gives 'hundreds of thousands of labels' — no figure.",
+    "key": "guo2019glas",
+    "type": "inproceedings",
+    "title": "Breaking the Glass Ceiling for Embedding-Based Classifiers for Large Output Spaces",
+    "authors": [
+      "Guo, Chuan",
+      "Mousavi, Ali",
+      "Wu, Xiang",
+      "Holtmann-Rice, Daniel",
+      "Kale, Satyen",
+      "Reddi, Sashank J.",
+      "Kumar, Sanjiv"
+    ],
+    "year": 2019,
+    "venue": "NeurIPS 2019 (Advances in Neural Information Processing Systems 32)",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2019/hash/78f7d96ea21ccae89a7b581295f34135-Abstract.html",
+    "verified_how": "publisher-page",
+    "abstract": "The paper shows that low-dimensional embedding classifiers are not theoretically capacity-limited in XMC and that their poor results come from overfitting; it proposes GLaS, a regulariser generalising graph-Laplacian and spread-out penalties on label embeddings, which brings embedding models to state of the art on datasets with hundreds of thousands of labels.",
+    "description_uk": "GLaS діагностує причину слабкості чистих вбудовувальних моделей у XMC (перенавчання, а не «вузьке горло» розмірності) і пропонує регуляризатор над матрицею вбудовувань міток, що використовує граф ко-окурентності міток. Для огляду — місток між «вбудовуваннями» (7.2) і гібридами, і приклад імпліцитної структури міток як доданка втрат (R=3 без явного дерева).",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      7.2,
+      8.5,
+      9
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2009.11218",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv only (no journal_ref in the API record; Crossref/OpenAlex show no published version). The 'napkinXC' name is from memory of the paper, not from the abstract.",
+    "key": "jasinskakobus2020plt",
+    "type": "misc",
+    "title": "Probabilistic Label Trees for Extreme Multi-label Classification",
+    "authors": [
+      "Jasinska-Kobus, Kalina",
+      "Wydmuch, Marek",
+      "Dembczynski, Krzysztof",
+      "Kuznetsov, Mikhail",
+      "Busa-Fekete, Robert"
+    ],
+    "year": 2020,
+    "venue": "arXiv",
+    "arxiv_id": "2009.11218",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2009.11218",
+    "verified_how": "arxiv-api",
+    "abstract": "A comprehensive treatment of probabilistic label trees (PLTs): the model, training and inference procedures with their costs, consistency proofs for a range of metrics via regret bounds, and an efficient implementation (napkinXC) shown to be competitive with other tree-based XMC methods.",
+    "description_uk": "Найповніший виклад теорії ймовірнісних дерев міток (PLT) — моделі, що узагальнює ієрархічний softmax на мультиміткову задачу і лежить в основі Parabel/AttentionXML/napkinXC. Містить доведення консистентності для низки метрик і аналіз складності, тобто дає формальний апарат для секції 3 (постановка) та 7.3. Для дисертації — базове джерело нотації дерева міток.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "metrics"
+    ],
+    "sections": [
+      3,
+      7.3,
+      8.3,
+      12
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2110.10803",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "propensity",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv 2110.10803 is the extended version of the SIGIR'21 short paper (per arXiv comment).",
+    "key": "wydmuch2021psplt",
+    "type": "inproceedings",
+    "title": "Propensity-scored Probabilistic Label Trees",
+    "authors": [
+      "Wydmuch, Marek",
+      "Jasinska-Kobus, Kalina",
+      "Babbar, Rohit",
+      "Dembczynski, Krzysztof"
+    ],
+    "year": 2021,
+    "venue": "SIGIR 2021 (Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval), pp. 2252-2256",
+    "arxiv_id": "2110.10803",
+    "doi": "10.1145/3404835.3463084",
+    "url": "https://doi.org/10.1145/3404835.3463084",
+    "verified_how": "crossref",
+    "abstract": "The paper derives optimal prediction rules for propensity-scored precision@k (which up-weights tail labels under missing-label assumptions) inside probabilistic label trees, giving inference algorithms that plug propensity scores into tree search rather than only into evaluation.",
+    "description_uk": "Робота вбудовує пропенсіті-зважування (модель пропущених міток і довгого хвоста) безпосередньо у вивід ймовірнісного дерева міток, а не лише в метрику оцінювання. Це рідкісний приклад W=propensity, реалізованого всередині деревної архітектури, і місток між секціями 9 (хвіст) та 12 (метрики).",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "metrics",
+      "hierarchy"
+    ],
+    "sections": [
+      7.3,
+      9,
+      12
+    ]
+  },
+  {
+    "pdf_url": "http://proceedings.mlr.press/v130/jasinska-kobus21a/jasinska-kobus21a.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "No arXiv version located by title search. Venue and page range from the PMLR v130 index.",
+    "key": "jasinskakobus2021oplt",
+    "type": "inproceedings",
+    "title": "Online probabilistic label trees",
+    "authors": [
+      "Jasinska-Kobus, Kalina",
+      "Wydmuch, Marek",
+      "Thiruvenkatachari, Devanathan",
+      "Dembczynski, Krzysztof"
+    ],
+    "year": 2021,
+    "venue": "AISTATS 2021 (Proceedings of the 24th International Conference on Artificial Intelligence and Statistics, PMLR 130), pp. 1801-1809",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v130/jasinska-kobus21a.html",
+    "verified_how": "publisher-page",
+    "abstract": "OPLT grows and trains a probabilistic label tree fully online, with no prior knowledge of the number of instances, features or labels, keeping low time/space complexity and theoretical guarantees; it targets streaming multi-label/multi-class settings including few-shot regimes.",
+    "description_uk": "OPLT показує, що дерево міток можна будувати й навчати інкрементально, коли нові мітки з'являються в потоці — сценарій, прямо релевантний для номенклатур, що оновлюються (нові CPV-коди, нові категорії). Для огляду — приклад динамічної генези структури (G=learned online) і відкрита проблема адаптації розбиття без перенавчання.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      7.3,
+      8.3,
+      13
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/1810.11671",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment 'Accepted at NIPS 2018'; papers.nips.cc 2018 index confirms. Author 'Kalina Jasinska' later publishes as 'Jasinska-Kobus'.",
+    "key": "wydmuch2018noregret",
+    "type": "inproceedings",
+    "title": "A no-regret generalization of hierarchical softmax to extreme multi-label classification",
+    "authors": [
+      "Wydmuch, Marek",
+      "Jasinska, Kalina",
+      "Kuznetsov, Mikhail",
+      "Busa-Fekete, Róbert",
+      "Dembczyński, Krzysztof"
+    ],
+    "year": 2018,
+    "venue": "NeurIPS 2018 (Advances in Neural Information Processing Systems 31)",
+    "arxiv_id": "1810.11671",
+    "doi": null,
+    "url": "https://papers.nips.cc/paper_files/paper/2018/hash/8b8388180314a337c9aa3c5aa8e2f37a-Abstract.html",
+    "verified_how": "publisher-page",
+    "abstract": "The paper proves that probabilistic label trees are a no-regret multi-label generalisation of hierarchical softmax for precision@k, and that the common pick-one-label reduction (as in fastText) is inconsistent; it introduces extremeText, an efficient PLT implementation with learned dense representations.",
+    "description_uk": "Теоретично встановлює, що PLT — коректне (без регрету за precision@k) узагальнення ієрархічного softmax, тоді як евристика «вибери одну мітку» з fastText неконсистентна. Реалізація extremeText поєднує дерево міток із навчанням щільних представлень, тобто є раннім гібридом «дерево + вбудовування». Для огляду — фундамент формальної частини (секція 3) і початок покоління деревних нейронних моделей (секція 5).",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "metrics"
+    ],
+    "sections": [
+      3,
+      5,
+      7.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2310.10636",
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "OpenReview note dNe1T0Ahby lists venue 'ICLR 2024 poster'; arXiv journal_ref says 'ICLR 2024 camera-ready'. Second author appears as 'Fnu Devvrit' on OpenReview and 'Devvrit Khatri' on arXiv — OpenReview form used.",
+    "key": "gupta2024dexml",
+    "type": "inproceedings",
+    "title": "Dual-Encoders for Extreme Multi-Label Classification",
+    "authors": [
+      "Gupta, Nilesh",
+      "Devvrit, Fnu",
+      "Rawat, Ankit Singh",
+      "Bhojanapalli, Srinadh",
+      "Jain, Prateek",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2024,
+    "venue": "ICLR 2024 (poster)",
+    "arxiv_id": "2310.10636",
+    "doi": null,
+    "url": "https://openreview.net/forum?id=dNe1T0Ahby",
+    "verified_how": "publisher-page",
+    "abstract": "The paper shows that pure dual-encoders underperform on XMC not because of capacity but because standard multi-label contrastive losses are ill-suited; it proposes a decoupled softmax loss (and a soft top-k variant) with which a dual-encoder without any per-label classifier matches or beats classifier-based state of the art while using far fewer parameters.",
+    "description_uk": "DEXML доводить, що двоенкодер без OvA-класифікаторів (і без дерева) може зрівнятися з гібридами, якщо виправити функцію втрат (decoupled softmax). Це важливий контрприклад для огляду: він ставить під сумнів необхідність розбиття міток узагалі (P=none, R=0) і переносить фокус на втрати та ознаки міток. Обмеження — залежність від текстових ознак міток.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.6,
+      7.8,
+      13
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2308.13139",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 3,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv comment 'Accepted to TKDE 2024'; Crossref gives vol.36 no.9. Abstract mentions 'millions of labels' without a figure.",
+    "key": "ye2024matchxml",
+    "type": "article",
+    "title": "MatchXML: An Efficient Text-Label Matching Framework for Extreme Multi-Label Text Classification",
+    "authors": [
+      "Ye, Hui",
+      "Sunderraman, Rajshekhar",
+      "Ji, Shihao"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Knowledge and Data Engineering, 36(9), pp. 4781-4793",
+    "arxiv_id": "2308.13139",
+    "doi": "10.1109/tkde.2024.3374750",
+    "url": "https://doi.org/10.1109/TKDE.2024.3374750",
+    "verified_how": "crossref",
+    "abstract": "MatchXML trains dense label embeddings with a skip-gram model over label co-occurrence (label2vec), clusters them into a hierarchical label tree, and fine-tunes a transformer as a text-label matching problem at each tree resolution, combining dense and sparse features in the final ranker.",
+    "description_uk": "MatchXML замінює TF-IDF-представлення міток при побудові дерева на щільні label2vec-вбудовування з ко-окурентності і формулює дообучення трансформера як зіставлення «текст↔мітка» на кожному рівні ієрархії. Для огляду цінна тим, що явно показує вплив простору представлення міток на якість розбиття (секція 8.3) і поєднує гібридну схему PECOS з двоенкодерним зіставленням.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.4,
+      7.5,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2305.12349",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "augmentation",
+      "M": "text"
+    },
+    "max_L": 1300000,
+    "max_L_source": "abstract",
+    "notes": "arXiv comment 'ICML 2023'; PMLR v202 index confirms pages.",
+    "key": "chien2023pina",
+    "type": "inproceedings",
+    "title": "PINA: Leveraging Side Information in eXtreme Multi-label Classification via Predicted Instance Neighborhood Aggregation",
+    "authors": [
+      "Chien, Eli",
+      "Zhang, Jiong",
+      "Hsieh, Cho-Jui",
+      "Jiang, Jyun-Yu",
+      "Chang, Wei-Cheng",
+      "Milenkovic, Olgica",
+      "Yu, Hsiang-Fu"
+    ],
+    "year": 2023,
+    "venue": "ICML 2023 (Proceedings of the 40th International Conference on Machine Learning, PMLR 202), pp. 5616-5630",
+    "arxiv_id": "2305.12349",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v202/chien23a.html",
+    "verified_how": "publisher-page",
+    "abstract": "PINA is a data-augmentation step for XMC that uses a first-stage predictor to find neighbouring instances/labels and aggregates their side information (label text, instance correlations) into the input representation before running a standard XR-Transformer; it gives consistent gains, about 5% on LF-AmazonTitles-1.3M.",
+    "description_uk": "PINA показує, як ознаки міток і кореляції між прикладами можна «влити» у вхідне представлення як аугментацію, не змінюючи гібридну архітектуру XR-Transformer. Для огляду — приклад W=augmentation поверх деревного гібриду і доказ, що механізм хвоста можна відокремити від схеми розбиття.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.5,
+      9
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2405.04545",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "augmentation",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv version 2405.04545 carries a different title ('Learning label-label correlations in Extreme Multi-label Classification via Label Features'); the KDD title includes 'Gandalf:'. P/R refer to the host models it augments (paper is architecture-agnostic).",
+    "key": "kharbanda2024gandalf",
+    "type": "inproceedings",
+    "title": "Gandalf: Learning Label-label Correlations in Extreme Multi-label Classification via Label Features",
+    "authors": [
+      "Kharbanda, Siddhant",
+      "Gupta, Devaansh",
+      "Schultheis, Erik",
+      "Banerjee, Atmadeep",
+      "Hsieh, Cho-Jui",
+      "Babbar, Rohit"
+    ],
+    "year": 2024,
+    "venue": "KDD 2024 (Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining), pp. 1360-1371",
+    "arxiv_id": "2405.04545",
+    "doi": "10.1145/3637528.3672063",
+    "url": "https://doi.org/10.1145/3637528.3672063",
+    "verified_how": "crossref",
+    "abstract": "Gandalf turns label features into extra training instances: using a label co-occurrence graph, each label's text becomes a pseudo-document annotated with correlated labels, so any XMC model trained on the augmented set learns label-label correlations at no inference cost, yielding about 5% relative gains.",
+    "description_uk": "Gandalf використовує граф ко-окурентності міток, щоб перетворити тексти міток на додаткові навчальні приклади, — механізм хвоста через аугментацію, що не змінює архітектуру і не додає вартості на виводі. Для огляду — представник W=augmentation з імпліцитною структурою (граф) і зручний метод для збагачення тендерних даних назвами CPV-кодів.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "longtail",
+      "hierarchy"
+    ],
+    "sections": [
+      7.5,
+      8.5,
+      9
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2405.03714",
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv journal_ref: 'In Proceedings of the ACM Web Conference 2025 (WWW 2025)'; Crossref DOI confirmed. Crossref lists 7 authors (arXiv v2 as well).",
+    "key": "kharbanda2025unidec",
+    "type": "inproceedings",
+    "title": "UniDEC: Unified Dual Encoder and Classifier Training for Extreme Multi-Label Classification",
+    "authors": [
+      "Kharbanda, Siddhant",
+      "Gupta, Devaansh",
+      "K, Gururaj",
+      "Malhotra, Pankaj",
+      "Singh, Amit",
+      "Hsieh, Cho-Jui",
+      "Babbar, Rohit"
+    ],
+    "year": 2025,
+    "venue": "WWW 2025 (Proceedings of the ACM on Web Conference 2025), pp. 4124-4133",
+    "arxiv_id": "2405.03714",
+    "doi": "10.1145/3696410.3714704",
+    "url": "https://doi.org/10.1145/3696410.3714704",
+    "verified_how": "crossref",
+    "abstract": "UniDEC trains the dual encoder and the one-vs-all classifier jointly in one end-to-end loop with a multi-class loss computed only over a shortlist shared between the two components, cutting the 4-16x GPU cost of prior modular pipelines while reaching state of the art on million-label datasets on a single GPU.",
+    "description_uk": "UniDEC уніфікує двоенкодер і OvA-класифікатор в один наскрізний цикл навчання зі спільним шортлістом, зменшуючи обчислювальну вартість у 4–16 разів. Для огляду — найновіший (2025) стан лінії «енкодер + класифікатор» і приклад того, що шортлістинг (P) може бути спільним для обох компонентів гібриду.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.3,
+      7.6,
+      7.8
+    ]
+  },
+  {
+    "pdf_url": "http://proceedings.mlr.press/v80/siblini18a/siblini18a.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Instance-space (not label-space) partitioning — P='disjoint' here refers to partitioning of the input space; flag in coding. No arXiv version.",
+    "key": "siblini2018craftml",
+    "type": "inproceedings",
+    "title": "CRAFTML, an Efficient Clustering-based Random Forest for Extreme Multi-label Learning",
+    "authors": [
+      "Siblini, Wissam",
+      "Kuntz, Pascale",
+      "Meyer, Frank"
+    ],
+    "year": 2018,
+    "venue": "ICML 2018 (Proceedings of the 35th International Conference on Machine Learning, PMLR 80), pp. 4664-4673",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v80/siblini18a.html",
+    "verified_how": "publisher-page",
+    "abstract": "CRAFTML builds a random forest of instance-partitioning trees for XMC using a very fast k-means-based node splitting on random projections of both features and labels, exploiting tree randomisation rather than complex partitioning; it outperforms other tree methods and rivals hundred-core linear methods on five cores.",
+    "description_uk": "CRAFTML — представник гілки «ліс дерев над простором прикладів» (лінія FastXML), де розбиття робиться швидким k-means на випадкових проєкціях ознак і міток. Для огляду важливий як контраст до дерев над простором міток (Parabel/PLT) у секції 8.3 і як ефективний бейзлайн на малих ресурсах.",
+    "relevance": "positioning",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8.3
+    ]
+  },
+  {
+    "pdf_url": "http://manikvarma.org/pubs/prabhu18.pdf",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "No arXiv version. Abstract gives no label count.",
+    "key": "prabhu2018swiftxml",
+    "type": "inproceedings",
+    "title": "Extreme Multi-label Learning with Label Features for Warm-start Tagging, Ranking & Recommendation",
+    "authors": [
+      "Prabhu, Yashoteja",
+      "Kag, Anil",
+      "Gopinath, Shilpa",
+      "Dahiya, Kunal",
+      "Harsola, Shrutendra",
+      "Agrawal, Rahul",
+      "Varma, Manik"
+    ],
+    "year": 2018,
+    "venue": "WSDM 2018 (Proceedings of the Eleventh ACM International Conference on Web Search and Data Mining), pp. 441-449",
+    "arxiv_id": null,
+    "doi": "10.1145/3159652.3159660",
+    "url": "https://doi.org/10.1145/3159652.3159660",
+    "verified_how": "crossref",
+    "abstract": "SwiftXML formulates warm-start tagging/recommendation (predicting on training points with partially revealed labels) as XMC and extends tree-based extreme classifiers by splitting each node with two hyperplanes learned jointly in the label-feature and data-point-feature spaces via alternating minimisation.",
+    "description_uk": "SwiftXML — перша деревна XMC-модель, що використовує ознаки міток безпосередньо у правилі розбиття вузлів (дві гіперплощини: у просторі ознак прикладів і в просторі ознак міток). Для огляду це початок осі W=label-features у деревних методах і попередник DECAF/ECLARE.",
+    "relevance": "positioning",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      7.3,
+      7.5
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2106.12657",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 100000000,
+    "max_L_source": "abstract",
+    "notes": "arXiv comment 'Accepted in KDD 2021 Applied Data Science Track'. Serves as the XR-Linear reference requested in the brief; the model itself is defined in yu2022pecos.",
+    "key": "chang2021productsearch",
+    "type": "inproceedings",
+    "title": "Extreme Multi-label Learning for Semantic Matching in Product Search",
+    "authors": [
+      "Chang, Wei-Cheng",
+      "Jiang, Daniel",
+      "Yu, Hsiang-Fu",
+      "Teo, Choon Hui",
+      "Zhang, Jiong",
+      "Zhong, Kai",
+      "Kolluri, Kedarnath",
+      "Hu, Qie",
+      "Shandilya, Nikhil",
+      "Ievgrafov, Vyacheslav",
+      "Singh, Japinder",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2021,
+    "venue": "KDD 2021 (Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery & Data Mining), pp. 2643-2651",
+    "arxiv_id": "2106.12657",
+    "doi": "10.1145/3447548.3467092",
+    "url": "https://doi.org/10.1145/3447548.3467092",
+    "verified_how": "crossref",
+    "abstract": "The paper casts product-search semantic matching as XMC over a 100-million product catalogue and deploys the tree-based linear XR-Linear model (PECOS) with n-gram TF-IDF features, achieving 1.25 ms latency per query and a 65% Recall@100 improvement over an embedding-based DSSM baseline.",
+    "description_uk": "Прикладна робота, що демонструє XR-Linear (лінійний деревний гібрид із PECOS) на каталозі у 100M товарів із затримкою 1,25 мс і суттєвим приростом Recall@100 над щільним двоенкодером. Для огляду — головне джерело для XR-Linear як окремої моделі та приклад промислового масштабу деревних лінійних методів.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale",
+      "data"
+    ],
+    "sections": [
+      7.1,
+      7.3,
+      11
+    ]
+  },
+  {
+    "pdf_url": "https://arxiv.org/pdf/2106.00730",
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 500000,
+    "max_L_source": "abstract",
+    "notes": "Found via the arXiv discovery query; arXiv comment 'To appear in CIKM 2021', Crossref DOI confirmed. max_L=500K refers to Wiki-500K named in the abstract.",
+    "key": "baharav2021labeltrees",
+    "type": "inproceedings",
+    "title": "Enabling Efficiency-Precision Trade-offs for Label Trees in Extreme Classification",
+    "authors": [
+      "Baharav, Tavor Z.",
+      "Jiang, Daniel L.",
+      "Kolluri, Kedarnath",
+      "Sanghavi, Sujay",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2021,
+    "venue": "CIKM 2021 (Proceedings of the 30th ACM International Conference on Information & Knowledge Management), pp. 3717-3726",
+    "arxiv_id": "2106.00730",
+    "doi": "10.1145/3459637.3481914",
+    "url": "https://doi.org/10.1145/3459637.3481914",
+    "verified_how": "crossref",
+    "abstract": "The authors study how the shape of the label tree (rather than the model trained on it) governs expected inference latency, and propose a tree-construction method that trades precision for efficiency; on Wiki-500K it cuts a latency proxy by up to 28% at Parabel's accuracy.",
+    "description_uk": "Робота відокремлює питання «яку структуру дерева будувати» від «як навчати модель на даному дереві» і показує, що форма дерева керує очікуваною затримкою виводу. Для огляду — прямий внесок у секцію про схеми розбиття (8.3) та про складність (7.8): критерій побудови дерева має включати вартість пошуку, а не лише якість кластерів.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      7.3,
+      7.8,
+      8.3
+    ]
+  }
+]

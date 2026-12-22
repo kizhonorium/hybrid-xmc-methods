@@ -1,0 +1,60 @@
+{
+ "key": "partalas2015lshtc",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "не метод (опис бенчмарку LSHTC1–4)",
+  "G": "для методів, що навчаються на цих колекціях — given-taxonomy: DMOZ-дерево (глибина ≤5) і DBpedia/Wikipedia-граф із циклами (§2.1.1, p. 3)",
+  "R": "не застосовно; змагання оцінювали і плоскими, і ієрархічними мірами (§3.1, pp. 6–7)",
+  "W": "не застосовно; розрідженість і міжрівневий дисбаланс лише констатовано (§1, p. 1)",
+  "M": "text (розріджені BoW-вектори; сирий текст лише для Medium DBpedia у LSHTC3, §2.1.4, p. 5)"
+ },
+ "conflict_resolution": "Індекс max_L=325 056 'table 3' підтверджено текстом (Table 3, p. 5). Підказок таксономії в індексі немає. Одиниця L: класифікація дозволена лише в листки (§2.1.1, p. 3) → L_unit: leaves (inferred); внутрішні вузли не пораховано.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 325056,
+ "max_L_source": "Table 3, p. 5 (Large DBpedia, LSHTC2 Track 3 / LSHTC3 / LSHTC4-Kaggle); L_unit: leaves (inferred from §2.1.1, p. 3: classification only to leaf nodes)",
+ "datasets": [
+  {"name": "DMOZ main (LSHTC1, single-label)", "L": 12294, "N": 93805, "source": "Table 2, p. 4 (val 34,905 and test 34,880 printed as '34.905'/'34.880'); tree, max depth 5 (§2.1.1, p. 3)", "depth": 5, "tail_share": null, "hierarchy_type": "tree", "multilabel": false},
+  {"name": "DMOZ dry-run (LSHTC1)", "L": 1139, "N": 4463, "source": "Table 2, p. 4 (val 1,860 printed '1.860'; test 1,858)", "depth": 5, "tail_share": null, "hierarchy_type": "tree", "multilabel": false},
+  {"name": "DMOZ (LSHTC2 Track 1, multi-label)", "L": 27875, "N": 394754, "source": "Table 3, p. 5 (test 104,263; 594,158 stems; 1.02 categories/instance; deepest leaf 5)", "depth": 5, "tail_share": null, "hierarchy_type": "tree", "avg_labels_per_instance": 1.02},
+  {"name": "Medium DBpedia (LSHTC2 Track 2; LSHTC3)", "L": 36504, "N": 456886, "source": "Table 3, p. 5 (test 81,262; 346,299 stems; 1.86 categories/instance; deepest leaf 10); cycles removed → DAG (§2.1.3, p. 5)", "depth": 10, "tail_share": null, "hierarchy_type": "DAG", "avg_labels_per_instance": 1.86},
+  {"name": "Large DBpedia (LSHTC2 Track 3; LSHTC3; LSHTC4 'Very Large Supervised Learning' on Kaggle)", "L": 325056, "N": 2365436, "source": "Table 3, p. 5 (test 452,167; 1,617,899 stems; 3.26 categories/instance; deepest leaf 14); graph with cycles (§2.1.3, p. 5)", "depth": 14, "tail_share": null, "hierarchy_type": "graph with cycles", "avg_labels_per_instance": 3.26}
+ ],
+ "metrics": [
+  {"metric": "flat measures used: accuracy, macro P/R/F1, micro-F1 (multi-label per Tsoumakas & Vlahavas [10])", "value": null, "dataset": "all", "source": "§3.1, p. 6"},
+  {"metric": "hierarchical measures (per Kosmopoulos et al. 2014 [3]); no numeric results printed", "value": null, "dataset": "all", "source": "§3.1, pp. 6–7; Table 4, p. 7"},
+  {"metric": "participation: editions 2009–2014, teams", "value": 150, "dataset": "—", "source": "§3.2, p. 7 ('more than 150 teams'); LSHTC1 19, LSHTC2 16, LSHTC3 16 participants"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "it is one of the rare situations where data sparsity remains an issue", "loc": "§1, p. 1"},
+  {"text": "The hierarchy of the DMOZ datasets is a tree (each node has only one parent)", "loc": "§2.1.1, p. 3"},
+  {"text": "is a graph (a node can have more than one parents), which contains cycles", "loc": "§2.1.1, p. 3 (DBpedia hierarchy)"},
+  {"text": "In most datasets classification is only allowed to leaf nodes.", "loc": "§2.1.1, p. 3"},
+  {"text": "Interestingly, the winning systems in the different tasks are flat", "loc": "§3.2, p. 7 (LSHTC2)"}
+ ],
+ "sections": ["5", "8.1", "11.1", "11.2", "12"],
+ "tables": ["T10", "T12"],
+ "year": 2015,
+ "code_available": false,
+ "data_available": true,
+ "benchmark_summary": {
+  "editions": "LSHTC1 (ECIR 2010) – LSHTC4 (WSDM 2014 / ICML 2015), December 2009–2014 (§3.2, p. 7)",
+  "hierarchy_types": {"DMOZ": "tree, max depth 5, deeper instances reassigned to depth-5 ancestor (§2.1.1, p. 3)", "DBpedia": "graph with multiple parents and cycles; cycles removed in some datasets; artificial child node for inner nodes with instances; leaf-only classification (§2.1.1, p. 3)"},
+  "hierarchy_file": "paths root→leaf (LSHTC1) or parent–child pairs (LSHTC2+) (§2.1.1, p. 3)",
+  "metrics_protocol": "flat (accuracy, macro P/R/F1, micro-F1) + hierarchical (Kosmopoulos et al. 2014) (§3.1, pp. 6–7)",
+  "xc_repository_link": "WikiLSHTC-325K in the XC repository has the same L=325,056 as Large DBpedia (Table 3) but N_train 1,778,351 (card prabhu2018parabel, Table 1 p. 7) / 1,892,600 (card prabhu2014fastxml, Table 1 p. 7) vs 2,365,436 here — different splits"
+ },
+ "notes": "Бенчмарк-джерело (is_method=false). T10: L/N/глибина/тип ієрархії для п'яти колекцій; tail_share не надруковано (Fig. 1 без чисел). Друкарські дефекти: Table 2 '34.905', '34.880', '1.860' (крапка замість роздільника тисяч); 'Trak' у Table 1; 'Galinari' на arXiv (звично 'Gallinari'). Мотиваційні 'over one million categories' (DMOZ) і 'more than 20,000 categories' (Wikipedia) — не розміри виданих наборів (§1, p. 2). Тест-мітки приховано, оцінювання через онлайн-оракул. Для §8.1/§12: LSHTC — ранній протокол із ієрархічними мірами; висновок 'Flat and hierarchical approaches showed to be competitive' (§3.2, p. 7)."
+}

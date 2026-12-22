@@ -1,0 +1,58 @@
+{
+ "key": "qi2017joint",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "transfer",
+ "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "One binary classifier per class; error computed 'binary-wise' per category (§8.1-8.2, p. 8-9); no label-space partitioning.",
+  "G": "No taxonomy; Wikipedia sub-categories are used only to crawl texts (Table 3, p. 7), never as label structure.",
+  "R": "No structure in training (R=0).",
+  "W": "Label transfer from the donor modality (labelled texts S) through a learned bilinear transfer function f_inter(z) = Σ y_i tanh(x_i' S z) with low-rank S (eq. 8, §5, p. 5), plus an intramodal kernel term on the few labelled images (eq. 2, p. 4); designed for 2-10 training images per class and for zero-shot (text only for unseen classes, §7, p. 7); trace-norm regulariser motivated by rarity (§8.4, p. 11).",
+  "M": "One shared class set, two modalities (text donor -> image target). Rubric cross-domain requires structure transferred between taxonomies, which does not occur here."
+ },
+ "conflict_resolution": "Index description_uk calls it 'M=cross-domain'; by the rubric definition (structure transferred between taxonomies) it is cross-modal-in-domain — the label set is shared across modalities; the index taxonomy hint 'cross-modal (text->image)' agrees. multilabel: footnote 1 (p. 7) assumes mutually exclusive classes, but Flickr-Wiki (§8.2, p. 9) and NUS-WIDE are multi-label with binary per-class evaluation — coded multilabel=false by the model formulation, flagged. Index max_L null -> 200 (CUB200, §8.4).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 200,
+ "max_L_source": "§8.4, p. 10-12: CUB200 Birds, 200 species (zero-shot, 4/5 seen / 1/5 unseen; extended CUB 150 seen / 50 unseen, Table 9, p. 12); single-label classes. Largest multi-label set: NUS-WIDE 81 concepts (§8.3, p. 10).",
+ "datasets": [
+  {"name": "Flickr-Wiki (author-collected)", "L": 10, "N": 9862, "source": "Tables 1-3, p. 7 (N = sum of positive images over Table 2, computed by the card author; 40,215 co-occurrence pairs summed from Table 1; 2,000 pairs used to learn S, §8.2, p. 9)", "depth": null, "tail_share": "all classes trained with 2 or 10 images by design (§8.1, p. 8)"},
+  {"name": "NUS-WIDE", "L": 81, "N": 269648, "source": "§8.3, p. 10 (269,648 images; 186,577 text-image pairs of the 10 largest concepts used as co-occurrence set)", "depth": null, "tail_share": null},
+  {"name": "CUB200 Birds (zero-shot)", "L": 200, "N": 6033, "source": "§8.4, p. 10-11", "depth": null, "tail_share": "1/5 of classes unseen (0 images)"},
+  {"name": "Oxford Flower102 (zero-shot)", "L": 102, "N": 8189, "source": "§8.4, p. 11", "depth": null, "tail_share": "1/5 of classes unseen (0 images)"},
+  {"name": "Extended CUB (zero-shot split 150/50)", "L": 200, "N": 11788, "source": "§8.4, Table 9, p. 12", "depth": null, "tail_share": "50 unseen classes"}
+ ],
+ "metrics": [
+  {"metric": "Error rate, 2 training images, 'cars': SVM / TTI / I2LT", "value": "0.2529 / 0.1647 / 0.1326", "dataset": "Flickr-Wiki", "source": "Table 4(a), p. 9"},
+  {"metric": "Error rate, 2 training images, 'buildings': SVM / TTI / I2LT", "value": "0.3272 / 0.2329 / 0.1985", "dataset": "Flickr-Wiki", "source": "Table 4(a), p. 9"},
+  {"metric": "Error rate, 10 training images, 'plane': SVM / TTI / I2LT", "value": "0.2667 / 0.2567 / 0.1815", "dataset": "Flickr-Wiki", "source": "Table 4(b), p. 9"},
+  {"metric": "MAP over 81 concepts: SVM / HTL / TLRisk / TTI / I2LT", "value": "0.2078 / 0.2563 / 0.3048 / 0.3418 / 0.4042", "dataset": "NUS-WIDE", "source": "Table 6, p. 10"},
+  {"metric": "Concepts where I2LT beats all baselines", "value": "67 of 81", "dataset": "NUS-WIDE", "source": "§8.3, p. 10"},
+  {"metric": "Zero-shot average AUC: WAC / I2LT", "value": "0.62 / 0.67", "dataset": "CUB200", "source": "Table 8, p. 12"},
+  {"metric": "Zero-shot average AUC: WAC / I2LT", "value": "0.68 / 0.73", "dataset": "Flower102", "source": "Table 8, p. 12"},
+  {"metric": "Zero-shot accuracy on 50 unseen classes: SJE human(ϕA) / I2LT", "value": "50.1% / 55.3%", "dataset": "Extended CUB", "source": "Table 9, p. 12"},
+  {"metric": "Cross-modal retrieval P@20, I2I / T2I: CCA(V+T+K) vs I2LT+CNN", "value": "48.06 / 50.46 vs 68.72 / 69.20", "dataset": "NUS-WIDE", "source": "Table 7, p. 10"},
+  {"metric": "Rank of transfer matrix S (topics) with 2 / 10 training images, range over classes", "value": "5-75 / 6-96", "dataset": "Flickr-Wiki", "source": "Table 5, p. 9"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "labeled text data is more widely available than the labeled images", "loc": "Abstract, p. 1"},
+  {"text": "transferring the image labels instead when relevant text is absent from the source corpus", "loc": "Abstract, p. 1"},
+  {"text": "we consider a multi-class problem rather than a multi-label problem", "loc": "footnote 1, §8, p. 7"},
+  {"text": "only very rare positive examples are available for unseen classes", "loc": "§8.4, p. 11"}
+ ],
+ "sections": ["6", "9", "10", "11", "12"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2017,
+ "code_available": false,
+ "notes": "Pre-CLIP reference point for §10: text as label donor for rare/unseen image classes through an explicitly learned low-rank bilinear transfer function (S = W'V, tanh(x'Sz)), aligned on ~2,000 unlabelled co-occurrence pairs; advantage 'gradually diminishes' with more labelled images (§8.2, p. 10). Coded W=transfer (exact mechanism: intermodal label transfer + intramodal kernel term + trace-norm low-rank regularisation) and M=cross-modal-in-domain (shared class set), contradicting the index description_uk 'cross-domain'. Multi-label status inconsistent inside the paper (footnote 1 vs §8.2/NUS-WIDE). Features differ across experiments (BOVW-SIFT on Flickr-Wiki, AlexNet CNN on NUS-WIDE, Classme+CLSI on CUB/Flower). No code mentioned."
+}

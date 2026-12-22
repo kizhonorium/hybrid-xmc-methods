@@ -1,0 +1,264 @@
+{
+ "key": "mohan2024oak",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "augmentation",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space; candidates come from an ANNS structure over the one-vs-all classifiers w_j at inference (§4.2, p. 5). Index hint 'learned-index' (from the abstract's 'candidate label selection') is not supported — the ANNS index is not trained with the model.",
+  "G": "No structure over labels. Auxiliary knowledge pieces are document-side items: Wikipedia categories (656K AKPs, LF-WikiSeeAlso), hyper-links (2.1M, LF-WikiTitles), related queries (4.9M, LF-ORCAS), clicked webpages (≈30M, SponsoredSearch) — Table 2, p. 6; §5.1, p. 6. The Wikipedia category taxonomy thus enters as a document feature, not as a label hierarchy.",
+  "R": "No label structure participates in training: losses are two triplet losses with in-batch negatives plus a DPO-style calibration term (eq. 3–7, p. 5); the linker (an NGAME XC model over AKPs) and the knowledge bank are feature mechanisms. Stage 3 reuses NGAME's M2 procedure (p. 5), so any ANNS negative mining there is inherited, not OAK's contribution.",
+  "W": "Document representation is augmented with retrieved auxiliary-knowledge embeddings fused by cross-attention (eq. 2, p. 4); 'auxiliary data-augmented variant of LF-ORCAS-800K' (Abstract); gains are largest on rare documents/labels (Fig. 3, p. 8) and 'disproportionately larger gains for tail user queries' (Fig. 4, p. 9). Label text is used by the underlying NGAME dual encoder (secondary label-features).",
+  "M": "All inputs textual — titles, categories, hyper-link titles, queries, webpage titles (Table 2, p. 6); heterogeneous sources, single modality."
+ },
+ "conflict_resolution": "Index hint P=learned-index (flagged 'confirm from full text') → P=none: ANNS over classifiers, not a jointly learned index. G=none, R=0, M=text agree with the hint; W refined from free text 'auxiliary-knowledge enrichment' to 'augmentation'. max_L: index null → ≈150,000,000 advertiser keywords (SponsoredSearch-150M, §5.1, p. 6; proprietary, exact L not tabulated); largest public L = 797K (LF-ORCAS-800K, Table 2, p. 6; DEXA's Table 1 prints 799,953 for the same collection).",
+ "hybrid": true,
+ "hybrid_components": [
+  "neural-encoder",
+  "ann",
+  "retrieval-linker"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 150000000,
+ "max_L_source": "§5.1, p. 6 ('around 500M, 30M, and 150M queries, webpages, and advertiser keywords respectively'; SponsoredSearch-150M, proprietary, approximate); largest tabulated public = LF-ORCAS-800K, 797K (Table 2, p. 6)",
+ "datasets": [
+  {
+   "name": "LF-WikiSeeAlsoTitles-320K",
+   "L": 312000,
+   "N": 693000,
+   "source": "Table 2, p. 6 (rounded 312K / 693K)",
+   "tail_share": "avg 2.11 docs per label; AK = Wikipedia categories, 656K AKPs, 4.89 per doc"
+  },
+  {
+   "name": "LF-WikiSeeAlso-320K",
+   "L": 312000,
+   "N": 693000,
+   "source": "Table 2, p. 6 (rounded)",
+   "tail_share": "avg 2.11 docs per label; AK = categories, 656K AKPs"
+  },
+  {
+   "name": "LF-WikiTitles-500K",
+   "L": 501000,
+   "N": 1800000,
+   "source": "Table 2, p. 6 (rounded 501K / 1.8M)",
+   "tail_share": "avg 4.74 docs per label; AK = hyper-links, 2.1M AKPs, 15.95 per doc"
+  },
+  {
+   "name": "LF-Wikipedia-500K",
+   "L": 501000,
+   "N": 1800000,
+   "source": "Table 2, p. 6 (rounded)",
+   "tail_share": "AK = hyper-links, 2.1M AKPs"
+  },
+  {
+   "name": "LF-ORCAS-800K (query→URL, auxiliary related queries)",
+   "L": 797000,
+   "N": 7400000,
+   "source": "Table 2, p. 6 (rounded 797K / 7.4M)",
+   "tail_share": "avg 1.75 docs per label; AK = related queries, 4.9M AKPs, 15.76 per doc"
+  },
+  {
+   "name": "SponsoredSearch-150M (proprietary, Bing)",
+   "L": 150000000,
+   "N": 500000000,
+   "source": "§5.1, p. 6 (approximate: ~500M queries, ~30M webpages as AKPs, ~150M keywords)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (OAK; DEXA 32.91; NGAME 32.64; GraphFormers 21.94)",
+   "value": 33.71,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "PSP@1 (OAK; DEXA 24.63; NGAME 24.41)",
+   "value": 25.83,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "PSP@5 (OAK; DEXA 29.55; NGAME 29.87)",
+   "value": 30.83,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (OAK; DEXA 47.41 — DEXA higher; NGAME 39.04)",
+   "value": 44.82,
+   "dataset": "LF-WikiTitles-500K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "PSP@1 (OAK; DEXA 25.27; NGAME 23.12)",
+   "value": 25.79,
+   "dataset": "LF-WikiTitles-500K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (OAK; DEXA 47.11; NGAME 46.40; PINA 44.54)",
+   "value": 48.57,
+   "dataset": "LF-WikiSeeAlso-320K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "PSP@1 (OAK; DEXA 31.81; NGAME 28.18)",
+   "value": 33.92,
+   "dataset": "LF-WikiSeeAlso-320K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (OAK; DEXA 84.92; NGAME 84.01; ANCE 77.92)",
+   "value": 85.23,
+   "dataset": "LF-Wikipedia-500K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "PSP@1 (OAK; DEXA 42.59; NGAME 41.25; ANCE 50.99 — ANCE higher)",
+   "value": 45.28,
+   "dataset": "LF-Wikipedia-500K",
+   "source": "Table 3, p. 7"
+  },
+  {
+   "metric": "P@1 (OAK; ANCE 72.47)",
+   "value": 75.25,
+   "dataset": "LF-ORCAS-800K",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "PSP@1 (OAK; ANCE 58.70)",
+   "value": 59.12,
+   "dataset": "LF-ORCAS-800K",
+   "source": "Table 4, p. 7"
+  },
+  {
+   "metric": "P@1 without AK Bank (with bank 32.75); ~10x GPU memory, ~4x training time",
+   "value": 31.88,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 5, p. 7"
+  },
+  {
+   "metric": "P@1 with L_Trip,ψ only (full loss 32.75; without calibration 31.91)",
+   "value": 30.51,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 6, p. 7"
+  },
+  {
+   "metric": "P@1 mean-pooling combiner (cross-attention 32.75)",
+   "value": 27.09,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 7, p. 7"
+  },
+  {
+   "metric": "P@1 early concatenation of AKP text, REALM-like (OAK 33.71)",
+   "value": 28.49,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 8, p. 8"
+  },
+  {
+   "metric": "P@1 OAK+DPR (DPR 26.62)",
+   "value": 28.91,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 9, p. 8"
+  },
+  {
+   "metric": "P@1 with oracle (ground-truth) AKPs (predicted linker 33.71)",
+   "value": 38.92,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 10, p. 8"
+  },
+  {
+   "metric": "P@1 with oracle AKPs (predicted linker 85.23 — oracle lower)",
+   "value": 83.96,
+   "dataset": "LF-Wikipedia-500K",
+   "source": "Table 10, p. 8"
+  },
+  {
+   "metric": "P@1 offline on 1M tail queries (best production M1 34.26)",
+   "value": 36.27,
+   "dataset": "SponsoredSearch-150M",
+   "source": "Table 11, p. 9"
+  },
+  {
+   "metric": "R@100 offline on 1M tail queries (M1 60.98)",
+   "value": 68.8,
+   "dataset": "SponsoredSearch-150M",
+   "source": "Table 11, p. 9"
+  },
+  {
+   "metric": "Live A/B CTR gain (%), p<0.001",
+   "value": 0.84,
+   "dataset": "Bing sponsored search",
+   "source": "§5.5, p. 9"
+  },
+  {
+   "metric": "Live A/B Keyword Density gain (%)",
+   "value": 2.7,
+   "dataset": "Bing sponsored search",
+   "source": "§5.5, p. 9"
+  }
+ ],
+ "complexity": {
+  "train": "three stages (linker XC model; augmentation block with triplet + calibration losses; NGAME-M2 classifiers); ≈1.5x NGAME training time on 2xA100 (§5.5, p. 8); knowledge bank saves ~10x GPU memory and ~4x time vs encoding AKP text (Table 5, p. 7)",
+  "inference": "encoder + linker top-K AKPs + cross-attention + ANNS over classifiers; augmentation adds <2 ms per document, ~7 ms average / ~11 ms p99 end-to-end (§4.2, p. 5)",
+  "memory": "knowledge bank of M trainable D-dim AKP embeddings (M up to 4.9M public, ~30M proprietary; Table 2, §5.1, p. 6)",
+  "source": "§4.2, p. 5; §5.5, p. 8; Table 5, p. 7"
+ },
+ "quotes": [
+  {
+   "text": "Most XC application scenarios have rich auxiliary data associated with the input documents",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "predicting relevant AKPs for documents at test time can be modeled as an XC task",
+   "loc": "§4.1, p. 5"
+  },
+  {
+   "text": "helps increase the model capacity via additional learnable parameters for AKP representations",
+   "loc": "§4, p. 4"
+  },
+  {
+   "text": "disproportionately larger gains for tail user queries",
+   "loc": "Fig. 4 caption, p. 9"
+  },
+  {
+   "text": "because of missing AKPs in the ground truth that the linker is able to retrieve",
+   "loc": "§5.5, p. 8"
+  }
+ ],
+ "sections": [
+  "7.5",
+  "7.6",
+  "8.6",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2024,
+ "code_available": null,
+ "notes": "Document-side (not label-side) feature enrichment: auxiliary knowledge pieces retrieved by an XC linker (NGAME) and fused via cross-attention with a trainable knowledge bank; no label structure, no partition, no hierarchical loss. Wikipedia category taxonomy is used as a DOCUMENT feature (AK type 'category'), not as a label hierarchy. Losses: 2 triplet + DPO-style MI calibration (eq. 7). Oracle AKPs are worse than linker-predicted AKPs on full-text datasets (Table 10) due to incomplete ground-truth AK. Table 3: NGAME P@5 = 64.69 on LF-Wikipedia-500K is inconsistent with its P@1 (likely typo) — do not reuse. L for LF-ORCAS-800K printed as 797K here vs 799,953 in DEXA (T13). Code 'will be released publicly upon acceptance' (§1, p. 3) — unverified. L_unit: leaves (flat label set).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "Treating the AKPs as labels, predicting relevant AKPs for documents at test time can be modeled as an XC task",
+   "new": "predicting relevant AKPs for documents at test time can be modeled as an XC task"
+  }
+ ]
+}

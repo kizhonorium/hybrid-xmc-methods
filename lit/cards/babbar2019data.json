@@ -1,0 +1,72 @@
+{
+ "key": "babbar2019data",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "One-vs-rest over all L labels, 'exploiting the label-wise independence of Hamming loss' (§1, p. 1331); the label space is never partitioned.",
+  "G": "No taxonomy, given or learned; the label co-occurrence graph appears only as a post-hoc diagnostic (algebraic connectivity λ2(G), §4.1, pp. 1343–1344), not as a training component.",
+  "R": "Label structure plays no role in training or inference; hierarchical classification is mentioned only as an application area (§1.1, p. 1331). Структура міток не використовується.",
+  "W": "Tail mechanism is robustness-motivated ℓ1 regularisation: worst-case ℓ∞-bounded input perturbations (eq. 2, p. 1334) are equivalent to ℓ1-regularised hinge loss (eq. 3; §2.3, p. 1335). Not reweighting, not propensity (authors argue PSP@k 'may not [be] right metrics to optimize over', §4, p. 1344). 'none' is the closest of the five categories; 'augmentation' would be a purely formal reading since perturbed samples are never generated.",
+  "M": "Text collections from the XMC repository (EUR-Lex, WikiLSHTC-325K, Wiki-500K, Amazon-670K) plus small MediaMill/Bibtex (Table 3, p. 1338)."
+ },
+ "conflict_resolution": "Index hints disagree on W: longtail → 'none (robustness-motivated l1 regularisation)', xmc-classic → 'augmentation (worst-case perturbation)'. Resolved from the text: the min-max problem (eq. 2) is never solved by generating perturbed instances; it is replaced by the equivalent dual-norm-regularised problem (eq. 3, p. 1334), so the operative mechanism is regularisation → W=none (closest), with 'regularisation' recorded in notes. P/G/R/M agree across hints.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 670091,
+ "max_L_source": "Table 3, p. 1338 (Amazon-670K, 670,091 labels; L_unit: flat labels)",
+ "datasets": [
+  {"name": "MediaMill", "L": 101, "N": 30993, "source": "Table 3, p. 1338", "tail_share": "no tail labels (authors, Table 3 caption)"},
+  {"name": "Bibtex", "L": 159, "N": 4880, "source": "Table 3, p. 1338", "tail_share": "no tail labels (authors, Table 3 caption)"},
+  {"name": "EUR-Lex (EURLex-4K)", "L": 3993, "N": 15539, "source": "Table 3, p. 1338"},
+  {"name": "WikiLSHTC-325K", "L": 325056, "N": 1778351, "source": "Table 3, p. 1338"},
+  {"name": "Wiki-500K", "L": 501070, "N": 1813391, "source": "Table 3, p. 1338"},
+  {"name": "Amazon-670K", "L": 670091, "N": 490499, "source": "Table 3, p. 1338 (N differs from Parabel paper's 490,449)", "tail_share": "only 100,000 of 670,000 labels have >5 training instances, i.e. ≈85% of labels have ≤5 (§1.1, p. 1330)"}
+ ],
+ "metrics": [
+  {"metric": "PSP@5 (PRoXML)", "value": 41.0, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (Parabel)", "value": 38.6, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 39.4, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (PFastreXML)", "value": 33.0, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (SLEEC)", "value": 25.2, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSnDCG@5 (PRoXML)", "value": 41.5, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@1 (PRoXML)", "value": 34.8, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (PRoXML)", "value": 39.4, "dataset": "Wiki-500K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 37.0, "dataset": "Wiki-500K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (PRoXML)", "value": 35.1, "dataset": "Amazon-670K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (Parabel)", "value": 34.1, "dataset": "Amazon-670K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (DiSMEC)", "value": 34.2, "dataset": "Amazon-670K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@1 (PRoXML)", "value": 30.8, "dataset": "Amazon-670K", "source": "Table 4, p. 1341"},
+  {"metric": "PSP@5 (PRoXML)", "value": 51.0, "dataset": "EURLex-4K", "source": "Table 4, p. 1340"},
+  {"metric": "PSP@5 (SLEEC; PRoXML 60.8) — embedding wins on small no-tail data", "value": 74.0, "dataset": "MediaMill", "source": "Table 4, p. 1340"},
+  {"metric": "Model size (GB), PRoXML vs PFastreXML 30 GB", "value": 3, "dataset": "WikiLSHTC-325K", "source": "§3.3, p. 1342"},
+  {"metric": "Prediction time per instance (ms)", "value": 2, "dataset": "WikiLSHTC-325K", "source": "§3.3, p. 1343"}
+ ],
+ "complexity": {
+  "train": "L independent ℓ1-regularised hinge problems solved by a proximal forward–backward solver (Algorithm 1, §2.4, pp. 1336–1337), embarrassingly parallel over labels; no big-O given; distributed/offline training recommended for 325K–670K labels (§3.3, p. 1342)",
+  "inference": "linear OvA scoring with sparse weights; 2 ms per test instance on WikiLSHTC-325K, 3x faster than SLEEC, on par with tree methods (§3.3, p. 1343)",
+  "memory": "sparse model: 3 GB on WikiLSHTC-325K vs 30 GB for PFastreXML (§3.3, p. 1342)",
+  "source": "§2.4, §3.3, pp. 1336–1343"
+ },
+ "quotes": [
+  {"text": "account for a large fraction (upto 80%) of all the labels", "loc": "Abstract, p. 1329"},
+  {"text": "only 100,000 out of 670,000 labels have more than 5 training instances", "loc": "§1.1, p. 1330"},
+  {"text": "pose the tail-label detection task in XMC as robust learning", "loc": "Abstract, p. 1329"},
+  {"text": "an equivalence between sparsity and robustness", "loc": "§2.3, p. 1335"},
+  {"text": "these may not right metrics to optimize over during training", "loc": "§4, p. 1344 (on PSP@k)"}
+ ],
+ "sections": ["3.3", "7.1", "8.6", "9", "12", "14"],
+ "tables": ["T6", "T10", "T12"],
+ "year": 2019,
+ "code_available": null,
+ "notes": "Структура міток не використовується (ні в навчанні, ні у виводі); граф спів-входжень лише як діагностика λ2(G) у §4. Tail mechanism = regularisation (robust optimisation ⇒ ℓ1 SVM), which does not fit the five W categories; coded W=none. Discrepancy: contribution claim '20% relative improvement over PFastreXML and Parabel' on Wiki-325K (§1, p. 1331) vs Table 4 (over Parabel only ≈6% PSP@5 / ≈9% PSnDCG@5; over PFastreXML 24–30%); §3.2 states '≈60% and 25%' over SLEEC/PFastreXML which matches the table. N(Amazon-670K)=490,499 here vs 490,449 in Parabel paper. Table 4 titled 'N@k' but contains P@k rows; both propensity-scored. Vanilla P@k/nDCG@k in appendix (Tables 5–6), where PRoXML is slightly below DiSMEC. Label coverage C@k reported graphically only (Fig. 3). §5 Related work is empty in the pdftotext dump. Precursor: arXiv 1803.01570 'Adversarial Extreme Multi-label Classification' (not linked by APIs)."
+}

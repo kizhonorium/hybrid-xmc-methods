@@ -1,0 +1,80 @@
+{
+ "key": "naik2018largescale",
+ "is_method": false,
+ "full_text": "unavailable",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (monograph-survey); text unavailable",
+  "G": "not a method; topic 'inconsistent hierarchies' (given taxonomy vs data) per index abstract — unverified",
+  "R": "not a method; own axes presumably flat / top-down / global — unverified",
+  "W": "not a method; 'rare categories' listed as a covered problem in the index abstract (paraphrase) — unverified",
+  "M": "text (LSHTC-style benchmarks) per index — unverified"
+ },
+ "conflict_resolution": "No taxonomy hints, no local text (Springer bot wall per index notes), no facts entries. Index abstract is explicitly a 'descriptive paraphrase… not copied text' — all content claims marked unverified; chapter list to be checked at final citation. max_L null (no printed number).",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": null,
+ "partition_pipeline": null,
+ "max_L": null,
+ "max_L_source": "not read; index max_L null (LSHTC-scale expected but no address)",
+ "datasets": [
+  {
+   "name": "LSHTC-style benchmarks (specific collections not read)",
+   "L": null,
+   "N": null,
+   "source": "index: abstract",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [],
+ "complexity": null,
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": "yes per index (LSHC / LSHTC benchmarks) — unverified",
+   "hierarchy": "yes per index (flat vs top-down vs global; inconsistent hierarchies; error propagation) — unverified",
+   "long_tail": "partial per index ('rare categories') — unverified",
+   "modality": "text only per index — unverified"
+  },
+  "mentions_xmc": null,
+  "mentions_plt": null,
+  "mentions_ann_hybrids": null,
+  "own_taxonomy_axes": [
+   "presumably flat / top-down / global formulations (index: abstract) — NOT READ"
+  ],
+  "latest_cited_year": null,
+  "num_references": null,
+  "num_works_classified": null,
+  "quantitative_comparison_tables": null,
+  "comparison_table_note": "unknown; index description_uk mentions 'experimental background LSHTC'"
+ },
+ "quotes": [],
+ "sections": [
+  "4",
+  "8.1",
+  "8.2"
+ ],
+ "tables": [
+  "T4",
+  "T5"
+ ],
+ "year": 2018,
+ "code_available": null,
+ "notes": "INDEX-ONLY CARD (full text unavailable; index abstract is a paraphrase from chapter structure and the authors' LSHC papers). SpringerBrief 2018 (Naik & Rangwala), Crossref type book, ISBN 978-3-030-01619-7/-01620-3. Closest prior survey at the hierarchy × scale intersection (index: description_uk); topics per index: flat/top-down/global, inconsistent hierarchies, rare categories, error propagation, scalability, LSHTC evaluation. Unknown for T4: reference count, latest year, quantitative tables, whether XMC/PLT/ANN hybrids (FastXML 2014, PLT 2016, Parabel 2018 all predate the book) are mentioned. Relevant to our G axis (given taxonomy vs data-inconsistent hierarchy → hierarchy modification) and §8.5/§13. Action: obtain PDF/chapters and rebuild.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

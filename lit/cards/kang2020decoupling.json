@@ -1,0 +1,67 @@
+{
+ "key": "kang2020decoupling",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat softmax linear classifier W over C ≤ 8,142 classes on a CNN backbone (§4, p. 4); no partitioning of the class space.",
+  "G": "No taxonomy; the iNaturalist species hierarchy is never used. Структура міток не використовується.",
+  "R": "Class structure plays no role in training or inference (inferred from absence).",
+  "W": "Tail mechanism is post-hoc classifier re-balancing with frozen representation: cRT re-trains W with class-balanced sampling (§4, p. 4); τ-normalisation rescales class weight norms w̃_i = w_i/‖w_i‖^τ without any retraining (eq. 3, p. 5), motivated by ‖w_j‖ ∝ n_j after instance-balanced training (Fig. 2, p. 7); LWS learns per-class scalars (eq. 4, p. 5). Closest rubric category: reweighting (frequency-dependent re-scaling at the classifier/logit level rather than in the loss). Index hint 'classifier re-balancing decoupled from representation' agrees.",
+  "M": "Image recognition: ImageNet-LT, Places-LT, iNaturalist 2018 (§5.1, p. 5)."
+ },
+ "conflict_resolution": "No conflict with the index hint. 'augmentation' (class-balanced re-sampling in stage 2) rejected as the primary code because τ-normalisation achieves the effect with no sampling at all. Single-label (multilabel=false) — mechanism donor for XMC, not an XMC method.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 8142,
+ "max_L_source": "§5.1, p. 5 (iNaturalist 2018, 8,142 species; L_unit: single-label classes)",
+ "datasets": [
+  {"name": "ImageNet-LT", "L": 1000, "N": null, "source": "§5.1, p. 5 (1,280–5 images per class)", "tail_share": "few-shot split = classes with <20 images; medium 20–100; many >100 (§5.1, p. 5)"},
+  {"name": "Places-LT", "L": 365, "N": null, "source": "§5.1, p. 5 (4,980–5 images per class)"},
+  {"name": "iNaturalist 2018", "L": 8142, "N": null, "source": "§5.1, p. 5 (naturally long-tailed)"}
+ ],
+ "metrics": [
+  {"metric": "Top-1 acc All, ResNeXt-50, Joint", "value": 44.4, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-50, NCM", "value": 47.3, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-50, cRT", "value": 49.5, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-50, τ-normalized", "value": 49.4, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-50, LWS", "value": 49.9, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-152, LWS (Joint 47.8)", "value": 53.3, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNet-10, cRT (OLTR† 35.6, Focal† 30.5, Joint 34.8)", "value": 41.8, "dataset": "ImageNet-LT", "source": "Table 2, p. 8"},
+  {"metric": "Top-1 acc All, ResNeXt-50, retrain classifier only (B+C 46.3, B+C 0.1×lr 48.8, LB+C 48.9)", "value": 49.5, "dataset": "ImageNet-LT", "source": "Table 1, p. 6"},
+  {"metric": "Top-1 acc Few-shot, ResNeXt-50, retrain classifier only (B+C 24.5)", "value": 27.0, "dataset": "ImageNet-LT", "source": "Table 1, p. 6"},
+  {"metric": "Top-1 acc, ResNet-50 200 epochs, τ-normalized (Joint 65.8; LDAM+DRW† 68.0 at 90 ep.)", "value": 69.3, "dataset": "iNaturalist 2018", "source": "Table 3, p. 9"},
+  {"metric": "Top-1 acc, ResNet-50 90 epochs, LWS (cRT 65.2; τ-norm 65.6; LDAM+DRW† 68.0)", "value": 65.9, "dataset": "iNaturalist 2018", "source": "Table 3, p. 9"},
+  {"metric": "Top-1 acc, ResNet-152 200 epochs, τ-normalized (Joint 69.0)", "value": 72.5, "dataset": "iNaturalist 2018", "source": "Table 3, p. 9"},
+  {"metric": "Top-1 acc All, ResNet-152, τ-normalized (Joint 30.2; OLTR† 35.9)", "value": 37.9, "dataset": "Places-LT", "source": "Table 4, p. 9"},
+  {"metric": "Top-1 acc Few, ResNet-152, τ-normalized (Joint 8.2)", "value": 31.8, "dataset": "Places-LT", "source": "Table 4, p. 9"},
+  {"metric": "Top-1 acc Many, ResNet-152, τ-normalized (Joint 45.7) — head cost", "value": 37.8, "dataset": "Places-LT", "source": "Table 4, p. 9"}
+ ],
+ "complexity": {
+  "train": "Stage 1: standard backbone training, 90 (or 200) epochs, SGD, batch 512; stage 2: cRT/LWS re-train only the linear classifier for 10 epochs with frozen backbone; τ-normalisation needs no training (τ by cross-validation) (§4–5.1, pp. 4–5)",
+  "inference": "unchanged linear classifier (NCM: nearest class mean)",
+  "memory": "unchanged",
+  "source": "§4, pp. 4–5; §5.1, p. 5"
+ },
+ "quotes": [
+  {"text": "data imbalance might not be an issue in learning high-quality representations", "loc": "Abstract, p. 1"},
+  {"text": "achieve strong long-tailed recognition ability by adjusting only the classifier", "loc": "Abstract, p. 1"},
+  {"text": "the norms of the weights ‖w_j‖ are correlated with the cardinality of the classes n_j", "loc": "§4, p. 4"},
+  {"text": "Fine-tuning the whole network yields the worst performance", "loc": "§5.2, p. 6"},
+  {"text": "without need of carefully designed losses or memory units", "loc": "§6, p. 9"}
+ ],
+ "sections": ["3.3", "9", "12", "13"],
+ "tables": ["T6"],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Структура міток не використовується. Single-label vision; mechanism donor for the 'frozen encoder + re-balanced classifier' pattern in XMC (dual-encoder + OvA re-ranker pipelines). Sampling family p_j ∝ n_j^q/Σn_i^q: instance-balanced q=1, class-balanced q=0, square-root q=1/2, progressively-balanced interpolation (eq. 1–2, pp. 3–4). Findings: instance-balanced sampling gives the best representation; head bias lives in classifier weight norms; τ-norm trades many-shot for few-shot accuracy as τ grows (§5.2, p. 7). Caveats: on iNaturalist at 90 epochs decoupled methods (65.2–65.9) are below LDAM+DRW† 68.0; the SOTA claim rests on 200-epoch training (69.3–69.5). OLTR reproduced with authors' code (37.7) vs with the paper's representation stage (46.3) — much of OLTR's gain is the representation. N train per dataset not printed. Transfer question for XMC: τ-norm presumes ‖w_l‖ ~ n_l, untested for OvA with 1–5 positives per label. Text = arXiv v2; page numbers refer to it."
+}

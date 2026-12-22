@@ -1,0 +1,77 @@
+{
+ "key": "im2023hidec",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No separately built label index; the 'units' (children of one parent) are the given taxonomy itself.",
+  "G": "Given taxonomies of RCV1-v2, NYT, EURLEX57K (Table 1); hierarchy-aware mask (eq. 5), level embedding (eq. 3) and child(v_i) sets are read from it.",
+  "R": "Primary R=2: the training objective is factorised along the tree — BCE restricted to child(v_i) for every parent v_i (eq. 8-10, 'We reduced the label space of HTC by focusing on the child labels'), and inference is a level-by-level thresholded recursion from the root (Algorithm 1) — a for-each-parent top-down factorisation (the codex R=2 class; kim2024 also classifies HiDEC as unit-based/for-each-parent). Secondary R=4: the decoder consumes and emits a sub-hierarchy sequence (root-to-leaf paths via masked self-attention). Unlike Seq2Tree there is no autoregressive token generation with NLL.",
+  "W": "No frequency or tail mechanism (the gap later filled by kim2024hierarchyaware's HBM loss for HiDEC).",
+  "M": "Text: RCV1-v2, NYT news; EURLEX57K legal documents (Table 1)."
+ },
+ "conflict_resolution": "Index hint R=4 -> re-coded R=2 (R=4 secondary): eq. 10 is per-parent BCE over children and decoding is thresholded level-wise recursion, which is the codex's top-down / level-constrained-decoding class; 'sequence generation' names the decoder INPUT format, not free generation. EURLEX57K depth: 5 here (Table 1) vs 6 in kim2024 Table 1 — recorded, not reconciled. Internal number mismatch: HiDEC w/o PLM RCV1-v2 Macro-F1 65.08 (Table 2) vs 64.04 (Table 4); EURLEX Micro 71.23 vs 71.31.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 4271,
+ "max_L_source": "Table 1 (EURLEX57K |L| = 4,271, depth 5; L_unit: all label nodes of the hierarchy)",
+ "datasets": [
+  {"name": "RCV1-v2", "L": 103, "N": 20833, "N_val": 2316, "N_test": 781265, "depth": 4, "avg_labels": 3.24, "tail_share": null, "source": "Table 1"},
+  {"name": "NYT", "L": 166, "N": 23345, "N_val": 5834, "N_test": 7292, "depth": 8, "avg_labels": 7.60, "tail_share": null, "source": "Table 1"},
+  {"name": "EURLEX57K", "L": 4271, "N": 45000, "N_val": 6000, "N_test": 6000, "depth": 5, "avg_labels": 5.00, "tail_share": null, "source": "Table 1 (kim2024 reports level 6 for the same set)"}
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (HiDEC, no PLM; HiMatch 84.73)", "value": 85.54, "dataset": "RCV1-v2", "source": "Table 2(a)"},
+  {"metric": "Macro-F1 (HiDEC, no PLM; HiMatch 64.11)", "value": 65.08, "dataset": "RCV1-v2", "source": "Table 2(a)"},
+  {"metric": "Micro-F1 (HiDEC, no PLM; HiAGM 74.97)", "value": 76.42, "dataset": "NYT", "source": "Table 2(a)"},
+  {"metric": "Macro-F1 (HiDEC, no PLM; HiAGM 60.83)", "value": 63.99, "dataset": "NYT", "source": "Table 2(a)"},
+  {"metric": "Micro-F1 (HiDEC+BERT; HGCLR 86.49)", "value": 87.96, "dataset": "RCV1-v2", "source": "Table 2(a)"},
+  {"metric": "Macro-F1 (HiDEC+BERT; HGCLR 68.31; HiMatch 68.66)", "value": 69.97, "dataset": "RCV1-v2", "source": "Table 2(a)"},
+  {"metric": "Micro-F1 (HiDEC+BERT; HGCLR 78.86)", "value": 79.99, "dataset": "NYT", "source": "Table 2(a)"},
+  {"metric": "Macro-F1 (HiDEC+BERT; HGCLR 67.96)", "value": 69.64, "dataset": "NYT", "source": "Table 2(a)"},
+  {"metric": "Micro-F1 (HiDEC, no PLM; BiGRU-LWAN 69.80; simplified HiMatch 71.11)", "value": 71.23, "dataset": "EURLEX57K", "source": "Table 2(b)"},
+  {"metric": "Micro-F1 (HiDEC+BERT; BERT 73.20)", "value": 75.29, "dataset": "EURLEX57K", "source": "Table 2(b)"},
+  {"metric": "Parameters, HiDEC no PLM (millions; HiMatch 6,211M; HiAGM 5,915M)", "value": 21, "dataset": "EURLEX57K", "source": "Table 3"},
+  {"metric": "Parameters, HiDEC+BERT (millions; HGCLR 425M; BERT 112M)", "value": 127, "dataset": "EURLEX57K", "source": "Table 3"},
+  {"metric": "Macro-F1 ablation, HiDEC no PLM with residual connection added (base 64.04)", "value": 60.32, "dataset": "RCV1-v2", "source": "Table 4"},
+  {"metric": "Micro-F1 ablation, HiDEC no PLM without level embedding (base 71.31)", "value": 70.90, "dataset": "EURLEX57K", "source": "Table 4"}
+ ],
+ "complexity": {
+  "train": "encoder (BiGRU/BERT) + 1-layer 2-head hierarchy decoder; per-parent BCE over children (eq. 10); parameters grow linearly in |L| only through label embeddings (Table 3: 21M at 4,271 labels vs 5,915M-6,211M for HiAGM/HiMatch)",
+  "inference": "recursive level-wise expansion; number of decoding steps = hierarchy depth (5-8), all parents of a level expanded at once; threshold 0.5 (Algorithm 1)",
+  "memory": "21M (no PLM) / 127M (BERT) parameters on EURLEX57K; hierarchy-aware baselines OOM on A6000 48GB (fn. 2)",
+  "source": "Table 3; Algorithm 1; §Model Parameters"
+ },
+ "loss": {
+  "form": "binary cross-entropy over the children of each parent label (eq. 10), computed on decoder states of the sub-hierarchy sequence",
+  "penalty_source": "none beyond the top-down factorisation (child set of each parent); hierarchy enters via decoder mask over root-to-node paths and level embeddings",
+  "tree_distance_in_loss": "no",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro/Macro-F1 (Table 2); vs best hierarchy-aware baseline: +0.8/+1.0 (RCV1-v2, no PLM), +1.5/+1.7 (RCV1-v2, BERT), +1.1/+1.7 (NYT, BERT); EURLEX57K Micro +2.1 over BERT; level-wise gains largest at deep NYT levels (Fig. 4, no numbers)"
+ },
+ "quotes": [
+  {"text": "the model structure depends on the hierarchy size", "loc": "Abstract"},
+  {"text": "classifying all parents at the same level into children at once", "loc": "Abstract"},
+  {"text": "We reduced the label space of HTC by focusing on the child labels", "loc": "§Sub-Hierarchy Decoding"},
+  {"text": "only requires 21M parameters, which are 295x smaller than HiMatch", "loc": "§Model Parameters"}
+ ],
+ "sections": ["7.7", "7.8", "8.1", "8.2", "8.6", "11"],
+ "tables": ["T6", "T7", "T8", "T10"],
+ "year": 2023,
+ "code_available": true,
+ "notes": "HTC framed as sub-hierarchy sequence generation, but mechanically a top-down for-each-parent classifier: BCE over child(v_i) (eq. 10) on decoder states with hierarchy-aware masking (each node attends only to its root path) and level embeddings; inference expands all parents of a level at once with threshold 0.5, so steps = depth. Main scalability claim: parameters independent of structure-encoder size — 21M vs 6,211M (HiMatch) at 4,271 labels, 295x smaller (Table 3); hierarchy-aware baselines could not train on EURLEX57K (OOM, fn. 2). Coded R=2 primary (index said 4): unlike Seq2Tree there is no NLL token generation. Depth of EURLEX57K printed as 5 (kim2024 prints 6). Table 2 vs Table 4 numbers differ slightly for the same model (65.08 vs 64.04 Macro RCV1-v2). Code github.com/SangHunIm/HiDEC. Follow-up: kim2024hierarchyaware adds the HBM loss to HiDEC/HPT."
+}

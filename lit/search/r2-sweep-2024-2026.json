@@ -1,0 +1,873 @@
+[
+  {
+    "key": "roy2024plant",
+    "type": "misc",
+    "title": "Don't Pay Attention, PLANT It: Pretraining Attention via Learning-to-Rank",
+    "authors": [
+      "Roy, Debjyoti Saha",
+      "Wallace, Byron C.",
+      "Aslam, Javed A."
+    ],
+    "year": 2024,
+    "venue": "arXiv preprint (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2410.23066",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2410.23066",
+    "pdf_url": "https://arxiv.org/pdf/2410.23066",
+    "verified_how": "arxiv-api",
+    "abstract": "State-of-the-art Extreme Multi-Label Text Classification models rely on multi-label attention to focus on key tokens in input text, but learning good attention weights is challenging. We introduce PLANT - Pretrained and Leveraged Attention - a plug-and-play strategy for initializing attention. PLANT works by planting label-specific attention using a pretrained Learning-to-Rank model guided by mutual information gain. This architecture-agnostic approach integrates seamlessly with large language model backbones such as Mistral-7B, LLaMA3-8B, DeepSeek-V3, and Phi-3. PLANT outperforms state-of-the-art methods across tasks including ICD coding, legal topic classification, and content recommendation. Gains are especially pronounced in few-shot settings, with substantial improvements on rare labels.",
+    "description_uk": "Метод ініціалізації уваги (не архітектура вибору дерева/партиції): мітко-специфічна увага «засаджується» попередньо натренованою learning-to-rank моделлю на основі приросту взаємної інформації, після чого підключається до LLM-бекбонів (Mistral-7B, LLaMA3-8B, DeepSeek-V3, Phi-3) для XMTC. Найбільший приріст — на рідкісних мітках у few-shot режимі (ICD-кодування, юридична класифікація). Для огляду релевантний як представник родини «увага+LLM-енкодер» (7.6–7.7) і як ще один засіб пом'якшення хвоста (9); явної роботи з ієрархією міток немає (R=0), число міток L не наведено в анотації.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "deep"
+    ],
+    "sections": [
+      "7.6",
+      "7.7",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-specific attention initialized via a pretrained learning-to-rank model (mutual-information gain)",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API (id_list) 2026-09-07: назва/автори/анотація збігаються, v4 (жовтня 2024, оновлено). Коментар у записі arXiv відсутній — venue/публікація не підтверджені; трактується як препринт. Це один із 7 «зачіпок», вказаних у завданні (2410.23066)."
+  },
+  {
+    "key": "chen2026krel",
+    "type": "misc",
+    "title": "KREL: Automatic Medical Coding via Knowledge-Guided Reasoning over Clinical Evidence with LLMs",
+    "authors": [
+      "Chen, Xubin",
+      "Zhou, Yipeng",
+      "Sun, Wen",
+      "Huang, Chengkai",
+      "Fu, Xiaoming",
+      "Sheng, Quan Z."
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2608.20887",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2608.20887",
+    "pdf_url": "https://arxiv.org/pdf/2608.20887",
+    "verified_how": "arxiv-api",
+    "abstract": "Automatic Medical Coding (AMC), which assigns standardized International Classification of Diseases (ICD) codes to clinical notes, is essential for medical reimbursement, quality reporting, and clinical research. Existing pre-trained language model (PLM)-based methods typically formulate AMC as an extreme multi-label classification problem over a predefined code set, while recent large language model (LLM)-based approaches instead frame it as generation or multi-step reasoning. However, key challenges remain, including the extreme length of clinical notes that hinders effective interpretation, the vast ICD label space, and complex coding rules that are not explicitly captured by LLMs. In this work, we propose Knowledge-Guided Reasoning over Clinical Evidence with LLMs (KREL), a framework that leverages LLMs for clinical text understanding and reasoning while integrating external ICD coding guidelines as structured knowledge. Experiments on benchmark datasets show that KREL consistently outperforms strong PLM-based and state-of-the-art LLM-based baselines.",
+    "description_uk": "Явно протиставляє дві парадигми ICD-кодування: PLM-класифікацію як XMC над заданим кодовим простором і LLM-генерацію/reasoning; пропонує KREL — інтеграцію офіційних інструкцій кодування ICD як структурованого зовнішнього знання в reasoning-процес LLM. Корисний для 7.7–7.8 (LLM-родини) і для 9 (довгий хвіст рідкісних кодів у надвеликому ICD-просторі), а також ілюструє G=given-taxonomy без глибокої архітектурної ієрархізації (правила кодування, не дерево класів). Число міток (розмір ICD-простору) в анотації не назване.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      "7.7",
+      "7.8",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "external knowledge (ICD coding guideline documents retrieved and injected into LLM reasoning)",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API (id_list) 2026-09-07. Знайдено запитом (a) 'extreme classification'/XC 2025-2026 cs.CL/cs.AI. Venue не вказано в коментарі arXiv."
+  },
+  {
+    "key": "yadav2024emmett",
+    "type": "inproceedings",
+    "title": "Extreme Meta-Classification for Large-Scale Zero-Shot Retrieval",
+    "authors": [
+      "Yadav, Sachin",
+      "Saini, Deepak",
+      "Buvanesh, Anirudh",
+      "Paliwal, Bhawna",
+      "Dahiya, Kunal",
+      "Asokan, Siddarth",
+      "Prabhu, Yashoteja",
+      "Jiao, Jian",
+      "Varma, Manik"
+    ],
+    "year": 2024,
+    "venue": "KDD 2024 (Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining)",
+    "arxiv_id": "2606.25237",
+    "doi": "10.1145/3637528.3672046",
+    "url": "https://doi.org/10.1145/3637528.3672046",
+    "pdf_url": "https://arxiv.org/pdf/2606.25237",
+    "verified_how": "publisher-page",
+    "abstract": "We develop accurate and efficient solutions for large-scale retrieval tasks where novel (zero-shot) items can arrive continuously at a rapid pace. Conventional Siamese-style approaches embed both queries and items through a small encoder and retrieve the items lying closest to the query... The extreme classification approaches have addressed this by learning a separate classifier for each item observed in the training set... this paper develops: (1) EMMETT, which efficiently synthesizes classifiers on-the-fly for novel items by relying on the readily available classifiers for observed items; (2) IRENE, a simple and effective instance of EMMETT suited for large-scale deployments; and (3) a theoretical framework for analyzing generalization in large-scale zero-shot retrieval. IRENE improves zero-shot retrieval accuracy by up to 15 points in Recall@10 when added on top of leading encoders, and improved ad click-through rate by 4.2% in an online A/B test.",
+    "description_uk": "Ключовий гібрид для секції 7.5–7.6: поєднує ефективність Siamese-дистиляції (двоенкодерний пошук) із репрезентаційною потужністю екстремальної класифікації (по-класифікатору-на-мітку), синтезуючи класифікатори «на льоту» для нових (zero-shot) міток на основі вже навчених. Індустріальна валідація (Microsoft, онлайн A/B у пошуковій рекламі). Прийнято на KDD 2024 (ACM DOI 10.1145/3637528.3672046, підтверджено сторінкою Microsoft Research), але препринт з'явився на arXiv лише 2026-06-23 — суттєве відставання (~2 роки) публікації на arXiv від офіційного прийняття; зафіксовано як цікавий факт.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale",
+      "zero-shot"
+    ],
+    "sections": [
+      "7.5",
+      "7.6",
+      "3.4"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 0,
+      "W": "classifier weights of observed items reused/synthesized on-the-fly for novel items (EMMETT/IRENE)",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Венью підтверджено через WebSearch (ACM DOI 10.1145/3637528.3672046 = '30th ACM SIGKDD...' = KDD 2024; сторінка Microsoft Research; GitHub 'Official Code Base for KDD 2024 paper'). Базові метадані (назва/автори/анотація) верифіковано arXiv API id_list 2026-09-07. УВАГА: arXiv ID 2606.25237 відповідає посту червня 2026 — постановка на arXiv через ~2 роки після прийняття на KDD 2024; рік у полі year=2024 (venue), не рік постингу arXiv."
+  },
+  {
+    "key": "dsouza2026xmtclibrary",
+    "type": "inproceedings",
+    "title": "An Extreme Multi-label Text Classification (XMTC) Library Dataset: What if we took \"Use of Practical AI in Digital Libraries\" seriously?",
+    "authors": [
+      "D'Souza, Jennifer",
+      "Sadruddin, Sameer",
+      "Kähler, Maximilian",
+      "Salfinger, Andrea",
+      "Zaccagna, Luca",
+      "Incitti, Francesca",
+      "Snidaro, Lauro",
+      "Suominen, Osma"
+    ],
+    "year": 2026,
+    "venue": "LREC 2026 (Fifteenth Language Resources and Evaluation Conference, forthcoming)",
+    "arxiv_id": "2603.10876",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2603.10876",
+    "pdf_url": "https://arxiv.org/pdf/2603.10876",
+    "verified_how": "arxiv-api",
+    "abstract": "Subject indexing is vital for discovery but hard to sustain at scale and across languages. We release a large bilingual (English/German) corpus of catalog records annotated with the Integrated Authority File (GND), plus a machine-actionable GND taxonomy. The resource enables ontology-aware multi-label classification, mapping text to authority terms, and agent-assisted cataloging with reproducible, authority-grounded evaluation. We provide a brief statistical profile and qualitative error analyses of three systems.",
+    "description_uk": "Новий білінгвальний (EN/DE) датасет каталожних записів з мітками з ієрархічного авторитетного файлу GND (Integrated Authority File) — реальний приклад заданої (given-taxonomy) багатомовної таксономії міток для XMTC у секції 11 (дані), аналогічний за духом до CPV/ДК 021:2015 як інстанції. Глибокого архітектурного використання ієрархії не пропонується (лише mapping до авторитетних термінів) — R=1. Розмір словника GND в анотації не наведено.",
+    "relevance": "supporting",
+    "axes": [
+      "data",
+      "hierarchy"
+    ],
+    "sections": [
+      "11.1",
+      "11.3"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 1,
+      "W": "authority-grounded label vocabulary (GND), bilingual EN/DE catalog records",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар arXiv: 'Accepted to appear in the Proceedings of the Fifteenth LREC (LREC 2026)'."
+  },
+  {
+    "key": "yang2026cdgtmll",
+    "type": "misc",
+    "title": "A Scalable Curiosity-Driven Game-Theoretic Framework for Long-Tail Multi-Label Learning in Data Mining",
+    "authors": [
+      "Yang, Jing",
+      "Wang, Keze"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2602.15330",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2602.15330",
+    "pdf_url": "https://arxiv.org/pdf/2602.15330",
+    "verified_how": "arxiv-api",
+    "abstract": "The long-tail distribution, where a few head labels dominate while rare tail labels abound, poses a persistent challenge for large-scale Multi-Label Classification (MLC)... We propose Curiosity-Driven Game-Theoretic Multi-Label Learning (CD-GTMLL), a scalable cooperative framework that recasts long-tail MLC as a multi-player game - each sub-predictor ('player') specializes in a partition of the label space, collaborating to maximize global accuracy while pursuing intrinsic curiosity rewards based on tail label rarity and inter-player disagreement... Extensive experiments across 7 benchmarks, including extreme multi-label classification datasets with 30,000+ labels, demonstrate that CD-GTMLL consistently surpasses state-of-the-art methods, with gains up to +1.6% P@3 on Wiki10-31K.",
+    "description_uk": "Партиціонування простору міток між кооперативними «гравцями» (кожен — під-предиктор на диз'юнктній частині простору міток), з ігровим curiosity-сигналом для рідкісних міток; формальний доказ збіжності до tail-aware рівноваги. Партиція тут не пов'язана із заданою таксономією (G=none, P=disjoint) — чисто алгоритмічний поділ. Оцінено на Wiki10-31K (≈31К міток) серед 7 бенчмарків. Релевантно для 7.2 (партиційні методи) і 9 (хвіст).",
+    "relevance": "supporting",
+    "axes": [
+      "longtail",
+      "hierarchy"
+    ],
+    "sections": [
+      "7.2",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "none",
+      "R": 0,
+      "W": "curiosity reward from tail-label rarity and inter-player disagreement",
+      "M": "text-only"
+    },
+    "max_L": 30000,
+    "max_L_source": "abstract: 'extreme multi-label classification datasets with 30,000+ labels'; Wiki10-31K benchmark named",
+    "notes": "Верифіковано arXiv API 2026-09-07. Без підтвердженого venue."
+  },
+  {
+    "key": "davis2025airbnbxc",
+    "type": "inproceedings",
+    "title": "High Precision Audience Expansion via Extreme Classification in a Two-Sided Marketplace",
+    "authors": [
+      "Davis, Dillon",
+      "Gao, Huiji",
+      "Legrand, Thomas",
+      "Caicedo Carvajal, Juan Manuel",
+      "Haldar, Malay",
+      "Bellare, Kedar",
+      "Paul, Moutupsi",
+      "Banerjee, Soumyadip",
+      "He, Liwei",
+      "Moyerman, Stephanie",
+      "Katariya, Sanjeev"
+    ],
+    "year": 2025,
+    "venue": "KDD 2025 TSMO Workshop (Two-Sided Marketplace Optimization)",
+    "arxiv_id": "2602.14358",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2602.14358",
+    "pdf_url": "https://arxiv.org/pdf/2602.14358",
+    "verified_how": "arxiv-api",
+    "abstract": "Airbnb search must balance a worldwide, highly varied supply of homes with guests whose location, amenity, style, and price expectations differ widely. Meeting those expectations hinges on an efficient retrieval stage that surfaces only the listings a guest might realistically book... this paper demonstrates the methodology, challenges, and impact of rearchitecting search to retrieve from the subset of most bookable high precision rectangular map cells defined by dividing the world into 25M uniform cells.",
+    "description_uk": "Індустріальний приклад (Airbnb) 'мітки' як 25 мільйонів прямокутних географічних комірок — партиція простору (не текстова/візуальна модальність, а геопросторова), що перевищує типовий діапазон L=10^4–10^6, заявлений у нашій ЛІНЗІ. Корисно для 3.3 (масштаб) і 13 (відкриті проблеми: де межа терміну 'екстремальний' і чи застосовна XMC-методологія до негеографічно-семантичних просторів міток). Заголовок оманливий («Audience Expansion») — фактичний зміст про geo-retrieval, не про маркетингову аудиторію; це відзначено окремо.",
+    "relevance": "positioning",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      "3.3",
+      "13"
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "none",
+      "R": 0,
+      "W": "none (uniform geo-cell partition, not label side-information)",
+      "M": "structured/geo (non-text, non-vision tabular/geographic features)"
+    },
+    "max_L": 25000000,
+    "max_L_source": "abstract: 'dividing the world into 25M uniform cells'",
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'KDD TSMO 2025: https://sites.google.com/view/tsmo2025/accepted-papers'. Заголовок і зміст анотації розходяться (назва про 'audience expansion', зміст — про geo-retrieval); зафіксовано в relevance=positioning, а не core, через межову відповідність ЛІНЗІ огляду (масштаб 25М виходить за заявлений діапазон, модальність не текст/зображення/ієрархія)."
+  },
+  {
+    "key": "wei2026scent",
+    "type": "inproceedings",
+    "title": "A Geometry-Aware Efficient Algorithm for Compositional Entropic Risk Minimization",
+    "authors": [
+      "Wei, Xiyuan",
+      "Zhou, Linli",
+      "Wang, Bokun",
+      "Lin, Chih-Jen",
+      "Yang, Tianbao"
+    ],
+    "year": 2026,
+    "venue": "ICML 2026 (43rd International Conference on Machine Learning)",
+    "arxiv_id": "2602.02877",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2602.02877",
+    "pdf_url": "https://arxiv.org/pdf/2602.02877",
+    "verified_how": "arxiv-api",
+    "abstract": "This paper studies optimization for a family of problems termed compositional entropic risk minimization, in which each data's loss is formulated as a Log-Expectation-Exponential (Log-E-Exp) function... To address limitations including non-convergence, numerical instability, and slow convergence rates, we propose a geometry-aware stochastic algorithm, termed SCENT... we demonstrate the empirical effectiveness of SCENT on extreme classification, partial AUC maximization, contrastive learning and distributionally robust optimization, where it consistently outperforms existing baselines.",
+    "description_uk": "Загальний алгоритм оптимізації (стохастичний proximal mirror descent з геометрією Брегмана) для компонованих ентропійних цільових функцій типу Log-Sum-Exp, застосований серед іншого до екстремальної класифікації (як одного з чотирьох бенчмарк-доменів, без спеціалізації під структуру міток). Релевантно для 7.1/7.4 (сімейства методів на рівні цільової функції/softmax-апроксимації при величезному L), але не гібридний метод у сенсі дерево+вбудовування і не працює з ієрархією (G=none, R=0).",
+    "relevance": "supporting",
+    "axes": [
+      "loss"
+    ],
+    "sections": [
+      "7.1",
+      "7.4"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text-only (evaluated on standard extreme-classification benchmarks among other tasks)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07. УВАГА-виправлення: коментар arXiv каже 'Accepted to 43rd International Conference on Machine Learning' — рахуючи від ICML 2023=40-й, ICML 2024=41-й, ICML 2025=42-й, '43rd ICML' = ICML 2026, НЕ 2025. Ключ і рік виправлено на 2026 (не позначати як 'знайдено серед ICML 2025', хоча запит на пошук орієнтувався на 2025 рік)."
+  },
+  {
+    "key": "chen2026aiskills",
+    "type": "misc",
+    "title": "Artificial Intelligence and Skills: Evidence from Contrastive Learning in Online Job Vacancies",
+    "authors": [
+      "Chen, Hangyu",
+      "Sun, Yongming",
+      "Yuan, Yiming"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint, econ.GN (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2601.03558",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2601.03558",
+    "pdf_url": "https://arxiv.org/pdf/2601.03558",
+    "verified_how": "arxiv-api",
+    "abstract": "We investigate the impact of artificial intelligence (AI) adoption on skill requirements using 14 million online job vacancies from Chinese listed firms (2018-2022). Employing a novel Extreme Multi-Label Classification (XMLC) algorithm trained via contrastive learning and LLM-driven data augmentation, we map vacancy requirements to the ESCO framework. By benchmarking occupation-skill relationships against 2018 O*NET-ESCO mappings, we document a robust causal relationship between AI adoption and the expansion of skill portfolios.",
+    "description_uk": "Прикладна економічна стаття (не методологічний внесок у XMC): використовує XMLC (contrastive learning + LLM-аугментація) як інструмент вимірювання для мапування 14М вакансій на таксономію ESCO. Дає позиційний приклад реального застосування XMC із заданою ієрархічною таксономією (ESCO) у секції 3.6 (інстанції задачі), але не описує архітектуру чи метрики самого класифікатора детально.",
+    "relevance": "positioning",
+    "axes": [
+      "data"
+    ],
+    "sections": [
+      "3.6"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 1,
+      "W": "ESCO occupation-skill taxonomy as mapping target; benchmarked vs O*NET-ESCO 2018",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07. Пов'язана робота одного з співавторів (Yongming Sun): 'Contrastive Bi-Encoder Models for Multi-Label Skill Extraction... ESCO' (2601.09119) вже знайдена в попередній хвилі (lit/search/nomenclatures.json, ключ sun2026contrastiveesco) — НЕ дублюється тут."
+  },
+  {
+    "key": "delange2025uwe",
+    "type": "misc",
+    "title": "Unified Work Embeddings: Contrastive Learning of a Bidirectional Multi-task Ranker",
+    "authors": [
+      "De Lange, Matthias",
+      "Decorte, Jens-Joris",
+      "Van Hautte, Jeroen"
+    ],
+    "year": 2025,
+    "venue": "arXiv preprint (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2511.07969",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2511.07969",
+    "pdf_url": "https://arxiv.org/pdf/2511.07969",
+    "verified_how": "arxiv-api",
+    "abstract": "Applications in labor market intelligence demand specialized NLP systems for a wide range of tasks, characterized by extreme multi-label target spaces, strict latency constraints, and multiple text modalities such as skills and job titles... we propose a unifying framework... WorkBench, the first unified evaluation suite spanning six work-related tasks formulated explicitly as ranking problems... Unified Work Embeddings (UWE), a task-agnostic bi-encoder that exploits our training-data structure with a many-to-many InfoNCE objective... UWE demonstrates zero-shot ranking performance on unseen target spaces in the work domain, and enables low-latency inference with two orders of magnitude fewer parameters than best-performing generalist models (Qwen3-8B).",
+    "description_uk": "Уніфікований bi-encoder (контрастне навчання, InfoNCE many-to-many) для кількох задач ранжування на роботі зі спільною структурою — задачі явно характеризуються як 'extreme multi-label target spaces'. Ієрархії немає (G=none), але релевантно для 7.5–7.6 (embedding-родина) як приклад мультизадачного ranking-підходу до XMC-подібних просторів. Немає числа L в анотації.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid"
+    ],
+    "sections": [
+      "7.5",
+      "7.6"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "task-agnostic bi-encoder; many-to-many InfoNCE across skills/job-titles",
+      "M": "text-only (multiple text sub-modalities: skills, job titles)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07."
+  },
+  {
+    "key": "agarwal2025lever",
+    "type": "inproceedings",
+    "title": "Optimizing Classification of Infrequent Labels by Reducing Variability in Label Distribution",
+    "authors": [
+      "Agarwal, Ashutosh"
+    ],
+    "year": 2025,
+    "venue": "6th International Conference on Emerging Research in Electronics, Computer Science and Technology (ICERECT)",
+    "arxiv_id": "2511.07459",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2511.07459",
+    "pdf_url": "https://arxiv.org/pdf/2511.07459",
+    "verified_how": "arxiv-api",
+    "abstract": "This paper presents a novel solution, LEVER, designed to address the challenges posed by underperforming infrequent categories in Extreme Classification (XC) tasks. Infrequent categories, often characterized by sparse samples, suffer from high label inconsistency, which undermines classification performance. LEVER mitigates this problem by adopting a robust Siamese-style architecture, leveraging knowledge transfer to reduce label inconsistency and enhance the performance of One-vs-All classifiers. Comprehensive testing across multiple XC datasets reveals substantial improvements in the handling of infrequent categories, setting a new benchmark for the field. Additionally, the paper introduces two newly created multi-intent datasets, offering essential resources for future XC research.",
+    "description_uk": "Siamese-архітектура з перенесенням знання для стабілізації One-vs-All класифікаторів на рідкісних мітках; додає два нові multi-intent датасети для хвостової оцінки. Чисто хвостовий метод без ієрархії (G=none). Релевантно для секції 9.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail"
+    ],
+    "sections": [
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "Siamese knowledge-transfer stabilizing One-vs-All classifiers for infrequent labels",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'Accepted and presented at 6th International Conference on Emerging research in electronics, computer science and technology (ICERECT)' — точний рік конференції не вказано в коментарі; рік узято за датою публікації arXiv (2025-11-07)."
+  },
+  {
+    "key": "almagro2025alc",
+    "type": "inproceedings",
+    "title": "Fine-grained auxiliary learning for real-world product recommendation",
+    "authors": [
+      "Almagro, Mario",
+      "Ortego, Diego",
+      "Jimenez, David"
+    ],
+    "year": 2025,
+    "venue": "SEPLN 2025 (Sociedad Española para el Procesamiento del Lenguaje Natural)",
+    "arxiv_id": "2510.04551",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2510.04551",
+    "pdf_url": "https://arxiv.org/pdf/2510.04551",
+    "verified_how": "arxiv-api",
+    "abstract": "Product recommendation is the task of recovering the closest items to a given query within a large product corpora... production systems have strong coverage requirements, i.e., a high proportion of recommendations must be automated. In this paper we propose ALC, an Auxiliary Learning strategy that boosts Coverage through learning fine-grained embeddings... We validate ALC using three extreme multi-label classification approaches in two product recommendation datasets; LF-AmazonTitles-131K and Tech and Durables (proprietary), demonstrating state-of-the-art coverage rates when combined with a recent threshold-consistent margin loss.",
+    "description_uk": "Допоміжна ціль навчання (hardest-negative-based) для тонкозернистих ембеддингів, що підвищує 'покриття' (частку автоматизованих відповідей) у трьох XMC-підходах на LF-AmazonTitles-131K та власному промисловому датасеті. Без ієрархії; релевантно для 7.5–7.6 (embedding-based родина) як промислове застосування.",
+    "relevance": "supporting",
+    "axes": [
+      "longtail"
+    ],
+    "sections": [
+      "7.5",
+      "7.6"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "hardest-negative auxiliary objectives; threshold-consistent margin loss",
+      "M": "text-only"
+    },
+    "max_L": 131000,
+    "max_L_source": "abstract: benchmark name 'LF-AmazonTitles-131K'",
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'SEPLN 2025'. Автори перетинаються з ortego2026vixml (Diego Ortego, David Jimenez), той самий дослідницький осередок XMC+продуктові рекомендації."
+  },
+  {
+    "key": "kujawa2025binaryencoding",
+    "type": "inproceedings",
+    "title": "Beyond one-hot encoding? Journey into compact encoding for large multi-class segmentation",
+    "authors": [
+      "Kujawa, Aaron",
+      "Booth, Thomas",
+      "Vercauteren, Tom"
+    ],
+    "year": 2025,
+    "venue": "EMA4MICCAI 2025 Workshop (MICCAI 2025 satellite)",
+    "arxiv_id": "2510.00667",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2510.00667",
+    "pdf_url": "https://arxiv.org/pdf/2510.00667",
+    "verified_how": "arxiv-api",
+    "abstract": "This work presents novel methods to reduce computational and memory requirements for medical image segmentation with a large number of classes... Standard learning-based methods typically employ one-hot encoding of class labels. The computational complexity and memory requirements thus increase linearly with the number of classes. We propose a family of binary encoding approaches instead of one-hot encoding to reduce the computational complexity and memory requirements to logarithmic in the number of classes... We apply the methods to the use case of whole brain parcellation with 108 classes based on 3D MRI images. While binary encodings have proven efficient in so-called extreme classification problems in computer vision, we faced challenges in reaching state-of-the-art segmentation quality with binary encodings. Compared to one-hot encoding (DSC = 82.4), we report reduced segmentation performance with the binary segmentation approaches, achieving DSCs in the range from 39.3 to 73.8. Informative negative results all too often go unpublished.",
+    "description_uk": "Явний НЕГАТИВНИЙ результат: перенесення бінарного/ECOC-кодування міток із літератури екстремальної класифікації (де воно ефективне при величезних L) на сегментацію мозку з лише 108 класами — якість суттєво падає (DSC 82.4→39.3–73.8) порівняно з one-hot. Важливо для секції 14 (обмеження) і 13 (відкриті проблеми): learned-index/бінарне кодування виходу не переноситься тривіально поза текстовою XMC й поза справді екстремальним L; 108 класів — це набагато менше за заявлений діапазон 10^4–10^6, що й підкреслює автори.",
+    "relevance": "positioning",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      "13",
+      "14"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 0,
+      "W": "error-correcting output codes (ECOC), class weighting, label-embedding trees borrowed from XC literature",
+      "M": "vision-only (3D MRI)"
+    },
+    "max_L": 108,
+    "max_L_source": "abstract: 'whole brain parcellation with 108 classes'",
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'Presented at EMA4MICCAI 2025 Workshop'. Свідомо включено як приклад негативного результату («reassuring comment = untested claim» — тут навпаки чесно задокументований провал), корисний для розділу обмежень."
+  },
+  {
+    "key": "franca2025rankfusion",
+    "type": "inproceedings",
+    "title": "Ranking-based Fusion Algorithms for Extreme Multi-label Text Classification (XMTC)",
+    "authors": [
+      "França, Celso",
+      "Rabbi, Gestefane",
+      "Salles, Thiago",
+      "Cunha, Washington",
+      "Rocha, Leonardo",
+      "Gonçalves, Marcos André"
+    ],
+    "year": 2025,
+    "venue": "SIGIR 2025 (48th International ACM SIGIR Conference on Research and Development in Information Retrieval)",
+    "arxiv_id": "2507.03761",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2507.03761",
+    "pdf_url": "https://arxiv.org/pdf/2507.03761",
+    "verified_how": "arxiv-api",
+    "abstract": "In the context of Extreme Multi-label Text Classification (XMTC)... the long-tail distribution of labels presents a significant challenge. Labels can be broadly categorized into frequent, high-coverage head labels and infrequent, low-coverage tail labels... combining predictions from multiple retrieval methods, such as sparse retrievers (e.g., BM25) and dense retrievers (e.g., fine-tuned BERT), offers a promising solution. Rank-based fusion algorithms leverage these differences by combining the precise matching capabilities of sparse retrievers with the semantic richness of dense retrievers, thereby producing a final ranking that improves the effectiveness across both head and tail labels.",
+    "description_uk": "Прямий приклад «гібриду» в сенсі нашої ЛІНЗИ: fusion sparse (BM25) + dense (BERT) ретриверів через ранжувальні алгоритми злиття для покращення і головних, і хвостових міток одночасно. Без ієрархії, без партиціонування дерева — це радше 'горизонтальний' гібрид на рівні комбінування ранжувань (7.5–7.6), явно орієнтований на хвіст (9).",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "longtail"
+    ],
+    "sections": [
+      "7.5",
+      "7.6",
+      "9"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "rank-based fusion of sparse (BM25) and dense (fine-tuned BERT) retrievers for head+tail coverage",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07. ВИПРАВЛЕНО після цільового WebSearch по SIGIR 2025: офіційна сторінка прийнятих робіт sigir2025.dei.unipd.it/accepted-papers.html (пряме читання, HTTP 200) містить роботу тих самих 6 авторів у тому ж порядку (Franca, Rabbi, Salles, Cunha, Rocha, Goncalves) під назвою 'Optimizing Tail-Head Trade-off for Extreme Multi-Label Text Classification (XMTC) with RAG-Labels and a Dynamic Two-Stage Retrieval and Fusion Pipeline'. Назва відрізняється від заголовка препринту arXiv 2507.03761 ('Ranking-based Fusion Algorithms for XMTC'), але однаковий повний список авторів + тема (fusion pipeline, tail-head trade-off) роблять тотожність цієї роботи дуже ймовірною (препринт/розширена чи попередня версія SIGIR 2025 camera-ready). Venue вказано з високою впевненістю; заголовок публікації в SIGIR може відрізнятися від назви на arXiv."
+  },
+  {
+    "key": "shah2023xlda",
+    "type": "misc",
+    "title": "XLDA: Linear Discriminant Analysis for Scaling Continual Learning to Extreme Classification at the Edge",
+    "authors": [
+      "Shah, Karan",
+      "Veerendranath, Vishruth",
+      "Hebbar, Anushka",
+      "Bhat, Raghavendra"
+    ],
+    "year": 2023,
+    "venue": "Submitted to ICML 2023 PAC-Bayes Interactive Learning Workshop (acceptance not independently confirmed)",
+    "arxiv_id": "2307.11317",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2307.11317",
+    "pdf_url": "https://arxiv.org/pdf/2307.11317",
+    "verified_how": "arxiv-api",
+    "abstract": "Streaming Linear Discriminant Analysis (LDA) while proven in Class-incremental Learning deployments at the edge with limited classes (up to 1000), has not been proven for deployment in extreme classification scenarios. In this paper, we present: (a) XLDA, a framework for Class-IL in edge deployment where LDA classifier is proven to be equivalent to FC layer including in extreme classification scenarios, and (b) optimizations to enable XLDA-based training and inference for edge deployment... We show up to 42x speed up using a batched training approach and up to 5x inference speedup with nearest neighbor search on extreme datasets like AliProducts (50k classes) and Google Landmarks V2 (81k classes).",
+    "description_uk": "Доводить еквівалентність streaming LDA і повнозв'язного шару класифікатора при екстремальному масштабі (до 81К класів), з оптимізаціями для інкрементного (continual) навчання на межовому (edge) обладнанні — 42x прискорення тренування, 5x — inference через найближчих сусідів. Чисто візуальна модальність (AliProducts, Google Landmarks V2), без ієрархії; релевантно для 7.4 (ефективність/лінійні методи) і 10 (модальність — зображення) як приклад екстремальної класифікації поза текстом.",
+    "relevance": "supporting",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      "7.4",
+      "10"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "streaming LDA-FC equivalence; nearest-neighbor inference speedup",
+      "M": "vision-only (AliProducts, Google Landmarks V2 images)"
+    },
+    "max_L": 81000,
+    "max_L_source": "abstract: 'Google Landmarks V2 (81k classes)'",
+    "notes": "Верифіковано arXiv API 2026-09-07. Коментар arXiv каже лише 'Submitted at ICML 2023 workshop' — прийняття НЕ підтверджено (можливий просто сабміт); type=misc, venue сформульовано обережно."
+  },
+  {
+    "key": "sahoo2023hierquery",
+    "type": "inproceedings",
+    "title": "Enhancing Classification with Hierarchical Scalable Query on Fusion Transformer",
+    "authors": [
+      "Sahoo, Sudeep Kumar",
+      "Chalasani, Sathish",
+      "Joshi, Abhishek",
+      "Iyer, Kiran Nanjunda"
+    ],
+    "year": 2023,
+    "venue": "IEEE ICCE 2023 (International Conference on Consumer Electronics)",
+    "arxiv_id": "2302.14487",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2302.14487",
+    "pdf_url": "https://arxiv.org/pdf/2302.14487",
+    "verified_how": "arxiv-api",
+    "abstract": "Real-world vision based applications require fine-grained classification for various area of interest... This paper proposes a method to boost fine-grained classification through a hierarchical approach via learnable independent query embeddings... a classification network that uses coarse class predictions to improve the fine class accuracy in a stage-wise sequential manner. We exploit the idea of hierarchy to learn query embeddings that are scalable across all levels, thus making this a relevant approach even for extreme classification where we have a large number of classes... We introduce transformer blocks to fuse intermediate layers... and a novel block called Cross Attention on Multi-level queries with Prior (CAMP) Block that helps reduce error propagation from coarse level to finer level... Our method is able to outperform the existing methods with an improvement of ~11% at the fine-grained classification.",
+    "description_uk": "Ієрархічний (грубий→тонкий) класифікатор зображень з навчаними query-ембеддингами на кожному рівні таксономії та блоком CAMP для зменшення поширення помилок між рівнями — явний R≈3 (структурний вихід + контроль поширення помилки), G=given-taxonomy (задана груба/тонка ієрархія), P умовно 'disjoint' по рівнях. Пряме застосування ідей ієрархічної класифікації до масштабованої (потенційно екстремальної) кількості класів у зображеннях; корисно для 8.2/8.4 (ієрархічні архітектури) і 10 (візуальна модальність).",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy"
+    ],
+    "sections": [
+      "8.2",
+      "8.4",
+      "10"
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "given-taxonomy",
+      "R": 3,
+      "W": "learnable hierarchical query embeddings (Eigen-image init) with per-level cluster-separation loss",
+      "M": "vision-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'Published in IEEE ICCE 2023'."
+  },
+  {
+    "key": "tan2026llmbottleneck",
+    "type": "inproceedings",
+    "title": "The LLM Bottleneck: Why Open-Source Vision LLMs Struggle with Hierarchical Visual Recognition",
+    "authors": [
+      "Tan, Yuwen",
+      "Qing, Yuan",
+      "Gong, Boqing"
+    ],
+    "year": 2026,
+    "venue": "CVPR 2026",
+    "arxiv_id": "2505.24840",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2505.24840",
+    "pdf_url": "https://arxiv.org/pdf/2505.24840",
+    "verified_how": "arxiv-api",
+    "abstract": "This paper reveals that many open-source large language models (LLMs) lack hierarchical knowledge about our visual world, unaware of even well-established biology taxonomies. This shortcoming makes LLMs a bottleneck for vision LLMs' hierarchical visual recognition (e.g., recognizing Anemone Fish but not Vertebrate). We arrive at these findings using about one million four-choice visual question answering (VQA) tasks constructed from six taxonomies and four image datasets. Interestingly, finetuning a vision LLM using our VQA tasks reaffirms LLMs' bottleneck effect because the VQA tasks improve the LLMs' hierarchical consistency more than the vision LLMs'. We conjecture that one cannot make open-source vision LLMs understand visual concepts hierarchically until LLMs possess corresponding taxonomy knowledge.",
+    "description_uk": "Систематично показує, що текстовий LLM-бекбон, а не візуальний енкодер, є вузьким місцем ієрархічно-узгодженого візуального розпізнавання (VLM плутає вид і його вищий таксон), на ~1М VQA-завдань із шести таксономій і чотирьох датасетів зображень; fine-tuning на цих задачах покращує ієрархічну узгодженість переважно в самому LLM. Прийнято на CVPR 2026. Прямо релевантно для 8.5 (ієрархія + LLM-бекбони), 10 (мультимодальність) і 14 (обмеження) — фундаментальне обмеження перенесення таксономічного знання у VLM.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "multimodal"
+    ],
+    "sections": [
+      "8.5",
+      "10",
+      "14"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "given-taxonomy",
+      "R": 2,
+      "W": "hierarchical-consistency metric probed via 4-choice VQA against six known taxonomies",
+      "M": "cross-modal-in-domain (vision-language: image input, text/LLM reasoning over taxonomy)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: 'Accepted to CVPR 2026'. Знайдено через WebSearch-запит 'hierarchical vision-language extreme multi-label classification 2025 2026'."
+  },
+  {
+    "key": "chen2026tailorclip",
+    "type": "misc",
+    "title": "Adapting Vision-Language Models from Iconic to Inclusive for Multi-Label Recognition Without Labels",
+    "authors": [
+      "Chen, Cheng",
+      "Zhou, Jingyu",
+      "Zhao, Yifan",
+      "Li, Jia"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint (no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2606.11626",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2606.11626",
+    "pdf_url": "https://arxiv.org/pdf/2606.11626",
+    "verified_how": "arxiv-api",
+    "abstract": "Understanding multi-label images remains a challenging task in computer vision. With the rapid progress of vision-language multimodal learning, vision-language models (VLMs) enable zero-shot recognition without labeled data. However, due to their intrinsic design, these models often prioritize the most iconic object and omit other contextual positives... we propose an unsupervised framework that adapts VLMs from iconic recognition toward inclusive understanding, enabling label-free multi-label image recognition. Our approach consists of two key stages, 'cutting' and 'sewing'... Extensive experiments show that our framework significantly outperforms existing unsupervised approaches on four public datasets, even surpassing several representative weakly supervised baselines.",
+    "description_uk": "Без-міточна (label-free) адаптація CLIP-подібних VLM від «іконічного» (один об'єкт) до «інклюзивного» (усі релевантні об'єкти) мульти-міткового розпізнавання через двоетапну процедуру 'cutting'+'sewing'. Без ієрархії й без екстремального масштабу; релевантно для 10 (мультимодальність) як метод нуль-міткового мульти-міткового розпізнавання у зображеннях.",
+    "relevance": "supporting",
+    "axes": [
+      "multimodal"
+    ],
+    "sections": [
+      "10"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "unsupervised VLM adaptation (multi-sampling response estimator + multi-object blend adaptation)",
+      "M": "cross-modal-in-domain (vision-language, CLIP-based)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07."
+  },
+  {
+    "key": "zhu2026mlicsurvey",
+    "type": "misc",
+    "title": "Rethinking Multi-Label Image Classification With Deep Learning: Taxonomy, Challenge, and Outlook",
+    "authors": [
+      "Zhu, Xuelin",
+      "Wei, Xiu-Shen",
+      "Ge, Jiawei",
+      "Xu, Shuai",
+      "Wang, Bing"
+    ],
+    "year": 2026,
+    "venue": "arXiv preprint (survey, no accepted venue found as of 2026-09-07)",
+    "arxiv_id": "2607.00839",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2607.00839",
+    "pdf_url": "https://arxiv.org/pdf/2607.00839",
+    "verified_how": "arxiv-api",
+    "abstract": "Multi-label image classification (MLIC), a fundamental task in computer vision... In this survey, we provide a comprehensive review of the deep learning-based literature on MLIC. Concretely, we first revisit the background, including problem definition, datasets, backbones and evaluation metrics. Next, we develop a plausible taxonomy for the deep learning-based MLIC approaches, organizing them into six groups: region-oriented methods, label-oriented methods, architecture-oriented methods, representation-oriented methods, learning-oriented methods, and data-oriented methods. Finally, we provide an insightful exposition of the underlying learning game in MLIC and its implications for other vision domains, and we empirically summarize the key challenges and research directions in MLIC.",
+    "description_uk": "Свіжий (2026) огляд глибинного навчання для мульти-міткової класифікації зображень із власною таксономією (6 груп методів). Не про екстремальний масштаб чи явну ієрархію міток спеціально, але корисний як позиційна референція в секції 4 (огляди) для окреслення межі: наш огляд — гібридні XMC-методи з ІЄРАРХІЄЮ на масштабі 10^4–10^6, цей — загальний DL-MLIC без акценту на масштаб/ієрархію/хвіст.",
+    "relevance": "positioning",
+    "axes": [
+      "method-review"
+    ],
+    "sections": [
+      "4"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "n/a (survey taxonomy: region/label/architecture/representation/learning/data-oriented)",
+      "M": "vision-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07."
+  },
+  {
+    "key": "schwalbe2026vlmhierarchy",
+    "type": "inproceedings",
+    "title": "Explaining, Verifying, and Aligning Semantic Hierarchies in Vision-Language Model Embeddings",
+    "authors": [
+      "Schwalbe, Gesina",
+      "Keser, Mert",
+      "Bayerkuhnlein, Moritz",
+      "Heinert, Edgar",
+      "Mütze, Annika",
+      "Keller, Marvin",
+      "Tiwari, Sparsh",
+      "Mikriukov, Georgii",
+      "Wolter, Diedrich",
+      "Lee, Jae Hee",
+      "Rottmann, Matthias"
+    ],
+    "year": 2026,
+    "venue": "IJCAI-ECAI 2026",
+    "arxiv_id": "2603.26798",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2603.26798",
+    "pdf_url": "https://arxiv.org/pdf/2603.26798",
+    "verified_how": "arxiv-api",
+    "abstract": "Vision-language model (VLM) encoders such as CLIP enable strong retrieval and zero-shot classification in a shared image-text embedding space, yet the semantic organization of this space is rarely inspected. We present a post-hoc framework to explain, verify, and align the semantic hierarchies induced by a VLM over a given set of child classes. First, we extract a binary hierarchy by agglomerative clustering of class centroids and name internal nodes by dictionary-based matching to a concept bank. Second, we quantify plausibility by comparing the extracted tree against human ontologies... and we evaluate utility via explainable hierarchical tree-traversal inference with uncertainty-aware early stopping (UAES). Third, we propose an ontology-guided post-hoc alignment method that learns a lightweight embedding-space transformation, using UMAP to generate target neighborhoods from a desired hierarchy. Across 13 pretrained VLMs and 4 image datasets, our method finds systematic modality differences: image encoders are more discriminative, while text encoders induce hierarchies that better match human taxonomies.",
+    "description_uk": "Пост-хок фреймворк, що (1) видобуває бінарну ієрархію з ембеддингового простору VLM агломеративною кластеризацією центроїдів класів, (2) оцінює правдоподібність цієї ієрархії проти людських онтологій і корисність через ієрархічний tree-traversal з early-stopping за невизначеністю (UAES), (3) вирівнює простір ембеддингів під бажану ієрархію (UMAP-керована трансформація). Систематичне порівняння 13 VLM на 4 датасетах: візуальні енкодери дискримінативніші, текстові — краще узгоджені з людською таксономією. Прямий core-приклад для 8.3/8.5 (індукована/вирівняна ієрархія в мультимодальному ембеддинговому просторі) і 10 (мультимодальність): P=learned-index (ієрархія з кластеризації ембеддингів), G=learned (з подальшим вирівнюванням до людської онтології), R=3.",
+    "relevance": "core",
+    "axes": [
+      "hierarchy",
+      "multimodal"
+    ],
+    "sections": [
+      "8.3",
+      "8.5",
+      "10"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "learned",
+      "R": 3,
+      "W": "concept-bank dictionary matching for node naming; UMAP-guided embedding-space alignment to a target hierarchy",
+      "M": "cross-modal-in-domain (13 pretrained VLMs, image and text encoders compared separately)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API (id_list) 2026-09-07; коментар: 'camera-ready version of accepted IJCAI-ECAI 2026 paper'. Це один із 7 «зачіпок» завдання (2603.26798) — верифіковано як реальний, свіжий і прямо релевантний для секцій 8 і 10."
+  },
+  {
+    "key": "liang2024mhe",
+    "type": "article",
+    "title": "Multi-Head Encoding for Extreme Label Classification",
+    "authors": [
+      "Liang, Daojun",
+      "Zhang, Haixia",
+      "Yuan, Dongfeng",
+      "Zhang, Minggao"
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2024",
+    "arxiv_id": "2412.10182",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2412.10182",
+    "pdf_url": "https://arxiv.org/pdf/2412.10182",
+    "verified_how": "arxiv-api",
+    "abstract": "The number of categories of instances in the real world is normally huge, and each instance may contain multiple labels... as the number of categories increases, the number of parameters and nonlinear operations in the classifier also rises. This results in a Classifier Computational Overload Problem (CCOP). To address this, we propose a Multi-Head Encoding (MHE) mechanism, which replaces the vanilla classifier with a multi-head classifier. During the training process, MHE decomposes extreme labels into the product of multiple short local labels, with each head trained on these local labels... three MHE-based implementations, i.e., Multi-Head Product, Multi-Head Cascade, and Multi-Head Sampling, are proposed... we theoretically demonstrate that MHE can achieve performance approximately equivalent to that of the vanilla classifier by generalizing the low-rank approximation problem from Frobenius-norm to Cross-Entropy.",
+    "description_uk": "Факторизує екстремальний простір міток як добуток кількох коротких 'локальних' міток, кожна з яких передбачається окремою 'головою' — обчислювальне навантаження класифікатора падає з лінійного до логарифмічного за кількістю категорій; три варіанти (Product/Cascade/Sampling) під різні типи задач (одно-, мульти-міткові, попереднє тренування). Теоретичне обґрунтування через узагальнення low-rank апроксимації на крос-ентропію. Це, по суті, P=learned-index (факторизований індекс міток, що вивчається спільно з моделлю), G=none (немає зовнішньої таксономії — факторизація довільна). Опубліковано в IEEE TPAMI 2024 — сильний журнальний venue.",
+    "relevance": "core",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      "7.3",
+      "7.4"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "none",
+      "R": 0,
+      "W": "low-rank approximation (Frobenius-norm generalized to Cross-Entropy) justifies factorized multi-head output",
+      "M": "modality-agnostic architecture (evaluated primarily in cs.CV/cs.LG settings; applicable generally to XLC)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Верифіковано arXiv API 2026-09-07; коментар: '20 pages, 12 figs, Published in IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2024'. Знайдено через OpenReview API (api2.openreview.net, DBLP Public_Article record), не через прямий arXiv-пошук."
+  },
+  {
+    "key": "jiang2024xmred",
+    "type": "inproceedings",
+    "title": "Entity Disambiguation with Extreme Multi-label Ranking",
+    "authors": [
+      "Jiang, Jyun-Yu",
+      "Chang, Wei-Cheng",
+      "Zhang, Jiong",
+      "Hsieh, Cho-Jui",
+      "Yu, Hsiang-Fu"
+    ],
+    "year": 2024,
+    "venue": "WWW 2024 (The Web Conference 2024), Oral",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://openreview.net/forum?id=BZeQmMsYLg",
+    "pdf_url": "https://openreview.net/pdf?id=BZeQmMsYLg",
+    "verified_how": "publisher-page",
+    "abstract": "Entity disambiguation is one of the most important natural language tasks to identify entities behind ambiguous surface mentions within a knowledge base... we propose a novel framework, eXtreme Multi-label Ranking for Entity Disambiguation (XMRED)... An efficient zero-shot entity retriever with auxiliary data is first pre-trained to recall relevant entities based on linear models. Specifically, the retrieval process can be considered as an extreme multi-label ranking (XMR) task. Entities are first clustered at different scales to form a label tree, thereby learning multi-scale entity retrievers over the label tree with high recall. Moreover, XMRED applies deep cross-encoder as a re-ranker to achieve high precision based on high-quality candidates. Extensive experimental results based on the AIDA-CoNLL benchmark and five zero-shot testing datasets demonstrate that XMRED obtains 98% and over 95% recall scores for in-domain and zero-shot datasets with top-10 retrieved entities.",
+    "description_uk": "Прямий приклад гібриду 'дерево міток (label tree, побудоване кластеризацією сутностей на кількох масштабах) + щільний ретривер + глибокий cross-encoder re-ranker' для дизамбігуації сутностей, зведеної до extreme multi-label ranking. Дерево тут P=learned-index/G=learned (побудоване кластеризацією, не із зовнішньої онтології), використовується структурно для ефективного відбору кандидатів (R≈2), а фінальна точність — через окремий re-ranking крок. Від тієї ж дослідницької групи Amazon XMC (Chang, Zhang, Yu), що й багато core-праць уже в індексі. Опубліковано як Oral на WWW 2024 (The Web Conference).",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy"
+    ],
+    "sections": [
+      "7.2",
+      "7.5",
+      "3.4"
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "learned",
+      "R": 2,
+      "W": "multi-scale entity clustering forms a label tree; deep cross-encoder re-ranker for final precision",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Знайдено через OpenReview API (api2.openreview.net) — venueid 'ACM.org/TheWebConf/2024/Conference', venue='TheWebConf24 Oral', форум BZeQmMsYLg; повний текст _bibtex підтверджує 'booktitle={The Web Conference 2024}'. Офіційний ACM DOI не встановлено (dl.acm.org 403-блокує пряму перевірку, за правилами не форсується). Немає окремого препринту на arXiv під цією назвою (перевірено пошуком у search_xc_2025_2026 та окремими запитами — не знайдено)."
+  },
+  {
+    "key": "yin2026siagxc",
+    "type": "article",
+    "title": "SIAGXC: a prediction-augmented graph model on extreme multi-label classification",
+    "authors": [
+      "Yin, Zihao",
+      "Wang, Zhihai",
+      "Wang, Xiaokang",
+      "Liu, Haiyang",
+      "Yu, Pengfei",
+      "Li, Shijiang"
+    ],
+    "year": 2026,
+    "venue": "Applied Intelligence, vol. 56 (2026)",
+    "arxiv_id": null,
+    "doi": "10.1007/s10489-026-07400-0",
+    "url": "https://doi.org/10.1007/s10489-026-07400-0",
+    "pdf_url": null,
+    "verified_how": "crossref",
+    "abstract": "Extreme multi-label classification (XMLC) aims to assign the most relevant labels from an extremely large label space to each document. Existing graph-based XMLC methods model document-label interactions, but their graph construction often relies on random sampling, which may introduce noisy or weakly relevant neighbors. SIAGXC is a prediction-augmented graph framework for XMLC that leverages auxiliary relational signals derived from an upstream XMLC model. Specifically, upstream predictions are transformed into an auxiliary document-label graph, which is jointly encoded with the original document-label graph through a dual-branch graph encoder and an adaptive fusion module, enriching document and label representations and improving candidate label ranking.",
+    "description_uk": "Графовий метод XMLC, що будує допоміжний документ-мітка граф із передбачень попередньої (upstream) XMLC-моделі — замість випадкового семплінгу сусідів — і кодує його паралельно з оригінальним графом через двогілковий граф-енкодер з адаптивним злиттям. Без явної таксономії міток (G=none), P=none у сенсі дерево/партиція (це граф, а не ієрархія чи розбиття). Релевантно для 7.5/7.8 (гібридні graph-augmented методи). Опубліковано в Applied Intelligence (Springer), том 56, 2026.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid"
+    ],
+    "sections": [
+      "7.5",
+      "7.8"
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "auxiliary document-label graph derived from an upstream XMLC model's own predictions; dual-branch graph encoder + adaptive fusion",
+      "M": "text-only"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Назва/автори/дата (published 2026-08) верифіковано через Crossref API (DOI 10.1007/s10489-026-07400-0); Crossref абстракт порожній (типово для Springer, dl.acm.org/link.springer.com 403-блокують пряме читання — за правилами не форсується). Текст анотації вище — ПЕРЕКАЗ (не дослівна цитата) зі синтезованої відповіді WebSearch на запит 'SIAGXC ... abstract'; інструмент пошуку явно позначив це як власне узагальнення ('Based on the search results, I found information about...'), а не цитату зі сторінки видавця. Тому verified_how='publisher-page' відображає непряму, переказану верифікацію змісту (аналогічно до підходу 'написано за контекстом, не скопійовано' з наявного запису silla2011survey), а НЕ дослівний уривок; título/автори/дата — тверді факти з Crossref, текст анотації — з нижчою певністю переказу."
+  }
+]

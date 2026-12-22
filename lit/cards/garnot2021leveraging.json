@@ -1,0 +1,198 @@
+{
+ "key": "garnot2021leveraging",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "image",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Softmax over distances to all K learned prototypes (eq. 2, §3.1, p. 4); no candidate narrowing during training; a KD-tree is mentioned only as an optional inference speed-up (Appendix §7.4, p. 18).",
+  "G": "'the hierarchy is defined a priori' (§2, p. 3): CIFAR100 super-classes, NYUDv2 nomenclatures of Gupta/Handa, expert 4-level crop taxonomy for S2-Agri, iNat-19 biological taxonomy; cost matrix D = shortest-path length in the tree (§3, p. 4; §4.1, pp. 6–7).",
+  "R": "Explicit regulariser L_disto — smooth scale-free distortion between pairwise prototype distances and the tree cost matrix D (eq. 4–6, §3.2, pp. 5–6) — added to the prototypical NLL with λ=1 (eq. 7, p. 6): a structure-weighted loss term with numeric d_T (R=3); no factorisation or constrained decoding.",
+  "W": "No tail mechanism in the method; S2-Agri (imbalance ratio 617) 'is handled with a focal loss' as part of the backbone protocol (§4.2, p. 7) — dataset-specific, borderline, coded none.",
+  "M": "Image classification (CIFAR100, iNat-19), RGB-D semantic segmentation (NYUDv2) and satellite image-sequence classification (S2-Agri, PSE+TAE backbone) (Table 1, §4.1, pp. 6–7) — 'image' as the closest rubric value."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 3, none, image⟩ confirmed; max_L index 1010 = Table 1, p. 6 (leaves; 1,189 nodes). W borderline: focal loss on S2-Agri only (backbone protocol) → kept none, flagged. Intra-paper inconsistency on S2-Agri hierarchy size (text 4/12/19/44 classes, §4.1, p. 7 vs Table 1 83 nodes / 45 leaves) recorded, not reconciled.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder",
+  "embedding"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 1010,
+ "max_L_source": "Table 1, p. 6: iNat-19 '1189 (1010)' nodes (leaves), depth 7; level widths 3, 4, 9, 34, 57, 72, 1010 (§4.1, p. 7). L_unit: leaves.",
+ "datasets": [
+  {
+   "name": "NYUDv2 (RGB-D segmentation)",
+   "L": 40,
+   "N": 1449,
+   "source": "Table 1, p. 6 (57 nodes; IR 93; ABF 5.0; mean cost 4.3); 795 train / 654 test (§4.1, p. 7)",
+   "depth": 3,
+   "tail_share": "imbalance ratio 93 (Table 1)"
+  },
+  {
+   "name": "S2-Agri (satellite image sequences)",
+   "L": 45,
+   "N": 189971,
+   "source": "Table 1, p. 6 (83 nodes; IR 617; ABF 5.8; mean cost 6.5); text says 4/12/19/44 classes (§4.1, p. 7)",
+   "depth": 4,
+   "tail_share": "imbalance ratio 617 (Table 1); focal loss used"
+  },
+  {
+   "name": "CIFAR100",
+   "L": 100,
+   "N": 60000,
+   "source": "Table 1, p. 6 (134 nodes; IR 1; ABF 3.8; mean cost 7.0)",
+   "depth": 5,
+   "tail_share": "balanced (IR 1)"
+  },
+  {
+   "name": "iNat-19",
+   "L": 1010,
+   "N": 265213,
+   "source": "Table 1, p. 6 (1189 nodes; IR 31; ABF 6.6; mean cost 11.0); 75% train (§4.1, p. 7)",
+   "depth": 7,
+   "tail_share": "imbalance ratio 31 (Table 1)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Error Rate (%) Guided-proto (Cross-Entropy 24.2; Soft-label 23.5)",
+   "value": 23.6,
+   "dataset": "CIFAR100",
+   "source": "Table 2 (appendix), p. 21"
+  },
+  {
+   "metric": "AHC Guided-proto (Cross-Entropy 1.160; Soft-label 1.046)",
+   "value": 1.052,
+   "dataset": "CIFAR100",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "Error Rate (%) Guided-proto (Cross-Entropy 32.7; YOLO 32.0)",
+   "value": 32.5,
+   "dataset": "NYUDv2",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "AHC Guided-proto (Cross-Entropy 1.486; YOLO 1.425)",
+   "value": 1.44,
+   "dataset": "NYUDv2",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "Error Rate (%) Guided-proto (Cross-Entropy 19.4; YOLO 19.1)",
+   "value": 18.9,
+   "dataset": "S2-Agri",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "AHC Guided-proto (Cross-Entropy 0.699; YOLO 0.685)",
+   "value": 0.685,
+   "dataset": "S2-Agri",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "Error Rate (%) Guided-proto (Cross-Entropy 40.9; HXE 41.8; Soft-label 52.8; Free-proto 38.8)",
+   "value": 38.9,
+   "dataset": "iNat-19",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "AHC Guided-proto (Cross-Entropy 1.993; HXE 2.013; XE+EMD 1.893; Free-proto 1.728)",
+   "value": 1.721,
+   "dataset": "iNat-19",
+   "source": "Table 2, p. 21"
+  },
+  {
+   "metric": "Relative AHC reduction vs Cross-Entropy (%) (NYUDv2 3; S2-Agri 3; CIFAR100 9)",
+   "value": 14,
+   "dataset": "iNat-19",
+   "source": "§4.4, pp. 7–8"
+  },
+  {
+   "metric": "Ablation: ER increase when prototypes are fixed first then encoder trained (Fixed-proto)",
+   "value": 5.0,
+   "dataset": "iNat-19",
+   "source": "Table 3 (appendix), p. 22"
+  },
+  {
+   "metric": "Ablation: ER increase without scale-free distortion (Fixed-scale)",
+   "value": 0.9,
+   "dataset": "iNat-19",
+   "source": "Table 3, p. 22; §4.6, p. 10"
+  }
+ ],
+ "complexity": {
+  "train": "same as cross-entropy in practice — 'both training and inference time are identical for Cross-Entropy and Guided-proto' (§4.5, p. 9); L_disto over K(K−1) prototype pairs with closed-form optimal scale (eq. 6, p. 6; Appendix §7.1)",
+  "inference": "nearest prototype: O(K·m) exhaustive or O(log K) with a KD-tree (Appendix §7.4, p. 18)",
+  "memory": "K prototypes in R^m (m=512 for iNat-19, 64 otherwise, §4.2, p. 7); cost matrix D is K×K",
+  "source": "§4.5, p. 9; Appendix §7.4, p. 18"
+ },
+ "hier_loss": {
+  "penalty_source": "scale-free metric distortion between pairwise distances of jointly learned class prototypes and the tree cost matrix D (shortest-path length): L_disto = (1/K(K−1)) min_s Σ_{k≠l} ((s·d(π_k,π_l) − D[k,l]) / D[k,l])² (eq. 6, p. 6), added to the prototypical NLL with λ=1 (eq. 7)",
+  "uses_tree_distance_in_loss": true,
+  "uses_label_frequency": false,
+  "label_setting": "single-label (per-pixel for segmentation)",
+  "max_L": 1010,
+  "in_partition_pipeline": false,
+  "modality": "image (+ RGB-D segmentation, satellite time series)",
+  "gain_metric": "Average Hierarchical Cost (mean tree-path length between prediction and truth, eq. 1, p. 2) and Error Rate; relative AHC −3…−14 %, ER −3…−4 % vs cross-entropy (§4.4, pp. 7–8)"
+ },
+ "quotes": [
+  {
+   "text": "puzzling errors such as confusing tigers and sofas",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "class prototypes whose relative arrangement in the embedding space follows an hierarchical metric",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "lower distortion may also cause lower precision",
+   "loc": "§3.2, p. 5"
+  },
+  {
+   "text": "both training and inference time are identical for Cross-Entropy and Guided-proto",
+   "loc": "§4.5, p. 9"
+  },
+  {
+   "text": "this joint training is beneficial compared to the staged strategy",
+   "loc": "§5, p. 10"
+  }
+ ],
+ "sections": [
+  "7.2",
+  "7.5",
+  "7.8",
+  "8",
+  "8.4",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Single-label; tree distance (shortest path) enters the loss numerically as the target metric for prototype arrangement — with jointly LEARNED prototypes (contrast: liang2023inducing fixes an analytic frame). Not a partition pipeline; no tail mechanism (focal loss only for S2-Agri via backbone protocol). Main numbers only in appendix Table 2 (p. 21). Caveats: Free-proto (λ=0, learned prototypes without the metric term) is nearly as good as Guided-proto on iNat-19 (ER 38.8 vs 38.9, AHC 1.728 vs 1.721) — most of the gain comes from joint prototype learning, not the tree regulariser; Soft-label beats it on CIFAR100 and YOLO on NYUDv2 — authors claim the 'most consistent', not the largest, reduction. Fixed (staged) prototypes cost +5 ER on iNat-19 (Table 3, p. 22). S2-Agri hierarchy size inconsistent between text (4/12/19/44) and Table 1 (83 nodes, 45 leaves). Bridge to XMC: prototypes = learned label embeddings, nearest-prototype inference with KD-tree O(log K) (Appendix §7.4). Code: github.com/VSainteuf/metric-guided-prototypes-pytorch.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "a set of class prototypes whose relative arrangement in the embedding space follows an hierarchical metric",
+   "new": "class prototypes whose relative arrangement in the embedding space follows an hierarchical metric"
+  }
+ ]
+}

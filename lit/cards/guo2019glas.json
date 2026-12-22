@@ -1,0 +1,86 @@
+{
+ "key": "guo2019glas",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "learned",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "All K labels are scored by one product φ_w(x)ᵀV (§2, p. 4); no partition; MIPS with clustering-based tree indices is inference-only acceleration (§4, p. 9).",
+  "G": "Label graph = co-occurrence matrix A = YᵀY from the training label matrix, conditional frequencies AZ⁻¹ (§3.2, p. 6) — 'estimate the degree of occurrence between labels from training data'; bipartite item–label graph (Fig. 2, p. 7). No given taxonomy anywhere.",
+  "R": "Explicit structure-weighted loss term: ℓ_GLaS = (1/K²)‖VᵀV − ½(AZ⁻¹ + Z⁻¹A)‖²_F (eq. 3, p. 6) = graph-Laplacian + spread-out (p. 7), added to the structure-blind margin loss as L ← L + λ ℓ_GLaS on a B×B batch submatrix (Algorithm 2, line 18, p. 7). No factorisation, no index → R=3.",
+  "W": "No tail-specific mechanism: PSP gains obtained 'without any adjustment of our training loss or procedure' (§4, p. 9); input dropout is generic anti-overfitting augmentation (§3.3, p. 7); implicit sharing between co-occurring labels is already captured by the R=3 term.",
+  "M": "Sparse BoW text features on AmazonCat-13K, WikiLSHTC-325K, Amazon-670K, Delicious-200K, EURLex-4K, Wikipedia-500K (§4, p. 8)."
+ },
+ "conflict_resolution": "Both index hints ⟨none, learned, 3, none, text⟩ confirmed by the text. Index axis 'hybrid' not adopted: single embedding model with no tree/index component in training → hybrid=false. max_L: index null; text names Amazon-670K 'the dataset with the largest number of labels' (§4, p. 9) but prints no L (supplementary Table 5 absent from lit/text) — 670,091 taken cross-source from the XMC repository count as printed in prabhu2018parabel Table 1; flag in T13.",
+ "hybrid": false,
+ "hybrid_components": [
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 670091,
+ "max_L_source": "§4, p. 9 ('the dataset with the largest number of labels Amazon-670K'); exact L not printed in available text (supplementary Table 5 missing) — 670,091 is the XMC-repository count (cross-source: prabhu2018parabel Table 1)",
+ "datasets": [
+  {"name": "AmazonCat-13K", "L": null, "N": null, "source": "§4, p. 8; Table 3, p. 9 (statistics in supplementary Table 5, not available)"},
+  {"name": "WikiLSHTC-325K", "L": null, "N": null, "source": "§4, p. 8; Table 3, p. 9"},
+  {"name": "Amazon-670K", "L": null, "N": null, "source": "§4, p. 8–9 ('largest number of labels'); Table 3, p. 9"},
+  {"name": "Delicious-200K", "L": null, "N": null, "source": "§4, p. 8; Table 3, p. 9 (trained with softmax-CE instead of margin loss)"},
+  {"name": "EURLex-4K", "L": null, "N": null, "source": "§4, p. 8; Table 3, p. 9"},
+  {"name": "Wikipedia-500K", "L": null, "N": null, "source": "§4, p. 8; Table 3, p. 9 (no PSP row in Table 4)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 with GLaS (none 92.34; spread-out 93.34; Gravity 93.42)", "value": 94.21, "dataset": "AmazonCat-13K", "source": "Table 1, p. 8"},
+  {"metric": "P@1 linear embedding (nonlinear ReLU 94.21)", "value": 91.77, "dataset": "AmazonCat-13K", "source": "Table 1, p. 8"},
+  {"metric": "Generalisation gap with GLaS (without 6.89)", "value": 4.56, "dataset": "AmazonCat-13K", "source": "Table 2, p. 8"},
+  {"metric": "Generalisation gap with GLaS (without 53.68); test acc 46.32 vs 44.53", "value": 49.78, "dataset": "Amazon-670K", "source": "Table 2, p. 8"},
+  {"metric": "P@1 (SLEEC 54.83; PfastreXML 56.05; FastXML 49.75)", "value": 65.46, "dataset": "WikiLSHTC-325K", "source": "Table 3, p. 9"},
+  {"metric": "P@5 (SLEEC 23.85; PfastreXML 27.09)", "value": 34.51, "dataset": "WikiLSHTC-325K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 (SLEEC 35.05; XML-CNN 35.39; PfastreXML 39.46)", "value": 46.38, "dataset": "Amazon-670K", "source": "Table 3, p. 9"},
+  {"metric": "P@5 (PfastreXML 33.05)", "value": 38.56, "dataset": "Amazon-670K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 (SLEEC 48.2; XML-CNN 59.85; PfastreXML 59.52)", "value": 69.91, "dataset": "Wikipedia-500K", "source": "Table 3, p. 9"},
+  {"metric": "P@5 (PfastreXML 30.72)", "value": 38.35, "dataset": "Wikipedia-500K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 (SLEEC 47.85 — higher)", "value": 46.4, "dataset": "Delicious-200K", "source": "Table 3, p. 9"},
+  {"metric": "P@1 (SLEEC 79.26 — higher; XML-CNN 76.38)", "value": 77.5, "dataset": "EURLex-4K", "source": "Table 3, p. 9"},
+  {"metric": "PSP@1 (Parabel 25.43; PfastreXML 29.30; SLEEC 20.62)", "value": 38.94, "dataset": "Amazon-670K", "source": "Table 4, p. 9"},
+  {"metric": "PSP@5 (Parabel 32.85; PfastreXML 32.43)", "value": 41.24, "dataset": "Amazon-670K", "source": "Table 4, p. 9"},
+  {"metric": "PSP@1 (Parabel 26.76; PfastreXML 30.66)", "value": 46.22, "dataset": "WikiLSHTC-325K", "source": "Table 4, p. 9"},
+  {"metric": "PSP@1 (PfastreXML 69.52 — higher; Parabel 50.93 — higher)", "value": 47.53, "dataset": "AmazonCat-13K", "source": "Table 4, p. 9"},
+  {"metric": "PSP@1 (PfastreXML 43.86; Parabel 36.36)", "value": 49.77, "dataset": "EURLex-4K", "source": "Table 4, p. 9"},
+  {"metric": "PSP@1 (all baselines ≤ 8.96)", "value": 28.68, "dataset": "Delicious-200K", "source": "Table 4, p. 9"},
+  {"metric": "Absolute PSP@1 gain over best prior method (points)", "value": 9.6, "dataset": "Amazon-670K", "source": "§4, p. 9"}
+ ],
+ "complexity": {
+  "train": "O(d Σ_{x∈S} nnz(x)) per epoch, ≤10 epochs with early stopping (§4, p. 9); ℓ_GLaS is O(K²) exactly, computed stochastically on a B×B batch submatrix, B = 4096 (§3.2, p. 6; Algorithm 2, p. 7)",
+  "inference": "MIPS with clustering-based tree indices and hardware acceleration: <10 ms up to a few million labels, <1 ms under 100K labels (§4, p. 9)",
+  "memory": "model O(D·d + d·K) with d = 1024 (§1, p. 2; Table 1, p. 8)",
+  "source": "§3.2, p. 6; §4, p. 9"
+ },
+ "loss_scheme": {
+  "penalty_source": "label co-occurrence from training labels: A = YᵀY, conditional frequencies AZ⁻¹ and Z⁻¹A, arithmetic mean (eq. 3, p. 6); equals graph-Laplacian + spread-out (p. 7)",
+  "uses_tree_distance": false,
+  "uses_label_frequency": "implicitly via normalisation by label counts Z = diag(A)",
+  "multilabel": true,
+  "partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "P@1 +1.87 over no regulariser, +0.87 over spread-out (Table 1, p. 8); generalisation gap 6.89→4.56 (Table 2, p. 8); PSP@1 +9.6 points absolute on Amazon-670K (§4, p. 9)"
+ },
+ "quotes": [
+  {"text": "overfitting is the root cause of the poor performance of embedding-based methods", "loc": "Abstract, p. 1"},
+  {"text": "It is a natural generalization from the graph Laplacian and spread-out regularizers", "loc": "Abstract, p. 1"},
+  {"text": "estimate the degree of occurrence between labels from training data and explicitly model it", "loc": "§3.2, p. 6"},
+  {"text": "makes the label embeddings consistent with the connectivity pattern of label nodes", "loc": "§3.2, p. 7"},
+  {"text": "without any adjustment of our training loss or procedure", "loc": "§4, p. 9"},
+  {"text": "On the dataset with the largest number of labels Amazon-670K", "loc": "§4, p. 9"}
+ ],
+ "sections": ["7.2", "7.5", "8.4", "8.6", "9", "12", "14"],
+ "tables": ["T6", "T8", "T12", "T13"],
+ "year": 2019,
+ "code_available": false,
+ "notes": "Pure embedding model; label structure lives ONLY in the loss (co-occurrence-weighted GLaS regulariser = graph Laplacian + spread-out) — the cleanest R=3 instance without any tree. No given taxonomy; graph from A = YᵀY. Dataset statistics are in a supplementary Table 5 absent from lit/text → L/N null per dataset; Amazon-670K named largest (p. 9). Tables 3–4 in the text file are truncated on the right (DiSMEC/Parabel/PD-Sparse columns of Table 3 not visible); the 'matches or outperforms all previous work except Delicious-200K and EURLex-4K' claim is from the text (p. 8). PSP@1 on AmazonCat-13K is below PfastreXML and Parabel (Table 4). Delicious-200K trained with softmax-CE instead of the margin loss (p. 8). Code not public as of 2021 per DECAF (§4, p. 5). L_unit: leaves (flat label set)."
+}

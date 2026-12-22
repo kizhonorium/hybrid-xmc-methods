@@ -1,0 +1,250 @@
+{
+ "key": "jasinska2016plt",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "none",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Each label is exactly one leaf of a single label tree ('The leaves of T correspond to labels', §5.2, p. 5); no ensemble, no overlap.",
+  "G": "random: 'We used random complete b-ary trees (where b is a hyperparameter)' (§6, p. 7); 'In general, T can be of any form' (§5.2, p. 5); no external taxonomy and no data-driven tree learning (online tree learning only mentioned as future possibility, §5.4, p. 6). Index hint G=learned (marked provisional there) rejected by the text; alternative reading 'learned = internal structure' left to the coding pass.",
+  "R": "The tree factorises conditional label probabilities by the chain rule η(x,j) = Π_{t∈Path(j)} η_T(x,t) (eq. 9, p. 5) and fixes each node's training target z_t and example filter (Alg. 3, p. 5) — a hard structural constraint of the PLT / hierarchical-softmax family (rubric R=2). Secondary R=1: subtree pruning at inference (Alg. 4).",
+  "W": "No reweighting/propensity in training; per-label threshold tuning for macro-F (STO/FTA/OFO, §4) is a decision rule / metric choice, not a tail training mechanism.",
+  "M": "Six text collections from the Extreme Classification Repository (RCV1, AmazonCat, Wiki10, Delicious-200K, WikiLSHTC, Amazon-670K; Table 1, p. 8)."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) P=disjoint/G=learned/R=2: P and R confirmed; G re-coded to none(random) because the experiments use random complete b-ary trees (§6, p. 7) — flagged for the coding pass. max_L: index null → text 670,091 (Table 1, p. 8).",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 670091,
+ "max_L_source": "Table 1, p. 8 (Amazon-670K: 670,091 labels; L_unit: leaves = labels)",
+ "datasets": [
+  {
+   "name": "RCV1",
+   "L": 2456,
+   "N": 623847,
+   "source": "Table 1, p. 8 (D=47,236; test 155,962; inst./lab. 1218.56; lab./inst. 4.79)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 1, p. 8 (D=203,882; test 306,782; inst./lab. 448.57; lab./inst. 5.04)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1, p. 8 (D=101,938; test 6,616; inst./lab. 8.52; lab./inst. 18.64)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Delicious-200K",
+   "L": 205443,
+   "N": 196606,
+   "source": "Table 1, p. 8 (D=782,585; test 100,095; inst./lab. 72.29; lab./inst. 75.54)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 1, p. 8 (D=1,617,899; test 587,084; inst./lab. 17.46; lab./inst. 3.19)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1, p. 8 (D=135,909; test 153,025; inst./lab. 3.99; lab./inst. 5.45)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 PLT (FastXML 34.24)",
+   "value": 36.65,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@3 PLT (FastXML 29.3)",
+   "value": 32.12,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@5 PLT (FastXML 26.12)",
+   "value": 28.85,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "training time (min) PLT (FastXML 422)",
+   "value": 54,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@1 PLT (FastXML 49.35)",
+   "value": 45.67,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@5 PLT (FastXML 24.03)",
+   "value": 21.95,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "training time (min) PLT (FastXML 724)",
+   "value": 653,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@1 PLT (FastXML 42.81)",
+   "value": 45.37,
+   "dataset": "Delicious-200K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "training time (min) PLT (FastXML 458)",
+   "value": 1327,
+   "dataset": "Delicious-200K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@1 PLT (FastXML 81.71)",
+   "value": 84.34,
+   "dataset": "Wiki10-31K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@1 PLT (FastXML 92.95)",
+   "value": 91.47,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "P@1 PLT (FastXML 91.13)",
+   "value": 90.46,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 8"
+  },
+  {
+   "metric": "macro-F PLT+STO (PLT+FTA 12.31, PLT+OFO 14.00; FastXML+FTA 21.24)",
+   "value": 16.22,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "macro-F PLT+FTA (PLT+OFO 51.28; FastXML+FTA 52.86)",
+   "value": 51.77,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "macro-F PLT+FTA (FastXML+OFO 42.46)",
+   "value": 34.83,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "macro-F PLT+OFO (FastXML+OFO 29.51)",
+   "value": 30.28,
+   "dataset": "Wiki10-31K",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "macro-F PLT+OFO (FastXML best 19.58)",
+   "value": 21.56,
+   "dataset": "RCV1",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "test time per example (ms) PLT+FTA (FastXML 1.17); inner products 175 vs 900",
+   "value": 0.22,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "each training example is used in at most s·b·k + 1 nodes (s positives, b degree, k height) — 'For sparse labels, this value is much lower than m' (§5.2, p. 5); node classifiers trainable independently / online (SGD); feature hashing 2^30 shared across nodes (§6, p. 7); threshold tuning: STO O(mn log n) (§4.1, p. 3), OFO O(nm′) time, O(m) memory (§4.3, p. 4)",
+  "inference": "root-to-leaf traversal with pruning when the partial product p_t < τ (Alg. 4); with one label above threshold only b·k + 1 classifier calls (§5.2, pp. 5–6); tree height logarithmic in m (§5.4, p. 6); priority queue for top-K; measured 0.22 ms/example on WikiLSHTC (Table 2, p. 8)",
+  "memory": "at most 2m − 1 node models (binary tree) — twice 1-vs-all in count, but sibling nodes share only the features needed for sibling labels, so the space can be lowest at this bound; feature hashing if memory exceeded (§5.2, p. 5)",
+  "source": "§4.1 p. 3; §4.3 p. 4; §5.2 pp. 5–6; §5.4 p. 6; §6 p. 7; Table 2 p. 8"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (single tree, each label one leaf)",
+  "similarity_source": "none — random complete b-ary tree (§6, p. 7); label assignment to leaves not data-driven",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "complete b-ary tree by construction (b tuned via SMAC)",
+  "overlap_degree_m": "1",
+  "build_cost": "zero (random assignment)",
+  "tail_effect": "not measured; macro-F objective weights all labels equally but no training-time tail mechanism"
+ },
+ "quotes": [
+  {
+   "text": "probability estimates restricted to the most probable labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "tuning the threshold for each label through exhaustive search is computationally infeasible",
+   "loc": "§1, p. 1"
+  },
+  {
+   "text": "We used random complete b-ary trees (where b is a hyperparameter)",
+   "loc": "§6, p. 7"
+  },
+  {
+   "text": "In general, T can be of any form",
+   "loc": "§5.2, p. 5"
+  },
+  {
+   "text": "the height of a PLT scales logarithmically with the number of labels",
+   "loc": "§5.4, p. 6"
+  },
+  {
+   "text": "is logarithmic in the number of training examples",
+   "loc": "§5.4, p. 6 (on FastXML trees)"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "9",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T12"
+ ],
+ "year": 2016,
+ "code_available": true,
+ "notes": "First formal PLT paper: chain-rule factorisation over a label tree (eq. 9), node targets z_t, pruned traversal — the model Parabel (2018) and napkinXC (2020) build on. Experiments use RANDOM complete b-ary trees (no learned structure); later work (Parabel Table 3; jasinskakobus2020 Table 8) shows k-means trees add up to ~10–20 pp P@k. Not dominant over FastXML: better P@k on Amazon-670K, Wiki10, Delicious-200K; worse on WikiLSHTC, AmazonCat, RCV1 (Table 1, p. 8); FastXML mostly better on macro-F (Table 2). Contribution to metrics section: three threshold-tuning methods (STO/FTA/OFO) for macro-F with theoretical threshold range F*=2τ* (eq. 4–5, p. 3). Code: https://github.com/busarobi/XMLC (footnote 3, p. 7). L_unit: leaves = labels."
+}

@@ -1,0 +1,210 @@
+{
+ "key": "jain2016extreme",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "propensity",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "instance-partition: дерева FastXML/PfastreXML розбивають ПРИКЛАДИ гіперплощинами у просторі ознак; листки лише зберігають розподіли міток; простір міток не розбивається (ансамбль дерев = перекривні розбиття прикладів, не міток)",
+  "G": "ансамбль дерев виведено з даних; заданої таксономії у навчанні немає (ієрархію категорій Wikipedia використано один раз для оцінювання схильностей p_l, §5)",
+  "R": "дерево — індекс логарифмічного часу, що обмежує кандидатів листковими розподілами (§6.1); у втратах самої структури немає. Суворіше прочитання (структури над МІТКАМИ немає) дало б G=none, R=0",
+  "W": "stated: propensity-зважені втрати/метрики (1/p_l) у навчанні та оцінюванні (Table 1, eq. 1); додатково — тайл-специфічний прототипний ре-ранкер µ_l (§6.2)",
+  "M": "текст: Wikipedia/WikiLSHTC (BoW категорій), Amazon (описи товарів), EUR-Lex, Ads-9M (запит→оголошення Bing)"
+ },
+ "conflict_resolution": "Підказки індексу: longtail → P=overlapping (ансамбль дерев), metrics-eval/xmc-classic → P=disjoint. Обидві описують розбиття прикладів, а не міток; рубрика явно велить для FastXML-подібних дерев кодувати P=none з поміткою instance-partition — так і зроблено. G=learned, R=1, W=propensity, M=text збігаються в усіх трьох підказках і з текстом.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 8838461,
+ "max_L_source": "Table 2 (Dataset statistics), §7 — Ads-9M, L=8,838,461; в анотації округлено 'up to 9 million labels'",
+ "datasets": [
+  {
+   "name": "EUR-Lex",
+   "L": 3993,
+   "N": 15539,
+   "source": "Table 2, §7 (D 5,000; test 3,809; 5.31 labels/point; 25.73 points/label)"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13330,
+   "N": 1186239,
+   "source": "Table 2 (D 203,882; test 306,782)"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30935,
+   "N": 14149,
+   "source": "Table 2 (D 101,938; test 6,613)"
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 2 (D 1,617,899; test 587,084)"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 2 (D 135,909; test 153,025)"
+  },
+  {
+   "name": "Ads-9M (proprietary, Bing)",
+   "L": 8838461,
+   "N": 70455530,
+   "source": "Table 2 (D 2,082,698; test 22,629,136; 1.79 labels/point; 14.32 points/label)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "PSP@1",
+   "value": 45.38,
+   "dataset": "EUR-Lex",
+   "source": "Table 3(a), §7 (PfastreXML; PfastXML 41.31, FastXML 27.61, SLEEC 35.45)"
+  },
+  {
+   "metric": "PSP@5",
+   "value": 48.08,
+   "dataset": "EUR-Lex",
+   "source": "Table 3(a)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 69.05,
+   "dataset": "AmazonCat-13K",
+   "source": "Table 3(b) (FastXML 46.58)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 21.32,
+   "dataset": "Wiki10-31K",
+   "source": "Table 3(c) (SLEEC 13.43)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 31.16,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3(d) (SLEEC 20.51, FastXML 16.52)"
+  },
+  {
+   "metric": "PSP@3",
+   "value": 31.8,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3(d)"
+  },
+  {
+   "metric": "PSP@5",
+   "value": 33.35,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3(d)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 29.93,
+   "dataset": "Amazon-670K",
+   "source": "Table 3(e) (FastXML 20.20, SLEEC 20.62)"
+  },
+  {
+   "metric": "PSP@3",
+   "value": 31.26,
+   "dataset": "Amazon-670K",
+   "source": "Table 3(e)"
+  },
+  {
+   "metric": "PSP@5",
+   "value": 32.8,
+   "dataset": "Amazon-670K",
+   "source": "Table 3(e)"
+  },
+  {
+   "metric": "PSP@1",
+   "value": 13.52,
+   "dataset": "Ads-9M",
+   "source": "Table 3(f) (FastXML 12.89)"
+  },
+  {
+   "metric": "PSP@5",
+   "value": 20.5,
+   "dataset": "Ads-9M",
+   "source": "Table 3(f) (FastXML 17.26)"
+  },
+  {
+   "metric": "Coverage C@5",
+   "value": 62.31,
+   "dataset": "EUR-Lex",
+   "source": "Table 4(a) (FastXML 40.49)"
+  },
+  {
+   "metric": "Coverage C@5",
+   "value": 40.67,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 4(d) (FastXML 23.29)"
+  }
+ ],
+ "complexity": {
+  "train": "PfastXML: < 30 хв на WikiLSHTC-325K і 17 год на Ads-9M (70 M точок), одне ядро; ре-ранкер µ_l — 18 хв на Ads-9M, 2.64 GB RAM",
+  "inference": "логарифмічний час (прохід по деревах ансамблю); < 1.5 мс/точку на Ads-9M, ре-ранкінг +0.13 мс",
+  "memory": "2.64 GB RAM для тайл-класифікаторів Ads-9M (розріджені прототипи)",
+  "source": "§6.1–6.2, §7"
+ },
+ "quotes": [
+  {
+   "text": "infrequently occurring, hard to predict, but rewarding tail labels",
+   "loc": "Abstract"
+  },
+  {
+   "text": "propensities might be modelled as a sigmoidal function of log Nl",
+   "loc": "§5"
+  },
+  {
+   "text": "partitioning errors in the internal nodes disproportionately reduce the support of tail labels",
+   "loc": "§6.2"
+  },
+  {
+   "text": "Predictions are made in logarithmic time by passing a test point down",
+   "loc": "§6.1"
+  },
+  {
+   "text": "each µ∗l turns out to be the mean of the training points",
+   "loc": "§6.2, eq. 7"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "5",
+  "7.3",
+  "9",
+  "12",
+  "12.2"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2016,
+ "code_available": true,
+ "notes": "Propensity model (eq. 1, §5): p_l = 1/(1 + C·exp(−A·log(N_l+B))), C=(log N − 1)(B+1)^A; Wikipedia A=0.5,B=0.4 (оцінка через ієрархію категорій: предки релевантні; приклад p=10/(10+45)=0.182); Amazon A=0.6,B=2.6 (also viewed/also bought); рекомендовано A=0.55,B=1.5. Ваги w_l=1/p_l (Figure 2) пояснюють евристики N_l^-beta, log(N/N_l). PSP@k=(1/k)Σ_{top-k} y_l/p_l; PSnDCG@k (Table 1); Theorem 4.1 незміщеність за довільної моделі пропусків з одностороннім шумом; Theorem 4.3 концентрація. Опубліковані PSP — НОРМОВАНІ 100·G(ŷ)/G(y) (§7). Гіперпараметри α=0.8, γ=30 сталі для всіх датасетів. Figure 1: 246,201 (Wikipedia) і 452,262 (Amazon) міток трапляються <5 разів. Bing Ads: CTR +>5%. T12: PSP бачить рідкісність (p_l∝N_l), d_T — ні; coverage C@k (Table 4) — рахує унікальні мітки в top-k. Критика: schultheis2022missing; T13: PSP у Table 3(d),(e) дослівно збігаються з 'normalized' у Table 3 schultheis2022missing.",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "G",
+    "R",
+    "coding_source"
+   ]
+  }
+ ]
+}

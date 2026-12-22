@@ -1,0 +1,200 @@
+{
+ "key": "agrawal2013mlrf",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "instance-partition: randomised gating trees split the FEATURE space of ad landing pages; a node's active label set is 'the union of the labels of all training points present in that node' (§3.2, p. 4), so labels are not partitioned and may be active in many leaves. Batch convention (as FastXML / NGAME batches): P=none.",
+  "G": "No taxonomy over labels: 'While hierarchies can be obtained for some applications from Wikipedia or WordNet, this is not the case for us' (§2, p. 3); the tree is over features, not labels.",
+  "R": "The gating forest IS the classifier (leaf label distributions aggregated over 100 trees); the split criterion is a task-agnostic Gini index under label independence (eq. 1–5, p. 5). No structurally-blind label loss whose candidates the tree narrows (would be R=1), no factorisation over labels (R=2). Secondary reading R=1 ('prediction costs logarithmic in the number of labels', Abstract) rejected: there is no separate label-level loss to index.",
+  "W": "No frequency reweighting or propensity. Closest mechanism: sparse semi-supervised belief smoothing over the click graph (§4, pp. 6–7) to correct missing/incorrect click-log labels — a label-noise correction, not a tail mechanism.",
+  "M": "HTML ad landing pages / Wikipedia pages → 6M-dimensional TF-IDF bag-of-words (§3.1, p. 3; §5.1, p. 7)."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) P=disjoint/G=learned/R=1 reads the gating tree as a label partition; the text (§3.2, p. 4) says the tree partitions feature space and leaf label sets are unions (overlapping) → re-coded to instance-partition convention P=none, G=none, R=0. max_L: index null → text 9,700,000 (Table 1, p. 6, Ads2); abstract says 'tens of millions', §1/§3.3.3 say '10 million' — table value taken, discrepancy noted.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 9700000,
+ "max_L_source": "Table 1, p. 6 (Ads2: 9.70 M labels; L_unit: flat query labels; abstract rounds to 'tens of millions', §1 to '10 million')",
+ "datasets": [
+  {
+   "name": "Wikipedia (MLRF 2013, public)",
+   "L": 970000,
+   "N": 1530000,
+   "source": "Table 1, p. 6 (Num Train 1.53 M, Num Features 1.88 M, Num Labels 0.97 M, Num Test 0.66 M)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Ads1 (proprietary)",
+   "L": 1210000,
+   "N": 8000000,
+   "source": "Table 1, p. 6 (Features 1.58 M, Test 0.50 M)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Web (proprietary)",
+   "L": 1210000,
+   "N": 40000000,
+   "source": "Table 1, p. 6 (Features 2.62 M, Test 1.50 M)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Ads2 (proprietary)",
+   "L": 9700000,
+   "N": 90000000,
+   "source": "Table 1, p. 6 (Features 5.80 M, Test 5.00 M)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@10 click labels, MLRF",
+   "value": 15.72,
+   "dataset": "Wikipedia (MLRF 2013)",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF+SSL",
+   "value": 18.53,
+   "dataset": "Wikipedia (MLRF 2013)",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, KEX (baseline)",
+   "value": 11.63,
+   "dataset": "Wikipedia (MLRF 2013)",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF",
+   "value": 15.91,
+   "dataset": "Ads2",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF+SSL",
+   "value": 17.12,
+   "dataset": "Ads2",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF+SSL+KSP",
+   "value": 19.24,
+   "dataset": "Ads2",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, KEX (baseline)",
+   "value": 12.45,
+   "dataset": "Ads2",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 human verification, MLRF+SSL (KEX 36.69)",
+   "value": 43.78,
+   "dataset": "Ads2",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF+SSL (KEX 11.96)",
+   "value": 19.88,
+   "dataset": "Ads1",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "P@10 click labels, MLRF+SSL (KEX 18.42)",
+   "value": 25.32,
+   "dataset": "Web",
+   "source": "Table 3, p. 9"
+  },
+  {
+   "metric": "Edit distance (lower better), MLRF+SSL (KEX 0.77)",
+   "value": 0.63,
+   "dataset": "Ads2",
+   "source": "Table 2, p. 7"
+  },
+  {
+   "metric": "Number of trees in forest",
+   "value": 100,
+   "dataset": "all",
+   "source": "§5.2, p. 7"
+  },
+  {
+   "metric": "Max data points per leaf",
+   "value": 1000,
+   "dataset": "all",
+   "source": "§5.2, p. 7"
+  }
+ ],
+ "complexity": {
+  "train": "no symbolic formula; MapReduce over 1000 nodes × 2 GB RAM, '90 million points, 10 million labels and 6 million features in less than a day' (§3.3.3, p. 6; abstract: 'less than two days'); Gini split cost sublinear under label independence since a page has O(log K) positives (p. 5)",
+  "inference": "per tree: traversal logarithmic in N ('almost the same as being logarithmic in the total number of labels'), leaf aggregation/sorting logarithmic in L (§3.2, p. 4); 'a few milliseconds' (Abstract); 100 trees (§5.2, p. 7)",
+  "memory": "'storing the trees takes less than 10 Gb of RAM' (§3.2, p. 4; Abstract '10 Gb of RAM')",
+  "source": "§3.2, p. 4; §3.3.3, p. 6; §5.2, p. 7 — verbal bounds only, no N/L/D̂ formulas"
+ },
+ "quotes": [
+  {
+   "text": "prediction costs that are logarithmic in the number of labels",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "We propose a simpler solution based on learning a gating tree in feature space",
+   "loc": "§3.2, p. 4"
+  },
+  {
+   "text": "active label set at a node is the union of the labels",
+   "loc": "§3.2, p. 4"
+  },
+  {
+   "text": "most labels (queries) have at most a handful of positive training examples",
+   "loc": "§3, p. 3"
+  },
+  {
+   "text": "this is not the case for us",
+   "loc": "§2, p. 3 (on hierarchies from Wikipedia/WordNet)"
+  },
+  {
+   "text": "90 million points, 10 million labels and 6 million features in less than a day",
+   "loc": "§3.3.3, p. 6"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "9",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12"
+ ],
+ "year": 2013,
+ "code_available": false,
+ "notes": "First 'extreme' (millions of labels) multi-label paper; explicitly rejects label-space trees and label/feature compression at 10M labels (§3.2, p. 4) in favour of an instance-space gating forest with Gini splits under label independence. Direct predecessor of FastXML (which swaps Gini for an nDCG split objective). Wikipedia here (0.97M labels, 1.53M train) is NOT WikiLSHTC-325K/Wiki-500K — treat as a separate collection in T10. Ads1/Web/Ads2 proprietary. Evaluation restricted to documents where KEX produced recommendations (Table 3 caption, p. 9). Heavy tail acknowledged (§3, p. 3) with no tail mechanism; SSL belief smoothing (§4) targets missing/incorrect click labels. L_unit: flat labels (queries), no hierarchy.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "train on 90 million points, 10 million labels and 6 million features in less than a day",
+   "new": "90 million points, 10 million labels and 6 million features in less than a day"
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+[
+ {
+  "fact": "Search protocol r2-longtail-hierarchy (tail × GIVEN hierarchy × XMC, 2023-2026): channels, query counts and outcomes",
+  "value": {
+   "arxiv_api": {
+    "queries": 50,
+    "forms": "all:/abs:/ti: boolean phrase queries, max_results 100, sorted by submittedDate desc; e.g. all:\"hierarchy-aware\" AND all:tail AND all:extreme; all:\"hierarchy-aware\" AND all:\"rare labels\"; all:taxonomy AND all:\"long-tail\" AND all:\"multi-label\"; all:\"rare nodes\" AND all:hierarchical; all:\"hierarchical text classification\" AND all:\"long-tail\"/imbalance/rare; all:\"extreme multi-label\" AND all:hierarchy AND all:\"tail labels\"; all:\"class hierarchy\" AND all:\"long-tailed\"; all:hierarchy AND all:\"long-tail\" AND all:ICD; seeds/variance/LibMultiLabel forms; plus id_list look-ups",
+    "rate": "1 request / 3.2 s; one HTTP 429 at the end (arXiv), no data lost"
+   },
+   "acl_anthology_via_crossref": {
+    "queries": 10,
+    "form": "https://api.crossref.org/prefixes/10.18653/works?query=...&filter=from-pub-date:2023-01-01&rows=40",
+    "note": "ACL Anthology has no search API; all ACL DOIs live under prefix 10.18653, so prefix search = Anthology search; abstracts then read from aclanthology.org pages"
+   },
+   "openreview_api_v2": {
+    "queries": 5,
+    "form": "https://api2.openreview.net/notes/search?term=...&limit=25&source=all"
+   },
+   "openalex": {
+    "queries": 12,
+    "outcome": "all HTTP 429 (Too Many Requests) across 4 retries with 10-60 s backoff, including works-by-DOI"
+   },
+   "semantic_scholar": {
+    "queries": 6,
+    "outcome": "all HTTP 429"
+   },
+   "pdf_sources": "aclanthology.org PDFs (pdftotext), author copy at csie.ntu.edu.tw for CIKM 2023; IEEE/ACM/Springer pages not fetched (403 policy)",
+   "window": "2023-01-01..2026-09-07 (arXiv results filtered by published date; Crossref from-pub-date filter)",
+   "excluded_by_criterion": [
+    "few-shot HTC papers (all classes scarce, not long-tail): 2604.15998 SCHK-HTC, 2407.08959 HierICRF, 2406.17534, 2305.16885 HierVerb (already indexed)",
+    "'Every Little Bit Helps' (IWQoS 2024, 2-page poster, DOI 10.1109/iwqos61813.2024.10682841)",
+    "DEALT (AAAI 2026, long-tail text classification without hierarchy)",
+    "HJCL 2310.05128 (EMNLP Findings 2023, hierarchy-aware contrastive learning, no tail claim)",
+    "vision long-tail with learned subclasses (2306.15925)"
+   ]
+  },
+  "source_ref": "protocol",
+  "evidence": "scratchpad logs arxiv_log.txt / arxiv_log2.txt / arxiv_log3.txt / crossref_acl_log.txt / other_apis_log.txt / other_apis2_log.txt (session 2026-09-07)",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Positive controls: all three required papers were retrieved by the protocol",
+  "value": {
+   "singh2026graphconstrained (arXiv 2607.11954)": "arXiv query Q2 all:\"hierarchy-aware\" AND all:\"rare labels\" (1 of 1 results) and R15 all:hierarchical AND all:\"rare labels\" AND all:extreme (1 of 1)",
+   "xu2026improving (arXiv 2602.08986, TMLR 2026)": "arXiv query Q4 all:\"rare nodes\" AND all:hierarchical (1 of 1); OpenReview search 'rare nodes hierarchical multi-label' -> hf4zEWWIvE 'Accepted by TMLR'",
+   "kim2024hierarchyaware (HBM, DOI 10.18653/v1/2024.findings-acl.457)": "Crossref/ACL query C7 'bias margin hierarchical text classification' -> rank 1 (Findings ACL 2024, pp. 7672-7682, Kim/Im/Oh); NOT on arXiv (arXiv Q1 all:\"hierarchy-aware\" AND all:tail AND all:extreme returned 0), so an arXiv-only protocol would miss it"
+  },
+  "source_ref": "protocol",
+  "evidence": "arxiv_log.txt Q2/Q4, arxiv_log2.txt R15, crossref_acl_log.txt C7, other_apis_log.txt OpenReview block",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Result on 'GIVEN taxonomy as the tail mechanism': works exist, but none at 10^5-10^6 labels; the intersection vocabulary is essentially empty on arXiv",
+  "value": {
+   "zero_result_arxiv_queries": [
+    "all:\"hierarchy-aware\" AND all:tail AND all:extreme",
+    "all:\"hierarchical multi-label\" AND all:\"long-tailed\"",
+    "all:\"extreme multi-label\" AND all:hierarchy AND all:\"tail labels\"",
+    "all:\"label hierarchy\" AND all:\"tail labels\"",
+    "all:\"extreme classification\" AND all:taxonomy AND all:rare",
+    "all:\"hierarchical multi-label\" AND all:tail",
+    "all:taxonomy AND all:\"extreme multi-label\" AND all:\"long-tail\"",
+    "all:\"label tree\" AND all:\"rare labels\"",
+    "all:\"label taxonomy\" AND all:rare AND all:\"multi-label\"",
+    "all:\"label hierarchy\" AND all:\"long-tailed\" AND all:\"multi-label\""
+   ],
+   "given_taxonomy_as_tail_mechanism_found": {
+    "HTC scale (L ~ 10^2-10^3)": [
+     "kim2024hierarchyaware (HBM, Findings ACL 2024)",
+     "yan2023text2tree (Findings EMNLP 2023)",
+     "wang2024hiadv (LREC-COLING 2024)",
+     "zhang2026teammix (CSCWD 2026)",
+     "xu2026improving (TMLR 2026; FunCat/GO-type HML benchmarks)"
+    ],
+    "clinical-code scale (L ~ 10^4)": [
+     "singh2026graphconstrained (ICD-10-CM, 15,761 leaves)",
+     "zhang2025gkiicd (MIMIC-III; ICD hierarchy as one of three knowledge types)",
+     "vo2025synthetic (taxonomy inside prompts; 7,902 codes covered)"
+    ],
+    "XMC scale (L >= 10^5) with a given taxonomy as tail mechanism": []
+   },
+   "largest_L_with_given_taxonomy_and_tail_claim": 15761
+  },
+  "source_ref": "protocol",
+  "evidence": "arxiv_log*.txt totals; record notes in lit/search/r2-longtail-hierarchy.json; index records kim2024hierarchyaware / xu2026improving / singh2026graphconstrained",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "LibMultiLabel group (Lin, Liu & Lin, EMNLP 2024): tree-model experiments repeated five times with different seeds on all data sets",
+  "value": "5 seeds",
+  "source_ref": "key:lin2024space",
+  "evidence": "lit/text/lin2024space.txt lines 499-501: 'we conduct the experiments five times on all data sets using different seeds. More details of our experimental settings are in Appendix D.'",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "LibMultiLabel group (Lin & Lin, CIKM 2023): thresholding results averaged over five random seeds; rare/medium/frequent label bands; share of rare labels per dataset",
+  "value": {
+   "seeds": 5,
+   "bands": "rare < 10 positives, medium 10-100, frequent > 100",
+   "rare_share": {
+    "Wiki10-31K": "88.6% of 30,938 labels",
+    "EUR-Lex": "63.5% of 3,956",
+    "RCV1-topics": "4.95% of 101"
+   },
+   "claim": "tuning per-label thresholds to optimise F-measure overfits easily on rare labels"
+  },
+  "source_ref": "key:lin2023thresholding",
+  "evidence": "author PDF https://www.csie.ntu.edu.tw/~cjlin/papers/thresholding/smooth_acm.pdf (pdftotext): 'Table 2: Results on the test set, averaged over five random seeds'; introduction: 'we roughly separate the labels into rare (less than 10 positive samples), medium (between 10 and 100 samples) and frequent labels'; Table 1 dataset rows",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "LibMultiLabel group (Chen & Lin, EMNLP Findings 2024): why XML works fix hyper-parameters instead of tuning on a validation split - a uniform split misrepresents rare labels; single tree in LibMultiLabel vs 3-tree ensemble in Bonsai; ± only for the four smaller datasets",
+  "value": {
+   "validation_issue": "uniform validation split differs from training distribution in most rare labels => tuning unsuitable; hyper-parameters copied from prior works",
+   "libmultilabel_trees": 1,
+   "bonsai_trees": 3,
+   "pm_reported_for": [
+    "eur-lex-4k",
+    "wiki10-31k",
+    "amazoncat-13k",
+    "amazon-670k"
+   ],
+   "pm_not_reported_for": [
+    "amazon-3m",
+    "wiki-500k"
+   ],
+   "example": "eur-lex-4k P@1 tree 82.29±0.30 vs random label forests 83.08±0.15"
+  },
+  "source_ref": "key:chen2024randomlabelforests",
+  "evidence": "ACL Anthology PDF 2024.findings-emnlp.825 (pdftotext) lines 728-742, footnote 3, Table 4 (lines 440-456); repetition count behind ± not stated in the extracted text",
+  "date_accessed": "2026-09-07",
+  "confidence": "medium"
+ },
+ {
+  "fact": "Schultheis et al. (NeurIPS 2023, with Babbar): inference procedures run 5 times with different seeds; std of macro measures mostly below 0.25",
+  "value": {
+   "seeds": 5,
+   "std_macro": "mostly < 0.25"
+  },
+  "source_ref": "key:schultheis2023generalized",
+  "evidence": "lit/text/schultheis2023generalized.txt lines 1686-1690, 1938-1939, 2410",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Schultheis et al. (ICLR 2024): inference-time results are means over 10 runs of the randomised classifier, with std",
+  "value": {
+   "runs": 10
+  },
+  "source_ref": "key:schultheis2024consistent",
+  "evidence": "lit/text/schultheis2024consistent.txt lines 1786, 2006; Tables 3 and 5 with ±std",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Babbar-group practice: CascadeXML reports an ensemble of three BERT models with different initialisation seeds on the larger datasets (AttentionXML 3 models, X-Transformer 9), not per-run variance",
+  "value": {
+   "cascadexml_seeds": 3,
+   "attentionxml": 3,
+   "xtransformer": 9
+  },
+  "source_ref": "key:kharbanda2022cascadexml",
+  "evidence": "lit/text/kharbanda2022cascadexml.txt lines 413-415",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Dembczynski/Wydmuch-group practice (PLT lineage): extremeText 50 runs with mean±std and p-values; PLT paper repeats 5 times (standard errors) and 50 runs for some comparisons; PS-PLT repeats all PLT experiments five times (mean + standard errors)",
+  "value": {
+   "extremetext_runs": 50,
+   "plt_repeats": 5,
+   "plt_some_comparisons": 50,
+   "psplt_repeats": 5
+  },
+  "source_ref": "key:wydmuch2018extremetext; key:jasinskakobus2020plt; key:wydmuch2021propensity",
+  "evidence": "lit/text/wydmuch2018extremetext.txt line 1145; jasinskakobus2020plt.txt lines 1795-1797, 2236, 2278; wydmuch2021propensity.txt lines 261-263",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Deep XMC reporting practice 2022-2024: ELIAS reports no error bars (NeurIPS checklist 'No'); DEXML calls multi-seed runs 'very expensive' and gives 95% CIs only on EURLex-4K (P@1 86.50±0.24) and LF-AmazonTitles-131K (P@1 42.37±0.13); ASTRA gives 95% CIs on LF-AmazonTitles-131K (P@1 46.15±0.037) and LF-Wikipedia-500K (P@1 84.88±0.093); PECOS notes that XMR ensembles are homogeneous models differing only by random seed",
+  "value": {
+   "elias_error_bars": false,
+   "dexml_ci_datasets": 2,
+   "astra_ci_datasets": 2,
+   "ci_width_P@1": "0.04-0.24"
+  },
+  "source_ref": "key:gupta2022elias; key:gupta2024dexml; key:mehta2024astra; key:yu2022pecos",
+  "evidence": "lit/text/gupta2022elias.txt lines 783-784; gupta2024dexml.txt lines 1601-1603, 1626; mehta2024astra.txt lines 1271-1274; yu2022pecos.txt lines 751-753",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "HTC-side variance reporting: HBM (Findings ACL 2024) averages 10 runs with random weight initialisation and reports std (e.g. EURLEX57K macro-F1 BCE 25.34±0.59 vs HBM 28.70±0.22); Plaud et al. (CoNLL 2024) average four seeds; Xu et al. (TMLR 2026) note precision/recall trade-offs 'often within two standard deviations'; Galke et al. (2022) use five runs with SD and note literature reports 5 or 10 runs",
+  "value": {
+   "hbm_runs": 10,
+   "plaud_seeds": 4,
+   "xu2026": "differences often within 2σ",
+   "galke_runs": 5
+  },
+  "source_ref": "key:kim2024hierarchyaware; key:plaud2024revisiting; key:xu2026improving; key:galke2022progress",
+  "evidence": "lit/text/kim2024hierarchyaware.txt lines 280-283, 274-279; plaud2024revisiting.txt lines 366-368; xu2026improving.txt lines 510-512; galke2022progress.txt lines 866-875",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Singh et al. (2026, arXiv 2607.11954): all experiments on one GPU with a single random seed (3407); no across-seed variance reported for the 15,761-code results",
+  "value": {
+   "seed": 3407,
+   "runs": 1
+  },
+  "source_ref": "key:singh2026graphconstrained",
+  "evidence": "lit/text/singh2026graphconstrained.txt lines 792-793",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Liu, Yang, Chen & Lin (ACL-IJCNLP 2021): on the MIMIC-III frequent-label benchmark, subsequent 'state-of-the-art' results mostly cannot beat the original method once its parameters are tuned; progress attributed to incomplete parameter selection",
+  "value": "illusory progress without parameter re-selection",
+  "source_ref": "key:liu2021parameter",
+  "evidence": "arXiv API id_list=2107.05393 abstract ('most of the results in these studies cannot surpass the approach in the original paper if a parameter tuning had been conducted'); Crossref 10.18653/v1/2021.acl-short.104 pp. 825-830",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Text2Tree (Findings EMNLP 2023) uses only the internal label hierarchy (ICD code tree in cascade attention) plus two hierarchy-driven learning schemes (SSL, DML) for imbalanced medical classification; HiAdv (LREC-COLING 2024) attributes its gains to the local hierarchy and finds it 'beneficial for rare classes which have insufficient training data'",
+  "value": {
+   "text2tree_mechanism": "cascade attention over ICD tree + Similarity Surrogate Learning + Dissimilarity Mixup Learning",
+   "hiadv_claim": "local hierarchy beneficial for rare classes"
+  },
+  "source_ref": "key:yan2023text2tree; key:wang2024hiadv",
+  "evidence": "ACL Anthology abstract page 2023.findings-emnlp.517; arXiv API id_list=2402.18825 abstract",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "Random Label Forests dataset statistics (Table 7): amazon-3m 1,717,899 instances / 337,067 features / 2,812,281 labels; wiki-500k 1,779,881 / 2,381,304 / 501,070; amazon-670k 490,449 / 135,909 / 670,091; wiki10-31k 14,146 / 104,374 / 30,938; amazoncat-13k 1,186,239 / 203,882 / 13,330; eur-lex-4k 15,449 / 186,104 / 3,956",
+  "value": {
+   "amazon-3m": 2812281,
+   "wiki-500k": 501070,
+   "amazon-670k": 670091,
+   "wiki10-31k": 30938,
+   "amazoncat-13k": 13330,
+   "eur-lex-4k": 3956
+  },
+  "source_ref": "key:chen2024randomlabelforests",
+  "evidence": "ACL Anthology PDF 2024.findings-emnlp.825, Table 7 (Appendix A), pdftotext lines 700-712",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ },
+ {
+  "fact": "OpenAlex and Semantic Scholar were unusable from this host on 2026-09-07 (persistent HTTP 429 after backoff up to ~2 min); the protocol's coverage therefore rests on arXiv API, Crossref (incl. the 10.18653 ACL prefix), OpenReview v2 and ACL Anthology pages",
+  "value": "OpenAlex 12/12 HTTP 429; Semantic Scholar 6/6 HTTP 429",
+  "source_ref": "protocol",
+  "evidence": "scratchpad other_apis_log.txt, other_apis2_log.txt; verify2 job output (works-by-DOI calls returned None)",
+  "date_accessed": "2026-09-07",
+  "confidence": "high"
+ }
+]

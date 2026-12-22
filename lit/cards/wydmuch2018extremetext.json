@@ -1,0 +1,233 @@
+{
+ "key": "wydmuch2018extremetext",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Recursive balanced k-means over label profile vectors splits labels into 2+ clusters of approximately equal size until clusters are smaller than ~100; each label sits in exactly one leaf (§7, p. 7).",
+  "G": "Tree learned by top-down clustering of label profiles (mean of the label's training vectors); compared alternatives (frequency-based complete tree, Huffman tree) are also data-derived, none is an external taxonomy (§7, p. 7; Table 4).",
+  "R": "PLT: the tree fixes the factorisation η_j(x) = Π P(z_i | z^{i−1}, x) (eq. 4) and the training targets of every node classifier; Theorems 1–2 bound marginal and precision@k regret by node regrets 'regardless of the tree structure' (§6–7, pp. 6–7); speed index (beam / uniform-cost search) is secondary.",
+  "W": "No tail mechanism; no propensity-scored metrics.",
+  "M": "Text benchmarks from the XMLC repository plus their text versions (§8, p. 8)."
+ },
+ "conflict_resolution": "Index hints: xmc-classic R=2 vs xmc-tree-hybrid R=1; overrides.json marks 'extremeText/PLT — instance of R=2'. Resolved to R=2 from the text (tree defines node training targets and the factorisation, guarantees derive from node regrets). Index max_L=null → 670,091 (Table 1, p. 9).",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "embedding"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 670091,
+ "max_L_source": "Table 1, p. 9 (Amazon-670K: m = 670,091)",
+ "datasets": [
+  {
+   "name": "Wiki-30K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1, p. 9"
+  },
+  {
+   "name": "Delicious-200K",
+   "L": 205443,
+   "N": 196606,
+   "source": "Table 1, p. 9"
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 1, p. 9"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 1, p. 9"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 1, p. 9"
+  },
+  {
+   "name": "EURLex-4K (ablation only)",
+   "L": null,
+   "N": null,
+   "source": "Table 4, Appendix E.3"
+  },
+  {
+   "name": "AmazonCat-13K (ablation only)",
+   "L": null,
+   "N": null,
+   "source": "Table 4, Appendix E.3"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (XT; Parabel 83.77, DiSMEC 85.20, fastText 80.78)",
+   "value": 85.23,
+   "dataset": "Wiki-30K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XT; Parabel 62.44, DiSMEC 65.90, fastText 36.79)",
+   "value": 63.39,
+   "dataset": "Wiki-30K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XT; Parabel 43.32, DiSMEC 44.71)",
+   "value": 47.85,
+   "dataset": "Delicious-200K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XT; Parabel 35.83, DiSMEC 34.7)",
+   "value": 39.13,
+   "dataset": "Delicious-200K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XT; fastText 41.13, LearnedTree 50.15, Parabel 61.53, DiSMEC 64.94)",
+   "value": 58.73,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XT; Parabel 29.25, DiSMEC 31.5)",
+   "value": 29.26,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XT; Parabel 66.12, DiSMEC 70.20, XML-CNN 59.85)",
+   "value": 64.48,
+   "dataset": "Wiki-500K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XT; Parabel 36.45, DiSMEC 39.70, XML-CNN 29.81)",
+   "value": 35.46,
+   "dataset": "Wiki-500K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@1 (XT; fastText 25.47, Parabel 41.59, DiSMEC 45.37, XML-CNN 35.39)",
+   "value": 39.9,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "P@5 (XT; Parabel 33.85, DiSMEC 36.96, XML-CNN 32.64)",
+   "value": 32.04,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "Training time XT (min; Parabel 8 min, DiSMEC 373 h)",
+   "value": 241,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "Test time per point XT (ms; Parabel offline 0.68 ms, DiSMEC 23 min)",
+   "value": 1.72,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "Model size XT (GB; Parabel 0.7, DiSMEC 3.8, fastText 3.2)",
+   "value": 1.5,
+   "dataset": "Amazon-670K",
+   "source": "Table 1, p. 9"
+  },
+  {
+   "metric": "Ablation P@1: Huffman+L2+TF-IDF → Clustering+L2+TF-IDF",
+   "value": 58.73,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 4, Appendix E.3 (Huffman variant 42.83)"
+  },
+  {
+   "metric": "Ablation P@1: Huffman+L2+TF-IDF → Clustering+L2+TF-IDF",
+   "value": 64.48,
+   "dataset": "Wiki-500K",
+   "source": "Table 4, Appendix E.3 (Huffman variant 49.80)"
+  },
+  {
+   "metric": "Ablation P@1: Huffman+L2+TF-IDF (clustering variant 47.31)",
+   "value": 47.85,
+   "dataset": "Delicious-200K",
+   "source": "Table 4, Appendix E.3"
+  }
+ ],
+ "complexity": {
+  "train": "no formal bound; online SGD over instances (fastText-style), node classifiers trainable in isolation; measured 241 min on Amazon-670K vs Parabel 8 min, DiSMEC 373 h (Table 1, p. 9)",
+  "inference": "tree search (beam / uniform-cost) over a balanced tree of depth O(log L) (§4, p. 4; §7, p. 7); 0.81–1.72 ms/point (Table 1, p. 9)",
+  "memory": "dense 500-d node vectors: 1.5–5.5 GB models on the large datasets (Table 1, p. 9)",
+  "source": "§4, §7, Table 1"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (single tree, recursive balanced clustering)",
+  "similarity_source": "label profile vectors = average of the training vectors tagged by the label, balanced k-means (Parabel-style); alternatives evaluated: frequency-based complete tree and Huffman tree (no similarity) (§7, p. 7; Table 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "balanced k-means into two or more clusters 'with approximately the same size'; recursion until cluster size < ~100; variable arity (leaf parents higher) (§7, p. 7)",
+  "overlap_degree_m": 1,
+  "build_cost": "not analysed ('simple top-down hierarchical clustering')",
+  "tail_effect": "not evaluated (no PSP); Huffman trees place frequent labels near the root for speed, shown suboptimal even computationally in the multi-label case (Appendix C); clustering tree gives +16 pp P@1 on WikiLSHTC but not on Delicious-200K (Table 4)"
+ },
+ "quotes": [
+  {
+   "text": "PLTs are a no-regret multi-label generalization of HSM when precision@k is used",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the heuristic is in general inconsistent for precision@k",
+   "loc": "§5, p. 5"
+  },
+  {
+   "text": "The vanishing regret for probability estimates and precision@k holds regardless of the tree structure",
+   "loc": "§7, p. 7"
+  },
+  {
+   "text": "its depth is logarithmic in terms of the number of labels",
+   "loc": "§7, p. 7"
+  },
+  {
+   "text": "top-down clustering alone gets worse results than Huffman trees with TF-IDF-based weighting and L2 regularization",
+   "loc": "Appendix E.3"
+  }
+ ],
+ "sections": [
+  "3",
+  "3.4",
+  "5",
+  "6",
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12"
+ ],
+ "year": 2018,
+ "code_available": true,
+ "notes": "Theoretical anchor for PLT consistency (Theorems 1–2, p. 6) and inconsistency of pick-one-label (§5, p. 5). XT = PLT output layer over fastText dense representation (early tree + embedding hybrid). Parabel called 'PLT-like batch' (§2, p. 2). Parabel (1 tree) beats XT on the three largest datasets in P@1 (Table 1, p. 9)."
+}

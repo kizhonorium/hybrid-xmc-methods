@@ -1,0 +1,182 @@
+{
+ "key": "cui2019classbalanced",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "reweighting",
+ "M": "image",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Flat softmax/sigmoid classifier over C classes (up to 8,142); no partitioning of the class space (§4, pp. 4–5).",
+  "G": "No taxonomy used; iNaturalist's biological hierarchy is never mentioned. Структура міток не використовується.",
+  "R": "Class structure plays no role in training or inference (inferred from absence).",
+  "W": "Per-class multiplicative weight ∝ 1/E_{n_y}, E_n=(1−β^n)/(1−β), i.e. inverse effective number of samples, normalised so Σα_i=C (§4, p. 4); loss-agnostic (softmax, sigmoid, focal, §4.1–4.3, pp. 4–5); β interpolates between no re-weighting (β=0) and inverse class frequency (β→1).",
+  "M": "Image recognition: long-tailed CIFAR-10/100, iNaturalist 2017/2018, ILSVRC 2012 (Table 1, p. 5)."
+ },
+ "conflict_resolution": "No conflict: index hint ⟨none, none, 0, loss-reweighting by inverse effective number, image⟩ matches. Single-label (multilabel=false); the sigmoid variant is argued to 'unify single-label classification with multi-label prediction' (§4.2, p. 5) but is not evaluated on multi-label data. For our taxonomy this is a mechanism donor, not an XMC method.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": 8142,
+ "max_L_source": "Table 1, p. 5 (iNaturalist 2018, 8,142 classes; L_unit: single-label classes)",
+ "datasets": [
+  {
+   "name": "Long-Tailed CIFAR-10 (5 versions)",
+   "L": 10,
+   "N": null,
+   "source": "Table 1, p. 5; §5.1, pp. 5–6",
+   "tail_share": "imbalance factor 10/20/50/100/200 (max/min class size)"
+  },
+  {
+   "name": "Long-Tailed CIFAR-100 (5 versions)",
+   "L": 100,
+   "N": null,
+   "source": "Table 1, p. 5",
+   "tail_share": "imbalance factor 10–200"
+  },
+  {
+   "name": "iNaturalist 2017",
+   "L": 5089,
+   "N": 579184,
+   "source": "Table 1, p. 5; §5.1, p. 6",
+   "tail_share": "imbalance factor 435.44"
+  },
+  {
+   "name": "iNaturalist 2018",
+   "L": 8142,
+   "N": 437513,
+   "source": "Table 1, p. 5; §5.1, p. 6",
+   "tail_share": "imbalance factor 500.00"
+  },
+  {
+   "name": "ILSVRC 2012",
+   "L": 1000,
+   "N": 1281167,
+   "source": "Table 1, p. 5; §5.1, p. 6 (val 50,000)",
+   "tail_share": "imbalance factor 1.78 (nearly balanced)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Top-1 error (%), Softmax, imbalance 100",
+   "value": 29.64,
+   "dataset": "LT-CIFAR-10",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), Class-Balanced (SM, β=0.9999), imbalance 100",
+   "value": 25.43,
+   "dataset": "LT-CIFAR-10",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), Softmax, imbalance 200",
+   "value": 34.32,
+   "dataset": "LT-CIFAR-10",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), Class-Balanced (Focal, β=0.9999, γ=1), imbalance 200",
+   "value": 31.11,
+   "dataset": "LT-CIFAR-10",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), Softmax, imbalance 100",
+   "value": 61.68,
+   "dataset": "LT-CIFAR-100",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), Class-Balanced (Focal, β=0.9, γ=1), imbalance 100",
+   "value": 60.4,
+   "dataset": "LT-CIFAR-100",
+   "source": "Table 2, p. 6"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-50 224px Softmax",
+   "value": 42.86,
+   "dataset": "iNaturalist 2018",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-50 224px CB Focal (β=0.999, γ=0.5)",
+   "value": 38.88,
+   "dataset": "iNaturalist 2018",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-152 224px Softmax vs CB Focal 35.21",
+   "value": 38.61,
+   "dataset": "iNaturalist 2018",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-152 320px CB Focal",
+   "value": 30.95,
+   "dataset": "iNaturalist 2018",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-50 224px Softmax vs CB Focal 41.92",
+   "value": 45.38,
+   "dataset": "iNaturalist 2017",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "Top-1 error (%), ResNet-50 224px Softmax vs CB Focal 22.71",
+   "value": 23.92,
+   "dataset": "ILSVRC 2012",
+   "source": "Table 3, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "Same as the base loss: one precomputed scalar weight per class; ResNet-32 on CIFAR (200 epochs, 1 GPU), ResNet-50/101/152 on iNaturalist/ILSVRC (batch 1024, cloud TPU) (§5.2, p. 6)",
+  "inference": "unchanged (flat classifier)",
+  "memory": "unchanged (C scalar weights)",
+  "source": "§4, p. 4; §5.2, p. 6"
+ },
+ "quotes": [
+  {
+   "text": "number of samples increases, the additional benefit of a newly added data point will diminish",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "smoothly adjust the class-balanced term between no re-weighting and re-weighing by inverse class frequency",
+   "loc": "§4, p. 4"
+  },
+  {
+   "text": "Sigmoid doesn't assume the mutual exclusiveness among classes",
+   "loc": "§4.2, p. 5"
+  },
+  {
+   "text": "on CIFAR-100, only small values of β improve the performance, whereas larger values degrade",
+   "loc": "§5.3, p. 7"
+  }
+ ],
+ "sections": [
+  "3.4",
+  "9",
+  "10",
+  "12"
+ ],
+ "tables": [
+  "T6"
+ ],
+ "year": 2019,
+ "code_available": true,
+ "notes": "Структура міток не використовується. Single-label vision mechanism donor for XMC re-weighting (W=reweighting). Effective number E_n=(1−β^n)/(1−β)=Σ_{j=1}^n β^{j−1}, β=(N−1)/N with N = number of unique prototypes (Prop. 1, §3.2, p. 3); E_n=1 at β=0, E_n→n as β→1. CB weight (1−β)/(1−β^{n_y}) is loss-agnostic (softmax/sigmoid/focal). Transfer caveat for XMC: with tail counts n_l≤5, E_n≈n_l for any practical β so CB degenerates to near inverse frequency; and the CIFAR-100 finding that strong re-weighting (β=0.9999) hurts fine-grained data (Fig. 5, §5.3, p. 7) warns against blind inverse-frequency weights. Table 2 CB rows use the best of {SM,SGM,Focal}×β×γ by cross-validation (larger search than baselines). N for LT-CIFAR not printed. Sigmoid training trick: last-layer bias init b=−log((1−π)/π), π=1/C (§5.2, p. 6). Text = arXiv v1; page numbers refer to it (CVPR pp. 9260–9269).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "as the number of samples increases, the additional benefit of a newly added data point will diminish",
+   "new": "number of samples increases, the additional benefit of a newly added data point will diminish"
+  }
+ ]
+}

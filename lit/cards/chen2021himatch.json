@@ -1,0 +1,83 @@
+{
+ "key": "chen2021himatch",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "Final prediction is a flat FC + BCE over the full label set (§3.4, p. 4374); hierarchy-aware negative sampling narrows only the matching loss, not the prediction space.",
+  "G": "Given hierarchies of RCV1-V2, WOS and EURLEX-57K/EUROVOC (Table 1, p. 4374).",
+  "R": "Explicit structure-weighted loss term: triplet matching loss L_match with hierarchy-tiered margins γ2=αγ (coarse target) < γ3=βγ (incorrect sibling) < γ4=γ (other incorrect), 0<α<β<1 (eq. 6–7, §3.3.2, p. 4374) — the 'taxonomy margin' exemplar of rubric R=3; setting α=β=1 ('ignores hierarchical structure completely') drops Macro-F1 64.11→63.45 (Table 6, p. 4376). Secondary R=1: hierarchy-aware negative sampling (all parents, one sibling, one random label) because scoring every label is 'time-consuming' (§3.3.2, p. 4374).",
+  "W": "Label embeddings V_l are built 'by averaging of pre-trained label embeddings' of the label names (§3.2, p. 4373) and BERT-initialised in the BERT variant (p. 4375); they drive text–label similarity prediction for zero-shot labels on EURLEX and results are bucketed Frequent/Few(≤50)/Zero (Table 4, p. 4376).",
+  "M": "Text only: news (RCV1-V2), scientific abstracts (WOS), EU legislation (EURLEX-57K) (Table 1, p. 4374)."
+ },
+ "conflict_resolution": "Index hints conflicted on W (hier-htc: label-features; hier-losses: none) — resolved to label-features from §3.2 (pre-trained label-name embeddings) and the EURLEX zero-shot protocol (p. 4375). R=3 confirmed by both hints; secondary R=1 (hierarchy-aware negative sampling) recorded. max_L: index attributed the exact 4,271 to Im et al. 2023, but HiMatch's own Table 1 (p. 4374) prints EURLEX-57K |L|=4271, depth 5 — primary source restored. uses_tree_distance set false: margins are a 3-tier function of tree relation (parent/sibling/other), not a tree metric.",
+ "hybrid": false,
+ "hybrid_components": ["neural-encoder"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 4271,
+ "max_L_source": "Table 1, p. 4374 (EURLEX-57K |L|=4271 target classes, depth 5; text: 'about 4.3k labels'); L_unit: EURLEX leaves-as-targets (parents not tagged, §4.1, p. 4374), RCV1/WOS all-nodes",
+ "datasets": [
+  {"name": "RCV1-V2", "L": 103, "N": 20833, "source": "Table 1, p. 4374", "depth": 4, "avg_labels": 3.24, "val": 2316, "test": 781265},
+  {"name": "WOS", "L": 141, "N": 30070, "source": "Table 1, p. 4374", "depth": 2, "avg_labels": 2, "val": 7518, "test": 9397},
+  {"name": "EURLEX-57K", "L": 4271, "N": 45000, "source": "Table 1, p. 4374", "depth": 5, "avg_labels": 5, "val": 6000, "test": 6000, "tail_share": "few-shot = labels with ≤50 training occurrences; share not printed (§4.1, p. 4374)"}
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (HiMatch; HiAGM 83.96)", "value": 84.73, "dataset": "RCV1-V2", "source": "Table 2, p. 4375"},
+  {"metric": "Macro-F1 (HiMatch; HiAGM 63.35; HiLAP-RL 60.10)", "value": 64.11, "dataset": "RCV1-V2", "source": "Table 2, p. 4375"},
+  {"metric": "Micro-F1 (BERT+HiMatch; BERT 86.26)", "value": 86.33, "dataset": "RCV1-V2", "source": "Table 2, p. 4375"},
+  {"metric": "Macro-F1 (BERT+HiMatch; BERT 67.35)", "value": 68.66, "dataset": "RCV1-V2", "source": "Table 2, p. 4375"},
+  {"metric": "Micro-F1 (HiMatch; HiAGM 85.82)", "value": 86.2, "dataset": "WOS", "source": "Table 3, p. 4375"},
+  {"metric": "Macro-F1 (HiMatch; HiAGM 80.28)", "value": 80.53, "dataset": "WOS", "source": "Table 3, p. 4375"},
+  {"metric": "Macro-F1 (BERT+HiMatch; BERT 80.58)", "value": 81.06, "dataset": "WOS", "source": "Table 3, p. 4375"},
+  {"metric": "R@5 Frequent (HiMatch)", "value": 0.769, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "nDCG@5 Frequent (HiMatch)", "value": 0.83, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "R@5 Few-shot (HiMatch; BIGRU-LWAN 0.661)", "value": 0.697, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "nDCG@5 Few-shot (HiMatch; BIGRU-LWAN 0.618)", "value": 0.648, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "R@5 Zero-shot (HiMatch; AGRU-KAMG 0.528 best)", "value": 0.399, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "R@5 Overall (HiMatch)", "value": 0.705, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "nDCG@5 Overall (HiMatch)", "value": 0.807, "dataset": "EURLEX-57K", "source": "Table 4, p. 4376"},
+  {"metric": "Macro-F1 w/o joint embedding loss (full 64.11)", "value": 62.57, "dataset": "RCV1-V2", "source": "Table 5, p. 4376"},
+  {"metric": "Macro-F1 w/o matching learning loss (full 64.11)", "value": 63.58, "dataset": "RCV1-V2", "source": "Table 5, p. 4376"},
+  {"metric": "Macro-F1 w/o hierarchy-aware sampling (full 64.11)", "value": 63.45, "dataset": "RCV1-V2", "source": "Table 5, p. 4376"},
+  {"metric": "Macro-F1 with α=β=1 (hierarchy ignored; full 64.11)", "value": 63.45, "dataset": "RCV1-V2", "source": "Table 6, p. 4376"},
+  {"metric": "Training time relative to HiAGM (x, batch 64)", "value": 1.11, "dataset": "RCV1-V2", "source": "§4.3.5, p. 4378"},
+  {"metric": "Trainable parameters (M; HiAGM 27.8)", "value": 37.4, "dataset": "RCV1-V2", "source": "§4.3.5, p. 4378"}
+ ],
+ "complexity": {
+  "train": "1.11x the training time of HiAGM at batch size 64 (§4.3.5, p. 4378); matching loss over all labels called 'time-consuming', hence hierarchy-aware negative sampling (§3.3.2, p. 4374)",
+  "inference": "not reported (flat FC scoring over |L|; zero-shot via text–label dot product on EURLEX, p. 4375)",
+  "memory": "37.4M trainable parameters vs 27.8M for HiAGM; increase 'mainly comes from the label encoder' (§4.3.5, p. 4378)",
+  "source": "§4.3.5, p. 4378; §3.3.2, p. 4374"
+ },
+ "hier_loss": {
+  "penalty_source": "triplet margin loss on L2-normalised Euclidean distance in the joint text–label space; margin tiered by tree relation of the negative to the fine-grained target: coarse target (αγ) < incorrect sibling (βγ) < other incorrect (γ)",
+  "uses_d_T": false,
+  "tree_distance_use": "coarse-tiered (parent / sibling / other), monotone in tree proximity but not a metric",
+  "uses_n_l": false,
+  "label_setting": "multi-label (RCV1-V2, EURLEX-57K); WOS single-path",
+  "max_L": 4271,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Macro-F1 (+0.76 over HiAGM on RCV1-V2, Table 2); R@5/nDCG@5 by Frequent/Few/Zero buckets on EURLEX-57K (Table 4); hierarchy-margin ablation −0.66 Macro-F1 (Table 6)"
+ },
+ "quotes": [
+  {"text": "the semantics relationship should be closer if two labels are closer in the hierarchical structure", "loc": "§3.3.2, p. 4374"},
+  {"text": "it is time-consuming to calculate every label's matching loss", "loc": "§3.3.2, p. 4374"},
+  {"text": "is tagged with about 4.3k labels", "loc": "§4.1, p. 4374 (EURLEX-57K)"},
+  {"text": "The largest improvements come from few-shot labels", "loc": "§4.2, p. 4376"},
+  {"text": "the training time of HiMatch is 1.11 times that of HiAGM with batch size 64", "loc": "§4.3.5, p. 4378"}
+ ],
+ "sections": ["7", "7.5", "7.6", "7.8", "8", "8.2", "8.4", "9", "11", "12"],
+ "tables": ["T6", "T7", "T8", "T10", "T12", "T13"],
+ "year": 2021,
+ "code_available": false,
+ "notes": "HTC dual-encoder (text GCN-propagation + label GCN over given hierarchy) with joint-embedding MSE + hierarchy-tiered triplet margin; the only method of the HiAGM line evaluated at L=4,271 (EURLEX-57K, depth 5) — but there without CNN/propagation and with ranking metrics. One of few HTC papers reporting tail buckets (Frequent/Few≤50/Zero) and explicit cost (1.11x HiAGM time, 37.4M vs 27.8M params). Hierarchy margin itself contributes ≈0.66 Macro-F1; joint embedding loss dominates. Code repository not stated in text."
+}

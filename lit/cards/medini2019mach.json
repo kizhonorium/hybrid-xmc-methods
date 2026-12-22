@@ -1,0 +1,166 @@
+{
+ "key": "medini2019mach",
+ "is_method": true,
+ "full_text": "full",
+ "P": "overlapping",
+ "G": "none",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Each class is hashed into one bucket per hash function; R independent 2-universal hash partitions overlap, so every label sits in exactly R buckets (§3).",
+  "G": "Structure is random (universal hashing); 'without any relations, whatsoever, between the classes' (§1).",
+  "R": "The R small classifiers are trained to predict bucket ids h_j(y) (the nodes of the random structure) and the label score is decoded by count-min averaging (Theorem 1); inference costs RBd + KR over all K labels, so it is not a candidate-pruning index. Secondary reading: R=1 as per index hints.",
+  "W": "No tail mechanism; no propensity metrics.",
+  "M": "Text search queries and text benchmarks; ImageNet-22K feature dataset is an exception (Table 5)."
+ },
+ "conflict_resolution": "Hints: partition-ann R=1, xmc-classic R=1 with G='none (random hashing)'. G resolved to 'none'. R re-coded from 1 to 4 because buckets are training targets/outputs, not a shortlist index (§3); flagged for the coding pass. max_L: text §4.2.1 gives 49.46 M (title rounds to 50M).",
+ "hybrid": true,
+ "hybrid_components": [
+  "tree",
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 49460000,
+ "max_L_source": "§4.2.1 ('70.3 M unique queries and 49.46 M products'); Table 5 (Appendix) lists the public datasets",
+ "datasets": [
+  {
+   "name": "ODP-105K (multiclass)",
+   "L": 105033,
+   "N": 1084404,
+   "source": "Table 5"
+  },
+  {
+   "name": "Fine-grained ImageNet-22K (multiclass)",
+   "L": 21841,
+   "N": 12777062,
+   "source": "Table 5"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 5"
+  },
+  {
+   "name": "Delicious-200K",
+   "L": 205443,
+   "N": 196606,
+   "source": "Table 5"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490449,
+   "source": "Table 5"
+  },
+  {
+   "name": "Amazon Search 50M (private)",
+   "L": 49460000,
+   "N": 70300000,
+   "source": "§4.2.1"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "wRecall@100",
+   "value": 0.6541,
+   "dataset": "Amazon Search 50M",
+   "source": "Table 2"
+  },
+  {
+   "metric": "wRecall@100 (Parabel, 16 trees)",
+   "value": 0.581,
+   "dataset": "Amazon Search 50M",
+   "source": "Table 2"
+  },
+  {
+   "metric": "P@1",
+   "value": 0.8544,
+   "dataset": "Wiki10-31K",
+   "source": "Table 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 0.4141,
+   "dataset": "Amazon-670K",
+   "source": "Table 7"
+  },
+  {
+   "metric": "P@1",
+   "value": 0.4366,
+   "dataset": "Delicious-200K",
+   "source": "Table 7"
+  },
+  {
+   "metric": "Accuracy",
+   "value": 19.28,
+   "dataset": "ODP-105K",
+   "source": "§1"
+  }
+ ],
+ "complexity": {
+  "train": "R independent B-class classifiers, embarrassingly parallel; 34.2 h for 50M products, 6.4B params (Table 2)",
+  "inference": "RBd + KR (§3); 2.85 ms/pt on ODP (Table 1)",
+  "memory": "O(RBd) = O(d log K) (§1, §3); 180 GB train / 90 GB eval at 50M (Table 2)",
+  "source": "§3, Table 1–2"
+ },
+ "partition_scheme": {
+  "disjoint": false,
+  "overlap_mechanism": "R independent universal-hash partitions into B buckets; each label in exactly R buckets",
+  "similarity_source": "none (random)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none explicit; uniform hashing gives ≈K/B labels per bucket in expectation",
+  "overlap_degree_m": "R (32 for Amazon/benchmarks, 25 for ODP; Tables 1–2, 7)",
+  "build_cost": "O(1) per label; no rebuild",
+  "tail_effect": "not claimed; no PSP reported"
+ },
+ "quotes": [
+  {
+   "text": "memory provably scales at O(log K) without any strong assumption on the classes",
+   "loc": "Abstract"
+  },
+  {
+   "text": "MACH randomly merges K classes into B random-meta-classes or buckets",
+   "loc": "§3"
+  },
+  {
+   "text": "without any relations, whatsoever, between the classes",
+   "loc": "§1"
+  },
+  {
+   "text": "The dataset has 70.3 M unique queries and 49.46 M products.",
+   "loc": "§4.2.1"
+  }
+ ],
+ "sections": [
+  "6",
+  "7.3",
+  "7.8",
+  "8",
+  "8.5",
+  "11"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10"
+ ],
+ "year": 2019,
+ "code_available": null,
+ "notes": "Random-overlap pole of the P axis (G=none). Multilabel P@k below Parabel/DisMEC on Amazon-670K and Delicious-200K (Table 7); advantage is memory/time at 50M. Author-drawn analogy: Parabel trees ≈ MACH repetitions, tree nodes ≈ buckets (§4.2.1).",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "R"
+   ]
+  }
+ ]
+}

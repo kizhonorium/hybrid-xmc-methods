@@ -1,0 +1,76 @@
+{
+ "key": "wang2024hiadv",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "augmentation",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat sigmoid classifier over |Y| labels (eq. 3, §3); no partition of the label space.",
+  "G": "Global hierarchy H is given (WOS / RCV1-V2 / NYT, Table 1); the local hierarchy is the sub-graph of the ground-truth labels of each document, read from the annotations, not learned.",
+  "R": "Explicit structure-derived loss terms beyond flat BCE: an adversarial loss L_adv = -(1-I) log p (eq. 15) pushing the generator's representation toward an oracle representation built from the local hierarchy, plus an autoencoder-style reconstruction loss of the local hierarchy (§4.2-4.4); no tree factorisation (R=2), no candidate narrowing (R=1), no structured output (R=4). Index hint R=1 rejected.",
+  "W": "Closest rubric value: the oracle representation carrying ground-truth label co-occurrence acts as an extra training view; the authors state that without the adversarial loss the method 'degrades into a data augmentation method' (§5.3.1). Label frequency is not used; rare-class benefit is an empirical observation (Fig. 4a), not a mechanism.",
+  "M": "Text: WOS, NYT, RCV1-V2 (Table 1, §5.1)."
+ },
+ "conflict_resolution": "Index hint R=1 -> R=3: the structure does not narrow candidates; it enters as explicit adversarial + reconstruction loss terms (ablation 'w/o adversarial loss', Table 3). Non-standard index W hint mapped to 'augmentation' (alternative: none). Baseline caveat: HPT* is a modified HPT ('slightly lower', Table 2 caption), so HPT*+HiAdv on NYT (70.78 Macro) only matches original HPT (70.42) / HBGL (70.19).",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 166,
+ "max_L_source": "Table 1, §5.1 (NYT |Y| = 166, depth 8; L_unit: all nodes)",
+ "datasets": [
+  {"name": "WOS", "L": 141, "N": 30070, "N_dev": 7518, "N_test": 9397, "depth": 2, "avg_labels": 2.0, "tail_share": null, "source": "Table 1, §5.1"},
+  {"name": "NYT", "L": 166, "N": 23345, "N_dev": 5834, "N_test": 7292, "depth": 8, "avg_labels": 7.6, "tail_share": null, "levels_1_to_5": [4, 27, 51, 47, 37], "source": "Table 1, §5.1; Fig. 4b"},
+  {"name": "RCV1-V2", "L": 103, "N": 20833, "N_dev": 2316, "N_test": 781265, "depth": 4, "avg_labels": 3.24, "tail_share": null, "source": "Table 1, §5.1"}
+ ],
+ "metrics": [
+  {"metric": "Macro-F1 HiBERT + HiAdv (HiBERT 80.10)", "value": 80.78, "dataset": "WOS", "source": "Table 2"},
+  {"metric": "Micro-F1 HiBERT + HiAdv (HiBERT 85.77)", "value": 86.38, "dataset": "WOS", "source": "Table 2"},
+  {"metric": "Macro-F1 HiBERT + HiAdv (HiBERT 68.82)", "value": 69.43, "dataset": "RCV1-V2", "source": "Table 2"},
+  {"metric": "Macro-F1 HiBERT + HiAdv (HiBERT 68.40)", "value": 69.30, "dataset": "NYT", "source": "Table 2"},
+  {"metric": "Macro-F1 HPT* + HiAdv (HPT* 81.59)", "value": 81.62, "dataset": "WOS", "source": "Table 2"},
+  {"metric": "Macro-F1 HPT* + HiAdv (HPT* 69.25)", "value": 69.62, "dataset": "RCV1-V2", "source": "Table 2"},
+  {"metric": "Micro-F1 HPT* + HiAdv (HPT* 86.96)", "value": 87.36, "dataset": "RCV1-V2", "source": "Table 2"},
+  {"metric": "Macro-F1 HPT* + HiAdv (HPT* 70.14; original HPT 70.42; HBGL 70.19)", "value": 70.78, "dataset": "NYT", "source": "Table 2"},
+  {"metric": "Micro-F1 HPT* + HiAdv (HPT* 80.21; HBGL 80.47)", "value": 80.83, "dataset": "NYT", "source": "Table 2"},
+  {"metric": "Macro-F1 dev, HiBERT + HiAdv (HiBERT 80.82; w/o adversarial loss 80.61; + contrastive 79.46)", "value": 81.36, "dataset": "WOS (dev)", "source": "Table 3"},
+  {"metric": "Macro-F1 dev, HPT + HiAdv (HPT 81.72; w/o adversarial loss 81.61; + contrastive 81.91)", "value": 82.07, "dataset": "WOS (dev)", "source": "Table 3"},
+  {"metric": "Seconds per epoch, HiBERT + HiAdv optimised (w/o HiAdv 560; naive 1020)", "value": 600, "dataset": "NYT", "source": "Table 5"},
+  {"metric": "Seconds per epoch, HPT + HiAdv optimised (w/o HiAdv 690; naive 1380)", "value": 810, "dataset": "NYT", "source": "Table 5"}
+ ],
+ "complexity": {
+  "train": "generator + encoder + discriminator trained adversarially; naive implementation ~2x training time (two back-propagations), optimised sharing of the BERT pass brings it to +7% (HiBERT: 560->600 s/epoch) / +17% (HPT: 690->810 s/epoch) on NYT (Table 5, §5.3.4)",
+  "inference": "generator only (base model); local hierarchy not needed at test time",
+  "memory": "extra independent structure encoder + 2-layer discriminator (not quantified)",
+  "source": "§4, §5.3.4, Table 5"
+ },
+ "loss": {
+  "form": "adversarial: discriminator BCE distinguishing generator representation h_mix from oracle representation h_mix_hat; generator adversarial loss L_adv = -(1-I) log p (eq. 15); plus flat multi-label BCE on both representations (autoencoder-style reconstruction of the local hierarchy, §4.2)",
+  "penalty_source": "local hierarchy = sub-structure of the ground-truth label set of each document (label co-occurrence), injected via membership embeddings e0/e1 into an independent structure encoder; not level, path or tree distance",
+  "tree_distance_in_loss": "no",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Micro/Macro-F1, best of 5 runs (no std), significance p<0.05 (Table 2); Macro-F1 gains +0.03 to +0.90; frequency-cluster analysis on NYT dev (Fig. 4a, qualitative): rare clusters (<20% for HPT, 20-40% for HiBERT) promoted; depth analysis: effect mainly at layers >= 4 (Fig. 4b)"
+ },
+ "quotes": [
+  {"text": "ignore the sub-structure of ground-truth labels according to each input text", "loc": "Abstract"},
+  {"text": "the local hierarchy is beneficial for rare classes which have insufficient training data", "loc": "Abstract"},
+  {"text": "the promotion of our HiAdv has a positive correlation to the complexity of hierarchy", "loc": "§5.2.2"},
+  {"text": "HiAdv mainly acts on deep layers (layers ≥ 4)", "loc": "§5.3.3"}
+ ],
+ "sections": ["7.8", "8", "8.1", "8.4", "9", "11"],
+ "tables": ["T6", "T8", "T10", "T13"],
+ "year": 2024,
+ "code_available": true,
+ "notes": "Introduces the global vs local hierarchy distinction (local = sub-graph of a document's ground-truth labels, carrying co-occurrence). Framework plugs into any HTC model with a structure encoder (tested on HiBERT = BERT+GAT and HPT). Gains are small (Macro-F1 +0.03..+0.90), largest on the deepest taxonomy (NYT, depth 8) and 'nearly no improvement' on WOS; tail benefit shown only qualitatively (Fig. 4a) and Macro > Micro gains. Protocol = best of 5 runs, no std. HPT* is a weakened HPT so the NYT result only matches original HPT/HBGL. Coded R=3 against the index's R=1 (no candidate narrowing anywhere). Code github.com/wzh9969/HiAdv. Same group as wang2022incorporating (HGCLR)."
+}

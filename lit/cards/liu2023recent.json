@@ -1,0 +1,209 @@
+{
+ "key": "liu2023recent",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": null,
+ "coding_justification": {
+  "P": "not a method (survey); its 'tree-based' family bundles learned-partition XMC trees (Parabel, Bonsai, AttentionXML, FastXML) with given-taxonomy HPT (§3.1, pp. 4–5) without a partition axis",
+  "G": "not a method; no axis for structure origin — given taxonomies (WOS, NYT, RCV1) and learned k-means label trees are mixed in one family",
+  "R": "not a method; families are by model type (tree/embedding/graph/ensemble, §3), so hard-constraint PLT (our R=2) and GNN-over-taxonomy (our R=3) are separated only by architecture",
+  "W": "not a method; one paragraph 'Label sparsity and imbalance' = long-tail (§6, p. 11) listing ARS2, Meta-LMTC, balancing loss [9]; no tail metrics",
+  "M": "not a method; text only (image/multimodal: 0 hits)"
+ },
+ "conflict_resolution": "No taxonomy hints. Index flagged the Table 1 column header as unverified — verified in text: header reads 'Number of labels | Label depth' (p. 3), so max_L = 2,812,281 (Amazon 3M row) stands. Index 'latest cited year 2022' confirmed (34 references, zero dated 2023). Source-internal inconsistencies kept as-is: IMDB-Multi 'Number of labels' 81,742 equals the number of movies stated in the text; WOS has no L in Table 1 but '134 catalogues' in the text; Amazon 3M labelled 'product reviews'.",
+ "hybrid": null,
+ "hybrid_components": [],
+ "uses_tree_distance": null,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": null,
+ "max_L": 2812281,
+ "max_L_source": "Table 1, p. 3 (row 'Amazon 3M', column 'Number of labels'; L_unit not stated)",
+ "datasets": [
+  {
+   "name": "YELP",
+   "L": 539,
+   "N": null,
+   "source": "Table 1, p. 3",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Amazon 3M",
+   "L": 2812281,
+   "N": null,
+   "source": "Table 1, p. 3 (text: 'about 8 million reviews')",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "IMDB-Multi",
+   "L": 81742,
+   "N": 81742,
+   "source": "Table 1, p. 3 (text says 81,742 movies — L value suspect)",
+   "depth": 21,
+   "tail_share": null
+  },
+  {
+   "name": "WOS",
+   "L": 134,
+   "N": 46985,
+   "source": "text §2, p. 3 ('134 catalogues and 46,985 instances'); Table 1 leaves L blank",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Pubmed",
+   "L": 17693,
+   "N": null,
+   "source": "Table 1, p. 3",
+   "depth": 15,
+   "tail_share": null
+  },
+  {
+   "name": "NYTimes",
+   "L": 2318,
+   "N": 1800000,
+   "source": "Table 1, p. 3; N from text ('1.8 million articles')",
+   "depth": 10,
+   "tail_share": null
+  },
+  {
+   "name": "BGC-EN",
+   "L": 146,
+   "N": 91892,
+   "source": "Table 1, p. 3; N from text",
+   "depth": 4,
+   "tail_share": null
+  },
+  {
+   "name": "WIPO-alpha",
+   "L": 5229,
+   "N": null,
+   "source": "Table 1, p. 3",
+   "depth": 4,
+   "tail_share": null
+  },
+  {
+   "name": "SciHTC",
+   "L": 1233,
+   "N": 186160,
+   "source": "Table 1, p. 3; N from text",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Arxiv / Reuters (RCV1, RCV2) / HUPC / DBpedia",
+   "L": null,
+   "N": null,
+   "source": "Table 1, p. 3 (dashes)",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Number of datasets surveyed",
+   "value": 13,
+   "dataset": "n/a",
+   "source": "§2, p. 2; Table 1, p. 3"
+  },
+  {
+   "metric": "Number of bibliography entries",
+   "value": 34,
+   "dataset": "n/a",
+   "source": "References, pp. 12–14"
+  },
+  {
+   "metric": "Latest cited year",
+   "value": 2022,
+   "dataset": "n/a",
+   "source": "References (no 2023 entries)"
+  },
+  {
+   "metric": "Number of method families",
+   "value": 4,
+   "dataset": "n/a",
+   "source": "§3, p. 4"
+  }
+ ],
+ "complexity": null,
+ "survey_profile": {
+  "axes_covered": {
+   "scale_1e4_plus": "partial — Amazon-3M/IMDB-Multi/Pubmed in Table 1; 'Extreme multiple label problem' listed as a challenge (§6, p. 11); PLT/Parabel/Bonsai/AttentionXML/FastXML described in §3.1",
+   "hierarchy": true,
+   "long_tail": "partial — one paragraph 'Label sparsity and imbalance' (§6, p. 11); no tail metrics (PSP: 0 hits)",
+   "modality": "text only (image/multimodal: 0 hits)"
+  },
+  "mentions_xmc": true,
+  "mentions_plt": true,
+  "mentions_ann_hybrids": "only 'nearest neighbor search' for zero-shot labels (§6, p. 11); no ANN-index hybrids",
+  "mentions_llm": "future direction only (ChatGPT/GPT-4 zero-shot, instruction learning; §7, p. 12)",
+  "own_taxonomy_axes": [
+   "model type: tree-based (PLT family) / embedding-based / graph-based (GNN over taxonomy) / ensemble (§3)",
+   "learning strategies (§4)",
+   "challenges: label sparsity & imbalance, low-resource/zero-shot, deep-level accuracy, extreme label space (§6)"
+  ],
+  "latest_cited_year": 2022,
+  "num_references": 34,
+  "num_works_classified": null,
+  "quantitative_comparison_tables": false,
+  "comparison_table_note": "only Table 1 (datasets); no numeric method comparison",
+  "recommended_metric": "none recommended; lists label-based (P/R/F1), example-based (accuracy, Hamming loss, subset accuracy, information contrast model [Amigó & Delgado 2022]) and ranking-based (P@k, MRR) (§5, p. 10)",
+  "hierarchical_metrics_mentioned": false,
+  "metric_sees": "neither (only flat measures listed; hP/hF/LCA/H-loss absent)"
+ },
+ "quotes": [
+  {
+   "text": "probabilistic label tree, which was originally developed for extreme multi-label classification",
+   "loc": "§3.1, p. 4"
+  },
+  {
+   "text": "Label sparsity and imbalance refers to the long-tail distribution of the labels",
+   "loc": "§6, p. 11"
+  },
+  {
+   "text": "clustering and ranking algorithms are often leveraged before the classification step",
+   "loc": "§6, p. 11"
+  },
+  {
+   "text": "The ensemble approach is quite effective but few formal results are published in academia",
+   "loc": "§7, p. 12"
+  },
+  {
+   "text": "Currently, the graph neural network based approach is the main stream",
+   "loc": "§7, p. 12"
+  }
+ ],
+ "sections": [
+  "4",
+  "5",
+  "6",
+  "8",
+  "11",
+  "12"
+ ],
+ "tables": [
+  "T4",
+  "T5",
+  "T10",
+  "T12"
+ ],
+ "year": 2023,
+ "code_available": false,
+ "notes": "Short arXiv-only survey (v1, 30 Jul 2023, 14 pp., 34 refs, latest 2022, no quantitative comparison). T4: hierarchy ✔ (HMTC as root-to-leaf path sequences, §1); scale partial (Amazon-3M in Table 1; XMC as a challenge; PLT/Parabel/Bonsai/AttentionXML/FastXML/extremeText covered as 'tree-based'); tail partial (one paragraph, no metrics); modality ✘; ANN hybrids ✘ (only NN search for zero-shot); LLM as future work. T5: own axes = model type {tree, embedding, graph, ensemble} + learning strategies + challenges; folds our G and R into architecture. T10: 13 datasets with depth for 5 (IMDB-Multi 21, Pubmed 15, NYTimes 10, BGC-EN 4, WIPO-alpha 4); no N column, no rare-label share; internal inconsistencies (IMDB-Multi L=81,742 = number of movies; WOS L blank vs '134 catalogues' in text). T12: only flat measures (P@k, MRR, F1, Hamming, subset accuracy, information contrast model) — no hP/hF/LCA/H-loss — evidence that hierarchical metrics are not standard in the NLP branch. Bridge thesis for §5: PLT 'originally developed for extreme multi-label classification' is now filed under HMTC tree-based methods.",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "enum_fix",
+   "field": "coding_source",
+   "old": "n/a",
+   "new": null
+  }
+ ]
+}

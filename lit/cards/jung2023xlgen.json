@@ -1,0 +1,111 @@
+{
+ "key": "jung2023xlgen",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 4,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat K-means over labels with hard assignment ('label-cluster assignment matrix', §3, p. 4); every label belongs to exactly one cluster; single level, not a tree.",
+  "G": "'We compute label clusters using K-Means algorithm' on averaged T5 embeddings of each label's positive documents (§3, p. 4; A.7, p. 15); labels are user tags, no external taxonomy.",
+  "R": "XLGen-MCG (the headline cluster-guided variant): the decoder first generates the sequence of positive cluster IDs, which are appended to the input for label generation at inference (§3.3, p. 4) — the output itself is the structural entity (R=4). Secondary R=3 for XLGen-BCL: cluster membership is only a λ-weighted auxiliary BCE term, L = L_xent + λ L_bce (eq. 1, §3.2, p. 4), unused at inference.",
+  "W": "Closest bucket: label text is the generation target of a pre-trained seq2seq LM, so semantically related labels share parameters ('Wikipedia'/'Wiki', Abstract) and unseen labels can be emitted (Table 3, p. 5); plus frequency-ordered targets (§3.1, p. 4; §5.1, p. 7). No reweighting or propensity term. Index hint gave 'none' — alternative reading left to the coding pass.",
+  "M": "Text benchmarks EURLex-4K, AmazonCat-13K, Wiki10-31K, Wiki-500K (Table 1, p. 4)."
+ },
+ "conflict_resolution": "Index hint ⟨disjoint, learned, 4, none, text⟩ confirmed on P/G/R/M. W re-coded none → label-features (closest) because the paper's tail mechanism is generation of label text by a PLM plus frequency ordering; flagged as arguable. R=4 applies to XLGen-MCG; XLGen-BCL is R=3. max_L: index null → text 499,069 = 498,152 seen + 917 unseen labels on Wiki-500K (Table 1, p. 4); unit is labels occurring in train∪test, not the repository's nominal 501,070 — do not merge in T13.",
+ "hybrid": true,
+ "hybrid_components": [
+  "partition",
+  "neural-encoder",
+  "llm"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 499069,
+ "max_L_source": "Table 1, p. 4 (Wiki-500K: |L_seen| 498,152 + |L_unseen| 917; L_unit: labels present in train∪test; text calls it '500K labels', §4.1, p. 4)",
+ "datasets": [
+  {
+   "name": "EURLex-4K",
+   "L": 2628,
+   "N": 15449,
+   "source": "Table 1, p. 4 (|L_seen| 2,473 + |L_unseen| 155; N = train; test 3,865)",
+   "tail_share": "155/2,628 ≈ 5.9% labels unseen in train (Table 1, p. 4)"
+  },
+  {
+   "name": "AmazonCat-13K",
+   "L": 13275,
+   "N": 1186239,
+   "source": "Table 1, p. 4 (|L_unseen| 0; test 306,782)",
+   "tail_share": "0 unseen labels (Table 1, p. 4)"
+  },
+  {
+   "name": "Wiki10-31K",
+   "L": 22051,
+   "N": 14146,
+   "source": "Table 1, p. 4 (|L_seen| 21,060 + |L_unseen| 991; test 6,616)",
+   "tail_share": "991/22,051 ≈ 4.5% labels unseen in train (Table 1, p. 4)"
+  },
+  {
+   "name": "Wiki-500K",
+   "L": 499069,
+   "N": 1779881,
+   "source": "Table 1, p. 4 (|L_seen| 498,152 + |L_unseen| 917; test 769,421)",
+   "tail_share": "917/499,069 ≈ 0.2% labels unseen in train (Table 1, p. 4)"
+  }
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (XLGen-MCG)", "value": 55.4, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (XLGen-MCG)", "value": 33.6, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (XLGen-base)", "value": 35.0, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Micro-F1 (AttentionXML)", "value": 53.6, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (AttentionXML)", "value": 21.0, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Micro-F1 (XR-Transformer, thresholded)", "value": 30.5, "dataset": "Wiki-500K", "source": "Table 2, p. 5"},
+  {"metric": "Micro-F1 (XLGen-MCG)", "value": 71.8, "dataset": "AmazonCat-13K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (XLGen-MCG; AttentionXML 30.0)", "value": 46.4, "dataset": "AmazonCat-13K", "source": "Table 2, p. 5"},
+  {"metric": "Micro-F1 (XLGen-BCL; AttentionXML 59.9)", "value": 60.7, "dataset": "EURLex-4K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (XLGen-BCL; AttentionXML 24.9)", "value": 28.4, "dataset": "EURLex-4K", "source": "Table 2, p. 5"},
+  {"metric": "Micro-F1 (XLGen-base; AttentionXML 37.3)", "value": 37.6, "dataset": "Wiki10-31K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 (XLGen-base; AttentionXML 4.6)", "value": 9.9, "dataset": "Wiki10-31K", "source": "Table 2, p. 5"},
+  {"metric": "Macro-F1 on 0-shot tail labels (XLGen-MCG; AttentionXML 0.0)", "value": 23.7, "dataset": "Wiki-500K", "source": "Table 3, p. 5"},
+  {"metric": "Macro-F1 on 1-shot tail labels (XLGen-MCG; AttentionXML 1.3)", "value": 25.5, "dataset": "Wiki-500K", "source": "Table 3, p. 5"},
+  {"metric": "Macro-F1 on 0-shot tail labels (XLGen-MCG; AttentionXML 0.0)", "value": 11.1, "dataset": "Wiki10-31K", "source": "Table 3, p. 5"},
+  {"metric": "Macro-F1 on 0-shot tail labels (XLGen-MCG)", "value": 4.5, "dataset": "EURLex-4K", "source": "Table 3, p. 5"},
+  {"metric": "Macro-F1, PU setting 50% label deficit (XLGen-MCG; AttentionXML 11.3)", "value": 32.7, "dataset": "Wiki-500K", "source": "Table 4, p. 5"},
+  {"metric": "Macro-F1, PU setting 50% label deficit (XLGen-MCG; AttentionXML 1.3)", "value": 10.1, "dataset": "Wiki10-31K", "source": "Table 4, p. 5"},
+  {"metric": "Optimal number of clusters, XLGen-MCG (all four datasets)", "value": 20, "dataset": "all", "source": "Table 8, p. 12"},
+  {"metric": "Optimal number of clusters, XLGen-BCL", "value": 80, "dataset": "Wiki-500K", "source": "Table 8, p. 12"}
+ ],
+ "complexity": {
+  "train": "no formal bound; fine-tuning T5-large (770M) / T5-base (220M) with batch size 1, single run, model parallelism over two GPUs for T5-large (A.2, p. 12)",
+  "inference": "no formal bound; autoregressive label generation with beam search 5 (§4.1, p. 5); clusters in MCG are a generated prefix, not a search index",
+  "memory": "220M (T5-base) / 770M (T5-large) parameters (A.2, p. 12)",
+  "source": "§4.1, p. 5; A.2, p. 12"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (hard K-means assignment; single flat level)",
+  "similarity_source": "K-means on averaged pre-trained T5 encoder embeddings of each label's positive training documents (§3, p. 4; A.7, p. 15) — same PIFA-style representation as X-Transformer/PECOS; agglomerative and TF-IDF variants 'similar or slightly better' but costlier (A.7, p. 15)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none stated; number of clusters tuned in {10,20,...,100} on dev (A.2, p. 12); Table 8: MCG 20 clusters on all sets, BCL 60–80",
+  "overlap_degree_m": "1",
+  "build_cost": "one K-means run over L label embeddings (768-d); not tabulated",
+  "tail_effect": "cluster guidance raises 0-shot macro-F1 vs XLGen-base on all three tail sets (Table 3, p. 5: Wiki-500K 22.5→23.7, Wiki10-31K 2.9→11.1, EURLex 3.2→4.5) and PU macro-F1 (Table 4, p. 5)"
+ },
+ "quotes": [
+  {"text": "guide label generation using label cluster information to hierarchically generate lower-level labels", "loc": "Abstract, p. 1"},
+  {"text": "existing classification-based models poorly perform for tail labels", "loc": "Abstract, p. 1"},
+  {"text": "However, they still suffer from predicting tail or unseen labels", "loc": "§2, p. 2"},
+  {"text": "the predicted cluster IDs are appended to Input1 for the final label generation", "loc": "§3.3, p. 4"},
+  {"text": "we sort the target labels in decreasing order of the frequencies", "loc": "§3.1, p. 4"}
+ ],
+ "sections": ["6", "7.7", "8.5", "9", "11", "12", "13"],
+ "tables": ["T6", "T9", "T10", "T12", "T13"],
+ "year": 2023,
+ "code_available": true,
+ "notes": "First cluster-guided generative XMC: T5 seq2seq emits label texts (frequency-ordered); XLGen-MCG generates K-means cluster IDs first and conditions label generation on them (R=4), XLGen-BCL uses cluster membership as an auxiliary loss only (R=3). 'Hierarchical' = two levels (cluster → labels), not a deep tree. Evaluated with micro/macro-F1 (thresholded), not P@k — baselines' XR-Transformer/XR-Linear F1 look anomalously low (sigmoid post-processing + threshold, A.1 p. 12), so cross-paper comparison is unsafe (T13). Big gains only on macro-F1, 0/1-shot tail labels and PU setting; micro-F1 within ~0.5 of AttentionXML. Human evaluation (Table 6, p. 8) finds generated unseen labels plausible. Scale ceiling: T5 with batch size 1, single training run (A.2, p. 12). Wiki-500K L counted as labels in train∪test = 499,069 (not 501,070)."
+}

@@ -1,0 +1,45 @@
+{"key": "dasgupta2023review", "is_method": false, "full_text": "full",
+ "P": null, "G": null, "R": null, "W": null, "M": null, "coding_source": "stated",
+ "coding_justification": {"P": "n/a — огляд; вісь «Label-space reduction / Retrieval» (Table 4, p. 47) ≈ наша P", "G": "n/a — огляд; ієрархія лише навчена (§4.3, p. 25), задана таксономія — лише як джерело міток (Compendex, §4.6, p. 49)", "R": "n/a — огляд; структура трактується як прискорення (index)", "W": "n/a — огляд; стовпець «Tail-label specific tricks» (Table 4) ≈ наша W", "M": "n/a — огляд; «Multimodal» як окреме сімейство (§4.7)"},
+ "conflict_resolution": "Кількість класів таксономії всередині статті суперечлива: §4 текст «four categories» (p. 5), підпис Fig. 2 «6 classes» (p. 6), на рисунку 7 гілок, підсекцій 4.1–4.8 — 8. Зафіксовано 7 гілок Fig. 2 + 8 підсекцій. Індексні нотатки (джерела до 2024; hierarch — лише навчені дерева; max_L=null) підтверджено текстом.",
+ "hybrid": false, "hybrid_components": [], "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": true, "partition_pipeline": false,
+ "max_L": null, "max_L_source": null,
+ "datasets": [
+  {"name": "Compendex (Elsevier taxonomy; Li et al. 2023)", "L": 11486, "N": 14000000, "source": "§4.6, p. 49 (corpus 14M docs; AL pool 30,000, test 5,000)"},
+  {"name": "Doctor referral (Valdeira et al. 2023)", "L": 1064, "N": 1003809, "source": "§5.4, p. 52 (1,064 doctors as labels; 1,003,809 patients; 2,890,042 interactions)"},
+  {"name": "Wiki-500K", "L": null, "N": null, "source": "§2.2, p. 3 (98% of labels have <100 training instances; no L printed)"},
+  {"name": "Amazon-3M / AmazonTitles-3M", "L": null, "N": null, "source": "§4.5, p. 40; §5.2, p. 51 (named only)"},
+  {"name": "Eurlex-4K, Wiki10-31K, AmazonCat-13K, Amazon-670K", "L": null, "N": null, "source": "§4.5, p. 40, 44–45; §5.2, p. 51 (named only)"},
+  {"name": "LF-AmazonTitles-131K, LF-Amazon-131K, LF-Wikipedia-500K, LF-WikiSeeAlso-320K", "L": null, "N": null, "source": "§4.5, p. 40, 44; §4.6, p. 49 (named only)"},
+  {"name": "MM-AmazonTitles-300K", "L": null, "N": null, "source": "§4.7, p. 49 (named only)"}
+ ],
+ "metrics": [
+  {"metric": "Recall@10 (Li et al. 2023, after 100 active-learning iterations)", "value": 0.85, "dataset": "Compendex", "source": "§4.6, p. 49"},
+  {"metric": "ΔP@k MUFIN vs strongest text/image/multimodal baselines (%)", "value": 3, "dataset": "MM-AmazonTitles-300K", "source": "§4.7, p. 49", "note": "at least +3%"},
+  {"metric": "ΔPSP@3/PSP@5 CascadeXML vs XR-Transformer/LightXML (%)", "value": 5, "dataset": "not stated", "source": "§4.8, p. 50", "note": "5–8%"}
+ ],
+ "complexity": {"train": "Table 4 qualitative: slow (XML-CNN), very slow (AttentionXML), medium–slow (X-Transformer, APLC-XLNet), medium (LightXML, BoostXML, MatchXML), fast (XR-Transformer, SiameseXML, ASTEC, DEXA), very fast (NGAME); 'fast' = <2× XR-Transformer on Amazon-3M; X-Transformer 23 days × 8 GPUs vs CascadeXML 24 h × 1 A100; CRAFTML 20× faster than SLEEC", "inference": "CascadeXML ~1.5× faster than LightXML, ~2× faster than XR-Transformer; tree methods reduce search space (§4.3); instance partitioning faster at prediction than label partitioning (§4.3, p. 31)", "memory": "DiSMEC ambiguity threshold trades model size vs speed (§4.4, p. 32); CascadeXML avoids large ensembles (§4.8, p. 50)", "source": "Table 4, p. 47; §4.3, p. 31; §4.8, p. 50"},
+ "quotes": [
+  {"text": "98% of labels have less than 100 training instances", "loc": "§2.2, p. 3"},
+  {"text": "primarily developed to handle missing labels rather than focusing explicitly on the long-tail problem", "loc": "§3.2.4, p. 4"},
+  {"text": "We do not claim to include all papers", "loc": "§4, p. 5"},
+  {"text": "Due to popularity of Transformer/LLM based embeddings, we kept them as separate class.", "loc": "Fig. 2 caption, p. 6"},
+  {"text": "Tree Based methods rely on the inherent hierarchy of the data to speed up", "loc": "§4.3, p. 25"},
+  {"text": "Most tree based methods do not outperform the baseline one-vs-all scores", "loc": "§4.3, p. 31"},
+  {"text": "deep learning based methods have outperformed all other methods in terms of performance", "loc": "§4.5, p. 47"}
+ ],
+ "sections": ["4", "5", "7.1", "7.2", "7.3", "7.4", "7.6", "7.7", "7.8", "9", "10", "11", "12"], "tables": ["T4", "T5", "T10", "T12"],
+ "year": 2023, "code_available": null,
+ "survey": {
+  "venue_status": "arXiv preprint; v1 2023-02-12 (4 authors), v3 2025-05-15 (7 authors), 63 pp, JMLR template 'Editor: None'; no journal version",
+  "n_references": 134, "latest_ref_year": 2024,
+  "section_headings": ["1 Introduction", "2 Problem Formulation and Important Definitions", "2.1 Ranking", "2.2 Head and Tail Labels", "3 Datasets and Metrics", "3.1 Datasets", "3.2 Metrics", "3.2.1 Precision@k", "3.2.2 DCG@k and nDCG@k", "3.2.3 Propensity Based Metrics", "3.2.4 Macro Metrics", "4 Review", "4.1 Compressed-Sensing Based Methods", "4.2 Linear-Algebra Based Methods", "4.3 Tree-Based Methods", "4.4 One-versus-All Methods", "4.5 Deep-Learning-Based Methods", "4.6 LLM-Assisted Methods", "4.7 Multi-modal Extreme Classification", "4.8 Miscellaneous", "5 Applications of Extreme Classification", "5.1 Document Tagging", "5.2 Product Recommendation", "5.3 Advertising", "5.4 Other Applications", "Acknowledgments", "References"],
+  "has_conclusion_section": false,
+  "taxonomy_axes": {"primary": "algorithmic family / 'basic philosophy of the algorithm' (§4, p. 5); Fig. 2 (p. 6) branches", "fig2_branches": ["Compressed-sensing", "Linear-algebra", "Tree-like", "One-vs-All", "Other Deep-learning", "Transformer/LLM-assisted", "Multimodal"], "class_count_inconsistency": "text 4 / caption 6 / figure 7 / subsections 8", "table3_columns": ["Type of tree (instance/label)", "No of children", "Explicit balancing", "Partitioning method", "Classification method in leaf"], "table4_columns": ["Encoder/backbone", "Label-space reduction / retrieval", "Negative sampling", "Tail-label specific tricks", "Train time"], "tree_split": "label partitioning vs sample/instance partitioning (§4.3, p. 25)"},
+  "methods_covered": ["CS", "PLST", "CPLST", "R-BF", "MLCSSP", "LTLS", "MACH", "LEML", "REML", "SLEEC", "PD-Sparse", "AnnexML", "DEFRAG", "ReimannXML", "FastXML", "MLRF", "LPSR", "Parabel", "CRAFTML", "Bonsai", "XReg", "DXML", "DiSMEC", "Slice", "XML-CNN", "AttentionXML", "X-Transformer", "APLC-XLNet", "LightXML", "XR-Transformer", "ASTEC/DeepXML", "SiameseXML", "DECAF", "GalaXC", "ECLARE", "BoostXML", "NGAME", "DEXA", "PINA", "DEPL", "LightDXML", "MatchXML", "CascadeXML", "MUFIN", "MLFM", "ICXML", "BiCross-Encoder (Li et al. 2023)", "Schultheis et al. 2024 (macro metrics)", "Valdeira et al. 2023 (application)"],
+  "covers": {"scale": true, "hierarchy_given_taxonomy": false, "hierarchy_learned_tree": true, "tail": true, "multimodal": true, "llm": true, "hybrid_as_class": false, "dual_encoder": true, "critiques_evaluation": true},
+  "term_counts": {"tail": 72, "hierarch": 14, "taxonom": 3, "multi-modal": 5, "LLM": 10, "propensity": 4, "tree": 83, "cluster": 112, "hybrid": 3, "macro": 3},
+  "metrics_discussed": ["P@k", "DCG@k", "nDCG@k", "PSP@k", "PSDCG@k", "PSnDCG@k", "macro-F", "coverage", "ETU/BCA (Schultheis et al. 2024)", "Recall@k, F-score (in text)"],
+  "evaluation_critique": "propensity metrics were developed for missing labels, not the long tail; macro-averaged metrics and coverage more suitable (§3.2.4, p. 4); tree methods mostly do not beat OvA (§4.3, p. 31)"
+ },
+ "notes": "Огляд, не метод. Для T4: масштаб ✓, хвіст ✓, ієрархія ✗ як задана (лише навчена, «для прискорення»), модальність ✓ (§4.7, MUFIN), LLM ✓ (§4.6, ICXML + Li et al. 2023), двоенкодери ✓, гібриди ✗ як клас; 134 джерела, останній рік 2024 (0 із 2025 попри v3 05-2025); 63 стор. Для T5: одна головна вісь (сімейство) + табличні стовпці Table 3/4; немає осей R і G=given. Для T10: таблиці статистик НЕМАЄ; єдина хвостова статистика — Wiki-500K 98% міток <100 прикладів (p. 3); max_L=null. Для T12: PSP/macro/coverage бачать rarity, tree-distance — ніде. T13 не живить (лише відносні прирости)."}

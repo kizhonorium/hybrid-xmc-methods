@@ -1,0 +1,91 @@
+{
+ "key": "zhu2023hitin",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Final sigmoid classifier is flat over all |Y| labels (eq. 12, §4.3); the coding tree is a message-passing structure for representations, not a candidate filter. Note for T9: CIRCA nevertheless builds a disjoint height-K hierarchical partition of the label set from the given taxonomy (§4.2, Appendix A).",
+  "G": "Input of CIRCA is the given label hierarchy G_L (eq. 9, §4.2); the coding tree is a derived re-partition (secondary 'learned'), built 'without prior statistics or label semantics' (Abstract).",
+  "R": "Explicit structure-weighted term λ·L_R (recursive regularisation over adjacent classes' classifier weights, eq. 14–15, §4.3) → rubric R=3; ablation 'w/o LR' costs 0.63/1.25/1.14 Macro-F1 on WOS/RCV1-v2/NYT (Table 4, §5.3). Main mechanism is an architectural prior (coding-tree GIN-style encoder), which the rubric does not code — same gap as HiAGM; index marked R=3 'provisional'.",
+  "W": "No reweighting; 'only syntactic information of the label hierarchy' (Abstract); claim that 'CIRCA could retain the information of low-frequency labels' (§5.3) is unmeasured by frequency buckets.",
+  "M": "Text: WOS, RCV1-v2, NYTimes (Table 1, §5.1)."
+ },
+ "conflict_resolution": "Index max_L=null → text gives NYTimes |Y|=166 (Table 1, §5.1). Index 'R=3 provisional; no explicit loss term' → text does contain an explicit λ·L_R term (eq. 14–15), so R=3 holds literally, with the architectural-prior caveat kept. Index hint ⟨none, given-taxonomy, 3, none, text⟩ otherwise confirmed.",
+ "hybrid": false,
+ "hybrid_components": ["neural-encoder"],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 166,
+ "max_L_source": "Table 1, §5.1 (NYTimes |Y|=166; WOS 141; RCV1-v2 103); L_unit: all-nodes (every hierarchy node is a leaf of the coding tree, §4.2)",
+ "datasets": [
+  {"name": "WOS", "L": 141, "N": 30070, "source": "Table 1, §5.1", "depth": 2, "avg_labels": 2.0, "dev": 7518, "test": 9397},
+  {"name": "RCV1-v2", "L": 103, "N": 20833, "source": "Table 1, §5.1", "depth": 4, "avg_labels": 3.24, "dev": 2316, "test": 781265},
+  {"name": "NYTimes", "L": 166, "N": 23345, "source": "Table 1, §5.1", "depth": 8, "avg_labels": 7.6, "dev": 5834, "test": 7292}
+ ],
+ "metrics": [
+  {"metric": "Micro-F1 (HiTIN, TextRCNN; HiMatch 86.20)", "value": 86.66, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, TextRCNN; HiMatch 80.53)", "value": 81.11, "dataset": "WOS", "source": "Table 2, §5.2"},
+  {"metric": "Micro-F1 (HiTIN, TextRCNN; HiMatch 84.73)", "value": 84.81, "dataset": "RCV1-v2", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, TextRCNN; HiMatch 64.11)", "value": 64.37, "dataset": "RCV1-v2", "source": "Table 2, §5.2"},
+  {"metric": "Micro-F1 (HiTIN, TextRCNN; HiAGM 74.97)", "value": 75.13, "dataset": "NYTimes", "source": "Table 2, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, TextRCNN; HiAGM 60.83)", "value": 61.09, "dataset": "NYTimes", "source": "Table 2, §5.2"},
+  {"metric": "Average Macro-F1 gain over TextRCNN (%)", "value": 4.72, "dataset": "3 datasets", "source": "§5.2"},
+  {"metric": "Micro-F1 (HiTIN, BERT; HGCLR 87.11)", "value": 87.19, "dataset": "WOS", "source": "Table 3, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, BERT; HGCLR 81.20)", "value": 81.57, "dataset": "WOS", "source": "Table 3, §5.2"},
+  {"metric": "Micro-F1 (HiTIN, BERT; HGCLR 86.49)", "value": 86.71, "dataset": "RCV1-v2", "source": "Table 3, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, BERT; HGCLR 68.31; BERT+HiMatch 68.66)", "value": 69.95, "dataset": "RCV1-v2", "source": "Table 3, §5.2"},
+  {"metric": "Micro-F1 (HiTIN, BERT; HGCLR 78.86)", "value": 79.65, "dataset": "NYTimes", "source": "Table 3, §5.2"},
+  {"metric": "Macro-F1 (HiTIN, BERT; HGCLR 67.96; BERT 65.62)", "value": 69.31, "dataset": "NYTimes", "source": "Table 3, §5.2"},
+  {"metric": "Average Macro-F1 gain over HGCLR (%)", "value": 1.12, "dataset": "3 datasets", "source": "§5.2"},
+  {"metric": "Macro-F1 HiTIN(Random coding tree) (full 64.37)", "value": 61.46, "dataset": "RCV1-v2", "source": "Table 4, §5.3"},
+  {"metric": "Macro-F1 w/o L_R (full 64.37)", "value": 63.12, "dataset": "RCV1-v2", "source": "Table 4, §5.3"},
+  {"metric": "Macro-F1 HiTIN(Random) (full 61.09)", "value": 58.26, "dataset": "NYTimes", "source": "Table 4, §5.3"},
+  {"metric": "Optimal coding-tree height K (all datasets)", "value": 2, "dataset": "all", "source": "§5.4, Fig. 3"}
+ ],
+ "complexity": {
+  "train": "not reported in absolute terms; CIRCA (one-off tree construction) O(h_max(|E_G| log|V_G| + |V_G|)), h_max ≤ log|V_G| (Appendix A); encoder = a few MLPs + linear maps over a height-2 tree (§4.2–4.3)",
+  "inference": "not reported",
+  "memory": "central claim ('greatly saves memory', Abstract) evidenced only by Fig. 1 (Micro-F1 vs #trainable parameters on WOS) — numbers not recoverable from the text copy",
+  "source": "Abstract; Fig. 1 (§1); Appendix A"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (coding tree: each label is one leaf; internal nodes partition their children, §4.2)",
+  "similarity_source": "edges of the given label hierarchy only — no features, statistics or label semantics (Abstract; eq. 9, §4.2)",
+  "uses_given_taxonomy": true,
+  "balance_criterion": "minimise K-dimensional structural entropy: Stage 1 greedy pairwise merges into a binary tree, Stage 2 squeeze to height K removing nodes with minimal entropy increase, Stage 3 equalise leaf heights (Algorithm 1, §4.2; Appendix A); K=2 optimal (§5.4)",
+  "overlap_degree_m": "1",
+  "build_cost": "O(h_max(|E_G| log|V_G| + |V_G|)), h_max ≤ log|V_G| (Appendix A)",
+  "tail_effect": "claimed retention of 'low-frequency labels' (§5.3), unmeasured; random tree instead of CIRCA costs 2.8–3.2 Macro-F1 (Table 4)",
+  "role": "representation structure for message passing, not a retrieval index (P=none)"
+ },
+ "hier_loss": {
+  "penalty_source": "Euclidean distance between classifier weights of adjacent (parent–child) classes (recursive regularisation, eq. 14)",
+  "uses_d_T": false,
+  "uses_n_l": false,
+  "label_setting": "multi-label",
+  "max_L": 166,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Macro-F1: L_R contributes 0.63/1.25/1.14 on WOS/RCV1-v2/NYT (Table 4, §5.3)"
+ },
+ "quotes": [
+  {"text": "weak performance gains with huge memory overheads", "loc": "Abstract"},
+  {"text": "with only syntactic information of the label hierarchy", "loc": "Abstract"},
+  {"text": "As K grows, the performance of HiTIN is severely degraded", "loc": "§5.4"},
+  {"text": "CIRCA could retain the information of low-frequency labels", "loc": "§5.3"},
+  {"text": "the text encoder is more important than other components", "loc": "Limitations"}
+ ],
+ "sections": ["7.4", "8.2", "8.3", "8.4", "8.5", "8.6", "9", "11", "12"],
+ "tables": ["T6", "T7", "T8", "T9", "T10", "T12"],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Third point of the HiAGM→HiMatch→HiTIN line on the same L∈{103,141,166}; argues that dual-encoder structure encoders are memory-heavy and taxonomy-statistics-dependent, replacing them with a structural-entropy coding tree (CIRCA) + GIN-style bottom-up MLPs. Hierarchy used as an architectural prior (no rubric code) plus explicit recursive regularisation (R=3). No new datasets, no absolute cost, no tail buckets. Text copy has no page breaks (arXiv v2) — addresses by section/table. Code: github.com/Rooooyy/HiTIN."
+}

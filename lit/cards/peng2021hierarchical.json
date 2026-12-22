@@ -1,0 +1,101 @@
+{
+ "key": "peng2021hierarchical",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Flat capsule output over all L labels (DigitCaps 32x103 for RCV1, 64x3956 for EUR-Lex, §5.3, p. 9); no partition of the label space.",
+  "G": "Given taxonomies: RCV1 topic hierarchy (depth 6) and EUR-Lex 4-level tree (Table 1, p. 8; §5.1); label embeddings are learned by meta-path random walks over the GIVEN parent-child edges (eq. 6, p. 7), not from co-occurrence.",
+  "R": "Explicit structure-weighted term: the negative-label margin term of every label k is multiplied by alpha_k = 1 - max_{t in T_s} cos(vec(t), vec(k)) (eq. 8, pp. 7-8), a taxonomy-embedding distance from k to the positive set; no PLT/top-down factorisation, inference is flat.",
+  "W": "Weighting is by taxonomic distance, motivated by the positive<<negative imbalance within a document (p. 7); label frequency n_l enters nowhere. Closest alternative reading: 'reweighting (by distance, not frequency)'. Index hint label-features rejected (embeddings only feed loss weights, not classifier inputs).",
+  "M": "Text: RCV1, EUR-Lex, Reuters-21578 (Table 1, p. 8)."
+ },
+ "conflict_resolution": "Index hint W=label-features -> W=none (label embeddings are not classifier inputs and not a tail mechanism; they only weight the margin loss). Index axis 'hybrid' -> hybrid=false by rubric (neural encoder + taxonomy embedding for loss weights; no tree/ANN index component). uses_tree_distance coded true with qualifier 'proxy': distance is 1-cos of skip-gram taxonomy embeddings (eq. 7), not hop count d_T. Text version is arXiv v1 (2019, 8 authors) whereas index cites TKDE 2021 (9 authors); page refs follow arXiv v1.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": true,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 3956,
+ "max_L_source": "Table 1, p. 8 (EUR-Lex 'Class-Labels' = 3,956; L_unit: EUROVOC descriptors as labels; RCV1 = 103)",
+ "datasets": [
+  {
+   "name": "RCV1",
+   "L": 103,
+   "N": 23149,
+   "N_test": 784446,
+   "depth": 6,
+   "samples_per_label": 729.67,
+   "tail_share": null,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "EUR-Lex",
+   "L": 3956,
+   "N": 15449,
+   "N_test": 3865,
+   "depth": 4,
+   "samples_per_label": 15.59,
+   "tail_share": null,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "Reuters-21578 (10 topics, single->multi transfer)",
+   "L": 10,
+   "N": 5800,
+   "N_test": 300,
+   "depth": null,
+   "tail_share": null,
+   "source": "Table 1, p. 8"
+  }
+ ],
+ "metrics": [
+  {"metric": "Macro-F1 (HE-AGCRCNN)", "value": 0.513, "dataset": "RCV1", "source": "Table 3, p. 10"},
+  {"metric": "Micro-F1 (HE-AGCRCNN)", "value": 0.778, "dataset": "RCV1", "source": "Table 3, p. 10"},
+  {"metric": "Macro-F1 (AGCRCNN, same model without HE loss)", "value": 0.494, "dataset": "RCV1", "source": "Table 3, p. 10"},
+  {"metric": "Micro-F1 (AGCRCNN, same model without HE loss)", "value": 0.769, "dataset": "RCV1", "source": "Table 3, p. 10"},
+  {"metric": "Macro-F1 (HE-AGCRCNN)", "value": 0.330, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Micro-F1 (HE-AGCRCNN)", "value": 0.688, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Macro-F1 (AGCRCNN, same model without HE loss)", "value": 0.283, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Micro-F1 (AGCRCNN, same model without HE loss)", "value": 0.675, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Macro-F1 gain from HE loss (HE-AGCRCNN minus AGCRCNN, computed)", "value": 0.047, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Macro-F1 (HR-DGCNN-3, recursive-regularisation baseline)", "value": 0.241, "dataset": "EUR-Lex", "source": "Table 3, p. 10"},
+  {"metric": "Training time GPU (h), HE-AGCRCNN (AGCRCNN 6.328)", "value": 6.335, "dataset": "EUR-Lex", "source": "Table 5, p. 11"},
+  {"metric": "Micro-F1 single->multi transfer (HE-AGCRCNN)", "value": 0.927, "dataset": "Reuters-21578", "source": "Table 4, p. 11"}
+ ],
+ "complexity": {
+  "train": "no formula; measured GPU training time 1.119 h (RCV1) / 6.335 h (EUR-Lex) for HE-AGCRCNN vs 1.117 / 6.328 h without the HE loss (Table 5, p. 11); authors contrast with recursive-regularisation models whose time is 'generally measured in days' (§5.8, p. 11)",
+  "inference": "flat capsule scoring over all L labels (not analysed)",
+  "memory": "DigitCaps 64 x 3956 for EUR-Lex; FC layers 2048 and 4096 (§5.3, p. 9)",
+  "source": "Table 5, p. 11; §5.3, p. 9; §5.8, p. 11"
+ },
+ "loss": {
+  "form": "margin (capsule margin loss with per-negative-label weight alpha_k and normaliser p, eq. 8, pp. 7-8)",
+  "penalty_source": "taxonomy-embedding distance between labels: d = 1 - cos(vec(l), vec(l_i)) with embeddings from meta-path random walks over the given label graph (eq. 6-7, p. 7); alpha_k = min distance from negative k to the positive set",
+  "tree_distance_in_loss": "yes, as an embedding proxy (soft d_T), not hop count",
+  "uses_label_frequency": false,
+  "label_setting": "multi-label",
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "Macro-F1 / Micro-F1 (Table 3): +0.047 / +0.013 on EUR-Lex, +0.019 / +0.009 on RCV1 vs same architecture without the HE loss; no per-frequency breakdown"
+ },
+ "quotes": [
+  {"text": "define a novel weighted margin loss by incorporating the label representation similarity", "loc": "Abstract, p. 1"},
+  {"text": "the closer the edge relationship between nodes, the closer the semantic distance between labels", "loc": "§4, p. 7"},
+  {"text": "Note that the taxonomy network is not a strict hierarchical structure, and may contain cycles", "loc": "§4, p. 7"},
+  {"text": "does not add much computational time compared with the recursive regularized optimization models", "loc": "§5.8, p. 11"}
+ ],
+ "sections": ["7.5", "7.8", "8", "8.4", "11", "12"],
+ "tables": ["T6", "T7", "T8", "T10", "T12"],
+ "year": 2021,
+ "code_available": false,
+ "notes": "Text file is arXiv v1 (June 2019, 8 authors); TKDE 2021 version has 9 authors (adds Renyu Yang) — page/table numbers cited from arXiv v1. Loss = capsule margin loss whose negative terms are weighted by alpha_k = 1 - max cos(vec(t), vec(k)) over positives t (eq. 8), with normaliser p s.t. sum p*alpha_k = 1; distance is a metapath2vec-style embedding proxy of the taxonomy (graph may contain cycles), which the authors call 'approximate' — label-graph reconstruction from the embeddings reaches only Macro-F1 0.168-0.275 (§5.4, Fig. 5, p. 9). Frequency n_l not used anywhere; Macro-F1 gain exceeds Micro-F1 gain (EUR-Lex +0.047 vs +0.013) but no rare-label split reported. Hierarchy used at training only; inference flat over L=3,956. No own code release (only baseline repos cited)."
+}

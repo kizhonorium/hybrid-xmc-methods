@@ -1,0 +1,904 @@
+[
+  {
+    "key": "tsoumakas2008homer",
+    "type": "inproceedings",
+    "title": "Effective and Efficient Multilabel Classification in Domains with Large Number of Labels",
+    "authors": [
+      "Tsoumakas, Grigorios",
+      "Katakis, Ioannis",
+      "Vlahavas, Ioannis"
+    ],
+    "year": 2008,
+    "venue": "Proc. ECML/PKDD 2008 Workshop on Mining Multidimensional Data (MMD'08), Antwerp",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://intelligence.csd.auth.gr/publication/conference-papers/effective-and-efficient-multilabel-classification-in-domains-with-large-number-of-labels/",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "HOMER (Hierarchy Of Multilabel classifiERs) recursively splits a large label set into a small number of clusters of similar labels, builds a hierarchy of meta-labels from these clusters, and trains a local multilabel classifier at every node on the training subset relevant to that node, so each model faces far fewer labels; it targets domains with hundreds to thousands of labels.",
+    "description_uk": "Перша схема ієрархічного розбиття простору міток: HOMER рекурсивно ділить множину міток на k збалансованих кластерів схожих міток, формує дерево мета-міток і навчає локальний мультимітковий класифікатор у кожному вузлі лише на релевантній підмножині прикладів. Це генеалогічний предок balanced k-means у Parabel/Bonsai та ієрархічних індексів PECOS; для огляду він фіксує режим «структура = навчений диз'юнктний індекс» (G=learned, R=2) і не використовує задану таксономію.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "No DBLP record exists for this workshop paper (DBLP title search returned 0 hits); verified instead via the authors' institutional publication page (Intelligent Systems Lab, AUTH), which gives title, authors as 'G. Tsoumakas, I. Katakis, I. Vlahavas' and the MMD'08 venue string. First names: Tsoumakas from the page; Vlahavas 'Ioannis' from a Crossref record of the same authors (RAkEL, 10.1007/978-3-540-74958-5_38); Katakis 'Ioannis' from a DBLP author-name lookup. Abstract text was NOT retrieved via any API in this session; the mechanism summary reflects the reviewer's reading of the paper (balanced clustering of labels into a meta-label tree) and should be re-checked against the PDF before quoting specifics such as the exact clustering algorithm."
+  },
+  {
+    "key": "prabhu2018parabel",
+    "type": "inproceedings",
+    "title": "Parabel: Partitioned Label Trees for Extreme Classification with Application to Dynamic Search Advertising",
+    "authors": [
+      "Prabhu, Yashoteja",
+      "Kag, Anil",
+      "Harsola, Shrutendra",
+      "Agrawal, Rahul",
+      "Varma, Manik"
+    ],
+    "year": 2018,
+    "venue": "WWW 2018",
+    "arxiv_id": null,
+    "doi": "10.1145/3178876.3185998",
+    "url": "https://doi.org/10.1145/3178876.3185998",
+    "pdf_url": "http://manikvarma.org/pubs/prabhu18b.pdf",
+    "verified_how": "crossref",
+    "abstract": "Parabel learns a balanced binary label tree by recursively splitting the label set with a balance-constrained spherical 2-means objective over label representations, fits a multi-label generalisation of hierarchical softmax on that tree, and thereby obtains logarithmic-time training and prediction; it scales to 7 million labels in Bing dynamic search advertising while staying close to 1-vs-All accuracy.",
+    "description_uk": "Parabel будує збалансоване бінарне дерево міток рекурсивним 2-means-розбиттям (сферичний k-means з обмеженням балансу) у просторі представлень міток, узагальнює hierarchical softmax на мультимітковий випадок і отримує логарифмічну складність навчання та виводу. Це канонічна «деревна» половина гібридів: диз'юнктний навчений індекс (P=disjoint, G=learned, R=1), який не бере до уваги задану таксономію і, як показали наступні роботи (Bonsai, Liu 2021), погіршує хвостові мітки через жорсткі межі кластерів.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      7.3,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 7000000,
+    "max_L_source": "abstract",
+    "notes": "Crossref record carries only the short title 'Parabel' and no abstract; full title, authors and pages 993-1002 confirmed by DBLP (conf/www/PrabhuKHAV18) and by the author-hosted PDF (manikvarma.org/pubs/prabhu18b.pdf, fetched and text-extracted). Abstract states 'DSA problems involving 7 million labels'; the body states labels are 'partitioned into 2 balanced groups by clustering them using the constrained spherical k = 2-means objective'. No arXiv version."
+  },
+  {
+    "key": "khandagale2020bonsai",
+    "type": "article",
+    "title": "Bonsai: diverse and shallow trees for extreme multi-label classification",
+    "authors": [
+      "Khandagale, Sujay",
+      "Xiao, Han",
+      "Babbar, Rohit"
+    ],
+    "year": 2020,
+    "venue": "Machine Learning, 109(11)",
+    "arxiv_id": "1904.08249",
+    "doi": "10.1007/s10994-020-05888-2",
+    "url": "https://doi.org/10.1007/s10994-020-05888-2",
+    "pdf_url": "https://arxiv.org/pdf/1904.08249",
+    "verified_how": "crossref",
+    "abstract": "Bonsai generalises the space in which labels are partitioned (input-feature space, label co-occurrence space, or their concatenation) and replaces balanced binary splits with unconstrained many-way k-means partitions, producing shallow trees; shallowness limits error propagation and improves tail-label accuracy while training about 200x faster than one-vs-rest on Amazon-3M.",
+    "description_uk": "Bonsai узагальнює простір, у якому кластеризуються мітки (вхідні ознаки, ко-зустрічність міток або їх об'єднання), і замінює збалансовані бінарні розбиття Parabel на багатошляхові k-means без обмеження балансу, отримуючи мілкі дерева. Важливо для огляду: показує, що глибина й збалансованість розбиття — це регулятор довгого хвоста (мілкі дерева менше «губляться» на рідкісних мітках), а вибір простору представлення міток є окремим проєктним параметром схеми розбиття.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.3,
+      8,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 3000000,
+    "max_L_source": "abstract",
+    "notes": "arXiv title is 'Bonsai -- Diverse and Shallow Trees for Extreme Multi-label Classification' (v2, 2019-08-10); journal title per Crossref used here. Crossref: Machine Learning 109(11):2099-2119, published online 2020-08-23. max_L: abstract says 'Amazon-3M dataset with 3 million labels' (rounded; exact label count not seen in this session). Tail improvement is structural (shallow trees), not an explicit reweighting mechanism, hence W=none."
+  },
+  {
+    "key": "liu2021label",
+    "type": "inproceedings",
+    "title": "Label Disentanglement in Partition-based Extreme Multilabel Classification",
+    "authors": [
+      "Liu, Xuanqing",
+      "Chang, Wei-Cheng",
+      "Yu, Hsiang-Fu",
+      "Hsieh, Cho-Jui",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2021,
+    "venue": "NeurIPS 2021",
+    "arxiv_id": "2106.12751",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2021/hash/81c8727c62e800be708dbf37c4695dff-Abstract.html",
+    "pdf_url": "https://arxiv.org/pdf/2106.12751",
+    "verified_how": "dblp",
+    "abstract": "Formulates the cluster-to-label assignment of partition-based XMC as an optimisation problem that maximises precision, which yields an efficient algorithm for flexible, overlapping label clusters, and alternates between updating cluster assignments and model parameters; multi-modal labels (e.g. 'Apple' as fruit vs. brand) are disentangled across clusters and state-of-the-art results are reported on four XMC benchmarks.",
+    "description_uk": "Єдина знайдена робота, що прямо будує ПЕРЕКРИВНІ кластери міток для партиційних XMC: призначення мітка→кластер формулюється як оптимізація точності, дозволяючи одній мітці належати кільком кластерам (розплутування багатозначних міток), а кластери і модель оптимізуються по черзі. Для таксономії ⟨P,G,R,W,M⟩ це еталон значення P=overlapping; для ієрархічних номенклатур типу CPV — аргумент, що жорсткі диз'юнктні розбиття недостатні, коли код належить кільком семантичним зонам.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      6,
+      7.3,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Verified by DBLP (conf/nips/LiuCYHD21, pp. 15359-15369), the NeurIPS 2021 proceedings listing and arXiv API. POSITIVE CONTROL for the 'soft/overlapping/fuzzy label clustering in XMC' search ring: arXiv full-text queries (extreme multi-label + overlapping clusters; + fuzzy/non-exclusive/multiple assignment; extreme classification + 'soft clustering') returned only this paper (or nothing) — no second XMC work with overlapping label clusters was found on arXiv; MACH (random hashed overlap) and ELIAS (learned soft assignments) are the nearest relatives found via other routes."
+  },
+  {
+    "key": "neves2025ihomer",
+    "type": "inproceedings",
+    "title": "Online Hierarchical Partitioning of the Output Space in Extreme Multi-Label Data Streams",
+    "authors": [
+      "Neves, Lara",
+      "Lourenço, Afonso",
+      "Cano, Alberto",
+      "Marreiros, Goreti"
+    ],
+    "year": 2025,
+    "venue": "ECAI 2025 (Frontiers in Artificial Intelligence and Applications)",
+    "arxiv_id": "2507.20894",
+    "doi": "10.3233/faia250975",
+    "url": "https://doi.org/10.3233/faia250975",
+    "pdf_url": "https://arxiv.org/pdf/2507.20894",
+    "verified_how": "crossref",
+    "abstract": "iHOMER extends HOMER to non-stationary multi-label data streams: it incrementally partitions the label space into disjoint clusters of correlated labels via online divisive-agglomerative clustering on Jaccard similarity, trains a global tree-based learner driven by a multivariate Bernoulli process, and restructures partitions and subtrees when global or local drift is detected; on 23 datasets it outperforms 5 global and 12 local baselines.",
+    "description_uk": "Онлайн-наступник HOMER: простір міток інкрементально розбивається на диз'юнктні кластери корельованих міток (онлайн дивізивно-агломеративна кластеризація за Жаккаром) без заданої ієрархії, а детектори дрейфу на глобальному й локальному рівнях перебудовують розбиття та піддерева. Для огляду це приклад того, що навчене розбиття може бути ДИНАМІЧНИМ (перебудова індексу при зміні розподілу міток) — властивість, якої бракує статичним деревам Parabel/PECOS; проте масштаб (потокові бенчмарки, не 10^5–10^6 міток) робить її positioning-джерелом.",
+    "relevance": "positioning",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "longtail"
+    ],
+    "sections": [
+      7.3,
+      8,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 2,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "The arXiv ID given in the brief (2507.20894) resolves to this title, and the method is named iHOMER in the abstract; arXiv comment: 'Accepted at 28th European Conference on Artificial Intelligence (ECAI 2025)'; Crossref type 'book-chapter' in FAIA/ECAI 2025, issued 2025-10-21. Despite 'extreme' in the title, the evaluation uses stream multi-label datasets whose label counts are not stated in the abstract — likely far below XMC scale; include as lineage/positioning, not as an XMC-scale method."
+  },
+  {
+    "key": "gupta2022elias",
+    "type": "inproceedings",
+    "title": "ELIAS: End-to-End Learning to Index and Search in Large Output Spaces",
+    "authors": [
+      "Gupta, Nilesh",
+      "Chen, Patrick H.",
+      "Yu, Hsiang-Fu",
+      "Hsieh, Cho-Jui",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2022,
+    "venue": "NeurIPS 2022",
+    "arxiv_id": "2210.08410",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/7d4f98f916494121aca3da02e36a4d18-Abstract-Conference.html",
+    "pdf_url": "https://arxiv.org/pdf/2210.08410",
+    "verified_how": "dblp",
+    "abstract": "ELIAS replaces the fixed, mutually exclusive tree index of partition-based XMC with a weighted graph index whose cluster-to-label assignments are soft, learnable parameters trained end-to-end with the task objective; beam search over the learned index yields up to +2.5% P@1 and +4% R@100 over prior XMC methods on million-label benchmarks.",
+    "description_uk": "ELIAS робить сам індекс частиною моделі: дискретні призначення мітка→кластер замінені м'якими ваговими параметрами, які навчаються наскрізно разом з енкодером, тож індекс стає зваженим графом з перекриттям, а не деревом. Це ключове джерело для значення P=learned-index у нашій таксономії і для тези, що межа між «деревом» і «пошуком» стирається; водночас індекс і далі ігнорує зовнішню таксономію міток.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale"
+    ],
+    "sections": [
+      6,
+      7.3,
+      8,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "learned-index",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP conf/nips/GuptaCYHD22; NeurIPS 2022 proceedings listing confirms title; arXiv v2 (2023-01-09) comment 'NeurIPS 2022 camera-ready'. Abstract says 'millions of labels' without a number. Code: github.com/nilesh2797/ELIAS."
+  },
+  {
+    "key": "yu2022pecos",
+    "type": "article",
+    "title": "PECOS: Prediction for Enormous and Correlated Output Spaces",
+    "authors": [
+      "Yu, Hsiang-Fu",
+      "Zhong, Kai",
+      "Zhang, Jiong",
+      "Chang, Wei-Cheng",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2022,
+    "venue": "Journal of Machine Learning Research, 23(98)",
+    "arxiv_id": "2010.05878",
+    "doi": null,
+    "url": "https://jmlr.org/papers/v23/21-0085.html",
+    "pdf_url": "https://jmlr.org/papers/volume23/21-0085/21-0085.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "PECOS is a modular three-phase framework for enormous output spaces: a semantic indexing phase organises the labels (e.g. hierarchical clustering into a label tree), a machine-learned matching phase narrows candidates by orders of magnitude, and a ranking phase scores the shortlist; inference takes under 1 ms per input on a 2.8-million-label dataset, and the framework is released as libpecos.",
+    "description_uk": "PECOS формалізує «індексування → зіставлення → ранжування» як модульний конвеєр, де фаза індексування (ієрархічна кластеризація міток у дерево) відокремлена від моделей зіставлення та ранжування; це каркас, на який лягають XR-Linear/XR-Transformer. Для огляду PECOS — базова мова опису гібридів: індекс (P, G) є замінним модулем, роль структури — прискорення пошуку (R=1); задана таксономія не використовується, хоча архітектура допускає її як альтернативний індекс.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "hierarchy",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      5,
+      6,
+      7.3,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "learned",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 2800000,
+    "max_L_source": "abstract",
+    "notes": "JMLR v23 listing (fetched): 23(98):1-32, 2022; DBLP journals/jmlr/YuZZCD22. arXiv v3 2022-01-18. Abstract motivates partitioning by long-tail sparsity and label correlation but names no explicit tail mechanism (W=none); the semantic-indexing phase's use of label text/PIFA features is a body-level detail not verified here."
+  },
+  {
+    "key": "medini2019mach",
+    "type": "inproceedings",
+    "title": "Extreme Classification in Log Memory using Count-Min Sketch: A Case Study of Amazon Search with 50M Products",
+    "authors": [
+      "Medini, Tharun",
+      "Huang, Qixuan",
+      "Wang, Yiqiu",
+      "Mohan, Vijai",
+      "Shrivastava, Anshumali"
+    ],
+    "year": 2019,
+    "venue": "NeurIPS 2019",
+    "arxiv_id": "1910.13830",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper/2019/hash/69cd21a0e0b7d5f05dc88a0be36950c7-Abstract.html",
+    "pdf_url": "https://arxiv.org/pdf/1910.13830",
+    "verified_how": "dblp",
+    "abstract": "MACH (Merged-Average Classifiers via Hashing) reduces classification over K classes to R independent small problems over B buckets defined by universal hashes of class ids and merges bucket scores at inference, a count-min-sketch estimator whose memory scales as O(log K); a 6.4B-parameter model on 49.46M Amazon products trains 7-10x faster and 2-4x smaller than Parabel and dense-embedding baselines.",
+    "description_uk": "MACH — партиційний метод з ВИПАДКОВИМ перекривним розбиттям: кожна мітка хешується у B комірок кількома незалежними універсальними хеш-функціями, тож R малих класифікаторів утворюють R різних диз'юнктних розбиттів, а їх об'єднання — перекривне покриття міток; пам'ять O(log K). Для огляду це другий полюс осі G (структура не навчається і не задається, а є випадковою) і доказ, що перекриття можна отримати без кластеризації; таксономія й семантика міток ігноруються повністю.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      6,
+      7.3,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 49460000,
+    "max_L_source": "abstract",
+    "notes": "DBLP conf/nips/MediniHWMS19 pp. 13244-13254; NeurIPS 2019 listing confirms. Abstract: '49.46 million products' (private Amazon dataset; title rounds to 50M). Overlap arises from R independent hash partitions, i.e. structure is random rather than learned — G coded as 'none'."
+  },
+  {
+    "key": "jain2019slice",
+    "type": "inproceedings",
+    "title": "Slice: Scalable Linear Extreme Classifiers Trained on 100 Million Labels for Related Searches",
+    "authors": [
+      "Jain, Himanshu",
+      "Balasubramanian, Venkatesh",
+      "Chunduri, Bhanu",
+      "Varma, Manik"
+    ],
+    "year": 2019,
+    "venue": "WSDM 2019",
+    "arxiv_id": null,
+    "doi": "10.1145/3289600.3290979",
+    "url": "https://doi.org/10.1145/3289600.3290979",
+    "pdf_url": "http://manikvarma.org/pubs/jain19.pdf",
+    "verified_how": "crossref",
+    "abstract": "Slice recasts related-query recommendation as XMC with 100 million labels and 240 million training points over dense deep features; it trains linear per-label classifiers with a negative-sampling scheme based on a generative model evaluated through an HNSW index, reducing training and prediction cost from linear to logarithmic in the number of labels.",
+    "description_uk": "Slice — перший XMC-метод, у якому графовий ANN-індекс (HNSW над щільними ознаками) є вбудованим механізмом масштабування: він забезпечує ефективний відбір негативних прикладів для лінійних OvA-класифікаторів і логарифмічну залежність від кількості міток при 10^8 мітках. Це найраніша гібридизація «лінійні OvA + графовий пошук» і безпосередній предок DeepXML/NGAME; граф HNSW є індексом з перекриттям і не враховує таксономію міток.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      5,
+      7.1,
+      7.6,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": 100000000,
+    "max_L_source": "abstract",
+    "notes": "Crossref title truncated to 'Slice'; full title from DBLP (conf/wsdm/JainBCV19, pp. 528-536) and Semantic Scholar. Author-hosted PDF fetched; body text states 'Slice relies on the state-of-the-art Hierarchical Navigable Small World Graph (HNSW) algorithm for sampling its negative training points efficiently' and a 'novel negative sampling technique based on a generative model'. Whether HNSW also produces the prediction-time label shortlist was not confirmed from the extracted text (only the logarithmic prediction claim is in the abstract). P='none' because Slice partitions neither labels nor a tree; the ANN graph indexes training points."
+  },
+  {
+    "key": "malkov2020hnsw",
+    "type": "article",
+    "title": "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs",
+    "authors": [
+      "Malkov, Yu. A.",
+      "Yashunin, D. A."
+    ],
+    "year": 2020,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(4)",
+    "arxiv_id": "1603.09320",
+    "doi": "10.1109/TPAMI.2018.2889473",
+    "url": "https://doi.org/10.1109/TPAMI.2018.2889473",
+    "pdf_url": "https://arxiv.org/pdf/1603.09320",
+    "verified_how": "crossref",
+    "abstract": "HNSW builds a multi-layer hierarchy of proximity graphs over nested random subsets of the data (layer chosen with exponentially decaying probability), starts a greedy search at the sparse top layer and descends, and uses a heuristic neighbour-selection rule; the authors report logarithmic complexity scaling and large gains over prior open-source ANN methods, especially at high recall and on clustered data.",
+    "description_uk": "HNSW — де-факто стандартний графовий ANN-індекс: ієрархія графів близькості над вкладеними підмножинами точок із жадібним спуском від верхнього шару; заявлена логарифмічна складність запиту. Для гібридних XMC це «пошукова» половина: індекс із перекриттям за побудовою (сусідства перетинаються, немає жорстких меж комірок), природне доповнення до диз'юнктних дерев; таксономія міток ним не враховується, вставка інкрементальна, а структура нагадує skip list.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      3,
+      7.6,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (vectors)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: TPAMI 42(4):824-836, April 2020 (arXiv v1 2016, v4 2018). Author names as printed by the journal (initials). Index type: overlapping by construction (graph neighbourhoods); claimed complexity: 'logarithmic complexity scaling' (abstract); taxonomy-aware: no. Used inside Slice/DeepXML-family XMC methods as negative sampler / shortlist."
+  },
+  {
+    "key": "jegou2011pq",
+    "type": "article",
+    "title": "Product Quantization for Nearest Neighbor Search",
+    "authors": [
+      "Jégou, Hervé",
+      "Douze, Matthijs",
+      "Schmid, Cordelia"
+    ],
+    "year": 2011,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 33(1)",
+    "arxiv_id": null,
+    "doi": "10.1109/TPAMI.2010.57",
+    "url": "https://doi.org/10.1109/TPAMI.2010.57",
+    "pdf_url": "https://inria.hal.science/inria-00514462v2",
+    "verified_how": "crossref",
+    "abstract": "Product quantization decomposes the space into a Cartesian product of low-dimensional subspaces quantized separately, encodes each vector as a short code, and estimates Euclidean distances from codes (with an asymmetric variant between a query vector and a code); combined with an inverted file over a coarse quantizer it searches efficiently, validated on SIFT/GIST descriptors and a two-billion-vector set.",
+    "description_uk": "Класична схема IVF-PQ: грубий квантизатор (k-means) ділить простір на ДИЗ'ЮНКТНІ комірки Вороного з інвертованими списками, а продуктова квантизація стискає залишки у короткі коди з асиметричною оцінкою відстані. Для огляду це прототип «диз'юнктне розбиття + компактне представлення», структурно ізоморфний деревному індексу над мітками (комірка = кластер); перевірка кількох найближчих комірок (multi-probe) — найпростіший спосіб пом'якшити жорсткі межі; таксономія не враховується.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      3,
+      7.6,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (image descriptors in experiments)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref gives initials only; full names from DBLP (journals/pami/JegouDS11) and HAL (inria-00514462v2, which also supplied the abstract: 'in particular in combination with an inverted file system'). Index type: disjoint coarse cells (IVF); the multi-probe/multiple-assignment detail (visiting w nearest cells) is from the paper body, not the abstract. Query complexity is not stated in the abstract."
+  },
+  {
+    "key": "guo2020scann",
+    "type": "inproceedings",
+    "title": "Accelerating Large-Scale Inference with Anisotropic Vector Quantization",
+    "authors": [
+      "Guo, Ruiqi",
+      "Sun, Philip",
+      "Lindgren, Erik",
+      "Geng, Quan",
+      "Simcha, David",
+      "Chern, Felix",
+      "Kumar, Sanjiv"
+    ],
+    "year": 2020,
+    "venue": "ICML 2020 (PMLR 119)",
+    "arxiv_id": "1908.10396",
+    "doi": null,
+    "url": "https://proceedings.mlr.press/v119/guo20h.html",
+    "pdf_url": "http://proceedings.mlr.press/v119/guo20h/guo20h.pdf",
+    "verified_how": "publisher-page",
+    "abstract": "Introduces anisotropic quantization losses for maximum inner product search that penalise the component of a point's quantization residual parallel to the point more than the orthogonal component, reflecting that only high-inner-product points matter for a query; the resulting vector quantization gives state-of-the-art speed/recall on ann-benchmarks and underlies the ScaNN library.",
+    "description_uk": "ScaNN (Google) — MIPS-індекс, у якому функція втрат квантизації є анізотропною: сильніше штрафує паралельну компоненту залишку, бо саме вона спотворює великі скалярні добутки. У бібліотеці ScaNN це поєднано з деревним/IVF-розбиттям простору (диз'юнктні комірки) та переранжуванням, тобто «партиція + квантизація» на боці пошуку. Для гібридних XMC — швидка MIPS-половина для двоенкодерних моделей; таксономію не враховує.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      7.6,
+      8
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (vectors)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "PMLR v119 listing fetched (guo20h); arXiv v3 2020-12-04. The abstract covers only the quantization loss; the partitioning (tree/IVF) stage is part of the ScaNN library and paper body, not the abstract. Query complexity not stated in abstract."
+  },
+  {
+    "key": "subramanya2019diskann",
+    "type": "inproceedings",
+    "title": "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node",
+    "authors": [
+      "Subramanya, Suhas Jayaram",
+      "Devvrit, Fnu",
+      "Simhadri, Harsha Vardhan",
+      "Krishnaswamy, Ravishankar",
+      "Kadekodi, Rohan"
+    ],
+    "year": 2019,
+    "venue": "NeurIPS 2019",
+    "arxiv_id": null,
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html",
+    "pdf_url": null,
+    "verified_how": "publisher-page",
+    "abstract": "DiskANN is a graph-based indexing and search system that indexes, stores and searches a billion-point database on a single workstation with 64 GB RAM and an inexpensive SSD; contrary to the assumption that ANNS indices must live in main memory, its SSD-resident index meets high recall, low latency and high density at once — on SIFT1B it serves over 5000 queries per second at under 3 ms mean latency with 95%+ 1-recall@1 on a 16-core machine.",
+    "description_uk": "DiskANN показує, що графовий індекс може жити на SSD: пошук на 10^9 точках на одній робочій станції з 64 ГБ RAM при >5000 запитів/с, <3 мс і 95%+ recall@1 (SIFT1B). Для огляду це аргумент, що ANN-половина гібриду масштабується далі, ніж будь-яке дерево міток, і що межа пам'яті — головний практичний обмежувач XMC на 10^6+ міток (розд. 3 «режими масштабу»); індекс із перекриттям (граф), без таксономії.",
+    "relevance": "supporting",
+    "axes": [
+      "scale"
+    ],
+    "sections": [
+      3,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (vectors)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "No arXiv version; DBLP search returned 0 hits under the queries tried, so verification rests on the NeurIPS 2019 proceedings page (title, authors, 'Advances in Neural Information Processing Systems 32', abstract fetched). The proceedings page spells the fourth author 'Krishnawamy'; Crossref (Filtered-DiskANN, same author) spells 'Krishnaswamy', used here. Details such as the graph algorithm's name (Vamana) and PQ-compressed vectors held in RAM are body-level, not in the abstract. PDF link not extracted from the page; NeurIPS hosts it under the same hash with '-Paper.pdf'. Query complexity not stated in the abstract."
+  },
+  {
+    "key": "johnson2021faiss",
+    "type": "article",
+    "title": "Billion-Scale Similarity Search with GPUs",
+    "authors": [
+      "Johnson, Jeff",
+      "Douze, Matthijs",
+      "Jégou, Hervé"
+    ],
+    "year": 2021,
+    "venue": "IEEE Transactions on Big Data, 7(3)",
+    "arxiv_id": "1702.08734",
+    "doi": "10.1109/TBDATA.2019.2921572",
+    "url": "https://doi.org/10.1109/TBDATA.2019.2921572",
+    "pdf_url": "https://arxiv.org/pdf/1702.08734",
+    "verified_how": "crossref",
+    "abstract": "Designs a GPU k-selection running at up to 55% of theoretical peak and applies it to brute-force, IVF and product-quantized similarity search, beating prior GPU methods by about 8.5x; the open-source implementation builds a k-NN graph over 95M YFCC100M images in 35 minutes and over one billion vectors in under 12 hours on four GPUs.",
+    "description_uk": "Стаття-основа бібліотеки FAISS на GPU: k-відбір на GPU для brute-force, IVF та PQ-пошуку, що дає мільярдний масштаб і побудову k-NN-графів на 10^8–10^9 векторах. Для огляду важлива як інфраструктурний фундамент «щільної» половини гібридів і для побудови графів схожості міток (label-feature/graph-методи розд. 7.5); підтримує і диз'юнктні (IVF), і плоскі індекси; таксономія не враховується.",
+    "relevance": "supporting",
+    "axes": [
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      3,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "disjoint (IVF) / none (flat)",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (image features in experiments)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: IEEE Trans. Big Data 7(3):535-547, July 2021 (arXiv 2017). Crossref prints 'Jegou, Herve' without diacritics; arXiv record 'Hervé Jégou' used."
+  },
+  {
+    "key": "douze2024faiss",
+    "type": "misc",
+    "title": "The Faiss library",
+    "authors": [
+      "Douze, Matthijs",
+      "Guzhva, Alexandr",
+      "Deng, Chengqi",
+      "Johnson, Jeff",
+      "Szilvasy, Gergely",
+      "Mazaré, Pierre-Emmanuel",
+      "Lomeli, Maria",
+      "Hosseini, Lucas",
+      "Jégou, Hervé"
+    ],
+    "year": 2024,
+    "venue": "arXiv",
+    "arxiv_id": "2401.08281",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2401.08281",
+    "pdf_url": "https://arxiv.org/pdf/2401.08281",
+    "verified_how": "arxiv-api",
+    "abstract": "Describes the trade-off space of vector search (memory, speed, accuracy) and the design principles of the Faiss toolkit — its index structures and primitives for searching, clustering, compressing and transforming vectors, optimisation approach and interfaces — with benchmarks of key features and selected applications.",
+    "description_uk": "Огляд бібліотеки Faiss як таксономії індексів: компоновані структури (flat, IVF, PQ/SQ, HNSW та їх комбінації) і простір компромісів пам'ять–швидкість–точність. Для нашої статті це довідковий «словник» ANN-механізмів, які гібридні XMC вбирають як компоненти (розд. 3.6 та 7.6), і джерело для порівняння диз'юнктних (IVF) і перекривних (HNSW) індексів у єдиній системі.",
+    "relevance": "supporting",
+    "axes": [
+      "scale",
+      "method-review"
+    ],
+    "sections": [
+      3,
+      7.6
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "arXiv v1 2024-01-16, latest version dated 2025-10-23 per API; no journal/conference version found (no journal_ref/DOI in the arXiv record). Specific index names beyond 'indexing methods and related primitives' come from the body/library, not the abstract."
+  },
+  {
+    "key": "shrivastava2014alsh",
+    "type": "inproceedings",
+    "title": "Asymmetric LSH (ALSH) for Sublinear Time Maximum Inner Product Search (MIPS)",
+    "authors": [
+      "Shrivastava, Anshumali",
+      "Li, Ping"
+    ],
+    "year": 2014,
+    "venue": "NIPS 2014",
+    "arxiv_id": "1405.5869",
+    "doi": null,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2014/hash/c98e7c4b8f20d384e3ad857d0ee226cc-Abstract.html",
+    "pdf_url": "https://arxiv.org/pdf/1405.5869",
+    "verified_how": "publisher-page",
+    "abstract": "Shows that the classical LSH framework cannot solve maximum inner product search and extends it to asymmetric hash functions applied differently to queries and database points, converting MIPS into ordinary near-neighbour search; this gives the first provably sublinear-time MIPS algorithm, validated against SRP and L2LSH on Netflix and MovieLens recommendation.",
+    "description_uk": "ALSH — перший доведено сублінійний алгоритм MIPS через асиметричні хеш-перетворення запиту й бази, що зводять максимізацію скалярного добутку до пошуку найближчих сусідів. Для огляду це теоретична точка відліку «пошукової» половини гібридів: OvA-класифікатор з мільйонами ваг міток є задачею MIPS, отже вивід OvA можна робити сублінійно й без дерева; LSH-таблиці дають випадкове перекривне покриття (кожна таблиця — диз'юнктні комірки), таксономія не враховується.",
+    "relevance": "supporting",
+    "axes": [
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      3,
+      7.1,
+      7.6
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "none",
+      "R": 1,
+      "W": "none",
+      "M": "modality-agnostic (vectors)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "NeurIPS 2014 proceedings page confirms title/authors ('Advances in Neural Information Processing Systems 27 (NIPS 2014)'); arXiv 1405.5869 (2014-05-22). Claimed complexity: provably sublinear (abstract). Index type: hash tables — each table a disjoint bucketing, the union over tables overlapping."
+  },
+  {
+    "key": "aumuller2020annbenchmarks",
+    "type": "article",
+    "title": "ANN-Benchmarks: A benchmarking tool for approximate nearest neighbor algorithms",
+    "authors": [
+      "Aumüller, Martin",
+      "Bernhardsson, Erik",
+      "Faithfull, Alexander"
+    ],
+    "year": 2020,
+    "venue": "Information Systems, 87",
+    "arxiv_id": "1807.05614",
+    "doi": "10.1016/j.is.2019.02.006",
+    "url": "https://doi.org/10.1016/j.is.2019.02.006",
+    "pdf_url": "https://arxiv.org/pdf/1807.05614",
+    "verified_how": "crossref",
+    "abstract": "Presents ANN-Benchmarks, a framework with a uniform algorithm interface, automatic parameter sweeps and standard datasets for comparing in-memory k-NN algorithms on recall versus throughput, with plotting front-ends and a public results site; it observes that very different approaches reach comparable quality-performance trade-offs.",
+    "description_uk": "Стандартний бенчмарк ANN (recall vs QPS, автоматичні розгортки параметрів, ann-benchmarks.com). Для огляду — методологічний орієнтир для розділу про метрики: якщо гібридний XMC делегує вивід ANN-індексу, його точність слід звітувати разом із recall@k індексу та пропускною здатністю, а не лише P@k; також джерело для тези, що графові та квантизаційні індекси дають близькі компроміси.",
+    "relevance": "supporting",
+    "axes": [
+      "metrics",
+      "scale"
+    ],
+    "sections": [
+      7.6,
+      12
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: Information Systems 87:101374 (2020). arXiv comment: 'Full version of the SISAP 2017 conference paper'. Journal title capitalisation per Crossref."
+  },
+  {
+    "key": "wang2021graphanns",
+    "type": "article",
+    "title": "A comprehensive survey and experimental comparison of graph-based approximate nearest neighbor search",
+    "authors": [
+      "Wang, Mengzhao",
+      "Xu, Xiaoliang",
+      "Yue, Qiang",
+      "Wang, Yuxiang"
+    ],
+    "year": 2021,
+    "venue": "Proceedings of the VLDB Endowment, 14(11)",
+    "arxiv_id": "2101.12631",
+    "doi": "10.14778/3476249.3476255",
+    "url": "https://doi.org/10.14778/3476249.3476255",
+    "pdf_url": "https://arxiv.org/pdf/2101.12631",
+    "verified_how": "crossref",
+    "abstract": "Surveys and experimentally compares 13 representative graph-based ANNS algorithms under a new taxonomy and a fine-grained pipeline decomposition, on eight real and twelve synthetic datasets in a uniform environment; it derives design principles, identifies each algorithm's effective components and proposes an optimised method that outperforms the state of the art.",
+    "description_uk": "Систематичний огляд графових ANN-індексів з єдиною декомпозицією конвеєра (побудова графу, стартові точки, маршрутизація) та експериментальним порівнянням 13 алгоритмів. Для нашого огляду це «сусідній survey», що покриває вісь масштабу з боку пошуку, але не має осей ієрархії/хвоста/модальності — його місце у матриці покриття (розд. 4) і як довідка про властивості перекривних графових індексів (розд. 7.6).",
+    "relevance": "supporting",
+    "axes": [
+      "method-review",
+      "scale"
+    ],
+    "sections": [
+      4,
+      7.6
+    ],
+    "taxonomy_hint": null,
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: PVLDB 14(11):1964-1978 (2021); arXiv v2 2021-05-10. Title capitalisation per Crossref."
+  },
+  {
+    "key": "gollapudi2023filtereddiskann",
+    "type": "inproceedings",
+    "title": "Filtered-DiskANN: Graph Algorithms for Approximate Nearest Neighbor Search with Filters",
+    "authors": [
+      "Gollapudi, Siddharth",
+      "Karia, Neel",
+      "Sivashankar, Varun",
+      "Krishnaswamy, Ravishankar",
+      "Begwani, Nikit",
+      "Raz, Swapnil",
+      "Lin, Yiyong",
+      "Zhang, Yin",
+      "Mahapatro, Neelam",
+      "Srinivasan, Premkumar",
+      "Singh, Amit",
+      "Simhadri, Harsha Vardhan"
+    ],
+    "year": 2023,
+    "venue": "WWW 2023",
+    "arxiv_id": null,
+    "doi": "10.1145/3543507.3583552",
+    "url": "https://doi.org/10.1145/3543507.3583552",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3543507.3583552",
+    "verified_how": "crossref",
+    "abstract": "Addresses filtered ANNS, where returned neighbours must satisfy label predicates such as date, language or price range, by building graph indices whose edges depend on both vector geometry and the points' label sets — one construction with streaming support and one batch construction — which are an order of magnitude more efficient for filtered queries than prior approaches on real data with natural labels.",
+    "description_uk": "Рідкісний випадок ANN-індексу, що враховує МЕТАДАНІ-мітки при побудові графу: ребра формуються з урахуванням спільних атрибутів точок, тож пошук «серед точок з міткою X» не потребує пост-фільтрації. Для огляду це найближчий існуючий аналог «таксономічно-обізнаного» пошукового індексу і природна точка відкритої проблеми (розд. 13): жоден із розглянутих індексів не використовує ІЄРАРХІЮ міток CPV/ДК 021 як обмеження маршрутизації, хоча Filtered-DiskANN показує, що плоскі атрибути вбудовуються у граф.",
+    "relevance": "supporting",
+    "axes": [
+      "hierarchy",
+      "scale",
+      "hybrid"
+    ],
+    "sections": [
+      7.6,
+      8,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "overlapping",
+      "G": "given (flat attribute labels, no hierarchy)",
+      "R": 2,
+      "W": "none",
+      "M": "modality-agnostic (vectors)"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: Proceedings of the ACM Web Conference 2023, pp. 3406-3416; abstract obtained from Semantic Scholar (DOI lookup). No arXiv version found. The 'labels' here are flat filter attributes attached to indexed points, not a class taxonomy; the pdf_url is the ACM open-access link (Semantic Scholar marks it GOLD OA) but dl.acm.org blocks automated fetches."
+  },
+  {
+    "key": "dahiya2023ngame",
+    "type": "inproceedings",
+    "title": "NGAME: Negative Mining-aware Mini-batching for Extreme Classification",
+    "authors": [
+      "Dahiya, Kunal",
+      "Gupta, Nilesh",
+      "Saini, Deepak",
+      "Soni, Akshay",
+      "Wang, Yajun",
+      "Dave, Kushal",
+      "Jiao, Jian",
+      "K, Gururaj",
+      "Dey, Prasenjit",
+      "Singh, Amit",
+      "Hada, Deepesh",
+      "Jain, Vidit",
+      "Paliwal, Bhawna",
+      "Mittal, Anshul",
+      "Mehta, Sonu",
+      "Ramjee, Ramachandran",
+      "Agarwal, Sumeet",
+      "Kar, Purushottam",
+      "Varma, Manik"
+    ],
+    "year": 2023,
+    "venue": "WSDM 2023",
+    "arxiv_id": "2207.04452",
+    "doi": "10.1145/3539597.3570392",
+    "url": "https://doi.org/10.1145/3539597.3570392",
+    "pdf_url": "https://arxiv.org/pdf/2207.04452",
+    "verified_how": "crossref",
+    "abstract": "Observes that the memory overhead of popular negative-mining schemes keeps mini-batches small and training slow in deep XC, and proposes NGAME, a light-weight mini-batch construction that yields provably accurate in-batch negatives; this permits larger batches with transformer encoders, faster convergence and up to 16% higher accuracy, plus click-through gains in live search-engine A/B tests.",
+    "description_uk": "NGAME вирішує вузьке місце двоенкодерних XMC — видобуток важких негативів: замість дорогого ANN-пошуку негативів на кожному кроці міні-батчі складаються так, що негативи «в батчі» доведено близькі до справжніх важких, що дозволяє великі батчі для трансформерних енкодерів. Для огляду це джерело про перенесення ANN-подібного групування точок із фази виводу у фазу навчання; розбиття та ієрархія міток тут не використовуються.",
+    "relevance": "supporting",
+    "axes": [
+      "hybrid",
+      "scale"
+    ],
+    "sections": [
+      7.6,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "none",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "Crossref: WSDM '23, pp. 258-266; arXiv 2207.04452 (2022-07-10). Author list (19) per Crossref/arXiv, including the mononym-style entry 'Gururaj K'. The claim that batches are formed by clustering points in embedding space, and that ANNS shortlists labels for the second-stage classifier, are body-level details from the reviewer's knowledge — not verified from the abstract in this session."
+  },
+  {
+    "key": "gupta2024dexml",
+    "type": "inproceedings",
+    "title": "Dual-Encoders for Extreme Multi-label Classification",
+    "authors": [
+      "Gupta, Nilesh",
+      "Khatri, Devvrit",
+      "Rawat, Ankit Singh",
+      "Bhojanapalli, Srinadh",
+      "Jain, Prateek",
+      "Dhillon, Inderjit S."
+    ],
+    "year": 2024,
+    "venue": "ICLR 2024",
+    "arxiv_id": "2310.10636",
+    "doi": null,
+    "url": "https://openreview.net/forum?id=dNe1T0Ahby",
+    "pdf_url": "https://arxiv.org/pdf/2310.10636",
+    "verified_how": "dblp",
+    "abstract": "Argues that existing multi-label contrastive losses are unsuitable for dual encoders on XMC and proposes a decoupled softmax loss (a modification of InfoNCE) and a soft top-k operator-based loss; with these, standard dual encoders match or beat state-of-the-art XMC methods by up to 2% P@1 on the largest benchmarks while having 20x fewer trainable parameters.",
+    "description_uk": "DEXML показує, що двоенкодер без жодного розбиття міток і без per-label класифікатора може дорівнювати або перевершувати партиційні/OvA-методи, якщо виправити функцію втрат (decoupled softmax, soft top-k). Для огляду це «нульова гіпотеза» проти гібридів: вивід зводиться до MIPS/ANN над вбудуваннями міток, тож структура індексу — лише питання швидкості, а ієрархія міток не використовується; водночас це базова лінія, з якою RAEXMC далі гібридизує пам'ять.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.6,
+      9
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 0,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": null,
+    "max_L_source": null,
+    "notes": "DBLP conf/iclr/GuptaDRB0D24 (venue ICLR 2024; OpenReview id dNe1T0Ahby); arXiv journal_ref 'ICLR 2024 camera-ready publication'. Title variants: arXiv 'Dual-Encoders for Extreme Multi-Label Classification' (DBLP's CoRR record lists v1 as 'Efficacy of Dual-Encoders for Extreme Multi-Label Classification'); ICLR/DBLP capitalisation used. Second author appears as 'Devvrit' (mononym) on DBLP/ICLR and 'Devvrit Khatri' on arXiv. W='label-features' because dual encoders embed label text (inherent to the model class, per abstract)."
+  },
+  {
+    "key": "wang2025raexmc",
+    "type": "misc",
+    "title": "Retrieval-augmented Encoders for Extreme Multi-label Text Classification",
+    "authors": [
+      "Wang, Yau-Shian",
+      "Chang, Wei-Cheng",
+      "Jiang, Jyun-Yu",
+      "Zhang, Jiong",
+      "Yu, Hsiang-Fu",
+      "Vishwanathan, S. V. N."
+    ],
+    "year": 2025,
+    "venue": "arXiv",
+    "arxiv_id": "2502.10615",
+    "doi": null,
+    "url": "https://arxiv.org/abs/2502.10615",
+    "pdf_url": "https://arxiv.org/pdf/2502.10615",
+    "verified_how": "arxiv-api",
+    "abstract": "RAEXMC equips a dual encoder with a retrieval-augmented knowledge memory of training instances and labels: training optimises a contrastive loss over the memory, and inference retrieves the top-K memory keys for a test input and aggregates their values into label scores, adding memorisation of head labels without extra trainable parameters; it improves on DEXML on four LF-XMC benchmarks and trains over 10x faster on LF-AmazonTitles-1.3M.",
+    "description_uk": "RAEXMC — гібрид «двоенкодер + пам'ять»: замість OvA-голови для запам'ятовування головних міток модель тримає індекс ключів (навчальні приклади та мітки) і при виводі агрегує значення top-K найближчих ключів. Для огляду це найновіший приклад того, що ANN/MIPS-індекс стає не лише прискорювачем, а й носієм знань (пам'яттю), поєднуючи узагальнення двоенкодера із запам'ятовуванням; розбиття міток і таксономія не використовуються, хвіст — через label-features двоенкодера.",
+    "relevance": "core",
+    "axes": [
+      "hybrid",
+      "scale",
+      "longtail"
+    ],
+    "sections": [
+      7.6,
+      9,
+      13
+    ],
+    "taxonomy_hint": {
+      "P": "none",
+      "G": "none",
+      "R": 1,
+      "W": "label-features",
+      "M": "text"
+    },
+    "max_L": 1300000,
+    "max_L_source": "abstract",
+    "notes": "Located via arXiv full-text search for 'RAEXMC' (the brief gave no ID). arXiv 2502.10615 (2025-02-15); DBLP lists only the CoRR record (journals/corr/abs-2502-10615) — no peer-reviewed venue found as of 2026-09-07. max_L from the dataset name 'LF-AmazonTitles-1.3M' in the abstract (rounded). Whether the memory index is exact or approximate (ANN) is a body-level detail not verified here."
+  }
+]

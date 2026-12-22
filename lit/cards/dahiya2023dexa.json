@@ -1,0 +1,88 @@
+{
+ "key": "dahiya2023dexa",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "'K ≪ L disjoint label clusters … C_i ∩ C_j = ∅ and ∪_k C_k = [L]' (Module I, p. 4). The partition does not narrow candidates (shortlist is MIPS over all classifiers w_l, p. 5) — it only ties parameters; a 'partition as parameter carrier' role.",
+  "G": "Hierarchical balanced k-means over pre-trained label embeddings E_θ0(z_l) (p. 4); Table 7 (p. 8) compares label-embedding vs document-centroid clustering; no external taxonomy mentioned anywhere.",
+  "R": "Structure is hard-wired into the parametrisation of the training objective: w_l = 𝔑(E_θ(z_l) + a_{C(l)}) — all labels in a cluster share one correction vector (p. 4); no separate structure-weighted loss term (loss is in-batch triplet with NGAME hard negatives), so not R=3; a hard analogue of recursive regularisation / GLaS. Auxiliary vectors are dropped after training (p. 4). Index hints: xmc-dense-llm R=0 (rejected — clusters enter training), xmc-tree-hybrid R=3 (alternative reading, flagged).",
+  "W": "Classifier is built from the label-text embedding E_θ(z_l) plus a cluster-shared correction that closes the semantic gap; head labels (≥50 training points) get their own clusters/corrections (Head Label Partitioning, p. 5); no reweighting/propensity in the loss.",
+  "M": "Text: product titles, Wikipedia articles, ORCAS queries→URLs, sponsored-search queries→keywords (Table 1, p. 6; §6, p. 7)."
+ },
+ "conflict_resolution": "Index taxonomy_conflict: xmc-dense-llm ⟨none,none,0,none⟩ vs xmc-tree-hybrid ⟨disjoint,learned,3,label-features⟩. Text confirms disjoint learned clusters entering the training objective via shared auxiliary vectors → P=disjoint, G=learned, W=label-features. R coded 2 (hard parameter-tying constraint, no explicit loss term); R=3 remains a defensible alternative (hard recursive-regularisation reading); R=0 rejected. max_L 40M confirmed only from abstract + Fig. 2 caption (p. 5), exact L not printed; largest tabulated L = 1,305,265 (Table 1, p. 6).",
+ "hybrid": true,
+ "hybrid_components": [
+  "neural-encoder",
+  "ann",
+  "label-clusters"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 40000000,
+ "max_L_source": "Abstract, p. 1 and Fig. 2 caption, p. 5 (SponsoredSearch-40M, proprietary; exact L not printed); largest tabulated = LF-AmazonTitles-1.3M, 1,305,265 (Table 1, p. 6)",
+ "datasets": [
+  {"name": "LF-AmazonTitles-131K", "L": 131073, "N": 294805, "source": "Table 1, p. 6", "tail_share": "avg 5.15 points per label"},
+  {"name": "LF-AmazonTitles-1.3M", "L": 1305265, "N": 2248619, "source": "Table 1, p. 6", "tail_share": "avg 38.24 points per label"},
+  {"name": "ORCAS-800K (query→URL)", "L": 799953, "N": 7371396, "source": "Table 1, p. 6", "tail_share": "avg 16.12 points per label"},
+  {"name": "LF-Amazon-131K (long text)", "L": 131073, "N": 294805, "source": "Table 1, p. 6"},
+  {"name": "LF-WikiSeeAlso-320K (long text)", "L": 312330, "N": 693082, "source": "Table 1, p. 6", "tail_share": "avg 4.68 points per label"},
+  {"name": "LF-Wikipedia-500K (long text)", "L": 501070, "N": 1813391, "source": "Table 1, p. 6"},
+  {"name": "SponsoredSearch-40M (proprietary)", "L": 40000000, "N": null, "source": "Abstract, p. 1; Fig. 2, p. 5 (approximate; exact L not printed)"}
+ ],
+ "metrics": [
+  {"metric": "P@1 embeddings (DEXA; NGAME 45.82; SiameseXML 43.80; ECLARE 38.80; DECAF 41.07; ANCE 46.44)", "value": 51.92, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 2, p. 6"},
+  {"metric": "PSP@1 embeddings (DEXA; NGAME 33.03 — NGAME higher; SiameseXML 21.64; DECAF 17.43)", "value": 32.96, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 2, p. 6"},
+  {"metric": "P@1 embeddings (DEXA; NGAME 42.61; ECLARE 33.42; DECAF 33.51; RocketQA 42.75)", "value": 44.76, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 6"},
+  {"metric": "PSP@1 embeddings (DEXA; NGAME 38.27; RocketQA 39.97 — higher)", "value": 39.29, "dataset": "LF-AmazonTitles-131K", "source": "Table 2, p. 6"},
+  {"metric": "P@1 embeddings (DEXA; NGAME 77.92; DECAF 71.64; ECLARE 63.41)", "value": 79.99, "dataset": "LF-Wikipedia-500K", "source": "Table 3, p. 7"},
+  {"metric": "PSP@1 embeddings (DEXA; NGAME 50.99 — NGAME higher)", "value": 50.15, "dataset": "LF-Wikipedia-500K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 embeddings (DEXA; NGAME 43.58)", "value": 46.57, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 3, p. 7"},
+  {"metric": "PSP@1 embeddings (DEXA; NGAME 30.59)", "value": 32.38, "dataset": "LF-WikiSeeAlso-320K", "source": "Table 3, p. 7"},
+  {"metric": "P@1 DistilBERT + AP (without AP 72.47)", "value": 74.98, "dataset": "ORCAS-800K", "source": "Table 4, p. 7"},
+  {"metric": "PSP@1 DistilBERT + AP (without AP 58.70)", "value": 60.27, "dataset": "ORCAS-800K", "source": "Table 4, p. 7"},
+  {"metric": "P@1 with 4,096 clusters, no HLP (65,536: 50.28; 131,072: 51.47)", "value": 48.33, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 6, p. 7"},
+  {"metric": "P@1 with 131,072 clusters + HLP (65,536 + HLP: 51.92)", "value": 52.51, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 6, p. 7"},
+  {"metric": "PSP@1 balanced k-means on document centroids X̄ (on label embeddings Z̄: 39.26; +LP 39.29)", "value": 33.87, "dataset": "LF-AmazonTitles-131K", "source": "Table 7, p. 8"},
+  {"metric": "Training time h DEXA (NGAME 75.53); model size 4.71 GB both", "value": 76.62, "dataset": "LF-AmazonTitles-1.3M", "source": "Table 8, p. 8"},
+  {"metric": "Training time h DEXA (NGAME 41.93); model size 1.82 GB both", "value": 42.75, "dataset": "LF-Wikipedia-500K", "source": "Table 8, p. 8"},
+  {"metric": "Recall@200 gain over NGAME (%), K ≈ L/40 auxiliary vectors", "value": "7–15", "dataset": "SponsoredSearch-40M", "source": "Fig. 2 caption, p. 5"},
+  {"metric": "Embedding accuracy gain over NGAME (%)", "value": "2.5–5.5", "dataset": "LF-AmazonTitles-1.3M", "source": "Fig. 3 caption, p. 8"}
+ ],
+ "complexity": {
+  "train": "in-batch triplet loss with NGAME hard negatives; K auxiliary vectors add negligible time: 42.75 vs 41.93 h (Wiki-500K), 76.62 vs 75.53 h (1.3M) (Table 8, p. 8); single GPU up to 40M labels (§1, p. 2)",
+  "inference": "O(B + D log L), B = encoder size; MIPS over {w_l} with shortlist ≈100 = O(log L) (§4, p. 5)",
+  "memory": "no overhead — auxiliary vectors not stored after training (p. 4); 1.82 GB (Wiki-500K), 4.71 GB (1.3M), equal to NGAME (Table 8, p. 8)",
+  "source": "§4, pp. 4–5; Table 8, p. 8"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none; clusters are used only for parameter tying during encoder training, not for candidate retrieval",
+  "similarity_source": "pre-trained label-text embeddings E_θ0(z_l) (p. 4); Table 7 (p. 8): label embeddings Z̄ beat document centroids X̄ by 5.4 PSP@1 points; dynamic re-clustering gives only marginal gains (p. 4)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "hierarchical balanced k-means; K = 65,536–131,072 on 1.3M (Table 6, p. 7); head labels with ≥50 training points get singleton clusters (Head Label Partitioning, p. 5)",
+  "overlap_degree_m": "1",
+  "build_cost": "one balanced k-means over L pre-trained embeddings; not given as a formula",
+  "tail_effect": "PSP@1 nearly flat across K (33.20–32.74 on 1.3M, Table 6); gains concentrate in P@k; NGAME retains slightly higher PSP@1 on 1.3M and Wikipedia-500K (Tables 2–3); authors claim head/tail trade-off avoided (§7, p. 9) citing supplementary Table 15"
+ },
+ "quotes": [
+  {"text": "“related” labels may have similar correction terms", "loc": "§4, p. 4"},
+  {"text": "may learn a distorted encoder as the model parameters θ twist themselves", "loc": "§4, p. 4"},
+  {"text": "do not add to DEXA's overall model size", "loc": "§4, p. 4"},
+  {"text": "generalization bounds that entirely independent of the number of labels L", "loc": "§5, p. 5"},
+  {"text": "faithful encoder recovery so long that those (large) semantic gaps are similar", "loc": "§5, p. 6"},
+  {"text": "DEXA also seems to avoid a commonly-observed trade-off", "loc": "§7, p. 9"}
+ ],
+ "sections": ["7.3", "7.5", "7.6", "7.8", "8.5", "9", "11", "12"],
+ "tables": ["T6", "T7", "T9", "T10", "T12"],
+ "year": 2023,
+ "code_available": true,
+ "notes": "Learned disjoint label clusters serve as carriers of shared auxiliary parameters during encoder training (semantic-gap correction), not as an index — clusters discarded after training; shortlist by MIPS over classifiers. No given taxonomy, no tree distance, no hierarchical loss term. Table 7: clustering on label-text embeddings beats document centroids (PSP@1 39.26 vs 33.87) — contrasts with DECAF's choice of centroids. Tail caveat: NGAME has slightly higher PSP@1 on LF-AmazonTitles-1.3M (33.03 vs 32.96) and LF-Wikipedia-500K (50.99 vs 50.15); DEXA gains are mostly P@k. 40M-label dataset is proprietary with no tabulated L/N. Supplementary Tables 10–15 not available in the text. 'DEXA' appears only inside the paper, not in the title. L_unit: leaves (flat label set)."
+}

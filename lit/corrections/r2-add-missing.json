@@ -1,0 +1,50 @@
+[
+  {
+    "ref": "key:yu2022pecos",
+    "field": "notes_add",
+    "value": "XR-Linear ⇒ cite PECOS + Chang KDD 2021 (10.1145/3447548.3467092)",
+    "evidence": "Crossref https://api.crossref.org/works/10.1145/3447548.3467092 — Chang, Jiang, Yu, Teo, Zhang, Zhong, Kolluri, Hu, Shandilya, Ievgrafov, Singh, Dhillon, 'Extreme Multi-label Learning for Semantic Matching in Product Search', KDD '21, pp. 2643-2651 (index key chang2021productsearch)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:chalkidis2019eurlex57k",
+    "field": "sections_add",
+    "value": [
+      "11.2"
+    ],
+    "evidence": "Brief r2-add-missing assigns EURLEX57K to 11.2 (hierarchical/multimodal datasets); index record already verified (DOI 10.18653/v1/P19-1636, EuroVoc hierarchical label space); current sections ['9','11','12'] lack 11.2",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:chalkidis2021multieurlex",
+    "field": "sections_add",
+    "value": [
+      "11.2"
+    ],
+    "evidence": "Brief r2-add-missing assigns MultiEURLEX to 11.2; index record already verified (DOI 10.18653/v1/2021.emnlp-main.559, EuroVoc levels); current sections ['10','11','12'] lack 11.2",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wang2022incorporating",
+    "field": "sections_add",
+    "value": [
+      "8.2"
+    ],
+    "evidence": "HGCLR (DOI 10.18653/v1/2022.acl-long.491) is already indexed as wang2022incorporating with sections ['8','8.4','11']; the brief lists HGCLR as 8.2 supporting — Crossref re-confirmed on 2026-09-07: ACL 2022 Dublin, pp. 7109-7119, 5 authors; not duplicated as a new record",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wang2022incorporating",
+    "field": "notes_add",
+    "value": "[r2-add-missing] Crossref re-verified 2026-09-07 (ACL 2022 Long, pp. 7109-7119; arXiv 2203.03825 v2 comment 'ACL 2022 main conference'). Taxonomy hint: P=none, G=given-taxonomy, R=3 (hierarchy-guided contrastive loss on the text encoder), W=none, M=text.",
+    "evidence": "https://api.crossref.org/works/10.18653/v1/2022.acl-long.491 and arXiv API id 2203.03825",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kiritchenko2006learning",
+    "field": "notes_add",
+    "value": "[r2-add-missing] The 2005 BioLINK SIG version is now a separate verified record kiritchenko2005functional (NRC Publications Archive, NRCC 48063, ISMB 2005 BioLINK SIG, Detroit, 24 June 2005) — cite it for the origin of the hierarchical measure, and this LNCS 4013 record for the formal hP/hR/hF definition.",
+    "evidence": "https://nrc-publications.canada.ca/eng/view/object/?id=4681be12-118e-43be-8014-31379eb5aa98 (record page: 'In: Proceedings of the BioLINK SIG: Linking Literature, Information and Knowledge for Biology', conference with ISMB 2005, June 24, 2005, Detroit, Michigan)",
+    "confidence": "high"
+  }
+]

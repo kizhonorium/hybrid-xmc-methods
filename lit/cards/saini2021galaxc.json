@@ -1,0 +1,252 @@
+{
+ "key": "saini2021galaxc",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "learned",
+ "R": 1,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No partition of the label space: shortlisting is 'a second ANNS graph … created over the averaged embeddings' z̄_l with top-500 neighbours (§4, p. 5); hard negatives come from the same ANNS index (Module II, p. 6). No clusters or meta-labels anywhere. Index hint P=disjoint (assumed DECAF-style shortlister) is refuted by the text.",
+  "G": "Structure is the joint document–label bipartite graph G = (D ∪ L, E) built from ground-truth edges y_il = +1 (§3, p. 4) plus ANNS edges to 4 nearest neighbours for cold-start documents (p. 5) — a data-derived co-occurrence structure, not a given taxonomy; 'label hierarchies' are mentioned only as one metadata type (§1, p. 2) and never used.",
+  "R": "In training the graph-derived label embeddings feed an ANNS index that only supplies hard negatives for a structure-blind BCE loss (Module II–IV, p. 6) → R=1. No factorisation and no structural loss term. The graph's main role is architectural (multi-hop message passing into document/label representations), which the rubric does not enumerate; on some datasets Modules II–IV are skipped entirely (p. 6), leaving R=0 for training.",
+  "W": "Label text provides initial label embeddings ẑ_l0 = E z_l (p. 6); label-wise attention over hop resolutions lets tail labels attend to broader neighbourhoods (§4, p. 5; Fig. 6, p. 10); 'GalaXC's primary gains are due to more accurate tail label predictions' (Fig. 5 caption, p. 9). No reweighting/propensity in the loss.",
+  "M": "Short-text titles (Amazon, Wikipedia) and Bing query→keyword (Table 2, p. 7)."
+ },
+ "conflict_resolution": "Index hint P=disjoint (explicitly flagged as an assumption) → re-coded P=none: the shortlister is HNSW over averaged label embeddings, not a label clustering (§4, p. 5). G=learned kept with the caveat that the graph is the ground-truth incidence structure + ANNS edges rather than a clustering. R=1 matches the hint (ANNS hard negatives), with the caveat that on some datasets Modules II–IV are never used. max_L 50,000,000 confirmed in Table 2, p. 7 (N = 97,205,641).",
+ "hybrid": true,
+ "hybrid_components": [
+  "neural-encoder",
+  "ann",
+  "label-graph"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 50000000,
+ "max_L_source": "Table 2, p. 7 (Q2K-50M, proprietary Bing; largest public = LF-AmazonTitles-1.3M, 1,305,265)",
+ "datasets": [
+  {
+   "name": "LF-AmazonTitles-131K",
+   "L": 131073,
+   "N": 294805,
+   "source": "Table 2, p. 7",
+   "tail_share": "avg 5.15 points per label; share <5 not printed"
+  },
+  {
+   "name": "LF-WikiSeeAlsoTitles-320K",
+   "L": 312330,
+   "N": 693082,
+   "source": "Table 2, p. 7",
+   "tail_share": "avg 4.68 points per label"
+  },
+  {
+   "name": "LF-AmazonTitles-1.3M",
+   "L": 1305265,
+   "N": 2248619,
+   "source": "Table 2, p. 7"
+  },
+  {
+   "name": "Q2K-450K (proprietary, Bing)",
+   "L": 443146,
+   "N": 541197,
+   "source": "Table 2, p. 7"
+  },
+  {
+   "name": "Q2K-50M (proprietary, Bing)",
+   "L": 50000000,
+   "N": 97205641,
+   "source": "Table 2, p. 7"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (GalaXC; DECAF 38.40)",
+   "value": 39.17,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "PSP@1 (GalaXC; DECAF 30.85)",
+   "value": 32.5,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "PSP@5 (GalaXC; DECAF 41.42)",
+   "value": 43.95,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Training time h (GalaXC; DECAF 2.16)",
+   "value": 0.42,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Prediction time ms (GalaXC; DECAF 0.10)",
+   "value": 1.54,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "P@1 (GalaXC; DECAF 25.14)",
+   "value": 27.87,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "PSP@1 (GalaXC; DECAF 16.73)",
+   "value": 19.77,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Training time h (GalaXC; DECAF 11.16)",
+   "value": 1.08,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "P@1 (GalaXC; DECAF 50.67 — DECAF higher)",
+   "value": 49.81,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "PSP@1 (GalaXC; DECAF 22.07)",
+   "value": 25.22,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "PSP@5 (GalaXC; DECAF 29.30)",
+   "value": 31.44,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Training time h (GalaXC; DECAF 74.47; AttentionXML 380.02)",
+   "value": 9.55,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Prediction time ms (GalaXC; DECAF 0.16)",
+   "value": 2.69,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Model size GB (GalaXC; DECAF 9.62)",
+   "value": 5.8,
+   "dataset": "LF-AmazonTitles-1.3M",
+   "source": "Table 5, p. 9"
+  },
+  {
+   "metric": "Warm-start P@1 (GalaXC; DECAF 36.58; SwiftXML 30.05)",
+   "value": 44.23,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 6, p. 10"
+  },
+  {
+   "metric": "Warm-start PSP@1 (GalaXC; DECAF 30.66)",
+   "value": 38.8,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 6, p. 10"
+  },
+  {
+   "metric": "PSP@1 GraphSAGE encoder (GalaXC 32.50; GIN 30.34; GalaXC-NoAtt 32.26)",
+   "value": 28.66,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 7, p. 10"
+  },
+  {
+   "metric": "Recall@100 by ANNS over label embeddings (fastText 38.15; Astec 49.04; DECAF 51.41)",
+   "value": 64.03,
+   "dataset": "LF-AmazonTitles-131K",
+   "source": "Table 4, p. 8"
+  },
+  {
+   "metric": "GraphSAGE P@1 with K=3 hops (K=1: 17.63)",
+   "value": 11.85,
+   "dataset": "LF-WikiSeeAlsoTitles-320K",
+   "source": "Table 1, p. 4"
+  },
+  {
+   "metric": "Live A/B Click Yield gain (%)",
+   "value": 1.52,
+   "dataset": "Bing sponsored search",
+   "source": "§5.1, p. 11"
+  },
+  {
+   "metric": "Live A/B Query Coverage gain (%)",
+   "value": 1.11,
+   "dataset": "Bing sponsored search",
+   "source": "§5.1, p. 11"
+  }
+ ],
+ "complexity": {
+  "train": "single DeepXML run; label-wise attention adds O(L K) parameters, K=3, ≈+10% training time (§4, p. 5); Q2K-50M (50M labels, 97M docs) trained on 4×32GB V100 within 4 days (§5.1, p. 11); 2–50x faster to train than deep XC (Abstract)",
+  "inference": "O(D log L): ANNS over averaged label embeddings → top-500 shortlist → label-wise attention + OvA on the shortlist (§4, p. 5); 1.54–2.69 ms/doc (Table 5, p. 9)",
+  "memory": "0.67 / 1.56 / 5.80 GB on 131K / 320K / 1.3M incl. node embeddings (Table 5, p. 9)",
+  "source": "§4, p. 5; §5.1, p. 11; Table 5, p. 9"
+ },
+ "quotes": [
+  {
+   "text": "even though in several applications, labels and documents cohabit the same space",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "label metadata in various forms such as label text, label correlations or label hierarchies",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "GNNs are unable to make optimal use of higher-order neighborhoods",
+   "loc": "§3, p. 4"
+  },
+  {
+   "text": "tail labels do not have sufficient context because of their low connectivity in the graph",
+   "loc": "§4, p. 5"
+  },
+  {
+   "text": "a second ANNS graph is created over the averaged embeddings",
+   "loc": "§4, p. 5"
+  },
+  {
+   "text": "GalaXC's primary gains are due to more accurate tail label predictions",
+   "loc": "Fig. 5 caption, p. 9"
+  }
+ ],
+ "sections": [
+  "7.5",
+  "7.6",
+  "7.8",
+  "8.6",
+  "9",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12"
+ ],
+ "year": 2021,
+ "code_available": true,
+ "notes": "Graph = joint document–label bipartite incidence graph from ground truth (+ ANNS edges for cold-start docs); label co-occurrence is traversed by 2-hop message passing rather than materialised as an L×L graph (contrast ECLARE). No label clustering / partition — shortlist by HNSW over GNN label embeddings (P=none, not a T9 partition scheme). Token embeddings frozen from Astec/CDSSM (p. 6). Prediction slower than DECAF (2.69 vs 0.16 ms on 1.3M) while training is 7–50x faster; DECAF keeps higher P@k on 1.3M. Warm-start regime (Table 6) is a distinct evaluation setting. Largest L in this batch: Q2K-50M = 50,000,000 labels, 97,205,641 training docs (Table 2, p. 7). L_unit: leaves (flat label set).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "documents and labels reside in disjoint sets, even though in several applications, labels and documents cohabit the same space",
+   "new": "even though in several applications, labels and documents cohabit the same space"
+  }
+ ]
+}

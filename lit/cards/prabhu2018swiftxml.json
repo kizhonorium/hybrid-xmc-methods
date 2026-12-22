@@ -1,0 +1,69 @@
+{
+ "key": "prabhu2018swiftxml",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "label-features",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Instance-partition, not label partition: trees are 'grown by recursively partitioning the users into 2 child nodes' (§4, p. 3), each leaf storing a flat distribution over all L items; rubric codes instance clustering (FastXML/PfastreXML lineage) as P=none.",
+  "G": "No structure over labels is given or learned; the tree is over users/data points; the label side is a flat item set (§4, p. 3).",
+  "R": "No label structure enters training; the instance tree with O(log N) depth (§4, p. 4) is a speed index over instances, and label features only feed the second node hyperplane w_z — neither a factorisation nor a structure-weighted loss term over labels.",
+  "W": "Title and Abstract: 'leveraging label features'; each node learns a hyperplane in the item-set (label-feature) space from 500-d word2vec label vectors (§1, p. 1; §6, p. 6). Secondary: propensity — PSnDCG with p_l in the node objective (obj. (1), §4, p. 4) and PfastreXML-style tail-label classifiers re-ranking with alpha (§4, p. 4).",
+  "M": "Text: Wikipedia tags, Amazon items, EURLex, CitationNetwork, Bing ad landing pages; TF-IDF bag-of-words + word2vec label features (§6, p. 6)."
+ },
+ "conflict_resolution": "Both index hints (xmc-classic, xmc-tree-hybrid) give P=disjoint, G=learned, R=1. Text is explicit that the trees partition USERS (data points), not labels (§4, p. 3), with leaves holding distributions over all items — rubric instance-partition case → recoded to P=none, G=none, R=0 with 'instance-partition' flag. W=label-features confirmed (stated). Index axis 'hybrid' not adopted: tree + linear classifiers only, word2vec label vectors are input features, not an embedding/ANN component → hybrid=false. max_L: index null → text 501,070 (Table 1, p. 5).",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "instance_partition": true,
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 501070,
+ "max_L_source": "Table 1, p. 5 (Wikipedia-500K: 501,070 labels; §6, p. 5: 'up to ... 0.5 million labels'); L_unit: flat labels",
+ "datasets": [
+  {"name": "EURLex-4K", "L": 3993, "N": 15539, "source": "Table 1, p. 5"},
+  {"name": "Wiki10-31K", "L": 30935, "N": 14149, "source": "Table 1, p. 5"},
+  {"name": "AmazonCat-13K", "L": 13330, "N": 1186239, "source": "Table 1, p. 5"},
+  {"name": "CitationNetwork-36K", "L": 36211, "N": 62503, "source": "Table 1, p. 5"},
+  {"name": "Amazon-79K (item-to-item)", "L": 78957, "N": 490449, "source": "Table 1, p. 5"},
+  {"name": "Wikipedia-500K", "L": 501070, "N": 1813391, "source": "Table 1, p. 5"},
+  {"name": "Bing sponsored search (private)", "L": null, "N": null, "source": "§5, p. 4; Table 4, p. 6"}
+ ],
+ "metrics": [
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (DiSMEC 51.63; PfastreXML 52.46)", "value": 55.70, "dataset": "EURLex-4K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (PfastreXML 14.77; DiSMEC 13.87)", "value": 16.23, "dataset": "Wiki10-31K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (PfastreXML 76.30)", "value": 87.83, "dataset": "AmazonCat-13K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (DiSMEC 18.49)", "value": 19.34, "dataset": "CitationNetwork-36K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (DiSMEC 41.86; PfastreXML 35.40)", "value": 49.44, "dataset": "Amazon-79K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 60% revealed labels, SwiftXML (DiSMEC 42.54)", "value": 51.33, "dataset": "Amazon-79K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed labels, SwiftXML (PfastreXML 35.22)", "value": 38.07, "dataset": "Wikipedia-500K", "source": "Table 2, p. 5"},
+  {"metric": "PSP@5 at 80% revealed, PfastreXML-late fusion baseline (SwiftXML 49.44; -early 35.43)", "value": 45.98, "dataset": "Amazon-79K", "source": "Table 3, p. 6"},
+  {"metric": "Relative CTR (%) live Bing (Bing=100; PfastreXML 102)", "value": 110, "dataset": "Bing sponsored search (live)", "source": "Table 4, p. 6"},
+  {"metric": "Relative bounce rate (%) live Bing (Bing=100; PfastreXML 76)", "value": 69, "dataset": "Bing sponsored search (live)", "source": "Table 4, p. 6"}
+ ],
+ "complexity": {
+  "train": "O(N (T log N + L̂)(D̂ + D̂′)) — N users, T trees, L̂ avg revealed items, D̂/D̂′ avg non-zero user / item-set features; dominated by tree training (§4, p. 4)",
+  "inference": "O((T log N + c)(D̂ + D̂′)), c = number of top candidates re-ranked by tail classifiers; trees well-balanced with O(log N) depth (§4, p. 4)",
+  "memory": null,
+  "source": "§4, p. 4"
+ },
+ "quotes": [
+  {"text": "two hyperplanes learnt jointly in the label and data point feature spaces", "loc": "Abstract, p. 1"},
+  {"text": "SwiftXML trees are grown by recursively partitioning the users into 2 child nodes", "loc": "§4, p. 3"},
+  {"text": "prone to predicting tail labels with low probabilities", "loc": "§4, p. 3"},
+  {"text": "PSnDCG is unbiased to missing items and boosts accuracy over rare and informative tail labels", "loc": "§4, p. 4"},
+  {"text": "The SwiftXML trees are well-balanced with O(log(N)) depth", "loc": "§4, p. 4"}
+ ],
+ "sections": ["5", "7.3", "7.5", "7.8", "9", "11", "12"],
+ "tables": ["T6", "T7", "T10", "T12"],
+ "year": 2018,
+ "code_available": false,
+ "notes": "Warm-start XMC: predictions for TRAINING points with 20/40/60/80% of labels revealed — numbers not comparable to cold-start tables on the same collections. Extension of PfastreXML [15]: instance-partitioned trees (P=none, instance-partition) with a second node hyperplane over aggregated word2vec label features of revealed items; PSnDCG node objective with propensities; tail-label classifier re-ranking s_j = α log E_j + (1−α) log B_j. Not a label-partition scheme → excluded from T9. First tree-based XMC using label features (precursor of DECAF/ECLARE/SiameseXML). Index hints ⟨disjoint, learned, 1⟩ overridden by text. Supplementary (PSP@1/3, biased P@k, derivations, pseudocode) unavailable. Code not mentioned."
+}

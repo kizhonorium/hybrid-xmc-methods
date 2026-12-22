@@ -1,0 +1,232 @@
+{
+ "key": "yen2016pdsparse",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "none",
+ "R": 0,
+ "W": "none",
+ "M": "text",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "No partition of the label space: one sparse linear classifier per label (W ∈ R^{D×K}); sub-linearity in K comes from primal/dual sparsity and active sets, not from any index (§3.1, p. 5).",
+  "G": "'instead of making structural assumption on the relation between label' (§1, p. 2); LSHTC/Dmoz taken as flat K classes (Tables 1–2, pp. 7–8); no taxonomy used.",
+  "R": "No structure enters training; the FC-BCFW solver exploits dual-sparse separation ranking loss + l1 penalty (Corollary 1, p. 3).",
+  "W": "No frequency reweighting or propensity; l1 selects features, not labels.",
+  "M": "Text BoW/TF-IDF collections (LSHTC1, Dmoz, LSHTC-wiki, EUR-Lex, RCV1-regions, bibtex, sector); imgNet (ImageNet BoW features) and aloi.bin (random-binning features) are image sets with precomputed features; method is modality-agnostic (§5, p. 8)."
+ },
+ "conflict_resolution": "Index hint (xmc-classic) ⟨none, none, 0, none, text⟩ matches the text — no conflict. max_L: index null → text 320,338 (Table 2, p. 8, LSHTC-wiki from LSHTC2; not the repository WikiLSHTC-325K split). DBLP author order (Ravikumar before Zhong) differs from the PDF (Zhong before Ravikumar).",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 320338,
+ "max_L_source": "Table 2, p. 8 (LSHTC-wiki: K=320,338, N=2,355,436, D=2,085,167; L_unit: flat classes)",
+ "datasets": [
+  {
+   "name": "sector (multiclass)",
+   "L": 105,
+   "N": 8658,
+   "source": "Table 1, p. 7 (D=55,197)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "aloi.bin (multiclass, random-binning features)",
+   "L": 1000,
+   "N": 100000,
+   "source": "Table 1, p. 7 (D=636,911)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "imgNet (multiclass, ImageNet BoW features)",
+   "L": 1000,
+   "N": 1261404,
+   "source": "Table 1, p. 7 (D=1,000)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "Dmoz (multiclass, LSHTC2)",
+   "L": 11947,
+   "N": 345068,
+   "source": "Table 1, p. 7 (D=833,484)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "LSHTC1 (multiclass)",
+   "L": 12294,
+   "N": 83805,
+   "source": "Table 1, p. 7 (D=347,255)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "bibtex",
+   "L": 159,
+   "N": 5991,
+   "source": "Table 2, p. 8 (D=1,837)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "RCV1-regions",
+   "L": 225,
+   "N": 20835,
+   "source": "Table 2, p. 8 (D=47,237)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "EUR-Lex (K=3,956 version)",
+   "L": 3956,
+   "N": 15643,
+   "source": "Table 2, p. 8 (D=5,000)",
+   "depth": null,
+   "tail_share": null
+  },
+  {
+   "name": "LSHTC-wiki (LSHTC2, 320K)",
+   "L": 320338,
+   "N": 2355436,
+   "source": "Table 2, p. 8 (D=2,085,167); differs from repository WikiLSHTC-325K split",
+   "depth": null,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "test acc (%) PD-Sparse (FastXML 78.28, LEML 28.46, SLEEC 73.44)",
+   "value": 89.3,
+   "dataset": "LSHTC-wiki",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "training time (s) PD-Sparse (FastXML 104,442; LEML 217,190; SLEEC 2,224,000; 1vsA-Logi '>10y' extrapolated)",
+   "value": 124867,
+   "dataset": "LSHTC-wiki",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "model size (MB) PD-Sparse (FastXML 8.9G, LEML 10.4G, 1vsA-Logi ≈426G extrapolated)",
+   "value": 685,
+   "dataset": "LSHTC-wiki",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "prediction time (s) on test set, PD-Sparse (FastXML 164.8, LEML 2,896, SLEEC 8,906)",
+   "value": 15.56,
+   "dataset": "LSHTC-wiki",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "test acc (%) PD-Sparse (1vsA-Logi 77.3, 1vsA-L1-Logi 73.8, FastXML 67.3, SLEEC 74.2, LEML 67.82)",
+   "value": 76.3,
+   "dataset": "EUR-Lex",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "model size (MB) PD-Sparse (1vsA-Logi 257M)",
+   "value": 8.0,
+   "dataset": "EUR-Lex",
+   "source": "Table 2, p. 8"
+  },
+  {
+   "metric": "test acc (%) PD-Sparse (1vsA-SVM 23.22, FastXML 21.66, LEML 16.52, SLEEC 12.8)",
+   "value": 22.66,
+   "dataset": "LSHTC1",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "training time (s) PD-Sparse (1vsA-SVM 23,744; FastXML 2,131; LEML 78,950)",
+   "value": 952,
+   "dataset": "LSHTC1",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "test acc (%) PD-Sparse (FastXML 38.4, 1vsA-SVM 36.8, LEML 31.28, SLEEC 32.49)",
+   "value": 39.58,
+   "dataset": "Dmoz",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "training time (s) PD-Sparse (FastXML 6,900; 1vsA-SVM 136,545)",
+   "value": 2068.14,
+   "dataset": "Dmoz",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "test acc (%) PD-Sparse (1vsA-SVM 15.25 best)",
+   "value": 12.7,
+   "dataset": "imgNet",
+   "source": "Table 1, p. 7"
+  },
+  {
+   "metric": "avg active dual variables per sample k_A (k_W = 20.95)",
+   "value": 18.24,
+   "dataset": "LSHTC-wiki",
+   "source": "Table 3, p. 8"
+  },
+  {
+   "metric": "avg active dual variables per sample k_A (k_W = 45.24)",
+   "value": 20.73,
+   "dataset": "EUR-Lex",
+   "source": "Table 3, p. 8"
+  }
+ ],
+ "complexity": {
+  "train": "per FC-BCFW iterate O(nnz(x_i)·nnz(w_j̄) + nnz(x_i)·|A_i|); one pass over all variables (dense X) O(N·nnz(W) + D·nnz(A)) = O(N D k_W + N D k_A), k_W = nnz(W)/D, k_A = nnz(A)/N average active labels per feature / per sample (§3.1, p. 5; measured k_A, k_W in Table 3, p. 8: 0.1–45); vs standard OvA O(nnz(X)·K) (§1, p. 2); bi-stochastic greedy search reduces the K-way search step by sampling features/label partitions (§3.2, pp. 6–7)",
+  "inference": "no separate formula; sparse W with nnz(W*) ≤ nnz(A*) (Corollary 1, p. 3); measured 15.56 s on LSHTC-wiki test set vs FastXML 164.8 s (Table 2, p. 8)",
+  "memory": "training: primal storage O(nnz(X)·max_i|A_i|) ≈ t × nnz(X) for t BCFW passes (§3.1, p. 5); hashing under limited memory (§4.2, p. 6); model 685 MB on LSHTC-wiki vs ≈426 GB extrapolated for 1vsA-Logi (Table 2, p. 8)",
+  "source": "§1 p. 2; §2 p. 3; §3.1 p. 5; §3.2 pp. 6–7; Tables 1–3 pp. 7–8"
+ },
+ "quotes": [
+  {
+   "text": "structural assumption can be easily violated, which leads to degrade in the testing performance",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "extremely sparse solution both in primal and in dual without sacrificing the expressive power",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "instead of making structural assumption on the relation between label",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "not only non-zero dual variables but also primal variables are sparse at optimal",
+   "loc": "§2, p. 3"
+  },
+  {
+   "text": "training time, prediction time and model size growing sub-linearly with K",
+   "loc": "§5, p. 8"
+  },
+  {
+   "text": "one needs to ensemble several trees to achieve similar performance",
+   "loc": "§1, p. 2"
+  }
+ ],
+ "sections": [
+  "3.6",
+  "5",
+  "7.1",
+  "7.8",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2016,
+ "code_available": null,
+ "notes": "Structure-free sparse OvA: separation ranking loss + l1 gives primal AND dual sparsity (Corollary 1: nnz(W*) ≤ nnz(A*)); FC-BCFW with active sets makes cost depend on k_W, k_A rather than K. Tables 1–2 give simultaneous train time / model size / predict time / accuracy for FastXML, LEML, SLEEC, VW, OvA on shared collections — valuable for T13, BUT OvA times on the largest sets are extrapolations from ≥100 classes ('>10y', '≈426G'), SLEEC ran with default parameters, and the single metric 'test acc (%)' is undefined in the main text for multilabel sets (likely top-1). LSHTC-wiki here (K=320,338, N=2,355,436) is the LSHTC2 split, not WikiLSHTC-325K; EUR-Lex K=3,956 differs from the 3,993 version. Hardware not stated in main text. Code availability not stated in read sections → null."
+}

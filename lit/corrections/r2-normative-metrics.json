@@ -1,0 +1,335 @@
+[
+  {
+    "ref": "key:webster2002analyzing",
+    "field": "doi",
+    "value": "10.2307/4132319",
+    "evidence": "https://api.crossref.org/works/10.2307/4132319 (HTTP 200, 2026-09-07): type journal-article, title 'Analyzing the Past to Prepare for the Future: Writing a Literature Review', container-title 'MIS Quarterly', volume 26, issue 2, page 'xiii-xxiii', issued 2002-06-01, authors Webster, Jane; Watson, Richard T.; ISSN 0276-7783, 2162-9730",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:webster2002analyzing",
+    "field": "venue",
+    "value": "MIS Quarterly, 26(2), pp. xiii–xxiii",
+    "evidence": "Crossref record 10.2307/4132319 field page='xiii-xxiii', volume 26, issue 2; AISeL landing https://aisel.aisnet.org/misq/vol26/iss2/3 (HTTP 200) bepress_citation_volume=26, bepress_citation_issue=2, bepress_citation_date=2002",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:webster2002analyzing",
+    "field": "url",
+    "value": "https://doi.org/10.2307/4132319",
+    "evidence": "Crossref URL field for the DOI; AISeL abstract page https://aisel.aisnet.org/misq/vol26/iss2/3 returned HTTP 200 on 2026-09-07 with bepress_citation_title 'ANALYZING THE PAST TO PREPARE FOR THE FUTURE: WRITING A LITERATURE REVIEW'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:webster2002analyzing",
+    "field": "pdf_url",
+    "value": "https://aisel.aisnet.org/cgi/viewcontent.cgi?article=2625&context=misq",
+    "evidence": "AISeL landing page meta tag bepress_citation_pdf_url (page HTTP 200). A direct curl HEAD of the PDF returned 403 (bot block), so the link is taken from the publisher's own meta tag, not from a completed download",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:webster2002analyzing",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Верифіковано Crossref 2026-09-07: DOI 10.2307/4132319, MIS Quarterly 26(2), pp. xiii–xxiii, issued 2002-06-01 (publisher field 'MIS Quarterly'); AISeL: aisel.aisnet.org/misq/vol26/iss2/3 (стаття 3 випуску, online 2008-12-09). Сторінки xiii–xxiii тепер ПІДТВЕРДЖЕНО (раніше — з пам'яті).",
+    "evidence": "Crossref works API + AISeL page meta tags, both fetched 2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kitchenham2007guidelines",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] DOI відсутній: Crossref query.bibliographic (2026-09-07) повертає лише інші праці Kitchenham (10.1016/j.infsof.2008.09.009, 10.1007/11767718_3, 10.1201/b19467, 10.1049/ic.2011.0006, 10.1145/1134285.1134500) — жодна не є EBSE-2007-01. Канонічний URL: https://www.elsevier.com/__data/promis_misc/525444systematicreviewsguide.pdf → HTTP 301 → https://legacyfileshare.elsevier.com/promis_misc/525444systematicreviewsguide.pdf (HTTP 200, application/pdf, Last-Modified 2023-11-02). Оригінальний хост EBSE www.dur.ac.uk/ebse/resources/guidelines/Systematic-reviews-5-8.pdf — живий 404; Wayback-знімок 2012-08-24 (web.archive.org/web/20120824125118/…) віддає той самий документ (титул: Version 2.3, EBSE Technical Report EBSE-2007-01, Keele University and University of Durham, 9 July 2007, © Kitchenham, 2007). ОБСЯГ: pdfinfo = 65 сторінок для ОБОХ копій (Durham-2012 md5 65d063c0…, Elsevier md5 3c6f6b03…), а не 79, як зазначено в notes.",
+    "evidence": "curl -I chain on elsevier.com and legacyfileshare (2026-09-07); Wayback availability API for the Durham path; pdftotext/pdfinfo on both downloaded PDFs; Crossref bibliographic query",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:petersen2008mapping",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Crossref 10.14236/ewic/EASE2008.8 (2026-09-07): proceedings-article, container 'Electronic Workshops in Computing', event '12th International Conference on Evaluation and Assessment in Software Engineering (EASE)', publisher BCS Learning & Development, issued 2008-06, ISSN 1477-9358, page=None. DOI резолвиться (302) на scienceopen.com/hosted-document?doi=… (HTTP 403 для бота). Сторінки 68–77 підтверджено лише Semantic Scholar (journal.pages '68-77', DBLP key conf/ease/PetersenFMM08) — не видавцем.",
+    "evidence": "https://api.crossref.org/works/10.14236/ewic/EASE2008.8; https://api.semanticscholar.org/graph/v1/paper/DOI:10.14236/ewic/EASE2008.8 (HTTP 200, pages '68-77'); curl -I https://doi.org/10.14236/ewic/EASE2008.8",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:acm2026csurguidelines",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07: обидва Wayback-знімки живі (HTTP 200): Author Guidelines web.archive.org/web/20260711105913/… (банер 'FILE ARCHIVED ON 10:59:13 Jul 11, 2026'), Charter web.archive.org/web/20250428122425/… (банер '12:24:25 Apr 28, 2025'; CDX: timestamp 20250428122425, statuscode 200, digest R73QPGQWBMDLTXSK36EPCEVK4PQB7HHJ). Живий dl.acm.org — HTTP 403 для обох сторінок. Увага: Wayback availability API для editorial-charter повертає порожній archived_snapshots, хоча CDX має знімки з 2020-01-03; для author-guidelines availability API вказує саме 20260711105913. Дослівні ліміти винесено у facts/r2-normative-metrics.json.",
+    "evidence": "curl of both snapshot URLs, archive.org/wayback/available, web.archive.org/cdx/search/cdx?url=dl.acm.org/journal/csur/editorial-charter&from=20250428&to=20250428, curl -I dl.acm.org (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:mon2017vymohy",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07 (zakon.rada.gov.ua/laws/show/z0155-17 та …/print): картка — 'МОН України; Наказ; від 12.01.2017 № 40; чинний; Редакція від 12.07.2019, підстава - z0640-19'; у тексті дослівно: 'Зареєстровано в Міністерстві юстиції України 03 лютого 2017 р. за № 155/30023' та 'Із змінами, внесеними згідно з Наказом Міністерства освіти і науки № 759 від 31.05.2019'.",
+    "evidence": "WebFetch of https://zakon.rada.gov.ua/laws/show/z0155-17 and https://zakon.rada.gov.ua/laws/show/z0155-17/print (2026-09-07); curl to zakon.rada.gov.ua returns 403 (challenge page), so the card was read through WebFetch",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kmu2022poriadok",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07 (zakon.rada.gov.ua/laws/show/44-2022-п): 'Кабінет Міністрів України; Постанова, Порядок від 12.01.2022 № 44; чинний; Редакція від 08.05.2024, підстава - 507-2024-п'; назва збігається з записом.",
+    "evidence": "WebFetch of https://zakon.rada.gov.ua/laws/show/44-2022-п (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:kmu2013poriadok",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07 (zakon.rada.gov.ua/laws/show/567-2013-п): 'Постанова; Порядок, Перелік від 24.07.2013 № 567; втратив чинність; Втрата чинності від 01.01.2022, підстава - 567-2016-п'.",
+    "evidence": "WebFetch of https://zakon.rada.gov.ua/laws/show/567-2013-п (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonom2015dk021",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07 (zakon.rada.gov.ua/rada/show/v1749731-15): 'Мінекономрозвитку України; Наказ, Класифікатор від 23.12.2015 № 1749; Редакція від 24.04.2020, підстава - v0783915-20'; рядок статусу (чинний/нечинний) на картці НЕ відображається; дата введення в дію (01.01.2016) у шапці відсутня — вона з картки budstandart id_doc=71049 та тексту наказу.",
+    "evidence": "WebFetch of https://zakon.rada.gov.ua/rada/show/v1749731-15 (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonomrozvytku2015dk021",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Повторно перевірено 2026-09-07 (zakon.rada.gov.ua/rada/show/v1749731-15): 'Редакція від 24.04.2020, підстава - v0783915-20'; рядок статусу на картці не відображається.",
+    "evidence": "WebFetch of https://zakon.rada.gov.ua/rada/show/v1749731-15 (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:minekonomrozvytku2015dk021",
+    "field": "alias_of",
+    "value": "minekonom2015dk021",
+    "evidence": "Both records point to the same act and URL (Наказ Мінекономрозвитку від 23.12.2015 № 1749, zakon.rada.gov.ua/rada/show/v1749731-15, редакція 24.04.2020); minekonom2015dk021 carries the fuller title/notes. Flagged for a human decision only — the two records were written by different directions (nomenclatures vs ukrainian) and cite the same document",
+    "confidence": "low"
+  },
+  {
+    "ref": "key:ukrndnc2015dstu8302",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Поправка — картка online.budstandart.com id_doc=69729 (HTTP 200, 2026-09-07): найменування 'ДСТУ 8302:2015 Інформація та документація. Бібліографічне посилання. Загальні положення та правила складання. Поправка'; Статус: Діючий; Дата початку дії: 01.12.2016; Дата прийняття: 01.12.2016; Вид: ДСТУ; Розробник: ДП «УкрНДНЦ». Номер ІПС на картці ВІДСУТНІЙ. Офіційний каталог ДП «УкрНДНЦ» uas.gov.ua/standards-catalog/search?search=8302 (SSR-запис id 4905, 2026-09-07): ДСТУ 8302:2015, Чинний від 01.07.2016, наказ № 61 від 2015-06-22 та № 65 від 2016-03-04 (зміна дати чинності з 01.07.2017 на 01.07.2016), ТК 101, стовпчик «Зміни» (available_changes) = '12-2016*', has_changes=true, стовпчик «Номер ІПС» (iis_number) порожній; те саме '12-2016*' у публічному API api.uas.gov.ua/items/products/20021 (поле changes). Позначення '12-2016*' узгоджується з публікацією Поправки в ІПС № 12-2016 (грудень 2016 = дата чинності 01.12.2016), але напис «ІПС №» і значення зірочки на сторінці не розшифровано — тому «ІПС № 12-2016» лишається ПІДТВЕРДЖЕНИМ ЛИШЕ ОПОСЕРЕДКОВАНО. Хибний слід: 'ІПС № 5-2016' у пошуковій видачі стосується ДСТУ 1.7:2015 (сусідній рядок на картці budstandart id_doc=114974), а не 8302.",
+    "evidence": "online.budstandart.com/ua/catalog/doc-page.html?id_doc=69729 and id_doc=64411 (curl, 2026-09-07); uas.gov.ua/standards-catalog/search?search=8302 __NUXT_DATA__ payload decoded (record id 4905, fields available_changes='12-2016*', iis_number=''); https://api.uas.gov.ua/items/products/20021 (changes='12-2016*'); budstandart id_doc=114974 and 90612 checked for the 8302 wording",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:ahmia2018tedcorpora",
+    "field": "doi",
+    "value": "10.63317/53r8rnqbanag",
+    "evidence": "https://api.crossref.org/works/10.63317/53r8rnqbanag (HTTP 200, 2026-09-07): proceedings-article, exact title (with trailing period), authors Ahmia, Béchet, Marteau, container 'Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018)', event LREC 11, Miyazaki 2018-05-07..12, publisher European Language Resources Association (ELRA), issued 2018-05; DOI created 2026-05-05 (retrospective registration); resource URL https://lrec.elra.info/lrec2018-main-583 (HTTP 200, page title matches)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:ahmia2018tedcorpora",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] DOI 10.63317/53r8rnqbanag зареєстровано ELRA 2026-05-05 (Crossref created); ресурс DOI — lrec.elra.info/lrec2018-main-583 (HTTP 200). ACL Anthology L18-1583 (HTTP 200, BibTeX ahmia-etal-2018-two, LREC 2018, Miyazaki, ELRA) лишається робочою сторінкою/PDF. verified_how можна підняти до crossref.",
+    "evidence": "Crossref works API record + ACL Anthology .bib fetched 2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:navasloro2022spanish",
+    "field": "doi",
+    "value": "10.26342/2022-69-6",
+    "evidence": "https://doi.org/ra/10.26342/2022-69-6 → RA 'mEDRA'; https://doi.org/10.26342/2022-69-6 → HTTP 302 to http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6429 (the exact article URL already in the record); mEDRA ONIX metadata https://api.medra.org/metadata/10.26342/2022-69-6 (HTTP 200): TitleText 'Multi-label Text Classification for Public Procurement in Spanish', contributors Navas-Loro, Maria; Garijo, Daniel; Corcho, Oscar; journal 'Procesamiento del Lenguaje Natural', FirstPageNumber 73, LastPageNumber 82, year 2022, publisher 'Sociedad Española para el Procesamiento del Lenguaje Natural'. Not in Crossref (prefix 10.26342 unknown to Crossref)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:navasloro2022spanish",
+    "field": "url",
+    "value": "https://doi.org/10.26342/2022-69-6",
+    "evidence": "DOI resolves (302) to the SEPLN OJS article page view/6429; the SEPLN server itself timed out on http and https on 2026-09-07 (connection timeout after 30-40 s)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:navasloro2022spanish",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] DOI 10.26342/2022-69-6 (агентство mEDRA, не Crossref) підтверджено метаданими mEDRA: PLN 69, pp. 73–82, 2022, автори Navas-Loro, Garijo, Corcho; DOI резолвиться на article/view/6429. Сервер journal.sepln.org 2026-09-07 не відповідав (timeout).",
+    "evidence": "doi.org RA lookup + mEDRA metadata API (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "authors",
+    "value": [
+      "Siblini, Wissam",
+      "Kuntz, Pascale",
+      "Meyer, Frank"
+    ],
+    "evidence": "PMLR PDF https://proceedings.mlr.press/v80/siblini18a/siblini18a.pdf (HTTP 200, 725051 bytes) page 1 header: 'Wissam Siblini 1 2 Pascale Kuntz 1 Frank Meyer 2'; PMLR page meta citation_author order: Wissam Siblini, Pascale Kuntz, Frank Meyer. The index order (Siblini, Meyer, Kuntz) does not match the paper",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "venue",
+    "value": "ICML 2018 (PMLR 80), pp. 4664-4673",
+    "evidence": "PMLR page https://proceedings.mlr.press/v80/siblini18a.html meta citation_firstpage=4664, citation_lastpage=4673 (fetched 2026-09-07). The record's notes cite DBLP pp. 4671-4680 — the two sources disagree; PMLR is the publisher of record, DBLP could not be re-checked (bot wall)",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "pdf_url",
+    "value": "http://proceedings.mlr.press/v80/siblini18a/siblini18a.pdf",
+    "evidence": "PMLR citation_pdf_url meta tag; file downloaded HTTP 200 (725051 bytes, text extracted)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jain2023renee",
+    "field": "pdf_url",
+    "value": "https://proceedings.mlsys.org/paper_files/paper/2023/file/c62748872b8c4c49799fc0fa0878515f-Paper-mlsys2023.pdf",
+    "evidence": "MLSys proceedings page (HTTP 200, 2026-09-07) meta citation_pdf_url",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jain2023renee",
+    "field": "venue",
+    "value": "MLSys 2023 (Proceedings of Machine Learning and Systems 5), pp. 646-665",
+    "evidence": "MLSys page meta: citation_journal_title 'Proceedings of Machine Learning and Systems', citation_volume 5, citation_firstpage 646, citation_lastpage 665, citation_publication_date 2023-03-18",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:subramanya2019diskann",
+    "field": "pdf_url",
+    "value": "https://proceedings.neurips.cc/paper_files/paper/2019/file/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Paper.pdf",
+    "evidence": "NeurIPS proceedings page (HTTP 200, 2026-09-07) meta citation_pdf_url; citation_volume 32; page spells 4th author 'Krishnawamy'",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:buvanesh2024enhancing",
+    "field": "pdf_url",
+    "value": "https://proceedings.iclr.cc/paper_files/paper/2024/file/7c818dd40651b420873af70b8a790e3f-Paper-Conference.pdf",
+    "evidence": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/7c818dd40651b420873af70b8a790e3f-Abstract-Conference.html (HTTP 200): citation_pdf_url as given; HEAD of the PDF → HTTP 200, application/pdf, 655392 bytes. openreview.net/pdf?id=6ARlSgun7J returns 403 (challenge) to non-browser clients",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:buvanesh2024enhancing",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] ICLR 2024 proceedings page (proceedings.iclr.cc hash 7c818dd40651b420873af70b8a790e3f): 13 авторів у тому ж порядку, citation_journal_title 'International Conference on Learning Representations', volume 2024, pp. 28878–28910, publication_date 2024-05-31. OpenReview (forum, api v1/v2, pdf) 2026-09-07 — challenge/403; DOI відсутній.",
+    "evidence": "proceedings.iclr.cc abstract page meta tags + PDF HEAD (2026-09-07)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "url",
+    "value": "https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf",
+    "evidence": "Author-hosted copy, HTTP 200, application/pdf, 182196 bytes, 9 pages; page-1 header (pdftotext): 'In Proceedings of the Fourteenth International Conference on Machine Learning (ML-97), pages 170-178, Nashville, Tennessee, July 1997'. Replaces a DBLP search URL that no longer resolves for bots (dblp.org serves an Anubis 'Making sure you're not a bot' page)",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "pdf_url",
+    "value": "https://ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf",
+    "evidence": "Same file as above (HTTP 200, 9 pages). Body text is Type-3-font garbled in pdftotext but the citation header line is readable",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:koller1997hierarchically",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Канонічна копія автора ai.stanford.edu/~koller/Papers/Koller+Sahami:ICML97.pdf (HTTP 200; шапка: ML-97, pp. 170-178, Nashville, July 1997). robotics.stanford.edu/users/sahami/papers-dir/ml97-hier.{ps,pdf} — живий 404; Wayback-копії 2023-11-14 (.ps) і 2024-04-20 (.pdf, 160781 байт, 9 с.). DBLP-запис conf/icml/KollerS97 та ACM DL 10.5555/645526.657130 бачені лише як URL у пошуковій видачі (DBLP — bot wall, ACM — 403) — не відкривались. DOI немає (Morgan Kaufmann).",
+    "evidence": "curl of ai.stanford.edu PDF + pdftotext (2026-09-07); Wayback availability API; WebSearch result URLs for DBLP/ACM",
+    "confidence": "medium"
+  },
+  {
+    "ref": "key:weston2013lpsr",
+    "field": "url",
+    "value": "https://proceedings.mlr.press/v28/weston13.html",
+    "evidence": "PMLR page meta citation_abstract_html_url (https); page HTTP 200 on 2026-09-07; pp. 181-189, ICML 30",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jasinska2016plt",
+    "field": "url",
+    "value": "https://proceedings.mlr.press/v48/jasinska16.html",
+    "evidence": "PMLR page meta citation_abstract_html_url (https); HTTP 200 on 2026-09-07; pp. 1435-1444",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:yen2016pdsparse",
+    "field": "url",
+    "value": "https://proceedings.mlr.press/v48/yenb16.html",
+    "evidence": "PMLR page meta citation_abstract_html_url (https); HTTP 200 on 2026-09-07; pp. 3069-3077",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siblini2018craftml",
+    "field": "url",
+    "value": "https://proceedings.mlr.press/v80/siblini18a.html",
+    "evidence": "PMLR page meta citation_abstract_html_url (https); HTTP 200 on 2026-09-07",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:cesabianchi2006incremental",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: JMLR page jmlr.org/papers/v7/cesa-bianchi06a.html HTTP 200: citation_volume 7, pages 31–54, 2006, authors Cesa-Bianchi, Gentile, Zaniboni; JMLR registers no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:wehrmann2018hmcn",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: PMLR v80 page HTTP 200: pp. 5075–5084, authors Wehrmann, Cerri, Barros, ICML 2018-07-03; PMLR registers no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:babbar2013flat",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: papers.nips.cc page HTTP 200: NeurIPS 26 (2013), citation_author Babbar, Partalas, Gaussier, Amini (Massih R.); pdf_url confirmed in meta; NeurIPS registers no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:morin2005hierarchical",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: PMLR R5 page HTTP 200: pp. 246–252, AISTATS 2005; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:demsar2006statistical",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: JMLR page HTTP 200: JMLR 7(1):1–30, 2006; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bengio2010labeltrees",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: NeurIPS page HTTP 200: NeurIPS 23 (2010), authors Bengio, Weston, Grangier; pdf_url in meta matches; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:cisse2013bloom",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: NeurIPS page HTTP 200: NeurIPS 26 (2013), citation_author 'Cisse, Moustapha M.', Usunier, Artières, Gallinari; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:bhatia2015sleec",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: NeurIPS page HTTP 200: NeurIPS 28 (2015), authors Bhatia, Jain H., Kar, Varma, Jain P.; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:guo2019glas",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: NeurIPS page HTTP 200: NeurIPS 32 (2019), 7 authors incl. 'Holtmann-Rice, Daniel N.', 'Reddi, Sashank'; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:dahiya2021siamesexml",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: PMLR v139 page HTTP 200: pp. 2330–2340, 9 authors incl. 'Gururaj K', ICML 2021-07-01; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:jasinskakobus2021oplt",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: PMLR v130 page HTTP 200: pp. 1801–1809, AISTATS 2021-03-18, 4 authors; no DOI. Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  },
+  {
+    "ref": "key:siciliani2023cpv",
+    "field": "notes_add",
+    "value": "[r2-normative-metrics] Live-check 2026-09-07: CEUR-WS Vol-3596 index HTTP 200: <li id=\"paper45\"><a href=\"paper45.pdf\"> 'Automatic Generation of Common Procurement Vocabulary Codes', Siciliani, Tanzi, Basile, Lops; CLiC-it 2023, Venice, Nov 30–Dec 2, 2023 (75 accepted papers); CEUR-WS registers no DOI (urn:nbn:de:0074-3596-0). Crossref bibliographic search returned no DOI for this title.",
+    "evidence": "curl of the record's url on 2026-09-07 with citation_* meta tags parsed (scratchpad r2norm/pages/*.html); Crossref works?query.bibliographic for DOI-less items",
+    "confidence": "high"
+  }
+]

@@ -1,0 +1,198 @@
+{
+ "key": "cesabianchi2006incremental",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "No label-space partitioning: one linear-threshold RLS classifier per node of the given taxonomy (§4, p. 35).",
+  "G": "'classifying data in a given taxonomy' (Abstract, p. 31); RCV1 topic forest (101 nodes, 4 trees) and the MeSH N05.715 subtree of OHSUMED (§8, p. 45).",
+  "R": "Structure enters training as a hard factorisation: node i is trained only on examples positive for its parent (p. 36), the label model is the chain f_G(v|x)=Π P(V_i|V_PAR(i),x) with P(V_i=1|V_PAR(i)=0)=0 (eq. 2–3, p. 37), and prediction is top-down (eq. 15, p. 46). The H-loss is an evaluation/regret-analysis loss, not a training term: nodes minimise squared loss; cost-weighted H-loss 'would involve changes neither in our learning algorithm nor in our reference predictor' (Remark 5, p. 41) and 'derivation of a hierarchical algorithm especially designed to minimize the H-loss' is left open (§9, p. 49). Hence R=2, not R=3.",
+  "W": "No reweighting/propensity; per-node costs c_i (Remark 5) are evaluation costs, set to 1 in all experiments ('uniform H-loss', Table 1, p. 46).",
+  "M": "Text: RCV1 newswire and OHSUMED medical abstracts (§8, p. 45)."
+ },
+ "conflict_resolution": "Index hint ⟨none, given-taxonomy, 2, none, text⟩ adopted in full. Batch question 'R=3?' answered negatively: the H-loss is defined and analysed (Theorem 2 regret bound) but never optimised in training. max_L=101 confirmed (RCV1, §8, p. 45); L_unit = all nodes of the forest (internal + leaf), not leaves only; OHSUMED 94 classes after removing DAG nodes.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 101,
+ "max_L_source": "§8, p. 45: RCV1 taxonomy 'contains 101 nodes organized in a forest of 4 trees' (L_unit: all-nodes); OHSUMED subtree 94 classes",
+ "datasets": [
+  {
+   "name": "RCV1 (first 100,000 stories; topic forest of 4 trees)",
+   "L": 101,
+   "N": 100000,
+   "source": "§8, p. 45 (5 chronological groups of 20,000; adjacent pairs as train/test)",
+   "depth": 3,
+   "tail_share": null
+  },
+  {
+   "name": "OHSUMED, MeSH N05.715 'Quality of Health Care' subtree (DAG nodes removed)",
+   "L": 94,
+   "N": 55503,
+   "source": "§8, p. 45 (train 40,000 / test 15,503; 5 random splits)",
+   "depth": 4,
+   "tail_share": null
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "zero-one loss (SH-RLS, 1 epoch)",
+   "value": 0.456,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (SH-RLS, 1 epoch)",
+   "value": 0.743,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "Δ-loss (SH-RLS, 1 epoch)",
+   "value": 1.086,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (H-SVM, batch)",
+   "value": 0.712,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (flat SVM)",
+   "value": 0.79,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (H-PERC)",
+   "value": 1.224,
+   "dataset": "RCV1",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "zero-one loss (SH-RLS)",
+   "value": 0.769,
+   "dataset": "OHSUMED",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (SH-RLS)",
+   "value": 1.2,
+   "dataset": "OHSUMED",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "Δ-loss (SH-RLS)",
+   "value": 1.957,
+   "dataset": "OHSUMED",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "uniform H-loss (H-SVM)",
+   "value": 1.17,
+   "dataset": "OHSUMED",
+   "source": "Table 1, p. 46"
+  },
+  {
+   "metric": "average paths per instance",
+   "value": 1.5,
+   "dataset": "RCV1",
+   "source": "§8, p. 45"
+  },
+  {
+   "metric": "average paths per instance",
+   "value": 1.53,
+   "dataset": "OHSUMED",
+   "source": "§8, p. 45"
+  }
+ ],
+ "complexity": {
+  "train": "online: per example only nodes with a positive parent are updated (Q(i,t) parent-positive examples per node, eq. 1); cumulative H-loss regret O(log T), node contribution decreasing with depth (Theorem 2, §7, p. 40)",
+  "inference": "top-down: a node is evaluated only if its parent is predicted positive (eq. 15, p. 46)",
+  "memory": "H-RLS stores all instances seen by each node — 'space complexity of H-RLS grows linearly with training time' (§8, p. 45) → sparse SH-RLS with margin condition √(5 ln t / N_{i,t})",
+  "source": "§4 eq. 1 (p. 36); Theorem 2 (§7, p. 40); §8, pp. 45–46"
+ },
+ "loss_profile": {
+  "name": "H-loss (hierarchical loss)",
+  "definition": "ℓ_H(ŷ,v) = Σ_i {ŷ_i ≠ v_i ∧ ŷ_j = v_j ∀ j ∈ ANC(i)}: along every root-to-leaf path only the highest erroneous node is charged, its subtree is discarded; ℓ_0/1 ≤ ℓ_H ≤ ℓ_Δ (§3, p. 34); optional per-node costs c_i (Remark 5, p. 41)",
+  "penalty_source": "highest erroneous node on the path (subtree truncation)",
+  "uses_d_T": false,
+  "uses_n_l": false,
+  "multilabel": true,
+  "tree_or_dag": "tree only ('the H-loss is defined for trees only', §8, p. 45)",
+  "in_training_objective": false,
+  "in_partition_pipeline": false,
+  "modality": "text",
+  "gain_metric": "H-loss, zero-one, Δ-loss (Table 1); per-level FP/FN H-loss mistakes (Table 2)",
+  "metric_sees": "tree-position (depth of first error), not d_T; rarity: no",
+  "tautology_risk": "H-loss semantics (discard subtree after a mistake) mirror top-down evaluation, so the metric structurally favours top-down/LCN predictors even though it is not optimised in training"
+ },
+ "quotes": [
+  {
+   "text": "no loss should be charged for any additional mistake occurring in the subtree",
+   "loc": "Abstract, p. 31"
+  },
+  {
+   "text": "the classifier at node i is only trained on the examples that are positive",
+   "loc": "§4, p. 36"
+  },
+  {
+   "text": "the deeper is node i within the taxonomy the smaller is the contribution",
+   "loc": "§7, p. 40"
+  },
+  {
+   "text": "since the H-loss is defined for trees only",
+   "loc": "§8, p. 45"
+  },
+  {
+   "text": "derivation of a hierarchical algorithm especially designed to minimize the H-loss",
+   "loc": "§9, p. 49"
+  }
+ ],
+ "sections": [
+  "7.8",
+  "8.1",
+  "8.2",
+  "8.4",
+  "12"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T8",
+  "T12"
+ ],
+ "year": 2006,
+ "code_available": false,
+ "notes": "Online per-node RLS (H-RLS / sparse SH-RLS) in a given tree-forest taxonomy with multiple and partial paths; top-down prediction; regret bound O(log T) under a chain-rule label model with linear noise. H-loss = charge only the first error on each path (tree-only, multi-label, no d_T, no frequency term); it is an evaluation/analysis loss — not a training term (R=2, not 3). Scale 10^2 nodes (RCV1 101 nodes = all-nodes unit; OHSUMED 94). Table 1: SH-RLS after one epoch close to batch H-SVM (RCV1 H-loss 0.743 vs 0.712). Caveats: SVM C tuned 'in hindsight… with no cross-validation' (fn. 2, p. 46); OHSUMED DAG pruned to a tree to apply H-loss. Silla 2011 (p. 27) notes H-loss cannot cope with DAGs. T8: file as 'loss-as-metric' with an open minimisation problem (§9).",
+ "_adjustments": [
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "no loss should be charged for any additional mistake occurring in the subtree of that node",
+   "new": "no loss should be charged for any additional mistake occurring in the subtree"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "the classifier at node i is only trained on the examples that are positive for its parent node",
+   "new": "the classifier at node i is only trained on the examples that are positive"
+  },
+  {
+   "date": "2026-09-15",
+   "type": "quote_trim_15w",
+   "old": "the deeper is node i within the taxonomy the smaller is the contribution of node i",
+   "new": "the deeper is node i within the taxonomy the smaller is the contribution"
+  }
+ ]
+}

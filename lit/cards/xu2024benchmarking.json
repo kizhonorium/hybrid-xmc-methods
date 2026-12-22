@@ -1,0 +1,58 @@
+{
+ "key": "xu2024benchmarking",
+ "is_method": false,
+ "full_text": "full",
+ "P": null,
+ "G": null,
+ "R": null,
+ "W": null,
+ "M": null,
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "not a method (benchmark study)",
+  "G": "not a method; the granularity benchmark uses the given WordNet hierarchy over ImageNet-1K (§4, p. 3)",
+  "R": "not a method; no training except the §6 fine-tuning probe of CLIP-B with hard positives/negatives (p. 8)",
+  "W": "not a method; notes a performance dip at the deepest, rarest WordNet levels (level 17; §4, p. 5)",
+  "M": "not a method; modality of the benchmark is cross-modal-in-domain (image + class-name prompts / captions)"
+ },
+ "conflict_resolution": "No index taxonomy hints (non-method). ImageNet/WordNet depth: levels 0–17 here vs height 13 in liang2025haprompts — different hierarchy constructions, recorded, not reconciled.",
+ "hybrid": false,
+ "hybrid_components": [],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 1820,
+ "max_L_source": "§4, p. 3 (ImageNet-1K: 1,000 leaf labels + 820 WordNet ancestor labels; L_unit: all-nodes; leaves = 1,000)",
+ "datasets": [
+  {"name": "ImageNet-1K + WordNet ancestors (granularity benchmark)", "L": 1820, "N": null, "source": "§4, p. 3; levels 0–17 per Fig. 3, p. 5", "depth": 18},
+  {"name": "MS-COCO 2017 image-to-text retrieval (specificity benchmark)", "L": null, "N": null, "source": "§5, p. 6 (100 random negatives per query image)"}
+ ],
+ "metrics": [
+  {"metric": "mAP leaves / Anc_raw / Anc_child / Anc_leaf, CLIP L-400M", "value": 65.06, "dataset": "ImageNet-1K+WordNet", "source": "Table 2, p. 4 (65.06 / 33.64 / 57.72 (+24.08) / 72.25 (+38.61))"},
+  {"metric": "mAP Anc_raw, CLIP L-400M", "value": 33.64, "dataset": "ImageNet-1K+WordNet", "source": "Table 2, p. 4"},
+  {"metric": "mAP Anc_leaf (propagated from leaves), CLIP L-400M", "value": 72.25, "dataset": "ImageNet-1K+WordNet", "source": "Table 2, p. 4"},
+  {"metric": "mAP leaves / Anc_raw / Anc_leaf, OpenCLIP H-2B", "value": 68.28, "dataset": "ImageNet-1K+WordNet", "source": "Table 2, p. 4 (68.28 / 32.70 / 74.93 (+42.23))"},
+  {"metric": "mAP leaves / Anc_raw, UniCL IN21K (only model with Anc_raw > leaves)", "value": 26.28, "dataset": "ImageNet-1K+WordNet", "source": "Table 2, p. 4 (26.28 / 38.15)"},
+  {"metric": "Ancestor classes improved by leaf propagation (of 820)", "value": 775, "dataset": "ImageNet-1K+WordNet", "source": "§4, p. 5"},
+  {"metric": "Retrieval mAP Cap+ vs Cap-_er, CLIP-B", "value": 28.1, "dataset": "MS-COCO", "source": "Table 3, p. 7"},
+  {"metric": "Retrieval mAP Prompt+_s vs Cap-_er, CLIP-B", "value": 4.47, "dataset": "MS-COCO", "source": "Table 3, p. 7"},
+  {"metric": "Retrieval mAP Cap+ vs Cap-_rd, CLIP-B", "value": 94.78, "dataset": "MS-COCO", "source": "Table 3, p. 7"},
+  {"metric": "Retrieval mAP Cap+ vs Cap-_er after hard-sample fine-tuning (NegCLIP 51.88)", "value": 75.74, "dataset": "MS-COCO", "source": "Table 4, p. 8"},
+  {"metric": "Retrieval mAP Prompt+_s vs Cap-_er after fine-tuning (from 4.47)", "value": 29.05, "dataset": "MS-COCO", "source": "Table 4, p. 8"},
+  {"metric": "Retrieval mAP Cap+_ln vs Cap-_rl after fine-tuning (drop from 60.00)", "value": 55.11, "dataset": "MS-COCO", "source": "Table 4, p. 8"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "VLMs favor moderately fine-grained concepts and struggle with specificity", "loc": "Abstract, p. 1"},
+  {"text": "adding 820 ancestor labels", "loc": "§4, p. 3"},
+  {"text": "This improvement holds for 775 out of the 820 ancestor classes", "loc": "§4, p. 5"},
+  {"text": "vision language scores mostly measure similarity rather than correctness", "loc": "§7, p. 8"},
+  {"text": "This issue cannot be systematically solved by fine-tuning", "loc": "§7, p. 8"}
+ ],
+ "sections": ["8.6", "9", "10", "12", "14"],
+ "tables": ["T10", "T12"],
+ "year": 2024,
+ "code_available": false,
+ "notes": "Benchmark, not a method. Two protocols: (1) granularity consistency — ImageNet-1K + 820 WordNet ancestors, multi-label zero-shot mAP for leaves vs ancestors with raw prompts vs max-propagation from children/leaves (eq. 2); discrepancy Δ = 20–42 mAP for all CLIP-style models, UniCL-IN21K (explicit coarse classes in training) is the exception; VLMs best at moderately fine-grained levels, dip at deepest/rarest level 17; alt-text frequency rises with level except ≥16 (LAION-2B analysis). (2) specificity — MS-COCO image-to-text retrieval with hard positives (single/multi-label prompts, long narratives) and hard negatives (relevant-image captions, entity-swapped captions): CLIP-B mAP 94.78 → 28.10 for Cap+ vs error captions and 4.47 for single-label prompts vs error captions. Hard-sample fine-tuning lifts these (75.74 / 29.05) but hurts long-caption cases. Models: CLIP, OpenCLIP (400M/2B), UniCL, K-LITE, BLIP, FLAVA (13 configs). Conclusion recommends balanced pretraining data, cross-modal fusion, generative LLM/vision-LLM — bridge to tan2026llmbottleneck. For T12: Δ raw-vs-propagated ancestor mAP as a hierarchy-consistency metric under a multi-label (leaf+ancestors) assumption. No code/data release stated."
+}

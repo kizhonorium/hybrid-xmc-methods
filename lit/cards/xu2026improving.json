@@ -1,0 +1,234 @@
+{
+ "key": "xu2026improving",
+ "is_method": true,
+ "full_text": "full",
+ "P": "none",
+ "G": "given-taxonomy",
+ "R": 3,
+ "W": "reweighting",
+ "M": "image",
+ "coding_source": "stated",
+ "coding_justification": {
+  "P": "One sigmoid output per hierarchy node inside a C-HMCNN wrapper; no label-space partition, no candidate shortlist (§2.1, p. 3).",
+  "G": "External taxonomies: FunCat tree (depth <= 6), Gene Ontology DAG (14 levels), CATAMI echinoderm branch (§5.1, pp. 8-9).",
+  "R": "Hierarchy enters the loss: node-wise imbalance weights and focal weights multiply the MCLoss (Eq. 6, p. 5), where n_i aggregates a node and all its descendants (Eq. 7 + footnote 2, p. 5); secondary R=2 via the inherited C-HMCNN max-constraint module (§2.1, p. 3).",
+  "W": "Inverse-frequency node weights w_i = N_obs/(N_classes * n_i) with min-max rescaling and floor w0 (Eq. 7-9, p. 5) plus ensemble-uncertainty focal factor (§3.2, pp. 6-7); authors contrast this with observation resampling (§4, p. 8).",
+  "M": "Only rubric-modality collection is BenthicNet-E images with a ResNet-50 encoder (§5.4, p. 12); the 16 gene-product sets are tabular feature vectors outside the rubric."
+ },
+ "conflict_resolution": "Index hint (hier-losses) <none, given-taxonomy, 3, reweighting, image> confirmed by text; M=image is a placeholder since 16 of 17 collections are tabular feature vectors.",
+ "hybrid": false,
+ "hybrid_components": [
+  "neural-encoder"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": true,
+ "multilabel": true,
+ "partition_pipeline": false,
+ "max_L": 4130,
+ "max_L_source": "Appendix Table 3 (GO Seq)",
+ "datasets": [
+  {
+   "name": "FunCat (FUN) x8: Cellcycle, Derisi, Eisen, Expr, Gasch-1, Gasch-2, Seq, Spo",
+   "L": 500,
+   "N": null,
+   "source": "§5.1, p. 8 ('typically containing 500 nodes, except for Eisen (FUN), which uses 462')"
+  },
+  {
+   "name": "Gene Ontology (GO) x8 (same 8 sets)",
+   "L": 4000,
+   "N": null,
+   "source": "§5.1, p. 8 ('over 4,000 nodes', Eisen (GO) 3,574) - approximate"
+  },
+  {
+   "name": "BenthicNet-E (Echinodermata, CATAMI)",
+   "L": 13,
+   "N": 6727,
+   "source": "§5.1, p. 9 (5,077 train + 1,650 test)"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "Recall (None baseline)",
+   "value": 1.74,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (node weighting w0=0.25)",
+   "value": 4.59,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "F1 (None baseline)",
+   "value": 2.61,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "F1 (node weighting w0=0.25)",
+   "value": 4.85,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Bin. AP (None baseline)",
+   "value": 6.26,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Bin. AP (node weighting w0=0.25)",
+   "value": 10.21,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "AP micro (None baseline)",
+   "value": 25.68,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "AP micro (node weighting w0=0.25)",
+   "value": 25.45,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (None baseline)",
+   "value": 0.34,
+   "dataset": "Derisi (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (node weighting w0=0.25)",
+   "value": 2.16,
+   "dataset": "Derisi (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "F1 (None baseline)",
+   "value": 5.84,
+   "dataset": "Expr (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "F1 (node weighting w0=0.25)",
+   "value": 8.5,
+   "dataset": "Expr (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Precision (None baseline)",
+   "value": 13.49,
+   "dataset": "Expr (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Precision (node weighting w0=0.25)",
+   "value": 11.92,
+   "dataset": "Expr (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (None baseline)",
+   "value": 2.91,
+   "dataset": "Seq (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (node weighting w0=0.25)",
+   "value": 6.29,
+   "dataset": "Seq (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "Recall (HROS-PD)",
+   "value": 1.88,
+   "dataset": "Cellcycle (FUN)",
+   "source": "Table 1, p. 10"
+  },
+  {
+   "metric": "F1 (None baseline)",
+   "value": 1.16,
+   "dataset": "Cellcycle (GO)",
+   "source": "Table 5, p. 19"
+  },
+  {
+   "metric": "Recall (None baseline)",
+   "value": 0.86,
+   "dataset": "Cellcycle (GO)",
+   "source": "Table 5, p. 19"
+  }
+ ],
+ "complexity": null,
+ "quotes": [
+  {
+   "text": "child nodes are almost always less frequent than their parents",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "By emphasizing rare nodes rather than rare observations (data points)",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the majority of nodes in common benchmark datasets going unpredicted",
+   "loc": "§1, p. 2"
+  },
+  {
+   "text": "recall improving by a factor of five over the control",
+   "loc": "§5.2, p. 9"
+  }
+ ],
+ "sections": [
+  "3.3",
+  "3.4",
+  "6",
+  "8",
+  "8.2",
+  "8.4",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T8",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2026,
+ "code_available": true,
+ "t8": {
+  "loss_form": "L_focal = (W0 + W(Y,f)) (.) (U0 + U(Theta(X)))^k (.) L_MC (Eq. 6, p. 5): node-wise inverse-frequency weights w_i = N_obs/(N_classes*n_i), min-max rescaled with floor w0, applied to positive annotations only (Eq. 7-9, p. 5), times an ensemble-uncertainty focal factor (bBMA / GMU / epistemic JS, KL; Eq. 10-13, pp. 6-7), all multiplying the C-HMCNN MCLoss",
+  "penalty_source": "node frequency n_l aggregated over the node's subtree (footnote 2, p. 5) and ensemble uncertainty; hierarchy itself enters through the inherited max-constraint (subtree max) of C-HMCNN",
+  "tree_distance_metric": false,
+  "uses_label_frequency": true,
+  "label_setting": "multi-label (HML, tree and DAG)",
+  "max_L": 4000,
+  "partition_pipeline": false,
+  "partition_evidence": "C-HMCNN wrapper with one output per hierarchy node and an N x N adjacency matrix (§2.1, p. 3); no clustering or indexing of labels",
+  "modality": "image (BenthicNet-E, ResNet-50) + tabular gene-product feature vectors",
+  "collections": [
+   "FunCat x8 (~500 nodes, tree)",
+   "Gene Ontology x8 (>4,000 nodes, DAG, 14 levels)",
+   "BenthicNet-E (13 nodes, depth 2)"
+  ],
+  "gain_metric": "node-wise recall / F1 / precision and binarized AP at threshold 0.5, plus micro AP (§3.3, p. 7; Table 1, p. 10; Table 5, p. 19)"
+ },
+ "notes": "Multi-label HML with DAG support (GO). Only paper in the batch whose loss uses label frequency n_l explicitly; no tree distance. max_L approximate ('over 4,000', §5.1, p. 8); Eisen (GO) = 3,574 here vs 3,570 in Wehrmann/Giunchiglia Table 1 (T13). Micro AP barely moves while node-wise recall rises up to 5x (§5.2, p. 9) - argument for node-level tail metrics (T12). Gains shrink as the pretrained encoder improves (BenthicNet-E training-factor sweep, §5.4, p. 12). Ensemble of models needed for the uncertainty term - cost at L >= 1e5 unknown. Code: github.com/DalhousieAI/Hierarchical_Multi-Label_Imb_Focal_Weighted_Loss (footnote 1, p. 1).",
+ "_adjudications": [
+  {
+   "date": "2026-09-07",
+   "doc": "docs/codebook-adjudications.md",
+   "fields": [
+    "max_L",
+    "max_L_source"
+   ]
+  }
+ ]
+}

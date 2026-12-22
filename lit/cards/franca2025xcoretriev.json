@@ -1,0 +1,51 @@
+{
+ "key": "franca2025xcoretriev",
+ "is_method": true,
+ "full_text": "unavailable",
+ "P": "disjoint",
+ "G": "none",
+ "R": 1,
+ "W": "reweighting",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Abstract: 'dynamically slices the label space (volume)' — each label presumably in one slice (disjoint), but if slices are frequency strata (head/tail as in the companion rankfusion report, §4, p. 3) this is stratification, not similarity clustering; provisional, low confidence, needs full text.",
+  "G": "No taxonomy or learned tree mentioned; benchmark labels used flat (abstract, index).",
+  "R": "Slices appear to form candidate pools for the retrievers/fusion (index role); training losses presumably structure-blind (companion rankfusion uses NT-Xent). Inferred from abstract only.",
+  "W": "Fusion 'favouring tail labels (skewness)' = rank weighting by frequency toward the tail → reweighting; secondary label-features/augmentation via LLM-generated 'RAG-labels (quality)'. Propensity only in evaluation metrics.",
+  "M": "XMTC text benchmarks (abstract)."
+ },
+ "conflict_resolution": "No text: index hint ⟨disjoint, none, 1, reweighting, text⟩ kept, with P marked provisional (frequency slicing vs clustering unresolved) and W secondary=label-features (RAG-labels). Index attributes venue SIGIR 2025 also to franca2025rankfusion; the read rankfusion text is an unfinished template report without RAG-labels/slicing → xCoRetriev is the SIGIR paper, rankfusion its companion. max_L null; companion's Table 1 suggests Amazon-670k (670,091) but unconfirmed for this paper.",
+ "hybrid": true,
+ "hybrid_components": [
+  "sparse retriever (BM25-type, per abstract 'sparse')",
+  "embedding (dense retriever over labels)",
+  "llm (retrieval-augmented generation of label descriptions, 'RAG-labels')",
+  "rank-fusion layer favouring tail labels",
+  "dynamic label-space slicing (mechanism unknown)"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": null,
+ "max_L_source": "not printed in available sources; abstract says 'hundreds of thousands of labels' on four benchmarks; companion franca2025rankfusion Table 1 (p. 3) lists Amazon-670k L=670,091 — unconfirmed for this paper",
+ "datasets": [
+  {"name": "four XMTC benchmarks (unnamed in abstract; likely Eurlex-4k, Wiki10-31k, Amazon-670k, AmazonCat-13k per companion report)", "L": null, "N": null, "source": "abstract (index); companion franca2025rankfusion Table 1, p. 3", "depth": null, "tail_share": null}
+ ],
+ "metrics": [
+  {"metric": "gain on propensity-scored metrics (relative, up to; baseline unspecified)", "value": 48, "dataset": "unspecified", "source": "abstract (index, via Semantic Scholar)"}
+ ],
+ "complexity": null,
+ "quotes": [
+  {"text": "dynamically slices the label space (volume)", "loc": "abstract (index)"},
+  {"text": "fuses sparse and dense retrievers while favouring tail labels (skewness)", "loc": "abstract (index)"},
+  {"text": "retrieval-augmented-generated 'RAG-labels' (quality)", "loc": "abstract (index)"},
+  {"text": "gains up to 48% on propensity-scored metrics", "loc": "abstract (index)"}
+ ],
+ "sections": ["7.6", "7.7", "8.3", "9", "12"],
+ "tables": ["T6", "T9", "T12", "T13"],
+ "year": 2025,
+ "code_available": null,
+ "notes": "FULL TEXT UNAVAILABLE — card built from index abstract (Semantic Scholar via DOI), description_uk, notes and facts:r2-sweep-2024-2026 (same 6 authors, same order, on SIGIR 2025 accepted-papers page). SIGIR 2025 pp. 1392–1401, DOI 10.1145/3726302.3730052. Three-part tail mechanism per abstract: dynamic slicing of the label space (volume), sparse+dense rank fusion favouring tail labels (skewness), LLM-generated RAG-labels (quality); 'up to 48%' on propensity-scored metrics, 'among the most efficient'. No taxonomy, tree distance or hierarchy — tail handled by frequency-favouring fusion + generated label text (supports §9 thesis). P=disjoint is provisional: slicing may be frequency strata (as in companion rankfusion: 64 tail + 64 head candidates) rather than similarity clustering — do not enter into T9 until the text is read. Venue conflict: index also assigns SIGIR 2025 to the companion preprint franca2025rankfusion (arXiv 2507.03761), whose text is an unfinished ACM-template technical report. Code availability unknown."
+}

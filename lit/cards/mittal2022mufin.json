@@ -1,0 +1,44 @@
+{"key": "mittal2022mufin", "is_method": true, "full_text": "full",
+ "P": "learned-index", "G": "none", "R": 1, "W": "label-features", "M": "cross-modal-in-domain",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Module II builds an ANNS (HNSW) structure over Module-I label descriptor embeddings plus label centroids and shortlists O(log L) <= 100 labels per data point; the shortlist gates cross-attention + one-vs-all classifiers (Module IV, Fig. 7). Same pattern as Slice-HNSW / SiameseXML in the rubric; no clustering tree over labels.",
+  "G": "no taxonomy: for the ECLARE baseline 'the MM-AmazonTitles-300K dataset does not provide a label graph natively' (App. C); Limitations name product taxonomies as future work.",
+  "R": "the ANNS shortlist only reduces candidates and supplies hard negatives; no structural term in the objective (§3, Modules II/IV).",
+  "W": "labels carry multiple images + title; Module I label-wise training 'is sympathetic to rare labels' (§3); 5-bin popularity analysis (Fig. 4) shows gains on head do not cost tail; MUFIN-(alpha=1) better on tail (Limitations). No reweighting/propensity.",
+  "M": "one domain (Amazon products; ad<->query), both data points and labels have visual + textual descriptors (§1, Table 1: 4.91 images per point)."
+ },
+ "conflict_resolution": "Index max_L=300000 came from the abstract; Table 1 prints L=4,528,191 for the proprietary A2Q-4M task -> corrected. P hint 'learned-index' accepted because the ANNS shortlist gates a separate OvA classifier stage; fallback code if the review reserves learned-index for end-to-end trained indices (ELIAS) is none with R=1 unchanged.",
+ "hybrid": true, "hybrid_components": ["embedding", "ann", "neural-encoder"],
+ "uses_tree_distance": false, "uses_given_taxonomy": false, "multilabel": true, "partition_pipeline": false,
+ "max_L": 4528191, "max_L_source": "Table 1, p. 6 (A2Q-4M: 4,528,191 labels, 9,618,490 train, 3,933,149 test; proprietary, other stats redacted)",
+ "datasets": [
+  {"name": "MM-AmazonTitles-300K", "L": 303296, "N": 586781, "source": "Table 1 (test 260,536; 8.13 labels/point; 4.91 images/point)"},
+  {"name": "A2Q-4M (proprietary bid-query)", "L": 4528191, "N": 9618490, "source": "Table 1 (test 3,933,149)"},
+  {"name": "Polyvore-Disjoint (FITB, multi-class, unseen labels only at test)", "L": null, "N": 16995, "source": "Table 1 (test 15,145; L printed as '-')"}
+ ],
+ "metrics": [
+  {"metric": "P@1", "value": 52.3, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@5", "value": 34.76, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "N@5", "value": 50.46, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "R@10", "value": 50.63, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "t_pred (ms)", "value": 1.32, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 SiameseXML (best text XC baseline)", "value": 48.64, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 ECLARE", "value": 47.84, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 AttentionXML", "value": 46.45, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 Bonsai", "value": 47.34, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 MACH", "value": 42.22, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 VisualBert+MUFIN", "value": 49.11, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 CLIP+MUFIN", "value": 40.49, "dataset": "MM-AmazonTitles-300K", "source": "Table 2"},
+  {"metric": "P@1 MUFIN", "value": 47.56, "dataset": "A2Q-4M", "source": "§4.1 (SiameseXML 44.46)"}
+ ],
+ "complexity": {"train": "Module I hard +/- mining: O(L) per epoch instead of Omega(LN); Modules II-IV: O(N log L) per epoch via shortlists |S_i|,|T_i| <= O(log L); A2Q-4M trained in 48 h on 4xV100", "inference": "O(m*ENC + (m+D)*m*D*log L) per test point; 3-4 ms per point on A2Q-4M; 1.32 ms on MM-AmazonTitles-300K", "memory": "single ANNS structure over sum_l (m_l+1) label vectors (descriptors + centroid)", "source": "§3 (Modules I, II, IV), §4, App. A, Table 2"},
+ "quotes": [
+  {"text": "training and inference routines that scale logarithmically in the number of labels", "loc": "Abstract"},
+  {"text": "the MM-AmazonTitles-300K dataset does not provide a label graph natively", "loc": "App. C (ECLARE baseline)"},
+  {"text": "Incorporating such relational metadata at the scale of millions of products is an interesting direction", "loc": "Limitations and Future Work"},
+  {"text": "MUFIN-(α = 1) is better at predicting tail/rare labels correctly", "loc": "Limitations and Future Work"}
+ ],
+ "sections": ["10", "7.6", "7.1", "7.8", "9", "11.2"], "tables": ["T6", "T7", "T10", "T13"],
+ "year": 2022, "code_available": true,
+ "notes": "Baseline point of the modality axis: taxonomy-free multimodal XC with classifiers. Early fusion via self-attention over descriptor bags. Comparison to CLIP/VisualBERT uses variants augmented with MUFIN's modules (§4.1); without augmentation the gap 'could be as high as 30%' (App. E). Dataset MM-AmazonTitles-300K and trained model released (App., data statement)."}

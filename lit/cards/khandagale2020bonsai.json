@@ -1,0 +1,220 @@
+{
+ "key": "khandagale2020bonsai",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 2,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "'iteratively partition S into disjoint subsets' by K-means (§2.2, p. 5); single tree, no ensemble, so each label sits in exactly one leaf.",
+  "G": "K-means over label representations computed from training X and Y (input / co-occurrence / joint spaces, §2.1); no external taxonomy used or mentioned for Wikipedia/Amazon/EURLex.",
+  "R": "Node classifiers are trained to predict child nodes (meta-labels) on filtered data T_k and prediction multiplies node probabilities along the path (eq. 2.7, p. 7) — top-down hard constraint of the Parabel/PLT class; speed index is the secondary role (R=1). Index hints say R=1.",
+  "W": "No reweighting/propensity in training; tail gains are structural (unbalanced shallow K-way splits); PSP and Coverage@k are evaluation metrics only (§4.2–4.3, p. 9).",
+  "M": "Text collections only (Table 1, p. 8)."
+ },
+ "conflict_resolution": "Index hints ⟨disjoint, learned, 1, none, text⟩ ×3; R re-coded to 2 for consistency with Parabel/HOMER in this batch (meta-labels as node training targets, path-product inference) and flagged: existing cards code PECOS/AttentionXML R=1 but Liu 2021 R=2 — coding pass must fix one convention. max_L: index 3,000,000 (abstract) → 2,812,281 (Table 1, p. 8). Index axis 'hybrid' not adopted (tree + linear OvA) → hybrid=false.",
+ "hybrid": false,
+ "hybrid_components": [
+  "tree"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": true,
+ "partition_pipeline": true,
+ "max_L": 2812281,
+ "max_L_source": "Table 1, p. 8 (Amazon-3M: 2,812,281 labels; abstract says '3 million')",
+ "datasets": [
+  {
+   "name": "EURLex-4K",
+   "L": 3993,
+   "N": 15539,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "Wikipedia-31K",
+   "L": 30938,
+   "N": 14146,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "WikiLSHTC-325K",
+   "L": 325056,
+   "N": 1778351,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "Wikipedia-500K",
+   "L": 501070,
+   "N": 1813391,
+   "source": "Table 1, p. 8"
+  },
+  {
+   "name": "Amazon-670K",
+   "L": 670091,
+   "N": 490499,
+   "source": "Table 1, p. 8 (490,499 printed; Parabel Table 1 gives 490,449 — likely typo)"
+  },
+  {
+   "name": "Amazon-3M",
+   "L": 2812281,
+   "N": 1717899,
+   "source": "Table 1, p. 8"
+  }
+ ],
+ "metrics": [
+  {
+   "metric": "P@1 (Bonsai-i; Parabel 82.2, DiSMEC 82.4)",
+   "value": 83.0,
+   "dataset": "EURLex-4K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@5 (Bonsai-i; Parabel 57.5, DiSMEC 57.7)",
+   "value": 58.4,
+   "dataset": "EURLex-4K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@1 (Bonsai-i; Parabel 65.0, DiSMEC 64.4)",
+   "value": 66.6,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@5 (Bonsai-i; Parabel 32.0, DiSMEC 31.5)",
+   "value": 33.0,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@1 (Bonsai-i; Parabel 68.7, DiSMEC 70.2)",
+   "value": 69.2,
+   "dataset": "Wikipedia-500K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@5 (Bonsai-i; Parabel 38.6, DiSMEC 39.7)",
+   "value": 38.8,
+   "dataset": "Wikipedia-500K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@1 (Bonsai-io; Parabel 44.9, DiSMEC 44.7)",
+   "value": 45.7,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@5 (Bonsai-io; Parabel 36.0, DiSMEC 36.1)",
+   "value": 36.9,
+   "dataset": "Amazon-670K",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@1 (Bonsai-io; Parabel 47.5, DiSMEC 47.8)",
+   "value": 48.5,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "P@5 (Bonsai-io; Parabel 42.5, DiSMEC 42.8)",
+   "value": 43.5,
+   "dataset": "Amazon-3M",
+   "source": "Table 2, p. 10"
+  },
+  {
+   "metric": "Relative gain in prec_wt@5 (PSP@5) over Parabel (%)",
+   "value": 6.7,
+   "dataset": "WikiLSHTC-325K",
+   "source": "§4.2, p. 9 (absolute values only in Fig. 4)"
+  },
+  {
+   "metric": "Coverage@5 (Bonsai; Parabel 43.18)",
+   "value": 46.37,
+   "dataset": "WikiLSHTC-325K",
+   "source": "Table 3, p. 11"
+  },
+  {
+   "metric": "Coverage@5 (Bonsai; Parabel 21.81)",
+   "value": 23.36,
+   "dataset": "Amazon-3M",
+   "source": "Table 3, p. 11"
+  },
+  {
+   "metric": "Training time (h, 3 cores; Parabel 1 h)",
+   "value": 3.0,
+   "dataset": "WikiLSHTC-325K",
+   "source": "§4.5, p. 12"
+  },
+  {
+   "metric": "Training speed-up vs one-vs-rest (x)",
+   "value": 200,
+   "dataset": "Amazon-3M",
+   "source": "Abstract, p. 1"
+  }
+ ],
+ "complexity": {
+  "train": "no formal bound; K-means (Lloyd) per node over |S_n| label vectors of dim D, L or D+L; linear OvA per node on filtered data; 2–3x Parabel's time (≈3 h vs 1 h on WikiLSHTC-325K, 3 cores, §4.5, p. 12); ≈200x faster than one-vs-rest on Amazon-3M (Abstract)",
+  "inference": "top-down traversal with pruning over depth 1–2 and fan-out K=100; 'does not come with logarithmic dependence on the number of labels' (§4.5, p. 12); milliseconds in practice",
+  "memory": "not analysed",
+  "source": "§2.2–2.4, §3.2, §4.5"
+ },
+ "partition_scheme": {
+  "disjoint": true,
+  "overlap_mechanism": "none (single tree, disjoint K-way splits)",
+  "similarity_source": "three label representation spaces: input V_i (normalised sum of positive instances' feature vectors, as Parabel), output V_o (co-occurrence with all other labels, η=L, as HOMER), joint V_j = concat (D+L); cosine distance d = 1 − vᵀc (§2.1–2.2, pp. 3–5)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none by design — 'by not enforcing the balanced-ness constraint' ||S_k|−|S_k'|| ≤ 1; unconstrained Lloyd K-means with K=100 (K=64/16 in depth experiments); stop when depth > d_max or |S_k| ≤ K (§2.2, p. 5; §4.4, p. 11)",
+  "overlap_degree_m": 1,
+  "build_cost": "2–3x Parabel's training time (§4.5, p. 12); full rebuild",
+  "tail_effect": "explicit and measured: diverse tail labels may form their own small clusters; shallow trees curb error propagation (0.95^16 ≈ 0.46 example, §2.4, p. 7); ≈+6.7% PSP@5 over Parabel on WikiLSHTC-325K (§4.2, p. 9) and higher Coverage@k on all 5 datasets (Table 3, p. 11); DiSMEC/ProXML still best on PSP (Fig. 4 caption, p. 10); accuracy drops as depth grows (Fig. 5, p. 11)"
+ },
+ "quotes": [
+  {
+   "text": "the constraint-free multi-way partitions learnt iteratively in these spaces lead to shallow trees",
+   "loc": "Abstract, p. 1"
+  },
+  {
+   "text": "the tail labels get subsumed by the head labels",
+   "loc": "§1.1, p. 2"
+  },
+  {
+   "text": "iteratively partition S into disjoint subsets",
+   "loc": "§2.2, p. 5"
+  },
+  {
+   "text": "by not enforcing the balanced-ness constraint",
+   "loc": "§2.2, p. 5"
+  },
+  {
+   "text": "Bonsai does not come with logarithmic dependence on the number of labels",
+   "loc": "§4.5, p. 12"
+  }
+ ],
+ "sections": [
+  "5",
+  "7.3",
+  "7.8",
+  "8",
+  "8.3",
+  "8.5",
+  "9",
+  "11",
+  "12",
+  "13"
+ ],
+ "tables": [
+  "T6",
+  "T7",
+  "T9",
+  "T10",
+  "T12",
+  "T13"
+ ],
+ "year": 2020,
+ "code_available": true,
+ "notes": "Direct Parabel successor: removes balance and binary constraints → shallow (depth 1–2, K=100) trees; shows depth/balance of the partition is a tail regulator. Power-law statement: only ~150,000 of 325,000 WikiLSHTC labels have >5 training instances (§1, p. 1). T13: N_train Amazon-670K printed as 490,499 vs 490,449 in Parabel. Parabel-o ablation (Fig. 6, p. 12) shows shallowness, not representation, gives most of the gain."
+}

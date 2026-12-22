@@ -1,0 +1,76 @@
+{
+ "key": "jegou2011pq",
+ "is_method": true,
+ "full_text": "full",
+ "P": "disjoint",
+ "G": "learned",
+ "R": 1,
+ "W": "none",
+ "M": "text",
+ "coding_source": "inferred",
+ "coding_justification": {
+  "P": "Coarse k-means quantizer defines Voronoi cells; each database vector is stored in exactly one inverted list L_i = {y : q_c(y) = c_i} (§IV.B, p. 7); overlap exists only on the query side (w nearest centroids, multiple assignment) — 'Multiple assignment is not applied to database vectors' (§IV.C, p. 7).",
+  "G": "Coarse quantizer and the m sub-quantizer codebooks are learned by k-means on a separate learning set (§II.B, p. 3–4; §IV.A, p. 6; Table III learning set 100,000, p. 8); no given structure of the indexed items is used.",
+  "R": "Speed index only: cells restrict the set of vectors whose distance is estimated; no training objective.",
+  "W": "No notion of item frequency or tail.",
+  "M": "Modality-agnostic vector index; experiments use SIFT (d=128) and GIST (d=960) image descriptors (Table III, p. 8); coded 'text' per batch convention."
+ },
+ "conflict_resolution": "Index hint G=none → recoded G=learned (k-means-learned coarse quantizer and codebooks; hint's 'none' meant 'no given taxonomy', captured by uses_given_taxonomy=false). Pages follow the HAL manuscript (file page − 1), not TPAMI 117–128.",
+ "hybrid": false,
+ "hybrid_components": [
+  "ann"
+ ],
+ "uses_tree_distance": false,
+ "uses_given_taxonomy": false,
+ "multilabel": false,
+ "partition_pipeline": false,
+ "max_L": null,
+ "max_L_source": "not a classification task; largest indexed set ≈ 2,000,000,000 SIFT descriptors ('about 2 billion SIFT descriptors', §V.F, p. 10; Abstract 'two billion vectors', p. 1; Fig. 11 x-axis to 1G, p. 11)",
+ "datasets": [
+  {"name": "ANN_SIFT1M", "L": null, "N": 1000000, "source": "Table III, p. 8 (d=128; learn 100,000; queries 10,000)"},
+  {"name": "ANN_GIST1M", "L": null, "N": 1000991, "source": "Table III, p. 8 (d=960; learn 100,000; queries 500)"},
+  {"name": "SIFT 2G (descriptors of 1M images)", "L": null, "N": 2000000000, "source": "§V.F, p. 10 ('about 2 billion'); Fig. 11, p. 11"}
+ ],
+ "metrics": [
+  {"metric": "SDC search time (ms) / recall@100, 64-bit m=8", "value": "16.8 / 0.446", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "ADC search time (ms) / recall@100, 64-bit m=8", "value": "17.2 / 0.652", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=1024 w=1: time (ms) / recall@100", "value": "1.5 / 0.308", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=1024 w=8: time (ms) / recall@100", "value": "8.8 / 0.682", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=1024 w=64: time (ms) / recall@100", "value": "65.9 / 0.744", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=8192 w=1: time (ms) / recall@100", "value": "3.8 / 0.240", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=8192 w=8: time (ms) / recall@100", "value": "10.2 / 0.516", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "IVFADC k'=8192 w=64: time (ms) / recall@100", "value": "65.3 / 0.610", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "Spectral hashing: time (ms) / recall@100", "value": "22.7 / 0.132", "dataset": "ANN_GIST1M", "source": "Table V, p. 11"},
+  {"metric": "recall@100, natural dimension order, m=8", "value": 0.921, "dataset": "ANN_SIFT1M", "source": "Table IV, p. 9"},
+  {"metric": "Index structure memory: IVFADC vs FLANN (MB)", "value": "<25 vs >250", "dataset": "ANN_SIFT1M", "source": "§V.D, p. 10"}
+ ],
+ "complexity": {
+  "train": "coarse k-means with k' centroids on D-dim vectors + PQ learning = m k-means runs with k* centroids on D*-dim residual sub-vectors (§II.B, p. 3–4; §IV.A, p. 6); codebook memory m·k*·D* = k^(1/m)·D vs kD for flat k-means (Table I, p. 3)",
+  "inference": "ADC: k*·D for lookup tables, n·m lookup-adds, n + k log k log log n for k-smallest (Table II, p. 4); IVFADC: + k'·D coarse assignment, then ≈ n·w/k' entries parsed assuming balanced lists (§IV.C, p. 7)",
+  "memory": "per vector m·log2(k*) bits of code (64 bits at m=8, k*=256) + identifier (20 bits per image for 1M; ~8 bits with index compression) (§IV.B, p. 6); index structure < 25 MB on SIFT1M vs > 250 MB FLANN (§V.D, p. 10)",
+  "source": "Table I, p. 3; Table II, p. 4; §IV.B–C, pp. 6–7; §V.D–E, pp. 10–11"
+ },
+ "index_scheme": {
+  "index_type": "partition + quantization (inverted file over k-means Voronoi cells; PQ codes of residuals)",
+  "disjoint": true,
+  "overlap_mechanism": "query-side only: multiple assignment of the query to w nearest coarse centroids (w ∈ {1, 8, 64} in Table V); database vectors stored in exactly one list (§IV.C, p. 7)",
+  "similarity_source": "Euclidean distance to k-means centroids in the original vector space (coarse quantizer q_c, §IV.A, p. 6)",
+  "uses_given_taxonomy": false,
+  "balance_criterion": "none; balance of inverted lists only assumed ('Assuming that the inverted lists are balanced', §IV.C, p. 7)",
+  "overlap_degree_m": "1 (database); w on the query side",
+  "build_cost": "k-means for k' coarse centroids + m sub-k-means on residuals (§II.B, §IV.A)",
+  "tail_effect": "not studied; finer partition at fixed w lowers recall@100 (k'=8192 w=64: 0.610 vs k'=1024 w=64: 0.744, Table V, p. 11) — boundary loss of hard cells"
+ },
+ "quotes": [
+  {"text": "The scalability of our approach is validated on a dataset of two billion vectors", "loc": "Abstract, p. 1"},
+  {"text": "The k cells of a quantizer form a partition of R^D", "loc": "§II.A, p. 2"},
+  {"text": "The identifier field is the overhead due to the inverted file structure", "loc": "§IV.B, p. 6"},
+  {"text": "about n × w/k' entries have to be parsed", "loc": "§IV.C, p. 7"},
+  {"text": "Multiple assignment is not applied to database vectors", "loc": "§IV.C, p. 7"}
+ ],
+ "sections": ["3", "3.6", "5", "7.6", "8.5"],
+ "tables": ["T6", "T7", "T9"],
+ "year": 2011,
+ "code_available": true,
+ "notes": "Infrastructure paper (ANN index), not an XMC method: multilabel=false, max_L=null. Index type: disjoint partition (k-means Voronoi cells, inverted file) + product quantization of residuals. Complexity: Table II (ADC) + §IV.C (IVFADC ≈ n·w/k' entries); memory per vector = code bits + identifier. Max scale ≈ 2e9 SIFT descriptors (timings only, Fig. 11); recall reported only on 1M sets. Uses NO given structure of the items — cells are learned by k-means on a held-out learning set; query-side multi-probe w is the only softening of hard cell boundaries. Table V shows finer k' at fixed w lowers recall — direct evidence of boundary loss for T9. Pages = HAL manuscript pages (file page − 1)."
+}
